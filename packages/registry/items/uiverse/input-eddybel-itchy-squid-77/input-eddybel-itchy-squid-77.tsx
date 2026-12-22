@@ -8,7 +8,7 @@ export interface InputEddybelItchySquid77Props {
 export function InputEddybelItchySquid77({ text = "Username", className }: InputEddybelItchySquid77Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-eddybel-itchy-squid-77 " + className : "tgh-uiverse-input-eddybel-itchy-squid-77"}
+      className={className ? "puzel-uiverse-input-eddybel-itchy-squid-77 " + className : "puzel-uiverse-input-eddybel-itchy-squid-77"}
       style={{ display: "contents" }}
     >
       <div className="input__container">

@@ -8,7 +8,7 @@ export interface CardElijahgummerKindPig24Props {
 export function CardElijahgummerKindPig24({ text = "v2.7", className }: CardElijahgummerKindPig24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-elijahgummer-kind-pig-24 " + className : "tgh-uiverse-card-elijahgummer-kind-pig-24"}
+      className={className ? "puzel-uiverse-card-elijahgummer-kind-pig-24 " + className : "puzel-uiverse-card-elijahgummer-kind-pig-24"}
       style={{ display: "contents" }}
     >
       <div className="badge" {...{ href: "#" }}>{text} <span /></div>

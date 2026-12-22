@@ -1,6 +1,6 @@
 /*Design Inspired by @ykadosh on Codepen*/
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .back {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .back {
   position: absolute;
   width: 16.6em;
   height: 6.5em;
@@ -12,11 +12,11 @@
   z-index: -1;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .main {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .main {
   display: flex;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch {
   display: block;
   position: relative;
   background-color: black;
@@ -28,23 +28,23 @@
   margin: 5px;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch input {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch input {
   display: none;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch input:checked + .button .light {
-  animation: flicker-tgh-uiverse-radio-praashoo7-mean-dodo-99 0.2s infinite 0.3s;
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch input:checked + .button .light {
+  animation: flicker-puzel-uiverse-radio-praashoo7-mean-dodo-99 0.2s infinite 0.3s;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch input:checked + .button .shine {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch input:checked + .button .shine {
   opacity: 1;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch input:checked + .button .shadow {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch input:checked + .button .shadow {
   opacity: 0;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch .button {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch .button {
   transition: all 0.3s cubic-bezier(1, 0, 1, 1);
   background-color: #9b0621;
   width: 55px;
@@ -56,16 +56,16 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch .light {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch .light {
   opacity: 0;
-  animation: light-off-tgh-uiverse-radio-praashoo7-mean-dodo-99 1s;
+  animation: light-off-puzel-uiverse-radio-praashoo7-mean-dodo-99 1s;
   position: absolute;
   width: 100%;
   height: 100%;
   background-image: radial-gradient(#ffc97e, #ff1818 40%, transparent 70%);
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch .dots {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch .dots {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -74,7 +74,7 @@
   border-radius: 50%;
 }
 
-@keyframes flicker-tgh-uiverse-radio-praashoo7-mean-dodo-99 {
+@keyframes flicker-puzel-uiverse-radio-praashoo7-mean-dodo-99 {
   0% {
     opacity: 1;
   }
@@ -88,7 +88,7 @@
   }
 }
 
-@keyframes light-off-tgh-uiverse-radio-praashoo7-mean-dodo-99 {
+@keyframes light-off-puzel-uiverse-radio-praashoo7-mean-dodo-99 {
   0% {
     opacity: 1;
   }
@@ -98,7 +98,7 @@
   }
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 {
   display: block;
   position: relative;
   background-color: black;
@@ -110,23 +110,23 @@
   margin: 5px;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input {
   display: none;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input:checked + .button .light {
-  animation: flicker-tgh-uiverse-radio-praashoo7-mean-dodo-99 0.2s infinite 0.3s;
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input:checked + .button .light {
+  animation: flicker-puzel-uiverse-radio-praashoo7-mean-dodo-99 0.2s infinite 0.3s;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input:checked + .button .shine {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input:checked + .button .shine {
   opacity: 1;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input:checked + .button .shadow {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 input:checked + .button .shadow {
   opacity: 0;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 .button {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 .button {
   transition: all 0.3s cubic-bezier(1, 0, 1, 1);
   background-color: #949207;
   width: 55px;
@@ -138,16 +138,16 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 .light {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 .light {
   opacity: 0;
-  animation: light-off-tgh-uiverse-radio-praashoo7-mean-dodo-99 1s;
+  animation: light-off-puzel-uiverse-radio-praashoo7-mean-dodo-99 1s;
   position: absolute;
   width: 100%;
   height: 100%;
   background-image: radial-gradient(#f6ff7e, #eeff00 40%, transparent 70%);
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch1 .dots {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch1 .dots {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -156,7 +156,7 @@
   border-radius: 50%;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 {
   display: block;
   position: relative;
   background-color: black;
@@ -168,23 +168,23 @@
   margin: 5px;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input {
   display: none;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input:checked + .button .light {
-  animation: flicker-tgh-uiverse-radio-praashoo7-mean-dodo-99 0.2s infinite 0.3s;
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input:checked + .button .light {
+  animation: flicker-puzel-uiverse-radio-praashoo7-mean-dodo-99 0.2s infinite 0.3s;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input:checked + .button .shine {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input:checked + .button .shine {
   opacity: 1;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input:checked + .button .shadow {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 input:checked + .button .shadow {
   opacity: 0;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 .button {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 .button {
   transition: all 0.3s cubic-bezier(1, 0, 1, 1);
   background-color: #2f9407;
   width: 55px;
@@ -196,16 +196,16 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 .light {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 .light {
   opacity: 0;
-  animation: light-off-tgh-uiverse-radio-praashoo7-mean-dodo-99 1s;
+  animation: light-off-puzel-uiverse-radio-praashoo7-mean-dodo-99 1s;
   position: absolute;
   width: 100%;
   height: 100%;
   background-image: radial-gradient(#f6ff7e, #00ff00 40%, transparent 70%);
 }
 
-.tgh-uiverse-radio-praashoo7-mean-dodo-99 .switch2 .dots {
+.puzel-uiverse-radio-praashoo7-mean-dodo-99 .switch2 .dots {
   position: absolute;
   width: 100%;
   height: 100%;

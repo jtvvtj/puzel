@@ -1,14 +1,14 @@
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form {
   background-color: #f2f2f2;
   padding: 20px;
   border-radius: 10px;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form label {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form label {
   color: black;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form .heading {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form .heading {
   font-size: 24px;
   color: black;
   ;
@@ -17,36 +17,36 @@
   display: block;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form form {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form form {
   display: flex;
   flex-direction: column;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form label {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form label {
   margin-bottom: 10px;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 textarea {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 textarea {
   resize: none;
   height: 80px;
   width: 200px;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form input, .tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form textarea {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form input, .puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form textarea {
   padding: 10px;
   border: none;
   border-radius: 5px;
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form input:focus, .tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form textarea:focus {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form input:focus, .puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form textarea:focus {
   outline: none;
   box-shadow: 0 0 5px #ff6384;
   transform: scale(1.05);
   transition: transform 0.3s ease-in-out;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form button[type="submit"] {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form button[type="submit"] {
   background-color: #ff6384;
   color: #fff;
   border: none;
@@ -56,7 +56,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form button[type="submit"]:hover {
+.puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 .contact-form button[type="submit"]:hover {
   transform: scale(1.1);
   transition: transform 0.3s ease-in-out;
 }

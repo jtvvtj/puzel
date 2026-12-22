@@ -1,4 +1,4 @@
-.tgh-uiverse-pattern-mobinkakei-tidy-cheetah-71 .container {
+.puzel-uiverse-pattern-mobinkakei-tidy-cheetah-71 .container {
   width: 100%;
   height: 100%;
   --sz: 4px; /*** size ***/
@@ -163,10 +163,10 @@
       )
       var(--ts),
     /* bg */ var(--c1);
-  animation: colors-tgh-uiverse-pattern-mobinkakei-tidy-cheetah-71 var(--sp) linear 0s infinite;
+  animation: colors-puzel-uiverse-pattern-mobinkakei-tidy-cheetah-71 var(--sp) linear 0s infinite;
 }
 
-@keyframes colors-tgh-uiverse-pattern-mobinkakei-tidy-cheetah-71 {
+@keyframes colors-puzel-uiverse-pattern-mobinkakei-tidy-cheetah-71 {
   100% {
     filter: hue-rotate(360deg);
   }

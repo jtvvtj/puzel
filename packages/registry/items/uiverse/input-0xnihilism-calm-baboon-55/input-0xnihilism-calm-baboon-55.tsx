@@ -8,7 +8,7 @@ export interface Input0xnihilismCalmBaboon55Props {
 export function Input0xnihilismCalmBaboon55({ text = "SMOOTH BRUTALIST", className }: Input0xnihilismCalmBaboon55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-0xnihilism-calm-baboon-55 " + className : "tgh-uiverse-input-0xnihilism-calm-baboon-55"}
+      className={className ? "puzel-uiverse-input-0xnihilism-calm-baboon-55 " + className : "puzel-uiverse-input-0xnihilism-calm-baboon-55"}
       style={{ display: "contents" }}
     >
       <div className="brutalist-container">

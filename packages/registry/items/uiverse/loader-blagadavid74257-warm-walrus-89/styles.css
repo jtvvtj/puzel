@@ -1,19 +1,19 @@
-.tgh-uiverse-loader-blagadavid74257-warm-walrus-89 .loading-container {
+.puzel-uiverse-loader-blagadavid74257-warm-walrus-89 .loading-container {
   position: relative;
   width: 100px;
   height: 100px;
 }
 
-.tgh-uiverse-loader-blagadavid74257-warm-walrus-89 .loader {
+.puzel-uiverse-loader-blagadavid74257-warm-walrus-89 .loader {
   width: 100px;
   height: 100px;
   border: 10px solid transparent;
   border-top-color: #fff;
   border-radius: 50%;
-  animation: spin-tgh-uiverse-loader-blagadavid74257-warm-walrus-89 1s linear infinite;
+  animation: spin-puzel-uiverse-loader-blagadavid74257-warm-walrus-89 1s linear infinite;
 }
 
-.tgh-uiverse-loader-blagadavid74257-warm-walrus-89 .spinner {
+.puzel-uiverse-loader-blagadavid74257-warm-walrus-89 .spinner {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -22,16 +22,16 @@
   height: 50px;
   background-color: #fff;
   border-radius: 50%;
-  animation: pulse-tgh-uiverse-loader-blagadavid74257-warm-walrus-89 1.5s infinite alternate;
+  animation: pulse-puzel-uiverse-loader-blagadavid74257-warm-walrus-89 1.5s infinite alternate;
 }
 
-@keyframes spin-tgh-uiverse-loader-blagadavid74257-warm-walrus-89 {
+@keyframes spin-puzel-uiverse-loader-blagadavid74257-warm-walrus-89 {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes pulse-tgh-uiverse-loader-blagadavid74257-warm-walrus-89 {
+@keyframes pulse-puzel-uiverse-loader-blagadavid74257-warm-walrus-89 {
   from {
     transform: scale(1);
     opacity: 1;

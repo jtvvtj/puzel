@@ -1,56 +1,56 @@
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .loading {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .loading {
   width: 100px;
   height: 100px;
   perspective: 1000px;
   margin: 50px auto;
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .cube {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .cube {
   width: 100%;
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
-  animation: rotate-tgh-uiverse-loader-mrpumps31232-swift-mule-62 2s infinite linear;
+  animation: rotate-puzel-uiverse-loader-mrpumps31232-swift-mule-62 2s infinite linear;
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .side {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .side {
   position: absolute;
   width: 100%;
   height: 100%;
   border: 2px solid rgb(255, 255, 255);
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .front {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .front {
   background: linear-gradient(45deg, #f00, #0ff);
   transform: translateZ(50px);
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .back {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .back {
   background: linear-gradient(45deg, #0ff, #f00);
   transform: translateZ(-50px) rotateY(180deg);
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .top {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .top {
   background: linear-gradient(45deg, #f0f, #ff0);
   transform: rotateX(90deg) translateZ(50px);
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .bottom {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .bottom {
   background: linear-gradient(45deg, #ff0, #f0f);
   transform: rotateX(-90deg) translateZ(50px);
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .left {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .left {
   background: linear-gradient(45deg, #0f0, #00f);
   transform: rotateY(-90deg) translateZ(50px);
 }
 
-.tgh-uiverse-loader-mrpumps31232-swift-mule-62 .right {
+.puzel-uiverse-loader-mrpumps31232-swift-mule-62 .right {
   background: linear-gradient(45deg, #00f, #0f0);
   transform: rotateY(90deg) translateZ(50px);
 }
 
-@keyframes rotate-tgh-uiverse-loader-mrpumps31232-swift-mule-62 {
+@keyframes rotate-puzel-uiverse-loader-mrpumps31232-swift-mule-62 {
   from {
     transform: rotateY(0deg) rotateX(0deg);
   }

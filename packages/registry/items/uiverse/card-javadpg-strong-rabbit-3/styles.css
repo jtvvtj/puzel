@@ -1,4 +1,4 @@
-.tgh-uiverse-card-javadpg-strong-rabbit-3 .card1 {
+.puzel-uiverse-card-javadpg-strong-rabbit-3 .card1 {
   background-color: black;
   width: 250px;
   height: 300px;
@@ -10,7 +10,7 @@
   box-shadow: 2px 2px 19px;
 }
 
-.tgh-uiverse-card-javadpg-strong-rabbit-3 .card1::before {
+.puzel-uiverse-card-javadpg-strong-rabbit-3 .card1::before {
   content: "";
   position: absolute;
   z-index: -19;
@@ -22,7 +22,7 @@
   border-radius: 6px;
 }
 
-.tgh-uiverse-card-javadpg-strong-rabbit-3 .card1::after {
+.puzel-uiverse-card-javadpg-strong-rabbit-3 .card1::after {
   content: "";
   position: absolute;
   z-index: -19;
@@ -36,11 +36,11 @@
   transition: 2s;
 }
 
-.tgh-uiverse-card-javadpg-strong-rabbit-3 .card1:hover::after {
-  animation: cardafter-tgh-uiverse-card-javadpg-strong-rabbit-3 2.5s infinite forwards;
+.puzel-uiverse-card-javadpg-strong-rabbit-3 .card1:hover::after {
+  animation: cardafter-puzel-uiverse-card-javadpg-strong-rabbit-3 2.5s infinite forwards;
 }
 
-@keyframes cardafter-tgh-uiverse-card-javadpg-strong-rabbit-3 {
+@keyframes cardafter-puzel-uiverse-card-javadpg-strong-rabbit-3 {
   0% {
     opacity: 1;
   }

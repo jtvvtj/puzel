@@ -6,7 +6,7 @@ export interface ButtonReyvaxreecdedFatRabbit45Props {
 export function ButtonReyvaxreecdedFatRabbit45({ className }: ButtonReyvaxreecdedFatRabbit45Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-reyvaxreecded-fat-rabbit-45 " + className : "tgh-uiverse-button-reyvaxreecded-fat-rabbit-45"}
+      className={className ? "puzel-uiverse-button-reyvaxreecded-fat-rabbit-45 " + className : "puzel-uiverse-button-reyvaxreecded-fat-rabbit-45"}
       style={{ display: "contents" }}
     >
       <button>

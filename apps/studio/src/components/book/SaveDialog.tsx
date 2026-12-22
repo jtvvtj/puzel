@@ -48,7 +48,7 @@ export function SaveDialog() {
       onClose={close}
       title={t('piezas.guardar.titulo')}
       description={single ? single.title : ids ? t('piezas.comun.pieza_cuantas', { n: ids.length }) : undefined}
-      initialFocus="#tgh-new-col"
+      initialFocus="#puzel-new-col"
       footer={
         <Button variant="secondary" onClick={close}>
           {t('piezas.comun.listo')}
@@ -101,11 +101,11 @@ export function SaveDialog() {
             void createNew()
           }}
         >
-          <label htmlFor="tgh-new-col" className="sr-only">
+          <label htmlFor="puzel-new-col" className="sr-only">
             {t('piezas.guardar.nombre_nueva')}
           </label>
           <input
-            id="tgh-new-col"
+            id="puzel-new-col"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t('piezas.guardar.nueva_coleccion')}

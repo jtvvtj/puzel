@@ -6,7 +6,7 @@
  * El proyecto exportado lo declara en su package.json (lo agrega el exportador).
  */
 import { lazy, Suspense, type CSSProperties } from 'react'
-import { iconSearchUrl, safeIconName } from '@tgh/exporter'
+import { iconSearchUrl, safeIconName } from '@puzel/exporter'
 
 type IconProps = { icon: string; width?: number; height?: number; color?: string; className?: string; style?: CSSProperties }
 

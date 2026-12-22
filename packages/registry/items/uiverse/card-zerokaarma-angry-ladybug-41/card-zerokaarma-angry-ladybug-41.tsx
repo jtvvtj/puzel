@@ -8,7 +8,7 @@ export interface CardZerokaarmaAngryLadybug41Props {
 export function CardZerokaarmaAngryLadybug41({ text = "Code to Infinity!", className }: CardZerokaarmaAngryLadybug41Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-zerokaarma-angry-ladybug-41 " + className : "tgh-uiverse-card-zerokaarma-angry-ladybug-41"}
+      className={className ? "puzel-uiverse-card-zerokaarma-angry-ladybug-41 " + className : "puzel-uiverse-card-zerokaarma-angry-ladybug-41"}
       style={{ display: "contents" }}
     >
       <div className="card">

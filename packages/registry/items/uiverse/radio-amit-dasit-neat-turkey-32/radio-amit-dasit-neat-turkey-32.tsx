@@ -6,7 +6,7 @@ export interface RadioAmitDasitNeatTurkey32Props {
 export function RadioAmitDasitNeatTurkey32({ className }: RadioAmitDasitNeatTurkey32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-amit-dasit-neat-turkey-32 " + className : "tgh-uiverse-radio-amit-dasit-neat-turkey-32"}
+      className={className ? "puzel-uiverse-radio-amit-dasit-neat-turkey-32 " + className : "puzel-uiverse-radio-amit-dasit-neat-turkey-32"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

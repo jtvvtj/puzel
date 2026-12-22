@@ -8,7 +8,7 @@ export interface ButtonZ4drusWonderfulTermite25Props {
 export function ButtonZ4drusWonderfulTermite25({ text = "Send Message", className }: ButtonZ4drusWonderfulTermite25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-z4drus-wonderful-termite-25 " + className : "tgh-uiverse-button-z4drus-wonderful-termite-25"}
+      className={className ? "puzel-uiverse-button-z4drus-wonderful-termite-25 " + className : "puzel-uiverse-button-z4drus-wonderful-termite-25"}
       style={{ display: "contents" }}
     >
       <div className="button-container">

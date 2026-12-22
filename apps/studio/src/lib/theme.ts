@@ -3,7 +3,7 @@ import { create } from 'zustand'
 export type Theme = 'light' | 'dark'
 type ThemeState = { theme: Theme; toggle: () => void; set: (t: Theme) => void }
 
-const KEY = 'tgh-theme'
+const KEY = 'puzel-theme'
 const initial = (): Theme => (typeof document !== 'undefined' && document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 
 function apply(theme: Theme) {

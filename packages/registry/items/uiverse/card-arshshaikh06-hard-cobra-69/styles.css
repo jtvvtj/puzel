@@ -1,4 +1,4 @@
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .container {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .container {
   height: 200px;
   width: 350px;
   border-radius: 1em;
@@ -7,13 +7,13 @@
   font-family: sans-serif;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .palette {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .palette {
   display: flex;
   height: 86%;
   width: 100%;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color {
   height: 100%;
   flex: 1;
   display: flex;
@@ -25,41 +25,41 @@
   transition: flex 0.1s linear;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color span {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color span {
   opacity: 0;
   transition: opacity 0.1s linear;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(1) {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(1) {
   background: #264653;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(2) {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(2) {
   background: #2a9d8f;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(3) {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(3) {
   background: #e9c46a;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(4) {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(4) {
   background: #f4a261;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(5) {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:nth-child(5) {
   background: #e76f51;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:hover {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:hover {
   flex: 2;
   box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 .color:hover span {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 .color:hover span {
   opacity: 1;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 #stats {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 #stats {
   height: 14%;
   width: 100%;
   background: white;
@@ -71,7 +71,7 @@
   color: #bebebe;
 }
 
-.tgh-uiverse-card-arshshaikh06-hard-cobra-69 #stats svg {
+.puzel-uiverse-card-arshshaikh06-hard-cobra-69 #stats svg {
   fill: #bebebe;
   transform: scale(1.2);
 }

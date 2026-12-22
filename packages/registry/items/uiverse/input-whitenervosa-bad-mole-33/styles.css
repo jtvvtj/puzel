@@ -1,16 +1,16 @@
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper {
   position: relative;
   width: 180px;
   margin: 12px 5px;
   --accent-color: #a3e583;
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:before {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:before {
   transition: border-bottom-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   border-bottom: 1px solid rgba(0, 0, 0, 0.42);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:before, .tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:after {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:before, .puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:after {
   content: "";
   left: 0;
   right: 0;
@@ -21,26 +21,26 @@
   width: 100%;
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within:before {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within:before {
   border-bottom: 1px solid var(--accent-color);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:before {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:before {
   transition: border-bottom-color 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   border-bottom: 1px solid rgba(0, 0, 0, 0.42);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within:before {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within:before {
   border-bottom: 1px solid var(--accent-color);
   transform: scaleX(1);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within:after {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within:after {
   border-bottom: 2px solid var(--accent-color);
   transform: scaleX(1);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:after {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:after {
   content: "";
   transform: scaleX(0);
   transition: transform 250ms cubic-bezier(0, 0, 0.2, 1) 0ms;
@@ -49,14 +49,14 @@
   border-bottom-color: var(--accent-color);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInput::placeholder {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInput::placeholder {
   transition: opacity 250ms cubic-bezier(0, 0, 0.2, 1) 0ms;
   opacity: 1;
   user-select: none;
   color: rgba(255, 255, 255, 0.582);
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput {
   border-radius: 5px 5px 0px 0px;
   box-shadow: 0px 2px 5px rgb(35 35 35 / 30%);
   max-height: 36px;
@@ -74,14 +74,14 @@
   border-right: none;
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:focus, .tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:active {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:focus, .puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:active {
   outline: none;
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within .textInput, .tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:focus, .tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:active {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within .textInput, .puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:focus, .puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper .textInput:active {
   background-color: #353535;
 }
 
-.tgh-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within .textInput::placeholder {
+.puzel-uiverse-input-whitenervosa-bad-mole-33 .textInputWrapper:focus-within .textInput::placeholder {
   opacity: 0;
 }

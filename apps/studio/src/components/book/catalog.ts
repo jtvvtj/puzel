@@ -3,7 +3,7 @@
  * relacionados y visitas recientes. Sin React: se puede usar desde cualquier parte.
  */
 import MiniSearch, { type SearchResult } from 'minisearch'
-import type { ManifestEntry as FullEntry, ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestEntry as FullEntry, ManifestIndexEntry as ManifestEntry } from '@puzel/registry/schema'
 import { CATEGORY_LABELS, items as registryItems, librariesById } from '@/lib/registry-index'
 import { normalize } from './text'
 import SIN_FOTO from '@/lib/sin-foto.json'
@@ -13,14 +13,14 @@ import { collator, relevanceCompare } from './order'
 
 /**
  * Items visibles en el libro (status ≠ broken).
- * En desarrollo, `localStorage.setItem('tgh-stress', '300')` multiplica la lista para probar
+ * En desarrollo, `localStorage.setItem('puzel-stress', '300')` multiplica la lista para probar
  * la virtualización con miles de tarjetas.
  */
 export const bookItems: ManifestEntry[] = (() => {
   if (!import.meta.env.DEV) return registryItems
   let n = 0
   try {
-    n = Number(localStorage.getItem('tgh-stress') ?? 0)
+    n = Number(localStorage.getItem('puzel-stress') ?? 0)
   } catch {}
   if (!n || n < 2) return registryItems
   const out: ManifestEntry[] = []
@@ -175,7 +175,7 @@ export function writePref(key: string, value: unknown) {
   } catch {}
 }
 
-const RECENT_KEY = 'tgh-recent'
+const RECENT_KEY = 'puzel-recent'
 export const getRecent = (): string[] => readPref<string[]>(RECENT_KEY, []).filter((id) => registryItems.some((i) => i.id === id))
 export function pushRecent(id: string) {
   writePref(RECENT_KEY, [id, ...readPref<string[]>(RECENT_KEY, []).filter((x) => x !== id)].slice(0, 12))

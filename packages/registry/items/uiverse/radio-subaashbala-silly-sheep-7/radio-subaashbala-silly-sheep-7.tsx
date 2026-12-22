@@ -8,7 +8,7 @@ export interface RadioSubaashbalaSillySheep7Props {
 export function RadioSubaashbalaSillySheep7({ text = "1", className }: RadioSubaashbalaSillySheep7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-subaashbala-silly-sheep-7 " + className : "tgh-uiverse-radio-subaashbala-silly-sheep-7"}
+      className={className ? "puzel-uiverse-radio-subaashbala-silly-sheep-7 " + className : "puzel-uiverse-radio-subaashbala-silly-sheep-7"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

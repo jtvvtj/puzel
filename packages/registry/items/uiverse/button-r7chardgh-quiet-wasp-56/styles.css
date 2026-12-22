@@ -1,4 +1,4 @@
-.tgh-uiverse-button-r7chardgh-quiet-wasp-56 .stars {
+.puzel-uiverse-button-r7chardgh-quiet-wasp-56 .stars {
   position: absolute;
   opacity: 0;
   top: -.3em;
@@ -7,11 +7,11 @@
   transition: transform 300ms,opacity 150ms;
 }
 
-.tgh-uiverse-button-r7chardgh-quiet-wasp-56 .stars :nth-child(n) {
+.puzel-uiverse-button-r7chardgh-quiet-wasp-56 .stars :nth-child(n) {
   fill: #999;
 }
 
-.tgh-uiverse-button-r7chardgh-quiet-wasp-56 .button {
+.puzel-uiverse-button-r7chardgh-quiet-wasp-56 .button {
   position: relative;
   cursor: pointer;
   padding: 1em 2em;
@@ -24,16 +24,16 @@
   color: #333;
 }
 
-.tgh-uiverse-button-r7chardgh-quiet-wasp-56 .button:hover {
+.puzel-uiverse-button-r7chardgh-quiet-wasp-56 .button:hover {
   transform: translate(.3em,-.3em);
   box-shadow: -.3em .3em #999;
 }
 
-.tgh-uiverse-button-r7chardgh-quiet-wasp-56 .button:hover > .stars {
+.puzel-uiverse-button-r7chardgh-quiet-wasp-56 .button:hover > .stars {
   opacity: 1;
   transform: translate(.2em,-.2em);
 }
 
-.tgh-uiverse-button-r7chardgh-quiet-wasp-56 .button:active > .stars :nth-child(n) {
+.puzel-uiverse-button-r7chardgh-quiet-wasp-56 .button:active > .stars :nth-child(n) {
   fill: #ccc;
 }

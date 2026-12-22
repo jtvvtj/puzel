@@ -8,7 +8,7 @@ export interface CardReshadesRudeDingo96Props {
 export function CardReshadesRudeDingo96({ text = "\"title test script\"", className }: CardReshadesRudeDingo96Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-reshades-rude-dingo-96 " + className : "tgh-uiverse-card-reshades-rude-dingo-96"}
+      className={className ? "puzel-uiverse-card-reshades-rude-dingo-96 " + className : "puzel-uiverse-card-reshades-rude-dingo-96"}
       style={{ display: "contents" }}
     >
       <div className="card">

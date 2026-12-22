@@ -8,7 +8,7 @@ export interface ButtonSimontheonlyoneHappyBaboon60Props {
 export function ButtonSimontheonlyoneHappyBaboon60({ text = "File Explorer", className }: ButtonSimontheonlyoneHappyBaboon60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-simontheonlyone-happy-baboon-60 " + className : "tgh-uiverse-button-simontheonlyone-happy-baboon-60"}
+      className={className ? "puzel-uiverse-button-simontheonlyone-happy-baboon-60 " + className : "puzel-uiverse-button-simontheonlyone-happy-baboon-60"}
       style={{ display: "contents" }}
     >
       <button className="button">

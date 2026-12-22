@@ -6,7 +6,7 @@ export interface LoaderIliasman2TenderBulldog74Props {
 export function LoaderIliasman2TenderBulldog74({ className }: LoaderIliasman2TenderBulldog74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-iliasman2-tender-bulldog-74 " + className : "tgh-uiverse-loader-iliasman2-tender-bulldog-74"}
+      className={className ? "puzel-uiverse-loader-iliasman2-tender-bulldog-74 " + className : "puzel-uiverse-loader-iliasman2-tender-bulldog-74"}
       style={{ display: "contents" }}
     >
       <div className="lamp">

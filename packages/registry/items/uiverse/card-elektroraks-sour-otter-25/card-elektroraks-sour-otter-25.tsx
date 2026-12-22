@@ -8,7 +8,7 @@ export interface CardElektroraksSourOtter25Props {
 export function CardElektroraksSourOtter25({ text = "Custom card", className }: CardElektroraksSourOtter25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-elektroraks-sour-otter-25 " + className : "tgh-uiverse-card-elektroraks-sour-otter-25"}
+      className={className ? "puzel-uiverse-card-elektroraks-sour-otter-25 " + className : "puzel-uiverse-card-elektroraks-sour-otter-25"}
       style={{ display: "contents" }}
     >
       <div className="card">

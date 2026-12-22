@@ -8,7 +8,7 @@ export interface InputLucaasbreBlueApe11Props {
 export function InputLucaasbreBlueApe11({ text = "Type here", className }: InputLucaasbreBlueApe11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-lucaasbre-blue-ape-11 " + className : "tgh-uiverse-input-lucaasbre-blue-ape-11"}
+      className={className ? "puzel-uiverse-input-lucaasbre-blue-ape-11 " + className : "puzel-uiverse-input-lucaasbre-blue-ape-11"}
       style={{ display: "contents" }}
     >
       <div className="input-group">

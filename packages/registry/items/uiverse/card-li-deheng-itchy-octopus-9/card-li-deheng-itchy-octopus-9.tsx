@@ -8,7 +8,7 @@ export interface CardLiDehengItchyOctopus9Props {
 export function CardLiDehengItchyOctopus9({ text = "10 000", className }: CardLiDehengItchyOctopus9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-li-deheng-itchy-octopus-9 " + className : "tgh-uiverse-card-li-deheng-itchy-octopus-9"}
+      className={className ? "puzel-uiverse-card-li-deheng-itchy-octopus-9 " + className : "puzel-uiverse-card-li-deheng-itchy-octopus-9"}
       style={{ display: "contents" }}
     >
       <div className="card-conteiner">

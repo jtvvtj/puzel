@@ -8,7 +8,7 @@ export interface AvatarGroupWithCounterProps {
 export function AvatarGroupWithCounter({ text = "+99", className }: AvatarGroupWithCounterProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="avatar-group -space-x-6">

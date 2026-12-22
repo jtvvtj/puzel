@@ -8,7 +8,7 @@ export interface CardJohnnycsilvaQuickChicken16Props {
 export function CardJohnnycsilvaQuickChicken16({ text = "1.654,34€", className }: CardJohnnycsilvaQuickChicken16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-johnnycsilva-quick-chicken-16 " + className : "tgh-uiverse-card-johnnycsilva-quick-chicken-16"}
+      className={className ? "puzel-uiverse-card-johnnycsilva-quick-chicken-16 " + className : "puzel-uiverse-card-johnnycsilva-quick-chicken-16"}
       style={{ display: "contents" }}
     >
       <div className="card">

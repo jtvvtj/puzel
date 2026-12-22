@@ -1,4 +1,4 @@
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .btn-container {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .btn-container {
   padding: 3px;
   background: linear-gradient(180deg, #f3aefe, #8d35d3);
   border-radius: 19px;
@@ -13,7 +13,7 @@
   transition: all 0.4s ease;
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .btn-container:hover {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .btn-container:hover {
   transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
   box-shadow:
     0px 4px 5px #5d2b82,
@@ -22,7 +22,7 @@
     0px 20px 40px #4d1e74a8;
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .btn-container:active {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .btn-container:active {
   box-shadow:
     0px 4px 5px #5c2b82c7,
     0px 7px 8px #4d1e745b,
@@ -30,11 +30,11 @@
     0px 10px 40px #4d1e746e;
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .btn-container:active > .glowing-button {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .btn-container:active > .glowing-button {
   box-shadow: inset 0px 6px 10px #3114494b;
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .glowing-button {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .glowing-button {
   color: white;
   cursor: pointer;
   display: flex;
@@ -52,7 +52,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .glowing-button:hover {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .glowing-button:hover {
   background: linear-gradient(180deg, #c17de6, #7328b8);
   box-shadow:
     inset 0px -10px 20px #3114498a,
@@ -60,7 +60,7 @@
   transform: translateY(-2px);
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .arrow {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .arrow {
   font-size: 24px;
   margin-left: 10px;
   display: inline-block;
@@ -68,10 +68,10 @@
   transition:
     transform 0.3s ease,
     color 0.3s ease;
-  animation: arrow-pulse-tgh-uiverse-button-wasim-rana-lazy-fish-83 1.5s infinite alternate;
+  animation: arrow-pulse-puzel-uiverse-button-wasim-rana-lazy-fish-83 1.5s infinite alternate;
 }
 
-@keyframes arrow-pulse-tgh-uiverse-button-wasim-rana-lazy-fish-83 {
+@keyframes arrow-pulse-puzel-uiverse-button-wasim-rana-lazy-fish-83 {
   0% {
     transform: translateX(0);
     color: white;
@@ -82,7 +82,7 @@
   }
 }
 
-.tgh-uiverse-button-wasim-rana-lazy-fish-83 .glowing-button:hover .arrow {
+.puzel-uiverse-button-wasim-rana-lazy-fish-83 .glowing-button:hover .arrow {
   transform: translateX(15px);
   color: #e3a0ff;
 }

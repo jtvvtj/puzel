@@ -8,7 +8,7 @@ export interface LoaderUncannypotato69ShaggyEmu40Props {
 export function LoaderUncannypotato69ShaggyEmu40({ text = "L", className }: LoaderUncannypotato69ShaggyEmu40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-uncannypotato69-shaggy-emu-40 " + className : "tgh-uiverse-loader-uncannypotato69-shaggy-emu-40"}
+      className={className ? "puzel-uiverse-loader-uncannypotato69-shaggy-emu-40 " + className : "puzel-uiverse-loader-uncannypotato69-shaggy-emu-40"}
       style={{ display: "contents" }}
     >
       <div className="wrapper">

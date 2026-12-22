@@ -9,7 +9,7 @@ import { useT } from '@/lib/idioma'
 
 const HelpCenter = lazy(() => import('./help/HelpCenter'))
 const Tour = lazy(() => import('./help/Tour'))
-const SEEN = 'tgh-canvas-help-seen'
+const SEEN = 'puzel-canvas-help-seen'
 
 const wasSeen = () => {
   try {

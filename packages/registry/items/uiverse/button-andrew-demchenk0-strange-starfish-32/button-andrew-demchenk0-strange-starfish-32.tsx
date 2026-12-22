@@ -8,7 +8,7 @@ export interface ButtonAndrewDemchenk0StrangeStarfish32Props {
 export function ButtonAndrewDemchenk0StrangeStarfish32({ text = "Message", className }: ButtonAndrewDemchenk0StrangeStarfish32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 " + className : "tgh-uiverse-button-andrew-demchenk0-strange-starfish-32"}
+      className={className ? "puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 " + className : "puzel-uiverse-button-andrew-demchenk0-strange-starfish-32"}
       style={{ display: "contents" }}
     >
       <button className="button">

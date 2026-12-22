@@ -1,10 +1,10 @@
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card {
   display: flex;
   height: 70px;
   width: 270px;
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card svg {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card svg {
   position: absolute;
   display: flex;
   width: 60%;
@@ -17,7 +17,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link1, .tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link2, .tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link3, .tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link4 {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link1, .puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link2, .puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link3, .puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link4 {
   position: relative;
   display: flex;
   align-items: center;
@@ -30,35 +30,35 @@
   border-radius: 50px;
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card svg {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card svg {
   transform: scale(1);
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link1:hover {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link1:hover {
   background: #f09433;
   background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
   background: -webkit-linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
   background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
   filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f09433', endColorstr='#bc1888',GradientType=1 );
-  animation: bounce_613-tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
+  animation: bounce_613-puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link2:hover {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link2:hover {
   background-color: #00ccff;
-  animation: bounce_613-tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
+  animation: bounce_613-puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link3:hover {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link3:hover {
   background-color: #5865f2;
-  animation: bounce_613-tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
+  animation: bounce_613-puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
 }
 
-.tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link4:hover {
+.puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 .card .social-link4:hover {
   background-color: #12a50b;
-  animation: bounce_613-tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
+  animation: bounce_613-puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 0.4s linear;
 }
 
-@keyframes bounce_613-tgh-uiverse-card-ahmed150up-fluffy-dragonfly-49 {
+@keyframes bounce_613-puzel-uiverse-card-ahmed150up-fluffy-dragonfly-49 {
   40% {
     transform: scale(1.4);
   }

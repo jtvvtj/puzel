@@ -8,7 +8,7 @@ export interface ButtonVikramsinghnegiMassivePanda81Props {
 export function ButtonVikramsinghnegiMassivePanda81({ text = "Watch on YouTube", className }: ButtonVikramsinghnegiMassivePanda81Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vikramsinghnegi-massive-panda-81 " + className : "tgh-uiverse-button-vikramsinghnegi-massive-panda-81"}
+      className={className ? "puzel-uiverse-button-vikramsinghnegi-massive-panda-81 " + className : "puzel-uiverse-button-vikramsinghnegi-massive-panda-81"}
       style={{ display: "contents" }}
     >
       <button className="youtube-button">

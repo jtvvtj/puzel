@@ -2,9 +2,9 @@
  * Galería de lo creado en el benchmark: cada tarea sin y con Puzel lado a lado, con filtros, zoom, votos y un botón
  * para abrir la app de verdad. No llama a ningún modelo ni modifica corridas.csv o los resumen.json.
  *
- *   pnpm --filter @tgh/bench exec tsx src/galeria.ts                     → genera ~/comparaciones/galeria.html
- *   pnpm --filter @tgh/bench exec tsx src/galeria.ts --servir [--port N] → la sirve en 127.0.0.1 (abrir apps y votar)
- *   pnpm --filter @tgh/bench exec tsx src/galeria.ts --capturar enlaces --etapa 4 → capturas que faltan de esa tarea
+ *   pnpm --filter @puzel/bench exec tsx src/galeria.ts                     → genera ~/comparaciones/galeria.html
+ *   pnpm --filter @puzel/bench exec tsx src/galeria.ts --servir [--port N] → la sirve en 127.0.0.1 (abrir apps y votar)
+ *   pnpm --filter @puzel/bench exec tsx src/galeria.ts --capturar enlaces --etapa 4 → capturas que faltan de esa tarea
  */
 import { spawn, type ChildProcess } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, statSync, statfsSync, writeFileSync } from 'node:fs'

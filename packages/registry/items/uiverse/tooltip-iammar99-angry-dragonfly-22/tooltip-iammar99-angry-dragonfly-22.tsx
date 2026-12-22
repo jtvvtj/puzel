@@ -6,7 +6,7 @@ export interface TooltipIammar99AngryDragonfly22Props {
 export function TooltipIammar99AngryDragonfly22({ className }: TooltipIammar99AngryDragonfly22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-iammar99-angry-dragonfly-22 " + className : "tgh-uiverse-tooltip-iammar99-angry-dragonfly-22"}
+      className={className ? "puzel-uiverse-tooltip-iammar99-angry-dragonfly-22 " + className : "puzel-uiverse-tooltip-iammar99-angry-dragonfly-22"}
       style={{ display: "contents" }}
     >
       <div className="wrapper">

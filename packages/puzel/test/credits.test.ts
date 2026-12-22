@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ManifestEntry, ManifestLike } from '@tgh/exporter'
+import type { ManifestEntry, ManifestLike } from '@puzel/exporter'
 import { creditsMd, originHeader, pieceOfPath, withOrigin } from '../src/credits'
 
 const item = (id: string, licenseKind: 'permissive' | 'restricted' = 'permissive') =>

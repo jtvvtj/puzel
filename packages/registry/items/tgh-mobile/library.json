@@ -1,9 +1,0 @@
-{
-  "library": "tgh-mobile",
-  "title": "tgh Mobile",
-  "url": "https://github.com/jtvvtj/puzel",
-  "repo": "https://github.com/jtvvtj/puzel",
-  "license": "MIT",
-  "licenseKind": "permissive",
-  "notes": "Pantallas móviles originales de tgh (React Native vía react-native-web): onboarding, auth, feed, chat, e-commerce, finanzas, mapas, música, fitness, reservas y más. Comparten el kit `tgh-mobile/kit` y usan algunos componentes de gluestack y rn-reusables."
-}

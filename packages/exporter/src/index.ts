@@ -1,5 +1,5 @@
 /**
- * @tgh/exporter — Data de Puck → page.tsx + proyecto Vite/React/TS/Tailwind v4 descargable,
+ * @puzel/exporter — Data de Puck → page.tsx + proyecto Vite/React/TS/Tailwind v4 descargable,
  * o App.tsx + proyecto Expo (React Native) con `exportExpoProject`.
  * TypeScript puro (sin React DOM): corre en el navegador (Studio) y en Node (vitest).
  */

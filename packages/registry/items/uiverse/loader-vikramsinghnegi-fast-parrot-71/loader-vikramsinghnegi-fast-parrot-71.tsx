@@ -6,7 +6,7 @@ export interface LoaderVikramsinghnegiFastParrot71Props {
 export function LoaderVikramsinghnegiFastParrot71({ className }: LoaderVikramsinghnegiFastParrot71Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vikramsinghnegi-fast-parrot-71 " + className : "tgh-uiverse-loader-vikramsinghnegi-fast-parrot-71"}
+      className={className ? "puzel-uiverse-loader-vikramsinghnegi-fast-parrot-71 " + className : "puzel-uiverse-loader-vikramsinghnegi-fast-parrot-71"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

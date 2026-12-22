@@ -6,7 +6,7 @@ export interface CheckboxBasicoProps {
 export function CheckboxBasico({ className }: CheckboxBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" defaultChecked className="checkbox" />

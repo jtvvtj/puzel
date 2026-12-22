@@ -4,7 +4,7 @@
  * También los loaders de componentes, demos y fuentes.
  */
 import { useEffect, useState, type ComponentType } from 'react'
-import type { ManifestEntry, PropField } from '@tgh/registry/schema'
+import type { ManifestEntry, PropField } from '@puzel/registry/schema'
 
 const libraryFiles = import.meta.glob<ManifestEntry[]>('../../../../packages/registry/dist/manifest/*.json', { import: 'default' })
 const LIB_PREFIX = '../../../../packages/registry/dist/manifest/'

@@ -1,4 +1,4 @@
-.tgh-uiverse-input-laminelawal-helpless-bulldog-88 .input {
+.puzel-uiverse-input-laminelawal-helpless-bulldog-88 .input {
   padding: 10px;
   width: 120px;
   border: none;
@@ -10,12 +10,12 @@
   font-family: Consolas,monaco,monospace;
 }
 
-.tgh-uiverse-input-laminelawal-helpless-bulldog-88 .input:focus {
+.puzel-uiverse-input-laminelawal-helpless-bulldog-88 .input:focus {
   outline: 1px solid blue;
   box-shadow: none;
   width: 230px;
 }
 
-.tgh-uiverse-input-laminelawal-helpless-bulldog-88 .input::placeholder {
+.puzel-uiverse-input-laminelawal-helpless-bulldog-88 .input::placeholder {
   color: blue;
 }

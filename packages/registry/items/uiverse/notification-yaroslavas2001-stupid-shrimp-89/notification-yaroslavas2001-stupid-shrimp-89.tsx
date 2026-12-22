@@ -8,7 +8,7 @@ export interface NotificationYaroslavas2001StupidShrimp89Props {
 export function NotificationYaroslavas2001StupidShrimp89({ text = "Next Level", className }: NotificationYaroslavas2001StupidShrimp89Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89 " + className : "tgh-uiverse-notification-yaroslavas2001-stupid-shrimp-89"}
+      className={className ? "puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89 " + className : "puzel-uiverse-notification-yaroslavas2001-stupid-shrimp-89"}
       style={{ display: "contents" }}
     >
       <div className="notification">

@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .container {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .container {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -8,7 +8,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label {
   background-color: transparent;
   border: 2px solid rgb(91, 91, 240);
   display: flex;
@@ -21,7 +21,7 @@
   position: relative;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label::before {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label::before {
   content: "";
   position: absolute;
   top: 0;
@@ -38,11 +38,11 @@
   visibility: hidden;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input {
   display: none;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .title {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .title {
   font-size: 17px;
   color: #fff;
   transition: all 0.4s ease;
@@ -52,12 +52,12 @@
   text-align: center;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .title:last-child {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .title:last-child {
   opacity: 0;
   visibility: hidden;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle {
   height: 45px;
   width: 45px;
   border-radius: 50%;
@@ -71,7 +71,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle .icon {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle .icon {
   color: #fff;
   width: 30px;
   position: absolute;
@@ -81,7 +81,7 @@
   transition: all 0.4s ease;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle .square {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle .square {
   aspect-ratio: 1;
   width: 15px;
   border-radius: 2px;
@@ -95,7 +95,7 @@
   transition: all 0.4s ease;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle::before {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .circle::before {
   content: "";
   position: absolute;
   left: 0;
@@ -106,44 +106,44 @@
   transition: all 0.4s ease;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label:has(.input:checked) {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label:has(.input:checked) {
   width: 57px;
-  animation: installed-tgh-uiverse-switch-na3ar-17-evil-dragon-24 0.4s ease 3.5s forwards;
+  animation: installed-puzel-uiverse-switch-na3ar-17-evil-dragon-24 0.4s ease 3.5s forwards;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label:has(.input:checked)::before {
-  animation: rotate-tgh-uiverse-switch-na3ar-17-evil-dragon-24 3s ease-in-out 0.4s forwards;
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label:has(.input:checked)::before {
+  animation: rotate-puzel-uiverse-switch-na3ar-17-evil-dragon-24 3s ease-in-out 0.4s forwards;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked + .circle {
-  animation: pulse-tgh-uiverse-switch-na3ar-17-evil-dragon-24 1s forwards, circleDelete-tgh-uiverse-switch-na3ar-17-evil-dragon-24 0.2s ease 3.5s forwards;
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked + .circle {
+  animation: pulse-puzel-uiverse-switch-na3ar-17-evil-dragon-24 1s forwards, circleDelete-puzel-uiverse-switch-na3ar-17-evil-dragon-24 0.2s ease 3.5s forwards;
   rotate: 180deg;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked + .circle::before {
-  animation: installing-tgh-uiverse-switch-na3ar-17-evil-dragon-24 3s ease-in-out forwards;
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked + .circle::before {
+  animation: installing-puzel-uiverse-switch-na3ar-17-evil-dragon-24 3s ease-in-out forwards;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked + .circle .icon {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked + .circle .icon {
   opacity: 0;
   visibility: hidden;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked ~ .circle .square {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked ~ .circle .square {
   opacity: 1;
   visibility: visible;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked ~ .title {
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked ~ .title {
   opacity: 0;
   visibility: hidden;
 }
 
-.tgh-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked ~ .title:last-child {
-  animation: showInstalledMessage-tgh-uiverse-switch-na3ar-17-evil-dragon-24 0.4s ease 3.5s forwards;
+.puzel-uiverse-switch-na3ar-17-evil-dragon-24 .label .input:checked ~ .title:last-child {
+  animation: showInstalledMessage-puzel-uiverse-switch-na3ar-17-evil-dragon-24 0.4s ease 3.5s forwards;
 }
 
-@keyframes pulse-tgh-uiverse-switch-na3ar-17-evil-dragon-24 {
+@keyframes pulse-puzel-uiverse-switch-na3ar-17-evil-dragon-24 {
   0% {
     scale: 0.95;
     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
@@ -158,7 +158,7 @@
   }
 }
 
-@keyframes installing-tgh-uiverse-switch-na3ar-17-evil-dragon-24 {
+@keyframes installing-puzel-uiverse-switch-na3ar-17-evil-dragon-24 {
   from {
     height: 0;
   }
@@ -167,7 +167,7 @@
   }
 }
 
-@keyframes rotate-tgh-uiverse-switch-na3ar-17-evil-dragon-24 {
+@keyframes rotate-puzel-uiverse-switch-na3ar-17-evil-dragon-24 {
   0% {
     transform: rotate(-90deg) translate(27px) rotate(0);
     opacity: 1;
@@ -184,21 +184,21 @@
   }
 }
 
-@keyframes installed-tgh-uiverse-switch-na3ar-17-evil-dragon-24 {
+@keyframes installed-puzel-uiverse-switch-na3ar-17-evil-dragon-24 {
   100% {
     width: 150px;
     border-color: rgb(35, 174, 35);
   }
 }
 
-@keyframes circleDelete-tgh-uiverse-switch-na3ar-17-evil-dragon-24 {
+@keyframes circleDelete-puzel-uiverse-switch-na3ar-17-evil-dragon-24 {
   100% {
     opacity: 0;
     visibility: hidden;
   }
 }
 
-@keyframes showInstalledMessage-tgh-uiverse-switch-na3ar-17-evil-dragon-24 {
+@keyframes showInstalledMessage-puzel-uiverse-switch-na3ar-17-evil-dragon-24 {
   100% {
     opacity: 1;
     visibility: visible;

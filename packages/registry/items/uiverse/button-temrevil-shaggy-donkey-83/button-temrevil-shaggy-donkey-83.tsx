@@ -8,7 +8,7 @@ export interface ButtonTemrevilShaggyDonkey83Props {
 export function ButtonTemrevilShaggyDonkey83({ text = "Charge & Go", className }: ButtonTemrevilShaggyDonkey83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-temrevil-shaggy-donkey-83 " + className : "tgh-uiverse-button-temrevil-shaggy-donkey-83"}
+      className={className ? "puzel-uiverse-button-temrevil-shaggy-donkey-83 " + className : "puzel-uiverse-button-temrevil-shaggy-donkey-83"}
       style={{ display: "contents" }}
     >
       <button className="button">

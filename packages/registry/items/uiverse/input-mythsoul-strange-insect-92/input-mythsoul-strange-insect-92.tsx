@@ -6,7 +6,7 @@ export interface InputMythsoulStrangeInsect92Props {
 export function InputMythsoulStrangeInsect92({ className }: InputMythsoulStrangeInsect92Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-mythsoul-strange-insect-92 " + className : "tgh-uiverse-input-mythsoul-strange-insect-92"}
+      className={className ? "puzel-uiverse-input-mythsoul-strange-insect-92 " + className : "puzel-uiverse-input-mythsoul-strange-insect-92"}
       style={{ display: "contents" }}
     >
       <div className="custom-search-container">

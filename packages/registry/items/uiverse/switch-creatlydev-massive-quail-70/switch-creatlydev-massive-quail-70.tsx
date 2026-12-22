@@ -6,7 +6,7 @@ export interface SwitchCreatlydevMassiveQuail70Props {
 export function SwitchCreatlydevMassiveQuail70({ className }: SwitchCreatlydevMassiveQuail70Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-creatlydev-massive-quail-70 " + className : "tgh-uiverse-switch-creatlydev-massive-quail-70"}
+      className={className ? "puzel-uiverse-switch-creatlydev-massive-quail-70 " + className : "puzel-uiverse-switch-creatlydev-massive-quail-70"}
       style={{ display: "contents" }}
     >
       <div className="container">

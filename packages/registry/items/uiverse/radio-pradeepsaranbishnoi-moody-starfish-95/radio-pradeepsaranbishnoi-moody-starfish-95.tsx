@@ -6,7 +6,7 @@ export interface RadioPradeepsaranbishnoiMoodyStarfish95Props {
 export function RadioPradeepsaranbishnoiMoodyStarfish95({ className }: RadioPradeepsaranbishnoiMoodyStarfish95Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 " + className : "tgh-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95"}
+      className={className ? "puzel-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95 " + className : "puzel-uiverse-radio-pradeepsaranbishnoi-moody-starfish-95"}
       style={{ display: "contents" }}
     >
       <div className="radio">

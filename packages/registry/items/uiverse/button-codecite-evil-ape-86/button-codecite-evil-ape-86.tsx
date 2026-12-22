@@ -8,7 +8,7 @@ export interface ButtonCodeciteEvilApe86Props {
 export function ButtonCodeciteEvilApe86({ text = "long press me", className }: ButtonCodeciteEvilApe86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-codecite-evil-ape-86 " + className : "tgh-uiverse-button-codecite-evil-ape-86"}
+      className={className ? "puzel-uiverse-button-codecite-evil-ape-86 " + className : "puzel-uiverse-button-codecite-evil-ape-86"}
       style={{ display: "contents" }}
     >
       <div className="icon-conatiner">

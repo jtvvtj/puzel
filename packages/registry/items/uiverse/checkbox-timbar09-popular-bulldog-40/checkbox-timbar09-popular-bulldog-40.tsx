@@ -8,7 +8,7 @@ export interface CheckboxTimbar09PopularBulldog40Props {
 export function CheckboxTimbar09PopularBulldog40({ text = "Check box.", className }: CheckboxTimbar09PopularBulldog40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-timbar09-popular-bulldog-40 " + className : "tgh-uiverse-checkbox-timbar09-popular-bulldog-40"}
+      className={className ? "puzel-uiverse-checkbox-timbar09-popular-bulldog-40 " + className : "puzel-uiverse-checkbox-timbar09-popular-bulldog-40"}
       style={{ display: "contents" }}
     >
       <label className="checkbox__label" htmlFor="checkbox">

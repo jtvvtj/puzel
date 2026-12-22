@@ -8,7 +8,7 @@ export interface CardRorolandHeavyHorse27Props {
 export function CardRorolandHeavyHorse27({ text = "LinkedIn", className }: CardRorolandHeavyHorse27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-roroland-heavy-horse-27 " + className : "tgh-uiverse-card-roroland-heavy-horse-27"}
+      className={className ? "puzel-uiverse-card-roroland-heavy-horse-27 " + className : "puzel-uiverse-card-roroland-heavy-horse-27"}
       style={{ display: "contents" }}
     >
       <div className="card">

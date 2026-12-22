@@ -4,8 +4,8 @@
  */
 import { useState } from 'react'
 import { Check, Copy, Download, FileCode2, FolderArchive, Scale, Terminal } from '@/components/icons'
-import { codeOnlyFiles, zipFiles, type ExportResult } from '@tgh/exporter'
-import { isRestricted } from '@tgh/exporter/registry-node'
+import { codeOnlyFiles, zipFiles, type ExportResult } from '@puzel/exporter'
+import { isRestricted } from '@puzel/exporter/registry-node'
 import { downloadBlob, downloadZip } from '@/lib/canvas/export'
 import { librariesById } from '@/lib/registry-index'
 import { Button, Dialog, toast } from '@/components/ui'

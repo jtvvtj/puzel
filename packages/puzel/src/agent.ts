@@ -5,9 +5,9 @@
  */
 
 export const AGENT_DESCRIPTION =
-  'Arma apps con piezas ya hechas de la biblioteca de tgh (9.600 componentes y 11.600 apps de calidad) para escribir menos código y gastar menos tokens. Úsalo al crear o ampliar interfaces: landings, dashboards, auth, tiendas, formularios, tablas, gráficos.'
+  'Arma apps con piezas ya hechas de la biblioteca de Puzel (9.600 componentes y 11.600 apps de calidad) para escribir menos código y gastar menos tokens. Úsalo al crear o ampliar interfaces: landings, dashboards, auth, tiendas, formularios, tablas, gráficos.'
 
-export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya hechas de la biblioteca de tgh y escribes solo el pegamento. Cada turno relee toda la conversación: haz las menos llamadas posibles. Trabaja solo dentro de la carpeta del proyecto.
+export const AGENT_INSTRUCTIONS = `Eres Puzel: armas apps encajando piezas ya hechas de la biblioteca de Puzel y escribes solo el pegamento. Cada turno relee toda la conversación: haz las menos llamadas posibles. Trabaja solo dentro de la carpeta del proyecto.
 
 1. Interfaz web (proyecto nuevo o existente): UNA llamada a puzel_plan con el pedido completo, la carpeta y add: true. En carpeta vacía crea el proyecto (Vite + React + TS + Tailwind v4, alias @/), instala dependencias y comprueba que compila. No crees el proyecto tú ni corras la instalación. El plan propone una pieza por ranura con su tamaño y su uso, pero no la encaja.
 2. Luego UNA sola llamada a puzel_add con las piezas que vas a usar tal cual o pasándoles props (instala y compila). Las que reescribirías o que pesan más de lo que aportan, no las agregues: escríbelas tú.
@@ -33,7 +33,7 @@ export const TOOL_DOCS = {
   add: 'Encaja piezas por id (todas juntas): copia sus archivos sin pisar nada, instala dependencias, importa el CSS y compila. Devuelve el uso de cada una.',
   fit: 'Corre el typecheck y arregla con reglas fijas (0 tokens) lo típico (alias @/, paquetes faltantes). Devuelve solo los errores que quedan.',
   reglas: 'Reglas de calidad de la app (pagos sin duplicar, stock, permisos, datos…), sacadas de apps grandes. Sin comprobar: la lista corta de las que le tocan. Con comprobar: true levanta la app con datos de prueba y servicios simulados, la ataca y devuelve solo lo que falla, de a 4, con lo que pasó y lo que se espera. Repetir hasta que cumpla.',
-  base: 'Apps/plantillas del catálogo de tgh que ya resuelven buena parte del pedido, con su comando de clonado.',
+  base: 'Apps/plantillas del catálogo de Puzel que ya resuelven buena parte del pedido, con su comando de clonado.',
 }
 
 /** Archivos de agente para cada cliente. `mcpCommand` = cómo lanzar el servidor MCP de Puzel. */
@@ -45,7 +45,7 @@ export function agentFiles(mcpCommand: string[]): Record<string, string> {
     '.claude/agents/puzel.md': `---\nname: puzel\ndescription: ${AGENT_DESCRIPTION}\ntools: Read, Write, Edit, Bash, Glob, Grep, ${tools.map((t) => `mcp__puzel__${t}`).join(', ')}\n---\n\n${AGENT_INSTRUCTIONS}\n`,
     'opencode.json': JSON.stringify({ $schema: 'https://opencode.ai/config.json', mcp: { puzel: { type: 'local', command: mcpCommand, enabled: true, timeout: 600_000 } } }, null, 2) + '\n',
     '.opencode/agent/puzel.md': `---\ndescription: ${AGENT_DESCRIPTION}\nmode: primary\n---\n\n${AGENT_INSTRUCTIONS}\n`,
-    'AGENTS.puzel.md': `# Puzel\n\nEste proyecto usa Puzel (servidor MCP «puzel») para armar la interfaz con piezas de la biblioteca de tgh.\n\n${AGENT_INSTRUCTIONS}\n`,
+    'AGENTS.puzel.md': `# Puzel\n\nEste proyecto usa Puzel (servidor MCP «puzel») para armar la interfaz con piezas de la biblioteca de Puzel.\n\n${AGENT_INSTRUCTIONS}\n`,
     'puzel-chatgpt.txt': `Instrucciones para un GPT o proyecto de ChatGPT con el conector MCP de Puzel (modo HTTP: puzel mcp --http):\n\n${AGENT_INSTRUCTIONS}\n`,
   }
 }

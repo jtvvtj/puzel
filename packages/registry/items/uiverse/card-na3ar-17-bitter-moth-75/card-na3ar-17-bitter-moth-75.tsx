@@ -8,7 +8,7 @@ export interface CardNa3ar17BitterMoth75Props {
 export function CardNa3ar17BitterMoth75({ text = "03.04.2024 - 04.04.2024", className }: CardNa3ar17BitterMoth75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-na3ar-17-bitter-moth-75 " + className : "tgh-uiverse-card-na3ar-17-bitter-moth-75"}
+      className={className ? "puzel-uiverse-card-na3ar-17-bitter-moth-75 " + className : "puzel-uiverse-card-na3ar-17-bitter-moth-75"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,20 +1,20 @@
-.tgh-uiverse-loader-nlghtm4re-jolly-newt-35 .container {
+.puzel-uiverse-loader-nlghtm4re-jolly-newt-35 .container {
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tgh-uiverse-loader-nlghtm4re-jolly-newt-35 .tree {
+.puzel-uiverse-loader-nlghtm4re-jolly-newt-35 .tree {
   position: relative;
   width: 50px;
   height: 50px;
   transform-style: preserve-3d;
   transform: rotateX(-20deg) rotateY(30deg);
-  animation: treeAnimate-tgh-uiverse-loader-nlghtm4re-jolly-newt-35 5s linear infinite;
+  animation: treeAnimate-puzel-uiverse-loader-nlghtm4re-jolly-newt-35 5s linear infinite;
 }
 
-@keyframes treeAnimate-tgh-uiverse-loader-nlghtm4re-jolly-newt-35 {
+@keyframes treeAnimate-puzel-uiverse-loader-nlghtm4re-jolly-newt-35 {
   0% {
     transform: rotateX(-20deg) rotateY(360deg);
   }
@@ -24,7 +24,7 @@
   }
 }
 
-.tgh-uiverse-loader-nlghtm4re-jolly-newt-35 .tree div {
+.puzel-uiverse-loader-nlghtm4re-jolly-newt-35 .tree div {
   position: absolute;
   top: -50px;
   left: 0;
@@ -34,7 +34,7 @@
   transform: translateY(calc(25px * var(--x))) translateZ(0px);
 }
 
-.tgh-uiverse-loader-nlghtm4re-jolly-newt-35 .tree div.branch span {
+.puzel-uiverse-loader-nlghtm4re-jolly-newt-35 .tree div.branch span {
   position: absolute;
   top: 0;
   left: 0;
@@ -47,7 +47,7 @@
   transform: rotateY(calc(90deg * var(--i))) rotateX(30deg) translateZ(28.5px);
 }
 
-.tgh-uiverse-loader-nlghtm4re-jolly-newt-35 .tree div.stem span {
+.puzel-uiverse-loader-nlghtm4re-jolly-newt-35 .tree div.stem span {
   position: absolute;
   top: 110px;
  /* updated top value */
@@ -60,7 +60,7 @@
   transform: rotateY(calc(90deg * var(--i))) translateZ(7.5px);
 }
 
-.tgh-uiverse-loader-nlghtm4re-jolly-newt-35 .shadow {
+.puzel-uiverse-loader-nlghtm4re-jolly-newt-35 .shadow {
   position: absolute;
   top: 0;
   left: 0;

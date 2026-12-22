@@ -8,7 +8,7 @@ export interface TextRotateRotating3WordsWithCustomDurationProps {
 export function TextRotateRotating3WordsWithCustomDuration({ text = "FAST ▶︎▶︎", className }: TextRotateRotating3WordsWithCustomDurationProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="text-rotate text-7xl duration-6000">

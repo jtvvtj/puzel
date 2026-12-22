@@ -6,7 +6,7 @@ export interface CheckboxCssbuttonsIoShortShrimp54Props {
 export function CheckboxCssbuttonsIoShortShrimp54({ className }: CheckboxCssbuttonsIoShortShrimp54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54 " + className : "tgh-uiverse-checkbox-cssbuttons-io-short-shrimp-54"}
+      className={className ? "puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54 " + className : "puzel-uiverse-checkbox-cssbuttons-io-short-shrimp-54"}
       style={{ display: "contents" }}
     >
       <div className="cntr">

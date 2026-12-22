@@ -1,4 +1,4 @@
-.tgh-uiverse-button-shoh2008-hungry-treefrog-88 button {
+.puzel-uiverse-button-shoh2008-hungry-treefrog-88 button {
   padding: 15px 30px;
   font-size: 18px;
   outline: none;
@@ -10,11 +10,11 @@
   box-shadow: 0 0 10px #363636, inset 0 0 10px #363636;
 }
 
-.tgh-uiverse-button-shoh2008-hungry-treefrog-88 button:hover {
-  animation: a-tgh-uiverse-button-shoh2008-hungry-treefrog-88 0.5s 1 linear;
+.puzel-uiverse-button-shoh2008-hungry-treefrog-88 button:hover {
+  animation: a-puzel-uiverse-button-shoh2008-hungry-treefrog-88 0.5s 1 linear;
 }
 
-@keyframes a-tgh-uiverse-button-shoh2008-hungry-treefrog-88 {
+@keyframes a-puzel-uiverse-button-shoh2008-hungry-treefrog-88 {
   0% {
     transform: scale(0.7, 1.3);
   }

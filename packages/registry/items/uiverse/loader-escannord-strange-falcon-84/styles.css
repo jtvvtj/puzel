@@ -1,14 +1,14 @@
-.tgh-uiverse-loader-escannord-strange-falcon-84 .loader {
+.puzel-uiverse-loader-escannord-strange-falcon-84 .loader {
   text-align: center;
   position: relative;
   display: flex;
 }
 
-.tgh-uiverse-loader-escannord-strange-falcon-84 .loader .ball {
+.puzel-uiverse-loader-escannord-strange-falcon-84 .loader .ball {
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-loader-escannord-strange-falcon-84 .ball {
+.puzel-uiverse-loader-escannord-strange-falcon-84 .ball {
   display: block;
   width: 20px;
   height: 20px;
@@ -18,15 +18,15 @@
   transform-origin: 50% -100px;
 }
 
-.tgh-uiverse-loader-escannord-strange-falcon-84 .ball:last-child {
-  animation: balance-right-tgh-uiverse-loader-escannord-strange-falcon-84 1.2s infinite linear;
+.puzel-uiverse-loader-escannord-strange-falcon-84 .ball:last-child {
+  animation: balance-right-puzel-uiverse-loader-escannord-strange-falcon-84 1.2s infinite linear;
 }
 
-.tgh-uiverse-loader-escannord-strange-falcon-84 .ball:first-child {
-  animation: balance-left-tgh-uiverse-loader-escannord-strange-falcon-84 1.2s infinite linear;
+.puzel-uiverse-loader-escannord-strange-falcon-84 .ball:first-child {
+  animation: balance-left-puzel-uiverse-loader-escannord-strange-falcon-84 1.2s infinite linear;
 }
 
-@keyframes balance-right-tgh-uiverse-loader-escannord-strange-falcon-84 {
+@keyframes balance-right-puzel-uiverse-loader-escannord-strange-falcon-84 {
   0% {
     transform: rotate(0deg);
     animation-timing-function: linear;
@@ -43,7 +43,7 @@
   }
 }
 
-@keyframes balance-left-tgh-uiverse-loader-escannord-strange-falcon-84 {
+@keyframes balance-left-puzel-uiverse-loader-escannord-strange-falcon-84 {
   0% {
     transform: rotate(0deg);
     animation-timing-function: ease-out;

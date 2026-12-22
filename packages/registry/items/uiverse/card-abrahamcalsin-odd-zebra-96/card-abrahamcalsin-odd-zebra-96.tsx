@@ -8,7 +8,7 @@ export interface CardAbrahamcalsinOddZebra96Props {
 export function CardAbrahamcalsinOddZebra96({ text = "For business services", className }: CardAbrahamcalsinOddZebra96Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-abrahamcalsin-odd-zebra-96 " + className : "tgh-uiverse-card-abrahamcalsin-odd-zebra-96"}
+      className={className ? "puzel-uiverse-card-abrahamcalsin-odd-zebra-96 " + className : "puzel-uiverse-card-abrahamcalsin-odd-zebra-96"}
       style={{ display: "contents" }}
     >
       <div className="plan-card">

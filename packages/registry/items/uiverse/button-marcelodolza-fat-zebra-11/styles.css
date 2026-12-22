@@ -1,4 +1,4 @@
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button {
   --primary: #ff5569;
   --neutral-1: #f7f8f7;
   --neutral-2: #e7e7e7;
@@ -23,17 +23,17 @@
   font-size: 18px;
   font-weight: 600;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:hover {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:hover {
   transform: scale(1.02);
   box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
     0 15px 30px rgba(0, 0, 0, 0.3), 0 10px 3px -3px rgba(0, 0, 0, 0.04);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:active {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:active {
   transform: scale(1);
   box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
     0 10px 3px -3px rgba(0, 0, 0, 0.2);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:after {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -45,11 +45,11 @@
   z-index: 0;
   transition: all 0.4s ease;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:hover::after {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:hover::after {
   transform: scale(1.05, 1.1);
   box-shadow: inset 0 -1px 3px 0 rgba(255, 255, 255, 1);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button::before {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button::before {
   content: "";
   inset: 7px 6px 6px 6px;
   position: absolute;
@@ -58,12 +58,12 @@
   filter: blur(0.5px);
   z-index: 2;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state p {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state p {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state .icon {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state .icon {
   position: absolute;
   left: 0;
   top: 0;
@@ -75,12 +75,12 @@
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state .icon svg {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state .icon svg {
   overflow: visible;
 }
 
 /* Outline */
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .outline {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .outline {
   position: absolute;
   border-radius: inherit;
   overflow: hidden;
@@ -89,7 +89,7 @@
   transition: opacity 0.4s ease;
   inset: -2px -3.5px;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .outline::before {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .outline::before {
   content: "";
   position: absolute;
   inset: -100%;
@@ -99,10 +99,10 @@
     white 80%,
     transparent 100%
   );
-  animation: spin-tgh-uiverse-button-marcelodolza-fat-zebra-11 2s linear infinite;
+  animation: spin-puzel-uiverse-button-marcelodolza-fat-zebra-11 2s linear infinite;
   animation-play-state: paused;
 }
-@keyframes spin-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes spin-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   0% {
     transform: rotate(0deg);
   }
@@ -110,28 +110,28 @@
     transform: rotate(360deg);
   }
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:hover .outline {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:hover .outline {
   opacity: 1;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:hover .outline::before {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:hover .outline::before {
   animation-play-state: running;
 }
 
 /* Letters */
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state p span {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state p span {
   display: block;
   opacity: 0;
-  animation: slideDown-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.8s ease forwards calc(var(--i) * 0.03s);
+  animation: slideDown-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.8s ease forwards calc(var(--i) * 0.03s);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:hover p span {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:hover p span {
   opacity: 1;
-  animation: wave-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.5s ease forwards calc(var(--i) * 0.02s);
+  animation: wave-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.5s ease forwards calc(var(--i) * 0.02s);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus p span {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus p span {
   opacity: 1;
-  animation: disapear-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.6s ease forwards calc(var(--i) * 0.03s);
+  animation: disapear-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.6s ease forwards calc(var(--i) * 0.03s);
 }
-@keyframes wave-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes wave-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   30% {
     opacity: 1;
     transform: translateY(4px) translateX(0) rotate(0);
@@ -146,7 +146,7 @@
     transform: translateY(0) translateX(0) rotate(0);
   }
 }
-@keyframes slideDown-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes slideDown-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   0% {
     opacity: 0;
     transform: translateY(-20px) translateX(5px) rotate(-90deg);
@@ -167,7 +167,7 @@
     transform: translateY(0) translateX(0) rotate(0);
   }
 }
-@keyframes disapear-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes disapear-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   from {
     opacity: 1;
   }
@@ -180,19 +180,19 @@
 }
 
 /* Plane */
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state--default .icon svg {
-  animation: land-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.6s ease forwards;
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state--default .icon svg {
+  animation: land-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.6s ease forwards;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:hover .state--default .icon {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:hover .state--default .icon {
   transform: rotate(45deg) scale(1.25);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default svg {
-  animation: takeOff-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.8s linear forwards;
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default svg {
+  animation: takeOff-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.8s linear forwards;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default .icon {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default .icon {
   transform: rotate(0) scale(1.25);
 }
-@keyframes takeOff-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes takeOff-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   0% {
     opacity: 1;
   }
@@ -205,7 +205,7 @@
     transform: translateX(160px) rotate(45deg) scale(0);
   }
 }
-@keyframes land-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes land-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   0% {
     transform: translateX(-60px) translateY(30px) rotate(-50deg) scale(2);
     opacity: 0;
@@ -219,7 +219,7 @@
 }
 
 /* Contrail */
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state--default .icon:before {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state--default .icon:before {
   content: "";
   position: absolute;
   top: 50%;
@@ -228,10 +228,10 @@
   left: -5px;
   background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5));
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default .icon:before {
-  animation: contrail-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.8s linear forwards;
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default .icon:before {
+  animation: contrail-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.8s linear forwards;
 }
-@keyframes contrail-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes contrail-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   0% {
     width: 0;
     opacity: 1;
@@ -250,37 +250,37 @@
 }
 
 /* States */
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state {
   padding-left: 29px;
   z-index: 2;
   display: flex;
   position: relative;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state--default span:nth-child(4) {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state--default span:nth-child(4) {
   margin-right: 5px;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state--sent {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state--sent {
   display: none;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .state--sent svg {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .state--sent svg {
   transform: scale(1.25);
   margin-right: 8px;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--default {
   position: absolute;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--sent {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--sent {
   display: flex;
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--sent span {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--sent span {
   opacity: 0;
-  animation: slideDown-tgh-uiverse-button-marcelodolza-fat-zebra-11 0.8s ease forwards calc(var(--i) * 0.2s);
+  animation: slideDown-puzel-uiverse-button-marcelodolza-fat-zebra-11 0.8s ease forwards calc(var(--i) * 0.2s);
 }
-.tgh-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--sent .icon svg {
+.puzel-uiverse-button-marcelodolza-fat-zebra-11 .button:focus .state--sent .icon svg {
   opacity: 0;
-  animation: appear-tgh-uiverse-button-marcelodolza-fat-zebra-11 1.2s ease forwards 0.8s;
+  animation: appear-puzel-uiverse-button-marcelodolza-fat-zebra-11 1.2s ease forwards 0.8s;
 }
-@keyframes appear-tgh-uiverse-button-marcelodolza-fat-zebra-11 {
+@keyframes appear-puzel-uiverse-button-marcelodolza-fat-zebra-11 {
   0% {
     opacity: 0;
     transform: scale(4) rotate(-40deg);

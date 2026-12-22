@@ -6,7 +6,7 @@ export interface ButtonCybrejonOldTermite43Props {
 export function ButtonCybrejonOldTermite43({ className }: ButtonCybrejonOldTermite43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-cybrejon-old-termite-43 " + className : "tgh-uiverse-button-cybrejon-old-termite-43"}
+      className={className ? "puzel-uiverse-button-cybrejon-old-termite-43 " + className : "puzel-uiverse-button-cybrejon-old-termite-43"}
       style={{ display: "contents" }}
     >
       <a>

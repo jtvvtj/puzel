@@ -8,7 +8,7 @@ export interface RadioSlowless0HelplessTermite82Props {
 export function RadioSlowless0HelplessTermite82({ text = "Earth", className }: RadioSlowless0HelplessTermite82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-slowless0-helpless-termite-82 " + className : "tgh-uiverse-radio-slowless0-helpless-termite-82"}
+      className={className ? "puzel-uiverse-radio-slowless0-helpless-termite-82 " + className : "puzel-uiverse-radio-slowless0-helpless-termite-82"}
       style={{ display: "contents" }}
     >
       <div>

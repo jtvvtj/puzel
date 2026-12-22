@@ -29,7 +29,7 @@
   "pantalla-shell.librerias.en_vivo_desde": "en vivo desde {host}",
   "pantalla-shell.librerias.error_no_iniciar": "No se pudo iniciar la descarga.",
   "pantalla-shell.librerias.error_ya_descargando": "Ya hay una descarga en curso.",
-  "pantalla-shell.librerias.explicacion_full": "Sus autores permiten usarlas en tus apps pero no redistribuirlas, así que tgh trae solo sus fichas. Con un clic se descargan desde la fuente oficial, en tu máquina, con la versión fijada y sus créditos.",
+  "pantalla-shell.librerias.explicacion_full": "Sus autores permiten usarlas en tus apps pero no redistribuirlas, así que Puzel trae solo sus fichas. Con un clic se descargan desde la fuente oficial, en tu máquina, con la versión fijada y sus créditos.",
   "pantalla-shell.librerias.licencia_piezas": "{total} piezas · Licencia {licencia}: puedes usarlas en tus apps; su código no se redistribuye, por eso cada uno lo descarga desde el autor.",
   "pantalla-shell.librerias.listo": "Listo: {nuevas} piezas nuevas en tu libro, con miniaturas generadas en tu máquina.",
   "pantalla-shell.librerias.que_trae": "Qué trae",

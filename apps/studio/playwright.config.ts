@@ -1,5 +1,5 @@
 /**
- * E2E del Studio (Playwright). Correr con `pnpm --filter @tgh/studio e2e`.
+ * E2E del Studio (Playwright). Correr con `pnpm --filter @puzel/studio e2e`.
  * Levanta `pnpm dev` en :5173 (o reutiliza uno ya levantado). Solo Chromium, un worker.
  */
 import { defineConfig, devices } from '@playwright/test'

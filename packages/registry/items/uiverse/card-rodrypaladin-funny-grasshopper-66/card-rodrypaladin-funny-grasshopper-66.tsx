@@ -8,7 +8,7 @@ export interface CardRodrypaladinFunnyGrasshopper66Props {
 export function CardRodrypaladinFunnyGrasshopper66({ text = "Show", className }: CardRodrypaladinFunnyGrasshopper66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-rodrypaladin-funny-grasshopper-66 " + className : "tgh-uiverse-card-rodrypaladin-funny-grasshopper-66"}
+      className={className ? "puzel-uiverse-card-rodrypaladin-funny-grasshopper-66 " + className : "puzel-uiverse-card-rodrypaladin-funny-grasshopper-66"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .card {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .card {
   width: 300px;
   height: 400px;
   margin: 0 auto;
@@ -9,22 +9,22 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .card:hover {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .card:hover {
   transform: translateY(-7px);
   box-shadow: 0px 10px 10px black;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .top {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .top {
   display: flex;
   align-items: center;
   padding-left: 10px;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .circle {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .circle {
   padding: 0 4px;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .circle2 {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .circle2 {
   display: inline-block;
   align-items: center;
   width: 10px;
@@ -33,34 +33,34 @@
   border-radius: 5px;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .red {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .red {
   background-color: #ff605c;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .yellow {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .yellow {
   background-color: #ffbd44;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .green {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .green {
   background-color: #00ca4e;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .header {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .header {
   margin: 5px;
   margin-top: 5px;
   border-radius: 5px;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 #title2 {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 #title2 {
   color: white;
   padding-left: 50px;
   font-size: 15px;
 }
 
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 .code-container {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 .code-container {
   text-align: center;
 }
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 #code {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 #code {
   width: 270px;
   height: 350px;
   resize: none;
@@ -70,6 +70,6 @@
   color: white;
   padding: 10px;
 }
-.tgh-uiverse-card-bastiennnn-wicked-dog-68 #code:focus {
+.puzel-uiverse-card-bastiennnn-wicked-dog-68 #code:focus {
   outline: none !important;
 }

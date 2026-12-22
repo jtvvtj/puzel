@@ -1,4 +1,4 @@
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card-container {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card-container {
   margin: 0;
   padding: 0;
   display: flex;
@@ -14,7 +14,7 @@
   perspective: 1000px;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card {
   width: 400px;
   background-color: rgba(223, 216, 179, 0.9);
   border-radius: 20px;
@@ -27,23 +27,23 @@
   transform-style: preserve-3d;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card:hover {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card:hover {
   transform: translateZ(20px) rotateX(5deg) rotateY(-5deg);
   box-shadow: 20px 20px 0 rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .content {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .content {
   padding: 30px;
   padding-top: 60px;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .name {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .name {
   font-size: 36px;
   font-weight: bold;
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .handle {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .handle {
   position: absolute;
   top: 0;
   right: 20px;
@@ -55,15 +55,15 @@
   font-weight: bold;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .title {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .title {
   font-size: 18px;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .emoji {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .emoji {
   font-size: 24px;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card::before {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card::before {
   content: "";
   position: absolute;
   top: -50%;
@@ -79,37 +79,37 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .name, .tgh-uiverse-card-0xnihilism-moody-moth-91 .card .title {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .name, .puzel-uiverse-card-0xnihilism-moody-moth-91 .card .title {
   transition: transform 0.3s ease-out, opacity 0.3s ease-out;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card:hover .name {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card:hover .name {
   transform: translateZ(30px);
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card:hover .title {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card:hover .title {
   transform: translateZ(20px);
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .handle {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .handle {
   transition: transform 0.3s ease-out, background-color 0.3s ease-out;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card:hover .handle {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card:hover .handle {
   transform: translateZ(40px) translateY(-5px);
   background-color: #ffdb58;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card .emoji {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card .emoji {
   display: inline-block;
   transition: transform 0.3s ease-out;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card:hover .emoji {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card:hover .emoji {
   transform: translateZ(50px) rotate(15deg) scale(1.2);
 }
 
-@keyframes glitch-tgh-uiverse-card-0xnihilism-moody-moth-91 {
+@keyframes glitch-puzel-uiverse-card-0xnihilism-moody-moth-91 {
   0% {
     clip-path: inset(50% 0 30% 0);
     transform: translate(-5px, 5px);
@@ -136,7 +136,7 @@
   }
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card::after {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card::after {
   content: attr(data-content);
   position: absolute;
   top: 0;
@@ -148,6 +148,6 @@
   z-index: -1;
 }
 
-.tgh-uiverse-card-0xnihilism-moody-moth-91 .card:hover::after {
+.puzel-uiverse-card-0xnihilism-moody-moth-91 .card:hover::after {
   opacity: 0.1;
 }

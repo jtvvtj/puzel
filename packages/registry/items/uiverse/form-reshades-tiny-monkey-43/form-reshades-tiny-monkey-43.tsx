@@ -8,7 +8,7 @@ export interface FormReshadesTinyMonkey43Props {
 export function FormReshadesTinyMonkey43({ text = "Verify", className }: FormReshadesTinyMonkey43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-reshades-tiny-monkey-43 " + className : "tgh-uiverse-form-reshades-tiny-monkey-43"}
+      className={className ? "puzel-uiverse-form-reshades-tiny-monkey-43 " + className : "puzel-uiverse-form-reshades-tiny-monkey-43"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

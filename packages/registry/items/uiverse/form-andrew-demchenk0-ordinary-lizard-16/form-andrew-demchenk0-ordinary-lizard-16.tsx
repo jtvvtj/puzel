@@ -10,7 +10,7 @@ export interface FormAndrewDemchenk0OrdinaryLizard16Props {
 export function FormAndrewDemchenk0OrdinaryLizard16({ text = "Submit", className }: FormAndrewDemchenk0OrdinaryLizard16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 " + className : "tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16"}
+      className={className ? "puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 " + className : "puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

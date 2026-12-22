@@ -8,7 +8,7 @@ export interface CollapseWithoutBorderAndBackgroundColorProps {
 export function CollapseWithoutBorderAndBackgroundColor({ text = "Click the \"Sign Up\" button in the top right corner and follow the registration process.", className }: CollapseWithoutBorderAndBackgroundColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div tabIndex={0} className="collapse">

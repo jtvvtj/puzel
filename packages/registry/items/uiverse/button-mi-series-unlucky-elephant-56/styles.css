@@ -1,8 +1,8 @@
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container {
   border: none;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container .card {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container .card {
   background-color: white;
   border-radius: 10px;
   border: 1px solid black;
@@ -16,7 +16,7 @@
   outline: none;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .card-header {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .card-header {
   padding: 10px;
   background: linear-gradient(90deg, #CB2D6F 20px, transparent 100%) center / 22px 22px,
 		linear-gradient(#CB2D6F 20px, transparent 100%) center / 22px 22px,
@@ -29,7 +29,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container .card .border {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container .card .border {
   transition: all 300ms ease-out;
   transform-origin: center center;
   position: absolute;
@@ -41,7 +41,7 @@
   border-radius: 9px;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a {
   opacity: 0;
   position: absolute;
   z-index: 1;
@@ -49,53 +49,53 @@
   height: 50%;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:hover, .tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:focus {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:hover, .puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:focus {
   transform: translateZ(50px);
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:hover ~ .card .card-header, .tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:focus ~ .card .card-header {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:hover ~ .card .card-header, .puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:focus ~ .card .card-header {
   transform: translateZ(24px);
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(1) {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(1) {
   top: 0;
   left: 0;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(1):hover ~ .card, .tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(1):focus ~ .card {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(1):hover ~ .card, .puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(1):focus ~ .card {
   transform: rotateX(10deg) rotateY(-10deg) translateZ(0);
   transform-origin: right bottom;
   box-shadow: 10px 20px;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(2) {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(2) {
   top: 0;
   right: 0;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(2):hover ~ .card, .tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(2):focus ~ .card {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(2):hover ~ .card, .puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(2):focus ~ .card {
   transform: rotateX(10deg) rotateY(10deg) translateZ(0);
   transform-origin: left bottom;
   box-shadow: -10px 20px;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(3) {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(3) {
   bottom: 0;
   right: 0;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(3):hover ~ .card, .tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(3):focus ~ .card {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(3):hover ~ .card, .puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(3):focus ~ .card {
   transform-origin: left top;
   transform: rotateX(-10deg) rotateY(10deg) translateZ(0);
   box-shadow: -10px -20px;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(4) {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(4) {
   bottom: 0;
   left: 0;
 }
 
-.tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(4):hover ~ .card, .tgh-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(4):focus ~ .card {
+.puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(4):hover ~ .card, .puzel-uiverse-button-mi-series-unlucky-elephant-56 .container a:nth-child(4):focus ~ .card {
   transform-origin: right top;
   transform: rotateX(-10deg) rotateY(-10deg) translateZ(0);
   box-shadow: 10px -20px;

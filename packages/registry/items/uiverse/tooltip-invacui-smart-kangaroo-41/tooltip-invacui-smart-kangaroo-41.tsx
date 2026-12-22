@@ -8,7 +8,7 @@ export interface TooltipInvacuiSmartKangaroo41Props {
 export function TooltipInvacuiSmartKangaroo41({ text = "Help?", className }: TooltipInvacuiSmartKangaroo41Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-invacui-smart-kangaroo-41 " + className : "tgh-uiverse-tooltip-invacui-smart-kangaroo-41"}
+      className={className ? "puzel-uiverse-tooltip-invacui-smart-kangaroo-41 " + className : "puzel-uiverse-tooltip-invacui-smart-kangaroo-41"}
       style={{ display: "contents" }}
     >
       <div className="Social-Btn">

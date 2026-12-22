@@ -1,9 +1,9 @@
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .loader {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .loader {
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .panWrapper {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .panWrapper {
   width: 200px;
   height: fit-content;
   position: relative;
@@ -14,15 +14,15 @@
   gap: 20px;
 }
 
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .pan {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .pan {
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
   width: 100%;
   height: fit-content;
-  animation: cooking-tgh-uiverse-loader-vinodjangid07-polite-rat-20 1.7s infinite;
+  animation: cooking-puzel-uiverse-loader-vinodjangid07-polite-rat-20 1.7s infinite;
 }
-@keyframes cooking-tgh-uiverse-loader-vinodjangid07-polite-rat-20 {
+@keyframes cooking-puzel-uiverse-loader-vinodjangid07-polite-rat-20 {
   0% {
     transform: rotate(0deg);
     transform-origin: top right;
@@ -39,17 +39,17 @@
   }
 }
 
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .food {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .food {
   position: absolute;
   width: 40%;
   height: 6px;
   background: linear-gradient(to bottom, rgb(82, 33, 33), rgb(200, 106, 106));
   left: 10px;
   border-radius: 50%;
-  animation: flip-tgh-uiverse-loader-vinodjangid07-polite-rat-20 1.7s infinite;
+  animation: flip-puzel-uiverse-loader-vinodjangid07-polite-rat-20 1.7s infinite;
   z-index: 2;
 }
-@keyframes flip-tgh-uiverse-loader-vinodjangid07-polite-rat-20 {
+@keyframes flip-puzel-uiverse-loader-vinodjangid07-polite-rat-20 {
   0% {
     transform: translateY(0px) rotate(0deg);
   }
@@ -60,7 +60,7 @@
     transform: translateY(0px) rotate(360deg);
   }
 }
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .panBase {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .panBase {
   z-index: 3;
   width: 50%;
   height: 22px;
@@ -68,22 +68,22 @@
   border-bottom-right-radius: 40px;
   background: linear-gradient(to top, rgb(3, 156, 156), rgb(10, 191, 191));
 }
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .panHandle {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .panHandle {
   width: 40%;
   background: linear-gradient(to bottom, rgb(18, 18, 18), rgb(74, 74, 74));
   height: 10px;
   border-radius: 10px;
 }
-.tgh-uiverse-loader-vinodjangid07-polite-rat-20 .panShadow {
+.puzel-uiverse-loader-vinodjangid07-polite-rat-20 .panShadow {
   width: 70px;
   height: 8px;
   background-color: rgba(0, 0, 0, 0.21);
   margin-left: 15px;
   border-radius: 10px;
-  animation: shadow-tgh-uiverse-loader-vinodjangid07-polite-rat-20 1.7s infinite;
+  animation: shadow-puzel-uiverse-loader-vinodjangid07-polite-rat-20 1.7s infinite;
   filter: blur(5px);
 }
-@keyframes shadow-tgh-uiverse-loader-vinodjangid07-polite-rat-20 {
+@keyframes shadow-puzel-uiverse-loader-vinodjangid07-polite-rat-20 {
   0% {
     transform: scaleX(0.7);
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .obj {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .obj {
   position: relative;
   width: 200px;
   height: 200px;
@@ -8,8 +8,8 @@
   transform: rotateX(-25deg) rotateY(20deg);
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .objchild {
-  animation: rotate-tgh-uiverse-card-saad3092003-angry-wombat-84 4s infinite linear;
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .objchild {
+  animation: rotate-puzel-uiverse-card-saad3092003-angry-wombat-84 4s infinite linear;
   transform-style: preserve-3d;
   position: absolute;
   width: 100%;
@@ -17,7 +17,7 @@
     /* background:linear-gradient( to top,rgb(11, 11, 102),rgb(96, 96, 232) ) ; */
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .objchild::after {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .objchild::after {
   content: "";
   position: absolute;
   width: 100%;
@@ -29,7 +29,7 @@
   transform: rotateX(90deg) scale(1.1) translateZ(-120px);
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .inn1 {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .inn1 {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -39,7 +39,7 @@
   background: linear-gradient( to top,rgb(11, 11, 102),rgb(96, 96, 232) );
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .inn2 {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .inn2 {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -47,7 +47,7 @@
   background: linear-gradient( to top,rgb(11, 11, 102),rgb(96, 96, 232) );
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .inn3 {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .inn3 {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -55,7 +55,7 @@
   background: linear-gradient( to top,rgb(11, 11, 102),rgb(96, 96, 232) );
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .inn4 {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .inn4 {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -63,7 +63,7 @@
   background: linear-gradient( to top,rgb(10, 10, 78),rgb(96, 96, 232) );
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .inn5 {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .inn5 {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -71,7 +71,7 @@
   transform: rotateX(90deg) translateZ(-100px);
 }
 
-.tgh-uiverse-card-saad3092003-angry-wombat-84 .inn6 {
+.puzel-uiverse-card-saad3092003-angry-wombat-84 .inn6 {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -79,7 +79,7 @@
   transform: rotateX(90deg) translateZ(100px);
 }
 
-@keyframes rotate-tgh-uiverse-card-saad3092003-angry-wombat-84 {
+@keyframes rotate-puzel-uiverse-card-saad3092003-angry-wombat-84 {
   0% {
     transform: rotate3d(0,1,0,0deg);
   }

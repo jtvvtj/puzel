@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader {
+.puzel-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader {
   width: 40px;
   height: 10px;
   color: #f000b4;
@@ -9,9 +9,9 @@
     linear-gradient(currentColor 0 0) center/100% 4px;
   background-repeat: no-repeat;
   position: relative;
-  animation: s6-tgh-uiverse-loader-adilsarfraz02-tough-seahorse-89 2s infinite linear;
+  animation: s6-puzel-uiverse-loader-adilsarfraz02-tough-seahorse-89 2s infinite linear;
 }
-.tgh-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader:before, .tgh-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader:after {
+.puzel-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader:before, .puzel-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader:after {
   content: "";
   position: absolute;
   inset: 0;
@@ -20,11 +20,11 @@
   --s: calc(50% - 5px);
   animation-direction: reverse;
 }
-.tgh-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader:after {
+.puzel-uiverse-loader-adilsarfraz02-tough-seahorse-89 .custom-loader:after {
   --s: calc(5px - 50%);
 }
 
-@keyframes s6-tgh-uiverse-loader-adilsarfraz02-tough-seahorse-89 {
+@keyframes s6-puzel-uiverse-loader-adilsarfraz02-tough-seahorse-89 {
   0% {
     transform: translate(var(--s, 0)) rotate(0);
   }

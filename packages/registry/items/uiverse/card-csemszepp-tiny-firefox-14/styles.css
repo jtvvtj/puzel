@@ -1,4 +1,4 @@
-@keyframes animate-tgh-uiverse-card-csemszepp-tiny-firefox-14 {
+@keyframes animate-puzel-uiverse-card-csemszepp-tiny-firefox-14 {
   0% {
     filter: hue-rotate(0deg);
   }
@@ -7,11 +7,11 @@
   }
 }
 
-.tgh-uiverse-card-csemszepp-tiny-firefox-14 .container {
+.puzel-uiverse-card-csemszepp-tiny-firefox-14 .container {
   position: relative;
   top: -80px;
   transform: skewY(-20deg);
-  animation: animate-tgh-uiverse-card-csemszepp-tiny-firefox-14 5s linear infinite;
+  animation: animate-puzel-uiverse-card-csemszepp-tiny-firefox-14 5s linear infinite;
   .cube {
     position: relative;
     z-index: 2;

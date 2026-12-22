@@ -6,7 +6,7 @@ export interface CardLaminelawalWhiteWombat4Props {
 export function CardLaminelawalWhiteWombat4({ className }: CardLaminelawalWhiteWombat4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-laminelawal-white-wombat-4 " + className : "tgh-uiverse-card-laminelawal-white-wombat-4"}
+      className={className ? "puzel-uiverse-card-laminelawal-white-wombat-4 " + className : "puzel-uiverse-card-laminelawal-white-wombat-4"}
       style={{ display: "contents" }}
     >
       <div className="phoneContainer">

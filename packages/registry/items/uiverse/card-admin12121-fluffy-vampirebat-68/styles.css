@@ -1,11 +1,11 @@
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 .wrapper {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 .wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 article {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 article {
   margin-top: 50px;
   width: 90%;
   max-width: 600px;
@@ -18,27 +18,27 @@
   box-shadow: 0 15px 20px -10px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 article > * + * {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 article > * + * {
   margin-top: 0.5em;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 article:is(h1, h2, h3) + * {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 article:is(h1, h2, h3) + * {
   margin-top: 0.5em;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 article .h1 {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 article .h1 {
   font-weight: 900;
   font-size: 2rem;
   line-height: 1.125;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 article code {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 article code {
   background-color: #eee;
   font-weight: 600;
   font-family: monospace;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details {
   position: relative;
   right: 16px;
   margin-top: 35px;
@@ -48,7 +48,7 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details div {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details div {
   background-color: #1e1e27;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
   padding: 1rem;
@@ -63,28 +63,28 @@
   color: #95a3b9;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details div::-webkit-scrollbar {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details div::-webkit-scrollbar {
   width: 15px;
   background-color: #1e1e27;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details div::-webkit-scrollbar-thumb {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details div::-webkit-scrollbar-thumb {
   width: 5px;
   border-radius: 99em;
   background-color: #95a3b9;
   border: 5px solid #1e1e27;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details div > * + * {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details div > * + * {
   margin-top: 0.75em;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details div p > code {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details div p > code {
   font-size: 1rem;
   font-family: monospace;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details div pre {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details div pre {
   white-space: pre-line;
   border: 1px solid #95a3b9;
   border-radius: 6px;
@@ -94,12 +94,12 @@
   color: #fff;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 details[open] div {
-  -webkit-animation: scale-tgh-uiverse-card-admin12121-fluffy-vampirebat-68 0.25s ease;
-  animation: scale-tgh-uiverse-card-admin12121-fluffy-vampirebat-68 0.25s ease;
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 details[open] div {
+  -webkit-animation: scale-puzel-uiverse-card-admin12121-fluffy-vampirebat-68 0.25s ease;
+  animation: scale-puzel-uiverse-card-admin12121-fluffy-vampirebat-68 0.25s ease;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 summary {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 summary {
   display: inline-flex;
   margin-left: auto;
   margin-right: auto;
@@ -118,15 +118,15 @@
   position: relative;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 summary::-webkit-details-marker {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 summary::-webkit-details-marker {
   display: none;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 summary:hover, .tgh-uiverse-card-admin12121-fluffy-vampirebat-68 summary:focus {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 summary:hover, .puzel-uiverse-card-admin12121-fluffy-vampirebat-68 summary:focus {
   background-color: #1348af;
 }
 
-.tgh-uiverse-card-admin12121-fluffy-vampirebat-68 summary svg {
+.puzel-uiverse-card-admin12121-fluffy-vampirebat-68 summary svg {
   position: absolute;
   right: 1.25em;
   top: 50%;
@@ -135,7 +135,7 @@
   height: 1.5em;
 }
 
-@-webkit-keyframes scale-tgh-uiverse-card-admin12121-fluffy-vampirebat-68 {
+@-webkit-keyframes scale-puzel-uiverse-card-admin12121-fluffy-vampirebat-68 {
   0% {
     transform: scale(0);
   }
@@ -145,7 +145,7 @@
   }
 }
 
-@keyframes scale-tgh-uiverse-card-admin12121-fluffy-vampirebat-68 {
+@keyframes scale-puzel-uiverse-card-admin12121-fluffy-vampirebat-68 {
   0% {
     transform: scale(0);
   }

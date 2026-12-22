@@ -8,7 +8,7 @@ export interface Loader0xnihilismBrownPuma30Props {
 export function Loader0xnihilismBrownPuma30({ text = "BIG BROTHER IS LOADING", className }: Loader0xnihilismBrownPuma30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-0xnihilism-brown-puma-30 " + className : "tgh-uiverse-loader-0xnihilism-brown-puma-30"}
+      className={className ? "puzel-uiverse-loader-0xnihilism-brown-puma-30 " + className : "puzel-uiverse-loader-0xnihilism-brown-puma-30"}
       style={{ display: "contents" }}
     >
       <div className="orwellian-container">

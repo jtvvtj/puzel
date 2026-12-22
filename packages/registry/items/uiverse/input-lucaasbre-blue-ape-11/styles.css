@@ -1,4 +1,4 @@
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-group {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-group {
   display: flex;
   gap: 10px;
   position: relative;
@@ -8,7 +8,7 @@
   margin-top: 2px;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text {
   font-family: inherit;
   width: 100%;
   border: none;
@@ -22,16 +22,16 @@
   transition: border-color 0.2s;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text::placeholder {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text::placeholder {
   color: transparent;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:placeholder-shown ~ .input-text-label {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:placeholder-shown ~ .input-text-label {
   font-size: 17px;
   cursor: text;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text-label {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text-label {
   position: absolute;
   display: block;
   transition: 0.2s;
@@ -40,18 +40,18 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:focus {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:focus {
   padding-bottom: 6px;
   border-width: 3px;
   border-image: linear-gradient(to right, #dd0033, #9f1026);
   border-image-slice: 1;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:focus ~ .input-text-label {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:focus ~ .input-text-label {
   color: #dd0033;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:not(:placeholder-shown) ~ .input-text-label, .tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:focus ~ .input-text-label {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:not(:placeholder-shown) ~ .input-text-label, .puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:focus ~ .input-text-label {
   position: absolute;
   display: block;
   transition: 0.2s;
@@ -60,6 +60,6 @@
   top: -17px;
 }
 
-.tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:required, .tgh-uiverse-input-lucaasbre-blue-ape-11 .input-text:invalid {
+.puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:required, .puzel-uiverse-input-lucaasbre-blue-ape-11 .input-text:invalid {
   box-shadow: none;
 }

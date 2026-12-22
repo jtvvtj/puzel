@@ -6,7 +6,7 @@ export interface LoaderAqfoxFastBat33Props {
 export function LoaderAqfoxFastBat33({ className }: LoaderAqfoxFastBat33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-aqfox-fast-bat-33 " + className : "tgh-uiverse-loader-aqfox-fast-bat-33"}
+      className={className ? "puzel-uiverse-loader-aqfox-fast-bat-33 " + className : "puzel-uiverse-loader-aqfox-fast-bat-33"}
       style={{ display: "contents" }}
     >
       <div className="spinner" />

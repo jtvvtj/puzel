@@ -1,4 +1,4 @@
-.tgh-uiverse-button-vikas7754-calm-wombat-35 .box {
+.puzel-uiverse-button-vikas7754-calm-wombat-35 .box {
   background: linear-gradient(to right, gold, darkorange);
   color: white;
   --width: 200px;
@@ -21,13 +21,13 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-vikas7754-calm-wombat-35 .box:hover {
+.puzel-uiverse-button-vikas7754-calm-wombat-35 .box:hover {
   transform: perspective(500px) rotateY(15deg);
   text-shadow: -6px 3px 2px rgba(0, 0, 0, 0.2);
   box-shadow: -2px 0 0 5px rgba(35, 255, 218, 0.8);
 }
 
-.tgh-uiverse-button-vikas7754-calm-wombat-35 .box::before {
+.puzel-uiverse-button-vikas7754-calm-wombat-35 .box::before {
   content: '';
   position: absolute;
   width: 100%;
@@ -37,6 +37,6 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-button-vikas7754-calm-wombat-35 .box:hover::before {
+.puzel-uiverse-button-vikas7754-calm-wombat-35 .box:hover::before {
   left: 100%;
 }

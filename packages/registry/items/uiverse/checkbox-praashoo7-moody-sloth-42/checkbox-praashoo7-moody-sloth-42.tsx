@@ -8,7 +8,7 @@ export interface CheckboxPraashoo7MoodySloth42Props {
 export function CheckboxPraashoo7MoodySloth42({ text = "Liked!", className }: CheckboxPraashoo7MoodySloth42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-praashoo7-moody-sloth-42 " + className : "tgh-uiverse-checkbox-praashoo7-moody-sloth-42"}
+      className={className ? "puzel-uiverse-checkbox-praashoo7-moody-sloth-42 " + className : "puzel-uiverse-checkbox-praashoo7-moody-sloth-42"}
       style={{ display: "contents" }}
     >
       <label className="container">

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card {
   width: 100%;
   max-width: 300px;
   min-width: 200px;
@@ -19,7 +19,7 @@
   font-family: 'Poppins', sans-serif;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .icon {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .icon {
   margin: 0 auto;
   width: 100%;
   height: 80px;
@@ -34,11 +34,11 @@
   background-size: 200px;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .icon svg {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .icon svg {
   fill: white;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card .title {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card .title {
   width: 100%;
   margin: 0;
   text-align: center;
@@ -49,7 +49,7 @@
   letter-spacing: 4px;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card .text {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card .text {
   width: 80%;
   margin: 0 auto;
   font-size: 13px;
@@ -63,22 +63,22 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover {
   height: 270px;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover .text {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover .text {
   transition: all 0.3s ease;
   opacity: 1;
   max-height: 40px;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover .icon {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover .icon {
   background-position: -120px;
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover .icon svg path {
+.puzel-uiverse-card-vk-uiux-nasty-chicken-72 .card:hover .icon svg path {
   fill: url('#gradientColor');
   transition: all 0.3s ease;
 }

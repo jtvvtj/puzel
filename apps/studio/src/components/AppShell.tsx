@@ -62,7 +62,7 @@ export function AppShell() {
   // tarjetas estáticas del libro (index.html): si se navega a otra ruta antes de que monte la grilla, se quitan
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   useLayoutEffect(() => {
-    if (!/^\/book\/?$/.test(pathname)) document.getElementById('tgh-book-head')?.remove()
+    if (!/^\/book\/?$/.test(pathname)) document.getElementById('puzel-book-head')?.remove()
   }, [pathname])
 
   // atajos globales

@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating {
+.puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating {
   display: flex;
   flex-direction: row-reverse;
   gap: 0.3rem;
@@ -6,15 +6,15 @@
   --fill: #ffc73a;
 }
 
-.tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating input {
+.puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating input {
   appearance: unset;
 }
 
-.tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating label {
+.puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating label {
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating svg {
+.puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating svg {
   width: 2rem;
   height: 2rem;
   overflow: visible;
@@ -22,23 +22,23 @@
   stroke: var(--stroke);
   stroke-linejoin: bevel;
   stroke-dasharray: 12;
-  animation: idle-tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 4s linear infinite;
+  animation: idle-puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 4s linear infinite;
   transition: stroke 0.2s, fill 0.5s;
 }
 
-@keyframes idle-tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 {
+@keyframes idle-puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 {
   from {
     stroke-dashoffset: 24;
   }
 }
 
-.tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating label:hover svg {
+.puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating label:hover svg {
   stroke: var(--fill);
 }
 
-.tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating input:checked ~ label svg {
+.puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 .rating input:checked ~ label svg {
   transition: 0s;
-  animation: idle-tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 4s linear infinite, yippee-tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 0.75s backwards;
+  animation: idle-puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 4s linear infinite, yippee-puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 0.75s backwards;
   fill: var(--fill);
   stroke: var(--fill);
   stroke-opacity: 0;
@@ -47,7 +47,7 @@
   stroke-width: 8px;
 }
 
-@keyframes yippee-tgh-uiverse-radio-selfmadesystem-selfish-starfish-40 {
+@keyframes yippee-puzel-uiverse-radio-selfmadesystem-selfish-starfish-40 {
   0% {
     transform: scale(1);
     fill: var(--fill);

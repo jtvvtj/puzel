@@ -1,4 +1,4 @@
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
@@ -14,7 +14,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .no-image {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .no-image {
   border: 2px dashed #373737;
   display: flex;
   align-items: center;
@@ -23,41 +23,41 @@
   aspect-ratio: 16/8;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .no-image .icon {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .no-image .icon {
   width: 60px;
   color: #373737;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .image {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .image {
   width: 100%;
   aspect-ratio: 16/8;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .image .picture {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .image .picture {
   border-radius: 8px;
   width: inherit;
   aspect-ratio: 16/8;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .content {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .content {
   display: flex;
   flex-direction: column;
   padding-top: 12px;
   padding-left: 4px;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .content .name {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .content .name {
   font-size: 1.5rem;
   color: #ffffff;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card .content .time {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card .content .time {
   padding-top: 12px;
   font-size: 0.875rem;
   color: #c5c5c5;
 }
 
-.tgh-uiverse-card-na3ar-17-bitter-moth-75 .card:hover {
+.puzel-uiverse-card-na3ar-17-bitter-moth-75 .card:hover {
   -webkit-box-shadow: 0px 0px 15px -8px rgba(66, 68, 90, 1);
   -moz-box-shadow: 0px 0px 15px -8px rgba(66, 68, 90, 1);
   box-shadow: 0px 0px 15px -8px rgba(66, 68, 90, 1);

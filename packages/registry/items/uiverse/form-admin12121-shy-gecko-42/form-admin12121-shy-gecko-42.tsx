@@ -8,7 +8,7 @@ export interface FormAdmin12121ShyGecko42Props {
 export function FormAdmin12121ShyGecko42({ text = "Create project", className }: FormAdmin12121ShyGecko42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-admin12121-shy-gecko-42 " + className : "tgh-uiverse-form-admin12121-shy-gecko-42"}
+      className={className ? "puzel-uiverse-form-admin12121-shy-gecko-42 " + className : "puzel-uiverse-form-admin12121-shy-gecko-42"}
       style={{ display: "contents" }}
     >
       <div className="container">

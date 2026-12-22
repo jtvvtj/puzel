@@ -8,7 +8,7 @@ export interface CardLmickk2WonderfulRobin20Props {
 export function CardLmickk2WonderfulRobin20({ text = "Code to Infinity!", className }: CardLmickk2WonderfulRobin20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-lmickk2-wonderful-robin-20 " + className : "tgh-uiverse-card-lmickk2-wonderful-robin-20"}
+      className={className ? "puzel-uiverse-card-lmickk2-wonderful-robin-20 " + className : "puzel-uiverse-card-lmickk2-wonderful-robin-20"}
       style={{ display: "contents" }}
     >
       <div className="card">

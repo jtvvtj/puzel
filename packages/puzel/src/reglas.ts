@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 import { readEstado, updateEstado, type EstadoRegla } from './estado'
 import { t as tr } from './idioma'
 import { fold } from './lexicon'
@@ -22,7 +22,7 @@ export interface Regla {
   ejemplos: { repo: string; url: string }[]
 }
 let cache: Regla[] | undefined
-export const REGLAS_PATH = join(TGH_ROOT, 'data', 'reglas', 'reglas.json')
+export const REGLAS_PATH = join(PUZEL_ROOT, 'data', 'reglas', 'reglas.json')
 export const reglas = (): Regla[] => (cache ??= JSON.parse(readFileSync(REGLAS_PATH, 'utf8')) as Regla[])
 
 /** Tipo de app y rasgos que se reconocen en el pedido. */
@@ -199,7 +199,7 @@ interface Owasp {
 }
 /** Los 70 requisitos básicos de OWASP con lo que dicen las reglas que los comprueban (`puzel reglas --owasp`). */
 export function tablaOwasp(dir: string): string {
-  const o = JSON.parse(readFileSync(join(TGH_ROOT, 'data', 'reglas', 'owasp.json'), 'utf8')) as Owasp
+  const o = JSON.parse(readFileSync(join(PUZEL_ROOT, 'data', 'reglas', 'owasp.json'), 'utf8')) as Owasp
   const est = readEstado(resolve(dir))?.reglas ?? {}
   const cuenta = { cumple: 0, falta: 0, otra: 0 }
   const lineas = o.requisitos.map((r) => {

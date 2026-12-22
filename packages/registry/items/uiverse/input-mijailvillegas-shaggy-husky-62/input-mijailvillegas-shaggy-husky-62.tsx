@@ -6,7 +6,7 @@ export interface InputMijailvillegasShaggyHusky62Props {
 export function InputMijailvillegasShaggyHusky62({ className }: InputMijailvillegasShaggyHusky62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-mijailvillegas-shaggy-husky-62 " + className : "tgh-uiverse-input-mijailvillegas-shaggy-husky-62"}
+      className={className ? "puzel-uiverse-input-mijailvillegas-shaggy-husky-62 " + className : "puzel-uiverse-input-mijailvillegas-shaggy-husky-62"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -107,7 +107,7 @@ describe('export "solo código" y avisos', () => {
   it('incluye page, componentes, lib, estilos y LEEME; sin boilerplate', async () => {
     const r = await run()
     const files = codeOnlyFiles(r)
-    expect(Object.keys(files)).toEqual(expect.arrayContaining(['src/page.tsx', 'src/components/acme/card/card.tsx', 'src/lib/utils.ts', 'src/tgh-styles.css', 'LEEME.md', 'THIRD_PARTY_NOTICES.md']))
+    expect(Object.keys(files)).toEqual(expect.arrayContaining(['src/page.tsx', 'src/components/acme/card/card.tsx', 'src/lib/utils.ts', 'src/puzel-styles.css', 'LEEME.md', 'THIRD_PARTY_NOTICES.md']))
     expect(files['package.json']).toBeUndefined()
     expect(files['vite.config.ts']).toBeUndefined()
     expect(files['LEEME.md']).toContain(r.installCommand)

@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 import { z } from 'zod'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 
 export const CATEGORIAS = ['pagos', 'envios', 'mensajes', 'redes', 'ventas', 'facturacion', 'ia', 'nube', 'automatizacion', 'datos'] as const
 export const ACCESOS = ['api_clave', 'oauth', 'mcp_remoto', 'mcp_local', 'programa_oficial', 'acuerdo_comercial'] as const
@@ -54,7 +54,7 @@ export const Catalogo = z.object({
 }).strict()
 export type Catalogo = z.infer<typeof Catalogo>
 
-export const CONEXIONES_PATH = join(TGH_ROOT, 'data', 'conexiones', 'conexiones.yml')
+export const CONEXIONES_PATH = join(PUZEL_ROOT, 'data', 'conexiones', 'conexiones.yml')
 
 /** Devuelve los problemas del catálogo; lista vacía si está bien. */
 export function validarConexiones(datos: unknown): string[] {
@@ -86,7 +86,7 @@ export function validarConexiones(datos: unknown): string[] {
 }
 
 /** Además del archivo principal, uno por región en data/conexiones/regiones/*.yml (cada uno con su lista «conexiones»), para que varias personas o agentes agreguen a la vez sin pisarse. */
-export const REGIONES_DIR = join(TGH_ROOT, 'data', 'conexiones', 'regiones')
+export const REGIONES_DIR = join(PUZEL_ROOT, 'data', 'conexiones', 'regiones')
 export function cargarConexiones(ruta = CONEXIONES_PATH, regiones = ruta === CONEXIONES_PATH ? REGIONES_DIR : null): Catalogo {
   const datos = parse(readFileSync(ruta, 'utf8')) as { conexiones?: unknown[] }
   if (regiones && existsSync(regiones)) {

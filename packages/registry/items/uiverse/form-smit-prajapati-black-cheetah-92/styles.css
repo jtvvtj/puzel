@@ -1,8 +1,8 @@
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .orange {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .orange {
   color: #ff7a01;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container {
   max-width: 700px;
   margin: 30px;
   background-color: #001925;
@@ -11,7 +11,7 @@
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .heading {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .heading {
   display: block;
   color: white;
   font-size: 1.5rem;
@@ -19,7 +19,7 @@
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .input {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .input {
   color: #87a4b6;
   width: 100%;
   background-color: #002733;
@@ -32,11 +32,11 @@
   border-left: 1px solid transparent;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .input:focus {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .input:focus {
   border-left: 5px solid #ff7a01;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .textarea {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .textarea {
   width: 100%;
   padding: 10px;
   border: none;
@@ -51,16 +51,16 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .textarea:focus {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .textarea:focus {
   border-left: 5px solid #ff7a01;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container {
   display: flex;
   gap: 10px;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .send-button {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .send-button {
   flex-basis: 70%;
   background: #ff7a01;
   padding: 10px;
@@ -71,18 +71,18 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .send-button:hover {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .send-button:hover {
   background: transparent;
   border: 1px solid #ff7a01;
   color: #ff7a01;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .reset-button-container {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .reset-button-container {
   filter: drop-shadow(1px 1px 0px #ff7a01);
   flex-basis: 30%;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .reset-button-container .reset-button {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .reset-button-container .reset-button {
   position: relative;
   text-align: center;
   padding: 10px;
@@ -93,7 +93,7 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .reset-button-container .reset-button:hover {
+.puzel-uiverse-form-smit-prajapati-black-cheetah-92 .form-container .form .button-container .reset-button-container .reset-button:hover {
   background: #ff7a01;
   color: #001925;
 }

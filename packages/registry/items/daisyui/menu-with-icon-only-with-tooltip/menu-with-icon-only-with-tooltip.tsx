@@ -6,7 +6,7 @@ export interface MenuWithIconOnlyWithTooltipProps {
 export function MenuWithIconOnlyWithTooltip({ className }: MenuWithIconOnlyWithTooltipProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="menu bg-base-200 rounded-box">

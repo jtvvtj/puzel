@@ -8,7 +8,7 @@ export interface MenuResponsiveVerticalOnSmallScreenProps {
 export function MenuResponsiveVerticalOnSmallScreen({ text = "Item 1", className }: MenuResponsiveVerticalOnSmallScreenProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="menu menu-vertical lg:menu-horizontal bg-base-200 rounded-box">

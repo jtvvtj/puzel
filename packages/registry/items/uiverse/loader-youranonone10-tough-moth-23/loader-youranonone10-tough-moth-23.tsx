@@ -6,7 +6,7 @@ export interface LoaderYouranonone10ToughMoth23Props {
 export function LoaderYouranonone10ToughMoth23({ className }: LoaderYouranonone10ToughMoth23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-youranonone10-tough-moth-23 " + className : "tgh-uiverse-loader-youranonone10-tough-moth-23"}
+      className={className ? "puzel-uiverse-loader-youranonone10-tough-moth-23 " + className : "puzel-uiverse-loader-youranonone10-tough-moth-23"}
       style={{ display: "contents" }}
     >
       <div className="holder">

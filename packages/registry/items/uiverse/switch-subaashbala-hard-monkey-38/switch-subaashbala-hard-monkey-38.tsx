@@ -6,7 +6,7 @@ export interface SwitchSubaashbalaHardMonkey38Props {
 export function SwitchSubaashbalaHardMonkey38({ className }: SwitchSubaashbalaHardMonkey38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-subaashbala-hard-monkey-38 " + className : "tgh-uiverse-switch-subaashbala-hard-monkey-38"}
+      className={className ? "puzel-uiverse-switch-subaashbala-hard-monkey-38 " + className : "puzel-uiverse-switch-subaashbala-hard-monkey-38"}
       style={{ display: "contents" }}
     >
       <label className="switch"><input type="checkbox" /> <span className="slider" /></label>

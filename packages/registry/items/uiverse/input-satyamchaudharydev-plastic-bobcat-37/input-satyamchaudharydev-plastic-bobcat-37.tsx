@@ -6,7 +6,7 @@ export interface InputSatyamchaudharydevPlasticBobcat37Props {
 export function InputSatyamchaudharydevPlasticBobcat37({ className }: InputSatyamchaudharydevPlasticBobcat37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 " + className : "tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37"}
+      className={className ? "puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 " + className : "puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

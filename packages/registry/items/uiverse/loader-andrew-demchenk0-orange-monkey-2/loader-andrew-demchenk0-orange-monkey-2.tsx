@@ -6,7 +6,7 @@ export interface LoaderAndrewDemchenk0OrangeMonkey2Props {
 export function LoaderAndrewDemchenk0OrangeMonkey2({ className }: LoaderAndrewDemchenk0OrangeMonkey2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-andrew-demchenk0-orange-monkey-2 " + className : "tgh-uiverse-loader-andrew-demchenk0-orange-monkey-2"}
+      className={className ? "puzel-uiverse-loader-andrew-demchenk0-orange-monkey-2 " + className : "puzel-uiverse-loader-andrew-demchenk0-orange-monkey-2"}
       style={{ display: "contents" }}
     >
       <div className="pyramid-loader">

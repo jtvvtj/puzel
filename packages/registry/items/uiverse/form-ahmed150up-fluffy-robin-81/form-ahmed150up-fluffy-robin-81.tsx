@@ -8,7 +8,7 @@ export interface FormAhmed150upFluffyRobin81Props {
 export function FormAhmed150upFluffyRobin81({ text = "Artist", className }: FormAhmed150upFluffyRobin81Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-ahmed150up-fluffy-robin-81 " + className : "tgh-uiverse-form-ahmed150up-fluffy-robin-81"}
+      className={className ? "puzel-uiverse-form-ahmed150up-fluffy-robin-81 " + className : "puzel-uiverse-form-ahmed150up-fluffy-robin-81"}
       style={{ display: "contents" }}
     >
       <div className="audio-player">

@@ -8,7 +8,7 @@ export interface FormYaya12085ShortTurtle53Props {
 export function FormYaya12085ShortTurtle53({ text = "Submit", className }: FormYaya12085ShortTurtle53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-yaya12085-short-turtle-53 " + className : "tgh-uiverse-form-yaya12085-short-turtle-53"}
+      className={className ? "puzel-uiverse-form-yaya12085-short-turtle-53 " + className : "puzel-uiverse-form-yaya12085-short-turtle-53"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

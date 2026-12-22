@@ -1,4 +1,4 @@
-.tgh-uiverse-input-onlycodechannel-ugly-penguin-43 .searchBox {
+.puzel-uiverse-input-onlycodechannel-ugly-penguin-43 .searchBox {
   display: flex;
   max-width: 230px;
   align-items: center;
@@ -9,7 +9,7 @@
   position: relative;
 }
 
-.tgh-uiverse-input-onlycodechannel-ugly-penguin-43 .searchButton {
+.puzel-uiverse-input-onlycodechannel-ugly-penguin-43 .searchButton {
   color: white;
   position: absolute;
   right: 8px;
@@ -22,19 +22,19 @@
   transition: all 300ms cubic-bezier(.23, 1, 0.32, 1);
 }
 /*hover effect*/
-.tgh-uiverse-input-onlycodechannel-ugly-penguin-43 button:hover {
+.puzel-uiverse-input-onlycodechannel-ugly-penguin-43 button:hover {
   color: #fff;
   background-color: #1A1A1A;
   box-shadow: rgba(0, 0, 0, 0.5) 0 10px 20px;
   transform: translateY(-3px);
 }
 /*button pressing effect*/
-.tgh-uiverse-input-onlycodechannel-ugly-penguin-43 button:active {
+.puzel-uiverse-input-onlycodechannel-ugly-penguin-43 button:active {
   box-shadow: none;
   transform: translateY(0);
 }
 
-.tgh-uiverse-input-onlycodechannel-ugly-penguin-43 .searchInput {
+.puzel-uiverse-input-onlycodechannel-ugly-penguin-43 .searchInput {
   border: none;
   background: none;
   outline: none;

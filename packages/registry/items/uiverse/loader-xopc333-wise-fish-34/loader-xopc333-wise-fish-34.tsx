@@ -6,7 +6,7 @@ export interface LoaderXopc333WiseFish34Props {
 export function LoaderXopc333WiseFish34({ className }: LoaderXopc333WiseFish34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-xopc333-wise-fish-34 " + className : "tgh-uiverse-loader-xopc333-wise-fish-34"}
+      className={className ? "puzel-uiverse-loader-xopc333-wise-fish-34 " + className : "puzel-uiverse-loader-xopc333-wise-fish-34"}
       style={{ display: "contents" }}
     >
       <div className="loader">

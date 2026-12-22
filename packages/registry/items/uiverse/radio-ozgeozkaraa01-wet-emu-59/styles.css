@@ -1,11 +1,11 @@
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .container {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .container {
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: #f2f2f2;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio {
   display: flex;
   flex-direction: column;
   background-color: #fff;
@@ -14,11 +14,11 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"] {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"] {
   display: none;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .radio-label {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .radio-label {
   display: flex;
   align-items: center;
   padding: 10px 20px;
@@ -26,7 +26,7 @@
   transition: background-color 0.3s ease-in-out;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .radio-circle {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .radio-circle {
   width: 20px;
   height: 20px;
   border: 2px solid #ffcc00;
@@ -35,21 +35,21 @@
   transition: border-color 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .radio-text {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .radio-text {
   font-size: 1rem;
   color: #333;
   transition: color 0.3s ease-in-out;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"]:checked + .radio-label {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"]:checked + .radio-label {
   background-color: #ffcc00;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"]:checked + .radio-label .radio-circle {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"]:checked + .radio-label .radio-circle {
   border-color: #fff;
   background-color: #ffcc00;
 }
 
-.tgh-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"]:checked + .radio-label .radio-text {
+.puzel-uiverse-radio-ozgeozkaraa01-wet-emu-59 .custom-radio input[type="radio"]:checked + .radio-label .radio-text {
   color: #64748b;
 }

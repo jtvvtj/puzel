@@ -1,4 +1,4 @@
-.tgh-uiverse-button-na3ar-17-sweet-horse-64 .container {
+.puzel-uiverse-button-na3ar-17-sweet-horse-64 .container {
   * {
     outline: none;
     border: none;
@@ -9,7 +9,7 @@
   }
 }
 
-.tgh-uiverse-button-na3ar-17-sweet-horse-64 .button {
+.puzel-uiverse-button-na3ar-17-sweet-horse-64 .button {
   width: 140px;
   height: 32px;
   border-radius: 0.375rem;
@@ -21,17 +21,17 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-button-na3ar-17-sweet-horse-64 .button:hover {
+.puzel-uiverse-button-na3ar-17-sweet-horse-64 .button:hover {
   -webkit-animation: pulse 2s infinite;
-  animation: pulse512-tgh-uiverse-button-na3ar-17-sweet-horse-64 1.5s infinite;
+  animation: pulse512-puzel-uiverse-button-na3ar-17-sweet-horse-64 1.5s infinite;
   letter-spacing: 2px;
 }
 
-.tgh-uiverse-button-na3ar-17-sweet-horse-64 .button:active {
+.puzel-uiverse-button-na3ar-17-sweet-horse-64 .button:active {
   transform: translateY(4px);
 }
 
-@keyframes pulse512-tgh-uiverse-button-na3ar-17-sweet-horse-64 {
+@keyframes pulse512-puzel-uiverse-button-na3ar-17-sweet-horse-64 {
   0% {
     box-shadow: 0 0 0 0 rgba(5, 186, 218, 0.4);
   }

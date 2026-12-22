@@ -8,7 +8,7 @@ export interface ButtonKitocCurlyCheetah59Props {
 export function ButtonKitocCurlyCheetah59({ text = "Don't get lost", className }: ButtonKitocCurlyCheetah59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-kitoc-curly-cheetah-59 " + className : "tgh-uiverse-button-kitoc-curly-cheetah-59"}
+      className={className ? "puzel-uiverse-button-kitoc-curly-cheetah-59 " + className : "puzel-uiverse-button-kitoc-curly-cheetah-59"}
       style={{ display: "contents" }}
     >
       <button>

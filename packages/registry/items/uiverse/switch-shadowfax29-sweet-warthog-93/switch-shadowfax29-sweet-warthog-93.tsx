@@ -6,7 +6,7 @@ export interface SwitchShadowfax29SweetWarthog93Props {
 export function SwitchShadowfax29SweetWarthog93({ className }: SwitchShadowfax29SweetWarthog93Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-shadowfax29-sweet-warthog-93 " + className : "tgh-uiverse-switch-shadowfax29-sweet-warthog-93"}
+      className={className ? "puzel-uiverse-switch-shadowfax29-sweet-warthog-93 " + className : "puzel-uiverse-switch-shadowfax29-sweet-warthog-93"}
       style={{ display: "contents" }}
     >
       <label className="switch">

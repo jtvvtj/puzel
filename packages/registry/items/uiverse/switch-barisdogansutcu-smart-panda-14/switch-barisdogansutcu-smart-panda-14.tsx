@@ -8,7 +8,7 @@ export interface SwitchBarisdogansutcuSmartPanda14Props {
 export function SwitchBarisdogansutcuSmartPanda14({ text = "Added to Favorites", className }: SwitchBarisdogansutcuSmartPanda14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-barisdogansutcu-smart-panda-14 " + className : "tgh-uiverse-switch-barisdogansutcu-smart-panda-14"}
+      className={className ? "puzel-uiverse-switch-barisdogansutcu-smart-panda-14 " + className : "puzel-uiverse-switch-barisdogansutcu-smart-panda-14"}
       style={{ display: "contents" }}
     >
       <input

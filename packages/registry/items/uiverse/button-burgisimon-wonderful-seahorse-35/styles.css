@@ -1,4 +1,4 @@
-.tgh-uiverse-button-burgisimon-wonderful-seahorse-35 .button {
+.puzel-uiverse-button-burgisimon-wonderful-seahorse-35 .button {
   cursor: pointer;
   padding: 10px 20px;
   font-size: 16px;
@@ -24,12 +24,12 @@
   background-size: 100% 0%;
 }
 
-.tgh-uiverse-button-burgisimon-wonderful-seahorse-35 .button:hover {
+.puzel-uiverse-button-burgisimon-wonderful-seahorse-35 .button:hover {
   box-shadow: 0 7px 9px rgba(0, 0, 0, 0.15),
     inset 0 3px 5px rgba(255, 255, 255, 0.6);
 }
 
-@keyframes fillButtonAndPress-tgh-uiverse-button-burgisimon-wonderful-seahorse-35 {
+@keyframes fillButtonAndPress-puzel-uiverse-button-burgisimon-wonderful-seahorse-35 {
   0% {
     background-size: 100% 0%;
     transform: translateY(0);
@@ -42,13 +42,13 @@
   }
 }
 
-.tgh-uiverse-button-burgisimon-wonderful-seahorse-35 .button:active {
-  animation: fillButtonAndPress-tgh-uiverse-button-burgisimon-wonderful-seahorse-35 0.4s ease forwards;
+.puzel-uiverse-button-burgisimon-wonderful-seahorse-35 .button:active {
+  animation: fillButtonAndPress-puzel-uiverse-button-burgisimon-wonderful-seahorse-35 0.4s ease forwards;
   box-shadow: 0 3px 4px rgba(0, 0, 0, 0.2),
     inset 0 2px 4px rgba(255, 255, 255, 0.7);
 }
 
-.tgh-uiverse-button-burgisimon-wonderful-seahorse-35 .font {
+.puzel-uiverse-button-burgisimon-wonderful-seahorse-35 .font {
   font-family: sans-serif;
   font-optical-sizing: auto;
   font-weight: 200;

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .form {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .form {
   --glow-color: rgb(176, 255, 251);
   --glow-spread-color: rgba(123, 246, 255, 0.781);
   --enhanced-glow-color: rgb(182, 71, 71);
@@ -18,7 +18,7 @@
 
 /*----heading and description-----*/
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .info {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .info {
   margin-bottom: 10px;
   display: flex;
   flex-direction: column;
@@ -26,13 +26,13 @@
   text-align: center;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .title {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .title {
   color: #fff;
   font-size: 1.6rem;
   font-weight: 900;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .description {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .description {
   color: #fff;
   margin-top: 10px;
   font-size: 1rem;
@@ -40,13 +40,13 @@
 
 /*----input-fields------*/
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .form .input-fields {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .form .input-fields {
   display: flex;
   justify-content: space-between;
   gap: 10px;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .form .input-fields input {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .form .input-fields input {
   height: 2.5em;
   width: 2.5em;
   outline: none;
@@ -59,7 +59,7 @@
   background-color: rgb(255 255 255 / 0.05);
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .form .input-fields input:focus {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .form .input-fields input:focus {
   border: 1px solid rgb(99, 236, 241);
   box-shadow: inset -1px -1px 5px rgba(255, 255, 255, .6),
         inset 10px 10px 10px rgba(0, 0, 0, .25);
@@ -69,13 +69,13 @@
 
 /*-----verify and clear buttons-----*/
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .action-btns {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .action-btns {
   display: flex;
   margin-top: 12px;
   gap: 0.5rem;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .verify {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .verify {
   padding: 10px 20px;
   text-transform: uppercase;
   text-decoration: none;
@@ -91,7 +91,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .verify:hover, .tgh-uiverse-form-john-cfo-curly-seahorse-18 :focus {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .verify:hover, .puzel-uiverse-form-john-cfo-curly-seahorse-18 :focus {
   color: #ffffff;
   background: #00eeff;
   border: 1px solid #00e1ff;
@@ -104,7 +104,7 @@
               0 0 100px #00e1ff;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .clear {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .clear {
   padding: 10px 20px;
   text-transform: uppercase;
   text-decoration: none;
@@ -120,7 +120,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .clear:hover, .tgh-uiverse-form-john-cfo-curly-seahorse-18 :focus {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .clear:hover, .puzel-uiverse-form-john-cfo-curly-seahorse-18 :focus {
   color: #ffffff;
   background: #ff0000;
   border: 1px solid #ff0000;
@@ -135,7 +135,7 @@
 
 /*-----close button------*/
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .close {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .close {
   position: absolute;
   right: 10px;
   top: 10px;
@@ -151,7 +151,7 @@
   transition: .5s ease;
 }
 
-.tgh-uiverse-form-john-cfo-curly-seahorse-18 .close:hover {
+.puzel-uiverse-form-john-cfo-curly-seahorse-18 .close:hover {
   background-color: rgba(255, 0, 0, 0.644);
   color: #fff;
 }

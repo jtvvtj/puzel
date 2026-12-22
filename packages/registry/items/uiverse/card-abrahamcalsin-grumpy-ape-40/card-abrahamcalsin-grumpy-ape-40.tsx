@@ -8,7 +8,7 @@ export interface CardAbrahamcalsinGrumpyApe40Props {
 export function CardAbrahamcalsinGrumpyApe40({ text = "Instagram", className }: CardAbrahamcalsinGrumpyApe40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 " + className : "tgh-uiverse-card-abrahamcalsin-grumpy-ape-40"}
+      className={className ? "puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 " + className : "puzel-uiverse-card-abrahamcalsin-grumpy-ape-40"}
       style={{ display: "contents" }}
     >
       <div className="card-client">

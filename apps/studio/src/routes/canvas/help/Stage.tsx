@@ -594,7 +594,7 @@ function TemplatesMenu() {
 }
 
 const CODE: [string, string][] = [
-  ['k', "import { Navbar } from './components/tgh/navbar'"],
+  ['k', "import { Navbar } from './components/puzel/navbar'"],
   ['k', "import { DuskHero9 } from './components/tailark/dusk-hero-section-9'"],
   ['k', "import { Features01 } from './components/eldora-ui/features-01'"],
   ['k', "import { Pricing3 } from './components/smoothui/pricing-3'"],

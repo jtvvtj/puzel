@@ -1,4 +1,4 @@
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .card {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .card {
   width: 190px;
   height: 254px;
   background-color: #66D0FF;
@@ -9,7 +9,7 @@
   box-shadow: 0 0 10px white;
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .cloud {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .cloud {
   width: 150px;
   height: 70px;
   background: #ECEFF1;
@@ -17,7 +17,7 @@
   border-radius: 70px;
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::after, .tgh-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::before {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::after, .puzel-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::before {
   content: "";
   position: relative;
   display: inline-block;
@@ -25,25 +25,25 @@
   border-radius: inherit;
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::after {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::after {
   width: 50px;
   height: 50px;
   top: -30px;
   left: -55px;
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::before {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .cloud::before {
   width: 70px;
   height: 70px;
   top: -20px;
   left: 60px;
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .cloud {
-  animation: float-tgh-uiverse-card-shadowfax29-wicked-baboon-62 1.8s infinite alternate;
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .cloud {
+  animation: float-puzel-uiverse-card-shadowfax29-wicked-baboon-62 1.8s infinite alternate;
 }
 
-@keyframes float-tgh-uiverse-card-shadowfax29-wicked-baboon-62 {
+@keyframes float-puzel-uiverse-card-shadowfax29-wicked-baboon-62 {
   0% {
     transform: translateY(15px);
   }
@@ -53,17 +53,17 @@
   }
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .shadow {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .shadow {
   width: 150px;
   height: 24px;
   background-color: rgba(0,0,0,0.2);
   margin-top: 100px;
   border-radius: 50%;
   filter: blur(7px);
-  animation: sha-tgh-uiverse-card-shadowfax29-wicked-baboon-62 1.8s infinite alternate;
+  animation: sha-puzel-uiverse-card-shadowfax29-wicked-baboon-62 1.8s infinite alternate;
 }
 
-@keyframes sha-tgh-uiverse-card-shadowfax29-wicked-baboon-62 {
+@keyframes sha-puzel-uiverse-card-shadowfax29-wicked-baboon-62 {
   0% {
     transform: scale(1,1);
   }
@@ -73,7 +73,7 @@
   }
 }
 
-.tgh-uiverse-card-shadowfax29-wicked-baboon-62 .card:hover {
+.puzel-uiverse-card-shadowfax29-wicked-baboon-62 .card:hover {
   width: 200px;
   height: 264px;
   transform: scale(0.9);

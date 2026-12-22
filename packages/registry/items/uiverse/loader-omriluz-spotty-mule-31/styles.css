@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-omriluz-spotty-mule-31 .container {
+.puzel-uiverse-loader-omriluz-spotty-mule-31 .container {
   position: relative;
   width: 100%;
   height: 200px;
@@ -8,19 +8,19 @@
   -webkit-box-reflect: below 0 linear-gradient(transparent, transparent, #0005);
 }
 
-.tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader {
+.puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader {
   position: absolute;
   width: 200px;
   height: 200px;
   border-radius: 50%;
-  animation: animate-tgh-uiverse-loader-omriluz-spotty-mule-31 2s linear infinite;
+  animation: animate-puzel-uiverse-loader-omriluz-spotty-mule-31 2s linear infinite;
 }
 
-.tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(2), .tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(4) {
+.puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(2), .puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(4) {
   animation-delay: -1s;
 }
 
-@keyframes animate-tgh-uiverse-loader-omriluz-spotty-mule-31 {
+@keyframes animate-puzel-uiverse-loader-omriluz-spotty-mule-31 {
   0% {
     transform: rotate(0deg);
     filter: hue-rotate(360deg);
@@ -32,7 +32,7 @@
   }
 }
 
-.tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(1)::before, .tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(2)::before {
+.puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(1)::before, .puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader:nth-child(2)::before {
   content: '';
   position: absolute;
   top: 0;
@@ -46,7 +46,7 @@
   border-bottom-left-radius: 100px;
 }
 
-.tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader i {
+.puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader i {
   position: absolute;
   top: 0;
   left: 50%;
@@ -67,7 +67,7 @@
     0 0 100px #00fff9;
 }
 
-.tgh-uiverse-loader-omriluz-spotty-mule-31 .container .loader span {
+.puzel-uiverse-loader-omriluz-spotty-mule-31 .container .loader span {
   position: absolute;
   inset: 20px;
   background: #e8e8e8;

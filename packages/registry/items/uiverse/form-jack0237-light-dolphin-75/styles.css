@@ -1,4 +1,4 @@
-.tgh-uiverse-form-jack0237-light-dolphin-75 .form-container {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .form-container {
   background: linear-gradient(#212121, #212121) padding-box,
     linear-gradient(120deg, transparent 25%, #1cb0ff, #40ff99) border-box;
   border: 2px solid transparent;
@@ -12,19 +12,19 @@
   border-radius: 16px;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 .form {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .form {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 .heading {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .heading {
   font-size: 20px;
   font-weight: 600;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 .form-input {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .form-input {
   color: white;
   background: transparent;
   border: 1px solid #414141;
@@ -33,7 +33,7 @@
   outline: none;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 button {
+.puzel-uiverse-form-jack0237-light-dolphin-75 button {
   border-radius: 5px;
   padding: 6px;
   background: #ffffff14;
@@ -41,12 +41,12 @@
   border: 1px solid #414141;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 button:hover {
+.puzel-uiverse-form-jack0237-light-dolphin-75 button:hover {
   background: #212121;
   cursor: pointer;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 .form-group {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .form-group {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -54,7 +54,7 @@
   position: relative;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 .form-group label {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .form-group label {
   position: absolute;
   top: 0;
   left: 0;
@@ -63,7 +63,7 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-form-jack0237-light-dolphin-75 .form-group input:focus ~ label, .tgh-uiverse-form-jack0237-light-dolphin-75 .form-group input:valid ~ label {
+.puzel-uiverse-form-jack0237-light-dolphin-75 .form-group input:focus ~ label, .puzel-uiverse-form-jack0237-light-dolphin-75 .form-group input:valid ~ label {
   top: -16px;
   left: 0;
   background: #212121 padding-box;

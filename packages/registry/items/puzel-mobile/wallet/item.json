@@ -1,0 +1,77 @@
+{
+  "name": "wallet",
+  "title": "Billetera",
+  "description": "Billetera con saldo ocultable, tarjeta, acciones rápidas y movimientos.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "dashboard",
+    "card"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "wallet",
+    "finanzas",
+    "banco",
+    "fintech"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Wallet",
+  "files": [
+    "wallet.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "userName": {
+      "type": "text",
+      "label": "Nombre",
+      "default": "Camila"
+    },
+    "balance": {
+      "type": "text",
+      "label": "Saldo",
+      "default": "$1.284.530"
+    },
+    "cardHolder": {
+      "type": "text",
+      "label": "Titular",
+      "default": "CAMILA ROJAS"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#7c3aed"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/wallet",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

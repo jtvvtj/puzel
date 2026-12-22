@@ -6,7 +6,7 @@ export interface PatternKennyotsuTerribleSloth75Props {
 export function PatternKennyotsuTerribleSloth75({ className }: PatternKennyotsuTerribleSloth75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-kennyotsu-terrible-sloth-75 " + className : "tgh-uiverse-pattern-kennyotsu-terrible-sloth-75"}
+      className={className ? "puzel-uiverse-pattern-kennyotsu-terrible-sloth-75 " + className : "puzel-uiverse-pattern-kennyotsu-terrible-sloth-75"}
       style={{ display: "contents" }}
     >
       <div className="container" />

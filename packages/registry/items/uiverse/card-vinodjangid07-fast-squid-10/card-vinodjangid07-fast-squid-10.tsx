@@ -8,7 +8,7 @@ export interface CardVinodjangid07FastSquid10Props {
 export function CardVinodjangid07FastSquid10({ text = "Code to Infinity!", className }: CardVinodjangid07FastSquid10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vinodjangid07-fast-squid-10 " + className : "tgh-uiverse-card-vinodjangid07-fast-squid-10"}
+      className={className ? "puzel-uiverse-card-vinodjangid07-fast-squid-10 " + className : "puzel-uiverse-card-vinodjangid07-fast-squid-10"}
       style={{ display: "contents" }}
     >
       <div className="card">

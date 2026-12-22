@@ -8,7 +8,7 @@ export interface ButtonAlbertofaniniProgHardWasp8Props {
 export function ButtonAlbertofaniniProgHardWasp8({ text = "Spatial button", className }: ButtonAlbertofaniniProgHardWasp8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-albertofanini-prog-hard-wasp-8 " + className : "tgh-uiverse-button-albertofanini-prog-hard-wasp-8"}
+      className={className ? "puzel-uiverse-button-albertofanini-prog-hard-wasp-8 " + className : "puzel-uiverse-button-albertofanini-prog-hard-wasp-8"}
       style={{ display: "contents" }}
     >
       <div id="pulsa" className="pulsa">

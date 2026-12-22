@@ -6,7 +6,7 @@ export interface RadioRatinaxColdRabbit43Props {
 export function RadioRatinaxColdRabbit43({ className }: RadioRatinaxColdRabbit43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-ratinax-cold-rabbit-43 " + className : "tgh-uiverse-radio-ratinax-cold-rabbit-43"}
+      className={className ? "puzel-uiverse-radio-ratinax-cold-rabbit-43 " + className : "puzel-uiverse-radio-ratinax-cold-rabbit-43"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

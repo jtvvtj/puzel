@@ -8,7 +8,7 @@ export interface LoaderPravusagarTidyZebra16Props {
 export function LoaderPravusagarTidyZebra16({ text = "Loading...", className }: LoaderPravusagarTidyZebra16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-pravusagar-tidy-zebra-16 " + className : "tgh-uiverse-loader-pravusagar-tidy-zebra-16"}
+      className={className ? "puzel-uiverse-loader-pravusagar-tidy-zebra-16 " + className : "puzel-uiverse-loader-pravusagar-tidy-zebra-16"}
       style={{ display: "contents" }}
     >
       <div className="container">

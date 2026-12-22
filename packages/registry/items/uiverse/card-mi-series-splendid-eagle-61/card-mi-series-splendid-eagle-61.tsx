@@ -8,7 +8,7 @@ export interface CardMiSeriesSplendidEagle61Props {
 export function CardMiSeriesSplendidEagle61({ text = "Upgrade", className }: CardMiSeriesSplendidEagle61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mi-series-splendid-eagle-61 " + className : "tgh-uiverse-card-mi-series-splendid-eagle-61"}
+      className={className ? "puzel-uiverse-card-mi-series-splendid-eagle-61 " + className : "puzel-uiverse-card-mi-series-splendid-eagle-61"}
       style={{ display: "contents" }}
     >
       <div className="container">

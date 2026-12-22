@@ -1,4 +1,4 @@
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container {
   --background-color: rgb(1, 1, 1);
   --grid-color: rgb(20, 20, 20);
   --glow-color-1: rgba(227, 63, 183, 0.3);
@@ -22,13 +22,13 @@
   font-family: Arial, sans-serif;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-container {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-container {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-left, .tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-right {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-left, .puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-right {
   position: absolute;
   width: 150px;
   height: 150px;
@@ -37,19 +37,19 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-left {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-left {
   top: -40px;
   left: -30px;
   background: radial-gradient(circle, var(--glow-color-1) 0%, transparent 70%);
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-right {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .glow-effect-right {
   bottom: -40px;
   right: -30px;
   background: radial-gradient(circle, var(--glow-color-2) 0%, transparent 70%);
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -65,7 +65,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::before, .tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::after {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::before, .puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::after {
   content: "";
   position: absolute;
   width: 60%;
@@ -74,7 +74,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::before {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::before {
   top: 0;
   left: 0;
   background: linear-gradient(to right, var(--border-color-1), transparent),
@@ -84,7 +84,7 @@
   border-top-left-radius: 8px;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::after {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar::after {
   bottom: 0;
   right: 0;
   background: linear-gradient(to left, var(--border-color-2), transparent),
@@ -95,7 +95,7 @@
   border-bottom-right-radius: 8px;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-input {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-input {
   flex-grow: 1;
   height: 100%;
   padding: 0 20px;
@@ -107,12 +107,12 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-input::placeholder {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-input::placeholder {
   color: rgba(255, 255, 255, 0.5);
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon, .tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-icon {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon, .puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-icon {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -122,18 +122,18 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon {
   margin-left: 20px;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon svg, .tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-icon svg {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon svg, .puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-icon svg {
   width: 100%;
   height: 100%;
   stroke: white;
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-container {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-container {
   position: absolute;
   right: 10px;
   display: flex;
@@ -150,36 +150,36 @@
 }
 
 /* Animations */
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar:focus-within {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar:focus-within {
   box-shadow: 0 0 15px rgba(255, 100, 220, 0.3),
     0 0 15px rgba(120, 100, 255, 0.3);
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar:focus-within::before, .tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar:focus-within::after {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar:focus-within::before, .puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-bar:focus-within::after {
   width: 70%;
   height: 70%;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-input:focus::placeholder {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-input:focus::placeholder {
   opacity: 0;
   transform: translateX(-10px);
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon svg {
-  animation: pulse-tgh-uiverse-input-leonkohli-silly-dragonfly-82 2s infinite;
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .search-icon svg {
+  animation: pulse-puzel-uiverse-input-leonkohli-silly-dragonfly-82 2s infinite;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-container:hover {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-container:hover {
   background: var(--filter-button-gradient);
   transform: scale(1.05);
   box-shadow: 0 0 15px rgba(120, 100, 255, 0.5);
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-container:hover .filter-icon svg {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .filter-container:hover .filter-icon svg {
   transform: rotate(15deg);
 }
 
-@keyframes pulse-tgh-uiverse-input-leonkohli-silly-dragonfly-82 {
+@keyframes pulse-puzel-uiverse-input-leonkohli-silly-dragonfly-82 {
   0% {
     transform: scale(1);
   }
@@ -191,17 +191,17 @@
   }
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container:hover .glow-effect-left {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container:hover .glow-effect-left {
   transform: translate(5px, 5px);
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container:hover .glow-effect-right {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container:hover .glow-effect-right {
   transform: translate(-5px, -5px);
 }
 
 /* Particle effect */
 /* Enhanced Particle effect */
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle-container {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle-container {
   position: absolute;
   top: 0;
   left: 0;
@@ -212,57 +212,57 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle {
   position: absolute;
   width: 3px;
   height: 3px;
   background-color: rgba(255, 255, 255, 0.7);
   border-radius: 50%;
-  animation: particleFloat-tgh-uiverse-input-leonkohli-silly-dragonfly-82 20s linear infinite;
+  animation: particleFloat-puzel-uiverse-input-leonkohli-silly-dragonfly-82 20s linear infinite;
 }
 
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(1) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(1) {
   top: 20%;
   left: 20%;
   animation-delay: 0s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(2) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(2) {
   top: 40%;
   left: 10%;
   animation-delay: -2s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(3) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(3) {
   top: 10%;
   left: 50%;
   animation-delay: -4s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(4) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(4) {
   top: 30%;
   left: 30%;
   animation-delay: -6s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(5) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(5) {
   top: 5%;
   left: 70%;
   animation-delay: -8s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(6) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(6) {
   top: 60%;
   left: 80%;
   animation-delay: -10s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(7) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(7) {
   top: 70%;
   left: 5%;
   animation-delay: -12s;
 }
-.tgh-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(8) {
+.puzel-uiverse-input-leonkohli-silly-dragonfly-82 .neon-search-container .particle:nth-child(8) {
   top: 80%;
   left: 60%;
   animation-delay: -14s;
 }
 
-@keyframes particleFloat-tgh-uiverse-input-leonkohli-silly-dragonfly-82 {
+@keyframes particleFloat-puzel-uiverse-input-leonkohli-silly-dragonfly-82 {
   0% {
     transform: translate(0, 0) scale(1);
     opacity: 0;

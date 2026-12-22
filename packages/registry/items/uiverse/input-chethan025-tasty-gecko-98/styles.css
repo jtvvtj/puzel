@@ -1,4 +1,4 @@
-.tgh-uiverse-input-chethan025-tasty-gecko-98 .input[type = "text"] {
+.puzel-uiverse-input-chethan025-tasty-gecko-98 .input[type = "text"] {
   display: block;
   color: rgb(34, 34, 34);
   background: linear-gradient(142.99deg, rgba(217, 217, 217, 0.63) 15.53%, rgba(243, 243, 243, 0.63) 88.19%);
@@ -14,10 +14,10 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-input-chethan025-tasty-gecko-98 .input[type = "text"]:hover {
+.puzel-uiverse-input-chethan025-tasty-gecko-98 .input[type = "text"]:hover {
   width: 240px;
 }
 
-.tgh-uiverse-input-chethan025-tasty-gecko-98 .input[type = "text"]:focus {
+.puzel-uiverse-input-chethan025-tasty-gecko-98 .input[type = "text"]:focus {
   width: 280px;
 }

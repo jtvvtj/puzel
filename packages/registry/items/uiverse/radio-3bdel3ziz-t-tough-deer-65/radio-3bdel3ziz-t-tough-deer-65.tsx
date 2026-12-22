@@ -8,7 +8,7 @@ export interface Radio3bdel3zizTToughDeer65Props {
 export function Radio3bdel3zizTToughDeer65({ text = "0", className }: Radio3bdel3zizTToughDeer65Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-3bdel3ziz-t-tough-deer-65 " + className : "tgh-uiverse-radio-3bdel3ziz-t-tough-deer-65"}
+      className={className ? "puzel-uiverse-radio-3bdel3ziz-t-tough-deer-65 " + className : "puzel-uiverse-radio-3bdel3ziz-t-tough-deer-65"}
       style={{ display: "contents" }}
     >
       <div className="container">

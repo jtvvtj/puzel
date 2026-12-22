@@ -2,17 +2,17 @@ import { basePiezas } from '@/escritorio/origen'
 
 /** Mensajes entre el Studio (padre) y el iframe de preview. */
 export type ToPreview =
-  | { type: 'tgh:props'; props: Record<string, unknown> }
-  | { type: 'tgh:theme'; theme: 'light' | 'dark' }
-  | { type: 'tgh:remount' }
+  | { type: 'puzel:props'; props: Record<string, unknown> }
+  | { type: 'puzel:theme'; theme: 'light' | 'dark' }
+  | { type: 'puzel:remount' }
   /** modo playground: código ya transpilado (CommonJS) por archivo + archivo de entrada */
-  | { type: 'tgh:code'; files: Record<string, string>; entry: string }
+  | { type: 'puzel:code'; files: Record<string, string>; entry: string }
 
 export type FromPreview =
-  | { type: 'tgh:ready'; id: string }
-  | { type: 'tgh:rendered'; id: string }
-  | { type: 'tgh:error'; id: string; message: string }
-  | { type: 'tgh:size'; id: string; height: number }
+  | { type: 'puzel:ready'; id: string }
+  | { type: 'puzel:rendered'; id: string }
+  | { type: 'puzel:error'; id: string; message: string }
+  | { type: 'puzel:size'; id: string; height: number }
 
 export type PreviewMode = 'demo' | 'component' | 'playground'
 

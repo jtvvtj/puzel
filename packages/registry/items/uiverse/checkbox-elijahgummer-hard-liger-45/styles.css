@@ -1,11 +1,11 @@
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 #bookmark[type="checkbox"] {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 #bookmark[type="checkbox"] {
   position: absolute;
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark {
   overflow: hidden;
   position: absolute;
   left: calc(50% - 24px);
@@ -17,7 +17,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:before {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:before {
   content: "";
   position: absolute;
   width: 100%;
@@ -28,32 +28,32 @@
   opacity: 0;
   transition: all 0.2s ease;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:hover:before {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:hover:before {
   transform: scale(1);
   opacity: 1;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:active:before {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:active:before {
   transform: scale(0.8);
   transition: all 0.3s ease;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark .bookmark-icon {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark .bookmark-icon {
   margin: 12px;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark .bookmark-icon path {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark .bookmark-icon path {
   stroke: black;
   fill: rgba(0, 0, 0, 0);
 }
 
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 #bookmark:checked + .bookmark .bookmark-icon {
-  animation: booking-tgh-uiverse-checkbox-elijahgummer-hard-liger-45 0.3s linear forwards;
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 #bookmark:checked + .bookmark .bookmark-icon {
+  animation: booking-puzel-uiverse-checkbox-elijahgummer-hard-liger-45 0.3s linear forwards;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 #bookmark:checked + .bookmark .bookmark-icon path {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 #bookmark:checked + .bookmark .bookmark-icon path {
   fill: black;
   transition: all 0.3s ease;
   transition-delay: 0.1s;
 }
 
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark .shimmer {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark .shimmer {
   position: absolute;
   inset: 0;
   display: flex;
@@ -64,11 +64,11 @@
   z-index: 0;
   transition: transform 1s ease;
 }
-.tgh-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:hover .shimmer {
+.puzel-uiverse-checkbox-elijahgummer-hard-liger-45 .bookmark:hover .shimmer {
   transform: skew(-13deg) translateX(110%);
 }
 
-@keyframes booking-tgh-uiverse-checkbox-elijahgummer-hard-liger-45 {
+@keyframes booking-puzel-uiverse-checkbox-elijahgummer-hard-liger-45 {
   0% {
     transform: rotateY(0) translateY(0) scale(1);
   }

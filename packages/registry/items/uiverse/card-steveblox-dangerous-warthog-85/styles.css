@@ -1,4 +1,4 @@
-.tgh-uiverse-card-steveblox-dangerous-warthog-85 .card {
+.puzel-uiverse-card-steveblox-dangerous-warthog-85 .card {
   box-sizing: border-box;
   width: 190px;
   height: 254px;
@@ -18,11 +18,11 @@
   color: black;
 }
 
-.tgh-uiverse-card-steveblox-dangerous-warthog-85 .card:hover {
+.puzel-uiverse-card-steveblox-dangerous-warthog-85 .card:hover {
   border: 1px solid black;
   transform: scale(1.05);
 }
 
-.tgh-uiverse-card-steveblox-dangerous-warthog-85 .card:active {
+.puzel-uiverse-card-steveblox-dangerous-warthog-85 .card:active {
   transform: scale(0.95) rotateZ(1.7deg);
 }

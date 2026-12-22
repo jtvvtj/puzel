@@ -6,7 +6,7 @@ export interface PatternThemrsamiYellowGrasshopper97Props {
 export function PatternThemrsamiYellowGrasshopper97({ className }: PatternThemrsamiYellowGrasshopper97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-themrsami-yellow-grasshopper-97 " + className : "tgh-uiverse-pattern-themrsami-yellow-grasshopper-97"}
+      className={className ? "puzel-uiverse-pattern-themrsami-yellow-grasshopper-97 " + className : "puzel-uiverse-pattern-themrsami-yellow-grasshopper-97"}
       style={{ display: "contents" }}
     >
       <div className="container" />

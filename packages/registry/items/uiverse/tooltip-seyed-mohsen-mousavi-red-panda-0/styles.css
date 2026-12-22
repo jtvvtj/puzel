@@ -1,5 +1,5 @@
 /* This is an example, feel free to delete this code */
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container {
   --background: #050321;
   position: relative;
   background: var(--background);
@@ -17,7 +17,7 @@
   border-radius: 1px;
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip {
   position: absolute;
   top: 0;
   right: 135%;
@@ -28,13 +28,13 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container:hover {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container:hover {
   border: 5px solid #cacdd0;
 }
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .text {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .text {
   font-weight: 600;
 }
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container:hover .tooltip {
   top: -100%;
   opacity: 1;
   visibility: visible;
@@ -42,7 +42,7 @@
 }
 
 /* tooltip content */
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .center {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .center {
   position: absolute;
   top: 0;
   left: 0;
@@ -51,19 +51,19 @@
   margin: auto;
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table {
   width: 290px;
   height: 20px;
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table .monitor-wrapper {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table .monitor-wrapper {
   background: #050321;
   width: 270px;
   height: 30px;
   box-shadow: 0px 2px 2px 2px rgba(0, 0, 0, 0.3);
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table .monitor-wrapper .monitor {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table .monitor-wrapper .monitor {
   width: 200px;
   height: 22px;
   background-color: #344151;
@@ -72,7 +72,7 @@
   box-shadow: inset 0px 5px 10px 2px rgba(0, 0, 0, 0.3);
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table .monitor-wrapper .monitor p {
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .table .monitor-wrapper .monitor p {
   font-family: "VT323", monospace;
   font-size: 18px;
   position: relative;
@@ -80,11 +80,11 @@
   color: #ebb55f;
 }
 
-.tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container:hover .table .monitor-wrapper .monitor p {
-  animation: move-tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 30s infinite linear;
+.puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 .tooltip-container:hover .table .monitor-wrapper .monitor p {
+  animation: move-puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 30s infinite linear;
 }
 
-@keyframes move-tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 {
+@keyframes move-puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 {
   from {
     left: 250px;
   }

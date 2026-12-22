@@ -1,0 +1,89 @@
+{
+  "name": "delivery-tracking",
+  "title": "Seguimiento de delivery",
+  "description": "Seguimiento de pedido sobre mapa ilustrado con ruta, repartidor, ETA y línea de tiempo.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "dashboard"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "delivery",
+    "mapa",
+    "tracking",
+    "pedido"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "DeliveryTracking",
+  "files": [
+    "delivery-tracking.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "orderId": {
+      "type": "text",
+      "label": "N.º de pedido",
+      "default": "#48213"
+    },
+    "eta": {
+      "type": "text",
+      "label": "Tiempo estimado",
+      "default": "12 min"
+    },
+    "courierName": {
+      "type": "text",
+      "label": "Repartidor",
+      "default": "Felipe Araya"
+    },
+    "restaurant": {
+      "type": "text",
+      "label": "Restaurante",
+      "default": "Sushi Kintaro · Providencia"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#16a34a"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progreso (%)",
+      "default": 65,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/delivery-tracking",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

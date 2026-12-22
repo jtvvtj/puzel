@@ -4,7 +4,7 @@
  * de clase. El marco se dibuja con box-shadow (no ocupa espacio: no altera el cálculo de zoom
  * de Puck) y la "isla" con un pseudo-elemento que no captura clics.
  */
-.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-root_'] {
+.puzel-canvas[data-device='phone'] [class*='_PuckCanvas-root_'] {
   margin-top: 18px;
   border-radius: 44px;
   overflow: hidden;
@@ -16,7 +16,7 @@
     0 24px 60px 10px rgb(0 0 0 / 0.35);
 }
 
-.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::before {
+.puzel-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::before {
   content: '';
   position: absolute;
   top: 10px;
@@ -31,7 +31,7 @@
 }
 
 /* barra de inicio */
-.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::after {
+.puzel-canvas[data-device='phone'] [class*='_PuckCanvas-root_']::after {
   content: '';
   position: absolute;
   bottom: 8px;
@@ -45,7 +45,7 @@
   pointer-events: none;
 }
 
-.tgh-canvas[data-device='tablet'] [class*='_PuckCanvas-root_'] {
+.puzel-canvas[data-device='tablet'] [class*='_PuckCanvas-root_'] {
   margin-top: 14px;
   border-radius: 28px;
   overflow: hidden;
@@ -56,8 +56,8 @@
     0 24px 60px 10px rgb(0 0 0 / 0.3);
 }
 
-.tgh-canvas[data-device='phone'] [class*='_PuckCanvas-inner_'],
-.tgh-canvas[data-device='tablet'] [class*='_PuckCanvas-inner_'] {
+.puzel-canvas[data-device='phone'] [class*='_PuckCanvas-inner_'],
+.puzel-canvas[data-device='tablet'] [class*='_PuckCanvas-inner_'] {
   padding-bottom: 24px;
 }
 
@@ -66,7 +66,7 @@
  * (01 oscuro → 12 claro) y sus tokens semánticos apuntan a ella; en oscuro se invierte la escala y
  * se intercambian blanco/negro. El contenido del iframe (la página que se diseña) no se ve afectado.
  */
-.dark .tgh-canvas {
+.dark .puzel-canvas {
   --puck-color-white: #111113;
   --puck-color-black: #fafafa;
   --puck-color-grey-01: #f4f4f5;
@@ -118,18 +118,18 @@
 
 /* Puck dimensiona su layout con 100dvh; dentro del Studio debe ocupar solo el alto bajo la barra superior
    (si no, la página desborda 56px y al abrir menús el documento se desplaza y esconde la barra) */
-.tgh-canvas {
+.puzel-canvas {
   overflow: hidden;
 }
-.tgh-canvas > .Puck,
-.tgh-canvas [class*='_PuckLayout_'],
-.tgh-canvas [class*='_PuckLayout-inner_'] {
+.puzel-canvas > .Puck,
+.puzel-canvas [class*='_PuckLayout_'],
+.puzel-canvas [class*='_PuckLayout-inner_'] {
   height: 100%;
   max-height: 100%;
 }
 
 /* oscuro: el azul interactivo de Puck (#0158ad) no llega a 4.5:1 sobre fondo oscuro */
-.dark .tgh-canvas {
+.dark .puzel-canvas {
   --puck-color-interactive: #7cb4ff;
   --puck-color-interactive-subtle: #1b2a40;
 }
@@ -140,7 +140,7 @@
  * del lienzo. En pantallas angostas se mantiene el scroll horizontal (los botones no caben).
  */
 @media (min-width: 768px) {
-  .tgh-canvas [class*='_PuckLayout-header_'] {
+  .puzel-canvas [class*='_PuckLayout-header_'] {
     overflow: visible;
     position: relative;
     z-index: 40;

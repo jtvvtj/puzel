@@ -8,7 +8,7 @@ export interface InputDenswastakenStupidJellyfish26Props {
 export function InputDenswastakenStupidJellyfish26({ text = "ADD", className }: InputDenswastakenStupidJellyfish26Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-denswastaken-stupid-jellyfish-26 " + className : "tgh-uiverse-input-denswastaken-stupid-jellyfish-26"}
+      className={className ? "puzel-uiverse-input-denswastaken-stupid-jellyfish-26 " + className : "puzel-uiverse-input-denswastaken-stupid-jellyfish-26"}
       style={{ display: "contents" }}
     >
       <div className="input-group">

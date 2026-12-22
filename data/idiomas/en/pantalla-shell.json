@@ -29,7 +29,7 @@
   "pantalla-shell.librerias.en_vivo_desde": "live from {host}",
   "pantalla-shell.librerias.error_no_iniciar": "Couldn't start the download.",
   "pantalla-shell.librerias.error_ya_descargando": "A download is already in progress.",
-  "pantalla-shell.librerias.explicacion_full": "Their authors let you use them in your apps but not redistribute them, so tgh brings only their cards. With one click they download from the official source, on your machine, with the pinned version and their credits.",
+  "pantalla-shell.librerias.explicacion_full": "Their authors let you use them in your apps but not redistribute them, so Puzel brings only their cards. With one click they download from the official source, on your machine, with the pinned version and their credits.",
   "pantalla-shell.librerias.licencia_piezas": "{total} pieces · License {licencia}: you can use them in your apps; their code isn't redistributed, which is why each person downloads it from the author.",
   "pantalla-shell.librerias.listo": "Done: {nuevas} new pieces in your book, with thumbnails generated on your machine.",
   "pantalla-shell.librerias.que_trae": "What's included",

@@ -6,7 +6,7 @@
  */
 import { jsxAttr, jsxElement, jsxText } from '../jsx'
 import { pascalCase, safeUrl } from '../primitives'
-import { exclusionMessage, HEIGHT_PROP, INTERNAL_PROPS, isFillItem, resolveView, slotKeys, type ExclusionInfo } from '../registry-node'
+import { exclusionMessage, HEIGHT_PROP, INTERNAL_PROPS, isFillItem, migrarPuckData, resolveView, slotKeys, type ExclusionInfo } from '../registry-node'
 import type { ManifestEntry, ManifestLike, PuckData, PuckNode } from '../types'
 
 export type ExpoTheme = 'light' | 'dark'
@@ -173,6 +173,7 @@ const comment = (text: string) => `{/* ${text.replace(/\*\//g, '* /').replace(/[
 /* ───────────────────────── generador ───────────────────────── */
 
 export function generateExpoAppSource(data: PuckData, manifest: ManifestLike, opts: { theme?: ExpoTheme; title?: string; exclude?: Map<string, ExclusionInfo> } = {}): ExpoAppSource {
+  data = migrarPuckData(data)
   const theme: ExpoTheme = opts.theme ?? 'light'
   const C: Palette = EXPO_COLORS[theme]
   const itemsById = new Map(manifest.items.map((i) => [i.id, i]))
@@ -463,7 +464,7 @@ export function generateExpoAppSource(data: PuckData, manifest: ManifestLike, op
   const code = [
     imports.render(),
     '',
-    title ? `/** ${title} — pantalla generada con el Canvas de tgh (Expo / React Native). */` : '/** Pantalla generada con el Canvas de tgh (Expo / React Native). */',
+    title ? `/** ${title} — pantalla generada con el Canvas de Puzel (Expo / React Native). */` : '/** Pantalla generada con el Canvas de Puzel (Expo / React Native). */',
     'export default function App() {',
     usesHeight ? '  const { height } = useWindowDimensions()' : '',
     `  return (\n${tree}\n  )`,

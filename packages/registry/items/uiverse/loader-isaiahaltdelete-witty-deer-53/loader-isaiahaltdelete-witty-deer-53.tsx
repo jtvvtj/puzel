@@ -6,7 +6,7 @@ export interface LoaderIsaiahaltdeleteWittyDeer53Props {
 export function LoaderIsaiahaltdeleteWittyDeer53({ className }: LoaderIsaiahaltdeleteWittyDeer53Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-isaiahaltdelete-witty-deer-53 " + className : "tgh-uiverse-loader-isaiahaltdelete-witty-deer-53"}
+      className={className ? "puzel-uiverse-loader-isaiahaltdelete-witty-deer-53 " + className : "puzel-uiverse-loader-isaiahaltdelete-witty-deer-53"}
       style={{ display: "contents" }}
     >
       <div className="space-loader">

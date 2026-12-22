@@ -1,5 +1,5 @@
 /* Style for the entire card */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .card {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .card {
   background-color: #f9f9f9;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -10,7 +10,7 @@
 }
 
 /* Style for the card heading */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .heading {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .heading {
   color: #444444;
   font-family: "Open Sans", sans-serif;
   font-size: 20px;
@@ -21,19 +21,19 @@
 }
 
 /* Style for the card heading span */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .heading span {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .heading span {
   color: #7eb0ff;
 }
 
 /* Style for the card content */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .content {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .content {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
 /* Style for the card items */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item {
   align-items: center;
   background-color: #ffffff;
   border-radius: 8px;
@@ -43,46 +43,46 @@
 }
 
 /* Style for the create item */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item--create {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item--create {
   background-color: #7eb0ff;
   color: #ffffff;
 }
 
 /* Style for the create item svg */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item--create svg {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item--create svg {
   fill: #ffffff;
 }
 
 /* Style for the post item */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item--post {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item--post {
   background-color: #ffffff;
   color: #444444;
 }
 
 /* Style for the post item svg */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item--post svg {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item--post svg {
   fill: #444444;
 }
 
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item--inspire {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item--inspire {
   background-color: #ffffff;
   color: #444444;
 }
 
 /* Style for the post item svg */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item--inspire svg {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item--inspire svg {
   fill: #444444;
 }
 
 /* Style for the item span */
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 .item span {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 .item span {
   font-family: "Open Sans", sans-serif;
   font-size: 18px;
   font-weight: bold;
   margin-left: 16px;
 }
 
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 button {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 button {
   display: block;
   margin: 0 auto;
   position: relative;
@@ -97,7 +97,7 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-card-manishtmang-shaggy-parrot-26 button:hover {
+.puzel-uiverse-card-manishtmang-shaggy-parrot-26 button:hover {
   transform: scale(1.1);
   background-color: #5f9cff;
 }

@@ -8,7 +8,7 @@ export interface CardSmitPrajapatiMoodyRat79Props {
 export function CardSmitPrajapatiMoodyRat79({ text = "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Et hic praesentium nobis cumque, dolores adipisci?", className }: CardSmitPrajapatiMoodyRat79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-smit-prajapati-moody-rat-79 " + className : "tgh-uiverse-card-smit-prajapati-moody-rat-79"}
+      className={className ? "puzel-uiverse-card-smit-prajapati-moody-rat-79 " + className : "puzel-uiverse-card-smit-prajapati-moody-rat-79"}
       style={{ display: "contents" }}
     >
       <div className="card">

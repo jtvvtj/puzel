@@ -8,7 +8,7 @@ export interface CardMijailvillegasEmptyOtter85Props {
 export function CardMijailvillegasEmptyOtter85({ text = "Some extra Information", className }: CardMijailvillegasEmptyOtter85Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mijailvillegas-empty-otter-85 " + className : "tgh-uiverse-card-mijailvillegas-empty-otter-85"}
+      className={className ? "puzel-uiverse-card-mijailvillegas-empty-otter-85 " + className : "puzel-uiverse-card-mijailvillegas-empty-otter-85"}
       style={{ display: "contents" }}
     >
       <section className="container">

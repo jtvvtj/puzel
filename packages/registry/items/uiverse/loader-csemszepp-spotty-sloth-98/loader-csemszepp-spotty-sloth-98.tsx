@@ -6,7 +6,7 @@ export interface LoaderCsemszeppSpottySloth98Props {
 export function LoaderCsemszeppSpottySloth98({ className }: LoaderCsemszeppSpottySloth98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-csemszepp-spotty-sloth-98 " + className : "tgh-uiverse-loader-csemszepp-spotty-sloth-98"}
+      className={className ? "puzel-uiverse-loader-csemszepp-spotty-sloth-98 " + className : "puzel-uiverse-loader-csemszepp-spotty-sloth-98"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

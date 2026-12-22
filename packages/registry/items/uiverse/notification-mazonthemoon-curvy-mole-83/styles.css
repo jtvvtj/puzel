@@ -1,4 +1,4 @@
-.tgh-uiverse-notification-mazonthemoon-curvy-mole-83 .notification {
+.puzel-uiverse-notification-mazonthemoon-curvy-mole-83 .notification {
   position: relative;
   width: 250px;
   display: -webkit-box;
@@ -31,7 +31,7 @@
     0 7px 0 hsl(6, 100%, 8%), 0 9px 0 hsl(6, 100%, 6%);
 }
 
-.tgh-uiverse-notification-mazonthemoon-curvy-mole-83 .notification:hover {
+.puzel-uiverse-notification-mazonthemoon-curvy-mole-83 .notification:hover {
   top: 2px;
   background: radial-gradient(hsl(6, 100%, 18%), hsl(6, 100%, 16%));
   -webkit-box-shadow: inset 0 1px 0 hsl(6, 100%, 25%), 0 2px 0 hsl(6, 100%, 22%),
@@ -42,16 +42,16 @@
     0 5px 0 hsl(6, 100%, 12%), 0 6px 0 hsl(6, 100%, 10%);
 }
 
-.tgh-uiverse-notification-mazonthemoon-curvy-mole-83 .star {
+.puzel-uiverse-notification-mazonthemoon-curvy-mole-83 .star {
   padding: 0.5rem;
   -webkit-transform: scale(1.5);
   -ms-transform: scale(1.5);
   transform: scale(1.5);
-  -webkit-animation: fade-tgh-uiverse-notification-mazonthemoon-curvy-mole-83 2s ease-in 1s infinite;
-  animation: fade-tgh-uiverse-notification-mazonthemoon-curvy-mole-83 2s ease-in 1s infinite;
+  -webkit-animation: fade-puzel-uiverse-notification-mazonthemoon-curvy-mole-83 2s ease-in 1s infinite;
+  animation: fade-puzel-uiverse-notification-mazonthemoon-curvy-mole-83 2s ease-in 1s infinite;
 }
 
-@-webkit-keyframes fade-tgh-uiverse-notification-mazonthemoon-curvy-mole-83 {
+@-webkit-keyframes fade-puzel-uiverse-notification-mazonthemoon-curvy-mole-83 {
   0% {
     color: rgba(0, 0, 0, 0.9);
     -webkit-transform: scale(1.5);
@@ -71,7 +71,7 @@
   }
 }
 
-@keyframes fade-tgh-uiverse-notification-mazonthemoon-curvy-mole-83 {
+@keyframes fade-puzel-uiverse-notification-mazonthemoon-curvy-mole-83 {
   0% {
     color: rgba(0, 0, 0, 0.9);
     -webkit-transform: scale(1.5);

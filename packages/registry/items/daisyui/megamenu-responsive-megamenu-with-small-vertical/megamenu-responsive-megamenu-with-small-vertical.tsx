@@ -8,7 +8,7 @@ export interface MegamenuResponsiveMegamenuWithSmallVerticalProps {
 export function MegamenuResponsiveMegamenuWithSmallVertical({ buttonText = "Menu", className }: MegamenuResponsiveMegamenuWithSmallVerticalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* popovertarget must match the ID of the corresponding popover, and each ID must be unique */}

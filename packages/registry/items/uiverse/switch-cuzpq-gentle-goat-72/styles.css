@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox {
+.puzel-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox {
   --toggle-size: 16px;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -19,7 +19,7 @@
   font-size: var(--toggle-size);
 }
 
-.tgh-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox::before {
+.puzel-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox::before {
   content: "";
   width: 2.25em;
   height: 2.25em;
@@ -37,11 +37,11 @@
   transition: 0.4s;
 }
 
-.tgh-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox:checked::before {
+.puzel-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox:checked::before {
   left: calc(100% - 2.25em - 0.438em);
   background-position: 0;
 }
 
-.tgh-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox:checked {
+.puzel-uiverse-switch-cuzpq-gentle-goat-72 .theme-checkbox:checked {
   background-position: 100%;
 }

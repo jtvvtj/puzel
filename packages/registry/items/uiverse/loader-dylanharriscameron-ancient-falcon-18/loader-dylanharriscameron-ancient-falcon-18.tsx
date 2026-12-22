@@ -6,7 +6,7 @@ export interface LoaderDylanharriscameronAncientFalcon18Props {
 export function LoaderDylanharriscameronAncientFalcon18({ className }: LoaderDylanharriscameronAncientFalcon18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-dylanharriscameron-ancient-falcon-18 " + className : "tgh-uiverse-loader-dylanharriscameron-ancient-falcon-18"}
+      className={className ? "puzel-uiverse-loader-dylanharriscameron-ancient-falcon-18 " + className : "puzel-uiverse-loader-dylanharriscameron-ancient-falcon-18"}
       style={{ display: "contents" }}
     >
       <div className="loaderBar" />

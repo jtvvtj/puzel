@@ -6,7 +6,7 @@ export interface SwitchSabinKojuSpicyRobin42Props {
 export function SwitchSabinKojuSpicyRobin42({ className }: SwitchSabinKojuSpicyRobin42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-sabin-koju-spicy-robin-42 " + className : "tgh-uiverse-switch-sabin-koju-spicy-robin-42"}
+      className={className ? "puzel-uiverse-switch-sabin-koju-spicy-robin-42 " + className : "puzel-uiverse-switch-sabin-koju-spicy-robin-42"}
       style={{ display: "contents" }}
     >
       <div className="switch">

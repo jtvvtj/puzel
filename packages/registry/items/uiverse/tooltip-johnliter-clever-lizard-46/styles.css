@@ -1,5 +1,5 @@
 /* Style for the tooltip container */
-.tgh-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip-container {
+.puzel-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip-container {
   --background-light: #ff5555; /* Red */
   --background-dark: #000000; /* Black */
   --text-color-light: #ffffff;
@@ -18,7 +18,7 @@
 }
 
 /* Style for the bubble tooltip */
-.tgh-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip {
+.puzel-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip {
   position: absolute;
   top: -100%; /* Initially hidden above the container */
   left: 50%;
@@ -34,7 +34,7 @@
 }
 
 /* Triangle arrow for the bubble tooltip */
-.tgh-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip::before {
+.puzel-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip::before {
   content: "";
   position: absolute;
   top: 100%;
@@ -46,13 +46,13 @@
 }
 
 /* Tooltip appearance on hover */
-.tgh-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip-container:hover {
+.puzel-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip-container:hover {
   background: var(--background-dark);
   color: var(--text-color-dark);
   box-shadow: 0 0 20px var(--glow-color); /* Brighter glow effect */
 }
 
-.tgh-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-johnliter-clever-lizard-46 .tooltip-container:hover .tooltip {
   top: -120%; /* Adjusted position for the bubble tooltip */
   opacity: 1;
   visibility: visible;

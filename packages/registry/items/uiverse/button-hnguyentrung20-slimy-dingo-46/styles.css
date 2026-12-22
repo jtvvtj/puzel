@@ -1,4 +1,4 @@
-@keyframes MoveBackground-tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 {
+@keyframes MoveBackground-puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 {
   0% {
     background-position-x: 0;
   }
@@ -8,7 +8,7 @@
   }
 }
 
-@keyframes Scaning-tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 {
+@keyframes Scaning-puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 {
   0% {
     width: 0%;
   }
@@ -26,7 +26,7 @@
   }
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button {
   background: none;
   font-size: 20px;
   font-weight: 700;
@@ -43,14 +43,14 @@
   width: fit-content;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover {
   color: white;
   border: 4px black solid;
   max-width: 170px;
   padding: 5px 30px;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active {
   background: none;
   color: white;
   border: 4px #1F8A70 solid;
@@ -58,15 +58,15 @@
   max-width: 170px;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button .progress {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button .progress {
   display: none;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active .progress .progress-bar {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active .progress .progress-bar {
   display: none;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover .progress {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover .progress {
  /* background-image: repeating-linear-gradient(-28deg, transparent, transparent 31px, #DC0000 19px, #DC000010 70px); */
   display: block;
   user-select: none;
@@ -78,37 +78,37 @@
   pointer-events: none;
   transition-duration: 600ms;
   overflow: hidden;
-  animation: Scaning-tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 3s linear;
+  animation: Scaning-puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 3s linear;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 .progress .progress-bar {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 .progress .progress-bar {
   width: 165px;
   height: 100%;
   background-image: repeating-linear-gradient(-25deg, transparent, transparent 31px, #000000 19px, #000000ee 70px);
-  animation: MoveBackground-tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 2s linear infinite reverse;
+  animation: MoveBackground-puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 2s linear infinite reverse;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button::before {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button::before {
   /* content: "<d"; */
   background-color: white;
   height: 100%;
   width: 100%;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover .before-scan, .tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 .complete, .tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 .scaning {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover .before-scan, .puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 .complete, .puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 .scaning {
   display: none;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover .scaning {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:hover .scaning {
   display: block;
   mix-blend-mode: difference;
   padding: 0px 0px;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active .scaning {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active .scaning {
   display: none;
 }
 
-.tgh-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active .complete {
+.puzel-uiverse-button-hnguyentrung20-slimy-dingo-46 button:active .complete {
   display: block;
 }

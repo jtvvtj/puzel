@@ -1,4 +1,4 @@
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape {
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape {
   transition: all .3s linear;
   width: 168px;
   height: 50px;
@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape::after, .tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape::before {
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape::after, .puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape::before {
   content: '';
   position: absolute;
   background-color: #020202;
@@ -29,7 +29,7 @@
   transition: all .3s linear;
 }
 
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape span {
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape span {
   font-size: 16px;
   font-weight: 700;
   transition: all .3s linear;
@@ -37,25 +37,25 @@
   text-transform: capitalize;
 }
 
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover {
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover {
   transform: translate(-12px, -12px);
 }
 
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover:after {
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover:after {
   transform: translate(6px, 6px);
   opacity: .5;
 }
 
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover::before {
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover::before {
   transform: translate(12px, 12px);
   opacity: .3;
 }
 
-.tgh-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover span {
-  animation: storm-tgh-uiverse-button-misaraadel-dry-cow-55 .4s linear both;
+.puzel-uiverse-button-misaraadel-dry-cow-55 .btn-shape:hover span {
+  animation: storm-puzel-uiverse-button-misaraadel-dry-cow-55 .4s linear both;
 }
 
-@keyframes storm-tgh-uiverse-button-misaraadel-dry-cow-55 {
+@keyframes storm-puzel-uiverse-button-misaraadel-dry-cow-55 {
   0% {
     transform: translate3d(0, 0, 0) translateZ(0);
   }

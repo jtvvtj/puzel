@@ -69,7 +69,7 @@ const ourName = (n: string) => n.replace(/^components-/, '')
 const SHIMS: Record<string, { file: string; content: string }> = {
   '@/hooks/use-mobile': {
     file: 'use-mobile.ts',
-    content: `/** Hook useIsMobile (equivalente al de shadcn/ui). Generado por el importer de tgh. */
+    content: `/** Hook useIsMobile (equivalente al de shadcn/ui). Generado por el importer de Puzel. */
 import * as React from 'react'
 
 const MOBILE_BREAKPOINT = 768
@@ -89,7 +89,7 @@ export function useIsMobile() {
   },
   'react-use-measure': {
     file: 'use-measure.ts',
-    content: `/** Sustituto mínimo de react-use-measure (ResizeObserver). Generado por el importer de tgh. */
+    content: `/** Sustituto mínimo de react-use-measure (ResizeObserver). Generado por el importer de Puzel. */
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type RectReadOnly = { x: number; y: number; width: number; height: number; top: number; right: number; bottom: number; left: number }
@@ -268,7 +268,7 @@ function demoPropToField(key: string, p: DemoProp): PropField | null {
 async function fetchItem(name: string): Promise<RegItem | null> {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(`${BASE}/${name}.json`, { headers: { 'user-agent': 'tgh-registry-importer', accept: 'application/json' } })
+      const r = await fetch(`${BASE}/${name}.json`, { headers: { 'user-agent': 'puzel-registry-importer', accept: 'application/json' } })
       if (r.status === 404) return null
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
       return (await r.json()) as RegItem

@@ -8,7 +8,7 @@ export interface ButtonSimontheonlyoneOrdinaryStarfish54Props {
 export function ButtonSimontheonlyoneOrdinaryStarfish54({ text = "I love it", className }: ButtonSimontheonlyoneOrdinaryStarfish54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 " + className : "tgh-uiverse-button-simontheonlyone-ordinary-starfish-54"}
+      className={className ? "puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 " + className : "puzel-uiverse-button-simontheonlyone-ordinary-starfish-54"}
       style={{ display: "contents" }}
     >
       <button className="container">

@@ -6,7 +6,7 @@ export interface InputTextInputProps {
 export function InputTextInput({ className }: InputTextInputProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="text" placeholder="Type here" className="input" />

@@ -8,7 +8,7 @@ export interface TooltipMohamedaboseadaBitterSkunk14Props {
 export function TooltipMohamedaboseadaBitterSkunk14({ text = "Got It", className }: TooltipMohamedaboseadaBitterSkunk14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 " + className : "tgh-uiverse-tooltip-mohamedaboseada-bitter-skunk-14"}
+      className={className ? "puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14 " + className : "puzel-uiverse-tooltip-mohamedaboseada-bitter-skunk-14"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

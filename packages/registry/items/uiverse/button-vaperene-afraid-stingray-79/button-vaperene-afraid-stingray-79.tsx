@@ -8,7 +8,7 @@ export interface ButtonVapereneAfraidStingray79Props {
 export function ButtonVapereneAfraidStingray79({ text = "Send Message", className }: ButtonVapereneAfraidStingray79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vaperene-afraid-stingray-79 " + className : "tgh-uiverse-button-vaperene-afraid-stingray-79"}
+      className={className ? "puzel-uiverse-button-vaperene-afraid-stingray-79 " + className : "puzel-uiverse-button-vaperene-afraid-stingray-79"}
       style={{ display: "contents" }}
     >
       <button className="send-message-button">

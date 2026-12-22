@@ -1,4 +1,4 @@
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification {
   display: flex;
   flex-direction: column;
   position: relative;
@@ -11,7 +11,7 @@
   transition: all 3s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .text {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .text {
   opacity: 0;
   display: flex;
   flex-direction: column;
@@ -24,7 +24,7 @@
   top: 1.5rem;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 strong {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 strong {
   background-size: 300% 300%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -32,18 +32,18 @@
   background-image: linear-gradient(137.48deg, #ffdb3b 10%,#FE53BB 45%, #8F51EA 67%, #0044ff 87%);
   font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   text-shadow: 0 0 5px rgba(255, 255, 255, 0.438);
-  animation: gradient-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 5s ease infinite;
+  animation: gradient-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 5s ease infinite;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .text {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .text {
   opacity: 1;
   transition: 1s;
   transition-delay: 3s;
   transform: translateY(-1.5rem);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .crystal {
-  animation: pulse_crystal-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 1s ease;
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .crystal {
+  animation: pulse_crystal-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 1s ease;
   transition: 1s;
   transform: scale(1.3);
   box-shadow: 0 0 5px rgb(255, 255, 255);
@@ -51,12 +51,12 @@
   clip-path: polygon(50% 0, 84% 30%, 84% 70%, 50% 100%, 15% 70%, 15% 30%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .crystal-border {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .crystal-border {
   transition: 1s;
   clip-path: polygon(50% 0, 90% 30%, 90% 70%, 50% 100%, 10% 70%, 10% 30%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .crystal-border {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .crystal-border {
   z-index: 3;
   display: flex;
   position: absolute;
@@ -66,7 +66,7 @@
   clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .crystal {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .crystal {
   inset: 12px;
   position: absolute;
   width: 20px;
@@ -76,7 +76,7 @@
   transition: all 1s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .line-center-border {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .line-center-border {
   z-index: 2;
   display: flex;
   position: absolute;
@@ -88,7 +88,7 @@
   clip-path: polygon(50% 20%, 60% 18%, 60% 80%, 50% 90%, 40% 80%, 40% 18%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .line-center {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .line-center {
   display: flex;
   position: absolute;
   margin: 4px;
@@ -101,12 +101,12 @@
   clip-path: polygon(50% 5%, 60% 8%, 60% 87%, 50% 90%, 40% 87%, 40% 8%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .line-center {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .line-center {
   z-index: 1;
   opacity: 1;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring {
   z-index: 2;
   position: absolute;
   top: 22%;
@@ -117,12 +117,12 @@
   transition: all 4s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .progress-ring__blue {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .progress-ring__blue {
   transition: all 2s ease;
   stroke-dasharray: 13 5;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-m7 {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-m7 {
   z-index: 1;
   visibility: hidden;
   width: 7rem;
@@ -137,7 +137,7 @@
   border-top-color: transparent;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-m7-inner {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-m7-inner {
   z-index: 1;
   visibility: hidden;
   display: flex;
@@ -153,18 +153,18 @@
   border-top-color: transparent;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .progress-ring-m7 {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .progress-ring-m7 {
   visibility: visible;
-  animation: pulse_m7-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 1.5s ease-in-out;
+  animation: pulse_m7-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 1.5s ease-in-out;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .progress-ring-m7-inner {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .progress-ring-m7-inner {
   visibility: visible;
   transition: all 3s ease;
-  animation: pulse_m7-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 1.5s ease-in-out;
+  animation: pulse_m7-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 1.5s ease-in-out;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-two:nth-of-type(2) {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-two:nth-of-type(2) {
   z-index: 1;
   position: absolute;
   top: 20%;
@@ -174,7 +174,7 @@
   transform: rotate(27deg);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-two:nth-of-type(3) {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .progress-ring-two:nth-of-type(3) {
   z-index: 1;
   position: absolute;
   top: 22%;
@@ -184,11 +184,11 @@
   transform: rotate(-20deg);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover svg {
-  animation: pulse_svg-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 3s ease;
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover svg {
+  animation: pulse_svg-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 3s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .wings {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .wings {
   z-index: 1;
   position: absolute;
   top: 20%;
@@ -211,24 +211,24 @@
   transition: all px2s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .wings {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .wings {
   transform: scale(1.2);
-  animation: pulse_wing-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 3s ease;
+  animation: pulse_wing-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 3s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield {
-  animation: pulse-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 2s ease;
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield {
+  animation: pulse-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 2s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-bottom-left {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-bottom-left {
   left: 3.5rem;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-bottom-right {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-bottom-right {
   left: 6.2rem;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield {
   z-index: 4;
   display: flex;
   position: absolute;
@@ -240,12 +240,12 @@
   transition: all 2s ease;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-up, .tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-down {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-up, .puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-down {
   display: flex;
   position: relative;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-left {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-left {
   z-index: 1;
   display: flex;
   position: absolute;
@@ -256,7 +256,7 @@
   background-color: #696115;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-right {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-right {
   z-index: 1;
   display: flex;
   position: absolute;
@@ -267,21 +267,21 @@
   background-color: #696115;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-right-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-right-inside {
   clip-path: polygon(62% 12%, 20% 36%, 20% 90%, 62% 64%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-left-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-left-inside {
   clip-path: polygon(22% 12%, 60% 36%, 60% 90%, 22% 64%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-left-inside, .tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-right-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-left-inside, .puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-bottom-right-inside {
   position: absolute;
   background-color: #b9a80f;
   inset: 5px;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-left {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-left {
   display: flex;
   position: absolute;
   width: 3.4rem;
@@ -291,7 +291,7 @@
   background-color: #696115;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-right {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-right {
   display: flex;
   position: absolute;
   width: 3.4rem;
@@ -301,39 +301,39 @@
   background-color: #696115;
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-left {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-left {
   left: 3.6rem;
   clip-path: polygon(1% 10%, 10% 0%, 58% 20%, 58% 70%, 45% 78% , 45% 95%, 15% 70%, 15% 68%, 22% 66%, 25% 55%, 22% 41%, 18% 31%, 10% 20%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-right {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-right {
   left: 5.4rem;
   clip-path: polygon(100% 10%, 90% 0%, 42% 20%, 42% 70%, 55% 78%, 55% 95%, 84% 75%, 78% 68%, 79% 69%, 75% 55%, 78% 41%, 82% 31%, 90% 20%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-right-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-right-inside {
   clip-path: polygon(100% 10%, 90% 0%, 42% 20%, 42% 70%, 55% 78%, 55% 95%, 84% 75%, 78% 68%, 79% 69%, 75% 55%, 78% 41%, 82% 31%, 90% 20%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-left-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .notification:hover .shield-top-left-inside {
   clip-path: polygon(1% 10%, 10% 0%, 58% 20%, 58% 70%, 45% 78% , 45% 95%, 15% 70%, 15% 68%, 22% 66%, 25% 55%, 22% 41%, 18% 31%, 10% 20%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-right-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-right-inside {
   clip-path: polygon(100% 10%, 90% 0%, 42% 20%, 42% 70%, 60% 85%, 80% 70%, 76% 60%, 75% 55%, 75% 55%, 78% 41%, 82% 31%, 90% 20%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-left-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-left-inside {
   clip-path: polygon(1% 10%, 10% 0%, 58% 20%, 58% 72%, 40% 86%, 18% 70%, 18% 74%, 22% 65%, 25% 55%, 22% 41%, 18% 31%, 10% 20%);
 }
 
-.tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-left-inside, .tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-right-inside {
+.puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-left-inside, .puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 .shield-top-right-inside {
   position: absolute;
   background-color: #b9a80f;
   inset: 4px;
 }
 
-@keyframes pulse-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes pulse-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     transform: scale(1);
   }
@@ -349,7 +349,7 @@
   }
 }
 
-@keyframes pulse_wing-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes pulse_wing-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     transform: scale(1);
   }
@@ -365,7 +365,7 @@
   }
 }
 
-@keyframes pulse_svg-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes pulse_svg-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     filter: brightness(100%);
   }
@@ -379,7 +379,7 @@
   }
 }
 
-@keyframes pulse_m7-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes pulse_m7-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     filter: brightness(100%);
     visibility: hidden;
@@ -399,7 +399,7 @@
   }
 }
 
-@keyframes pulse_crystal-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes pulse_crystal-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     transform: scale(1);
     transform: rotateY(3rad);
@@ -418,7 +418,7 @@
   }
 }
 
-@keyframes show-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes show-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     visibility: hidden;
     transform: translateY(0);
@@ -430,7 +430,7 @@
   }
 }
 
-@keyframes gradient-tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 {
+@keyframes gradient-puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 {
   0% {
     background-position: 0% 50%;
   }

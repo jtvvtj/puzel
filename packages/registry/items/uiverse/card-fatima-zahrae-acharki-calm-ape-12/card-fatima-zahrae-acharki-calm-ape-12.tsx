@@ -8,7 +8,7 @@ export interface CardFatimaZahraeAcharkiCalmApe12Props {
 export function CardFatimaZahraeAcharkiCalmApe12({ text = "Code to Infinity!", className }: CardFatimaZahraeAcharkiCalmApe12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12 " + className : "tgh-uiverse-card-fatima-zahrae-acharki-calm-ape-12"}
+      className={className ? "puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12 " + className : "puzel-uiverse-card-fatima-zahrae-acharki-calm-ape-12"}
       style={{ display: "contents" }}
     >
       <div className="card">

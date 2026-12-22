@@ -1,9 +1,9 @@
-.tgh-uiverse-card-nanda248-neat-tiger-26 .main {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .main {
   position: relative;
 }
 
 /* card styles */
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card {
   position: relative;
   overflow: hidden;
   display: grid;
@@ -22,7 +22,7 @@
   z-index: 20;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .bg-card-1 {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .bg-card-1 {
   background-color: #daa520;
   position: absolute;
   top: 0;
@@ -33,7 +33,7 @@
   z-index: 8;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .bg-card-2 {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .bg-card-2 {
   background-color: #b8860b;
   position: absolute;
   top: 0;
@@ -45,28 +45,28 @@
 }
 
 /* glider animation */
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:before {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:before {
   content: "";
   position: absolute;
   height: 130%;
   width: 0.6em;
   background-color: aliceblue;
   opacity: 0.3;
-  animation: glider-tgh-uiverse-card-nanda248-neat-tiger-26 1.8s infinite linear;
+  animation: glider-puzel-uiverse-card-nanda248-neat-tiger-26 1.8s infinite linear;
   animation-delay: 0.05s;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:after {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:after {
   content: "";
   position: absolute;
   height: 130%;
   width: 0.4em;
   background-color: aliceblue;
   opacity: 0.2;
-  animation: glider-tgh-uiverse-card-nanda248-neat-tiger-26 1.8s infinite linear;
+  animation: glider-puzel-uiverse-card-nanda248-neat-tiger-26 1.8s infinite linear;
 }
 
-@keyframes glider-tgh-uiverse-card-nanda248-neat-tiger-26 {
+@keyframes glider-puzel-uiverse-card-nanda248-neat-tiger-26 {
   0% {
     transform: rotate(45deg) translate(-140px, -140px);
   }
@@ -77,12 +77,12 @@
 }
 
 /* icon styles */
-.tgh-uiverse-card-nanda248-neat-tiger-26 .i1, .tgh-uiverse-card-nanda248-neat-tiger-26 .i2 svg {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .i1, .puzel-uiverse-card-nanda248-neat-tiger-26 .i2 svg {
   width: 1.5em;
   fill: #ff3131;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .i1 {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .i1 {
   grid-area: i1;
   justify-self: flex-start;
   display: flex;
@@ -92,7 +92,7 @@
   margin: 0.2em 0.4em;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .i2 {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .i2 {
   grid-area: i2;
   justify-self: flex-end;
   display: flex;
@@ -103,40 +103,40 @@
   transform: rotate(180deg);
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .corner-text {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .corner-text {
   color: #ff3131;
   font-weight: bold;
   font-size: 1.2em;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .center-shape {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .center-shape {
   grid-area: center;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .center-shape svg {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .center-shape svg {
   width: 4em;
   fill: #ff3131;
 }
 
 /* hover effects */
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:hover {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:hover {
   box-shadow: #ffd700 0px 7px 29px 0px;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:hover:after, .tgh-uiverse-card-nanda248-neat-tiger-26 .card:hover:before {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:hover:after, .puzel-uiverse-card-nanda248-neat-tiger-26 .card:hover:before {
   visibility: hidden;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:hover svg, .tgh-uiverse-card-nanda248-neat-tiger-26 .card:hover span {
-  animation: color-change-tgh-uiverse-card-nanda248-neat-tiger-26 1s ease-in-out;
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:hover svg, .puzel-uiverse-card-nanda248-neat-tiger-26 .card:hover span {
+  animation: color-change-puzel-uiverse-card-nanda248-neat-tiger-26 1s ease-in-out;
   animation-fill-mode: forwards;
 }
 
-@keyframes color-change-tgh-uiverse-card-nanda248-neat-tiger-26 {
+@keyframes color-change-puzel-uiverse-card-nanda248-neat-tiger-26 {
   from {
     fill: #ff3131;
     color: #ff3131;
@@ -149,13 +149,13 @@
 }
 
 /* hover fan out effects */
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:active {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:active {
   transform: rotate(10deg);
   transform-origin: bottom left;
   box-shadow: none;
 }
 
-.tgh-uiverse-card-nanda248-neat-tiger-26 .card:active + .bg-card-1 {
+.puzel-uiverse-card-nanda248-neat-tiger-26 .card:active + .bg-card-1 {
   transform: rotate(5deg);
   transform-origin: bottom left;
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-siddhantengineer-calm-shrimp-74 .button {
+.puzel-uiverse-button-siddhantengineer-calm-shrimp-74 .button {
   box-sizing: border-box;
   background: hsl(0, 0%, 91%);
   padding: 5px 2px;
@@ -13,13 +13,13 @@
   transition: all 0.1s;
 }
 
-.tgh-uiverse-button-siddhantengineer-calm-shrimp-74 .button:active {
+.puzel-uiverse-button-siddhantengineer-calm-shrimp-74 .button:active {
   scale: 99%;
   box-shadow: 0px 1px 2px 1px hsl(0, 0%, 70%), 0px 10px 35px 0px hsl(0, 0%, 75%),
     0px -10px 35px 0px hsl(0, 0%, 100%);
 }
 
-.tgh-uiverse-button-siddhantengineer-calm-shrimp-74 .button > i {
+.puzel-uiverse-button-siddhantengineer-calm-shrimp-74 .button > i {
   background: linear-gradient(hsl(0, 0%, 80%), hsl(0, 0%, 93%));
   box-shadow: 0px 5px 20px -10px hsl(0, 0%, 60%);
   padding: 15px;
@@ -30,7 +30,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-button-siddhantengineer-calm-shrimp-74 .button > i > svg {
+.puzel-uiverse-button-siddhantengineer-calm-shrimp-74 .button > i > svg {
   width: 15px;
   margin-right: 5px;
   fill: none;

@@ -8,7 +8,7 @@ export interface LoaderSelfmadesystemOrangeCrab82Props {
 export function LoaderSelfmadesystemOrangeCrab82({ className }: LoaderSelfmadesystemOrangeCrab82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-selfmadesystem-orange-crab-82 " + className : "tgh-uiverse-loader-selfmadesystem-orange-crab-82"}
+      className={className ? "puzel-uiverse-loader-selfmadesystem-orange-crab-82 " + className : "puzel-uiverse-loader-selfmadesystem-orange-crab-82"}
       style={{ display: "contents" }}
     >
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="loader">

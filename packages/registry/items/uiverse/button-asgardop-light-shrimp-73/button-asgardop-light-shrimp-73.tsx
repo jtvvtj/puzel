@@ -8,7 +8,7 @@ export interface ButtonAsgardopLightShrimp73Props {
 export function ButtonAsgardopLightShrimp73({ text = "Send Message", className }: ButtonAsgardopLightShrimp73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-asgardop-light-shrimp-73 " + className : "tgh-uiverse-button-asgardop-light-shrimp-73"}
+      className={className ? "puzel-uiverse-button-asgardop-light-shrimp-73 " + className : "puzel-uiverse-button-asgardop-light-shrimp-73"}
       style={{ display: "contents" }}
     >
       <button className="button">

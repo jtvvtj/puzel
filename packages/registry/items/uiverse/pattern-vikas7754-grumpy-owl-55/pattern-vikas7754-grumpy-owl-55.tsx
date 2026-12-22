@@ -6,7 +6,7 @@ export interface PatternVikas7754GrumpyOwl55Props {
 export function PatternVikas7754GrumpyOwl55({ className }: PatternVikas7754GrumpyOwl55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-vikas7754-grumpy-owl-55 " + className : "tgh-uiverse-pattern-vikas7754-grumpy-owl-55"}
+      className={className ? "puzel-uiverse-pattern-vikas7754-grumpy-owl-55 " + className : "puzel-uiverse-pattern-vikas7754-grumpy-owl-55"}
       style={{ display: "contents" }}
     >
       <div className="container" />

@@ -8,7 +8,7 @@ export interface FormJkhugerAfraidFrog82Props {
 export function FormJkhugerAfraidFrog82({ text = "Enter", className }: FormJkhugerAfraidFrog82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-jkhuger-afraid-frog-82 " + className : "tgh-uiverse-form-jkhuger-afraid-frog-82"}
+      className={className ? "puzel-uiverse-form-jkhuger-afraid-frog-82 " + className : "puzel-uiverse-form-jkhuger-afraid-frog-82"}
       style={{ display: "contents" }}
     >
       <div className="container">

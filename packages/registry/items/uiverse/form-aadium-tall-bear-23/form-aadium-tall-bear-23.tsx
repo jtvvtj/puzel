@@ -8,7 +8,7 @@ export interface FormAadiumTallBear23Props {
 export function FormAadiumTallBear23({ text = "Submit", className }: FormAadiumTallBear23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-aadium-tall-bear-23 " + className : "tgh-uiverse-form-aadium-tall-bear-23"}
+      className={className ? "puzel-uiverse-form-aadium-tall-bear-23 " + className : "puzel-uiverse-form-aadium-tall-bear-23"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

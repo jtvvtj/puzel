@@ -8,7 +8,7 @@ export interface CardBhaveshxrawatDangerousQuail58Props {
 export function CardBhaveshxrawatDangerousQuail58({ text = "CARD", className }: CardBhaveshxrawatDangerousQuail58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58 " + className : "tgh-uiverse-card-bhaveshxrawat-dangerous-quail-58"}
+      className={className ? "puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58 " + className : "puzel-uiverse-card-bhaveshxrawat-dangerous-quail-58"}
       style={{ display: "contents" }}
     >
       <div className="card"><h2>{text}</h2></div>

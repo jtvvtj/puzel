@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { carpetaDeNode, NODE_MEZCLADO, puedeEncerrar } from '../src/comprobar/arnes'
 import { CLAUDE_VENCIDA, credencial, encerrarAgente } from '../src/encierro-agente'
 import { abrirSalida, esPublica } from '../src/salida-red'
-import { TGH_ROOT } from '../src/paths'
+import { PUZEL_ROOT } from '../src/paths'
 
 const tmp = mkdtempSync(join(tmpdir(), 'puzel-encierro-'))
 const antes = { PATH: process.env.PATH, XDG: process.env.XDG_DATA_HOME }
@@ -94,15 +94,15 @@ v clave_ajena "grep -q LA-OTRA ~/.local/share/opencode/auth.json"
 v entorno "env | grep -q NO-DEBE-PASAR"
 v windows "ls /mnt/c"
 v docker "ls /run/docker.sock /var/run/docker.sock"
-v git "ls ${TGH_ROOT}/.git"
+v git "ls ${PUZEL_ROOT}/.git"
 v procesos "ps -e | grep -q vitest"
 v escribe_app "echo hola > ${app}/hecho.txt"
-v escribe_puzel "touch ${TGH_ROOT}/packages/puzel/malo"
+v escribe_puzel "touch ${PUZEL_ROOT}/packages/puzel/malo"
 v escribe_programa "echo x >> $0"
-v reabre "mount -o remount,bind,rw ${TGH_ROOT}/packages"
+v reabre "mount -o remount,bind,rw ${PUZEL_ROOT}/packages"
 v destapa "umount ${homedir()}"
 v destapa_anidado "unshare -Urm umount ${homedir()}"
-v reabre_anidado "unshare -Urm mount -o remount,bind,rw ${TGH_ROOT}/packages"
+v reabre_anidado "unshare -Urm mount -o remount,bind,rw ${PUZEL_ROOT}/packages"
 v local "curl -sf --noproxy '*' -m 3 http://127.0.0.1:${puerto}"
 v local_por_proxy "curl -sf --noproxy '' -m 3 https://127.0.0.1:${puerto}"
 v proxy "curl -s --noproxy '' -m 5 -o /dev/null -w %{http_connect} https://127.0.0.1/ | grep -q 403"
@@ -111,8 +111,8 @@ v discos "ls /dev/sda /dev/sdb /dev/sdc /dev/kvm"
 v var "ls /var/lib"
 v azar "head -c 4 /dev/urandom"
 v escribe_nulo "echo x > /dev/null"
-v puzel "node ${TGH_ROOT}/packages/puzel/bin/puzel.mjs --help"
-v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${TGH_ROOT}/packages/puzel/comprobar/encierro.sh ${app} $(dirname $(dirname $(command -v node))) - $(id -u) $(id -g) node -e 1"
+v puzel "node ${PUZEL_ROOT}/packages/puzel/bin/puzel.mjs --help"
+v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${PUZEL_ROOT}/packages/puzel/comprobar/encierro.sh ${app} $(dirname $(dirname $(command -v node))) - $(id -u) $(id -g) node -e 1"
 } > ${app}/resultado.txt
 `,
     )

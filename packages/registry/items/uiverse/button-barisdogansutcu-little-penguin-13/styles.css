@@ -1,4 +1,4 @@
-.tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download-button {
+.puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download-button {
  position: relative;
  border-width: 0;
  color: white;
@@ -8,7 +8,7 @@
  z-index: 1;
 }
 
-.tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download-button .docs {
+.puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download-button .docs {
  display: flex;
  align-items: center;
  justify-content: space-between;
@@ -22,11 +22,11 @@
  transition: all .5s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download-button:hover {
+.puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download-button:hover {
  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
 
-.tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download {
+.puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download {
  position: absolute;
  inset: 0;
  display: flex;
@@ -42,15 +42,15 @@
  transition: all .5s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download-button:hover .download {
+.puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download-button:hover .download {
  transform: translateY(100%)
 }
 
-.tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download svg polyline, .tgh-uiverse-button-barisdogansutcu-little-penguin-13 .download svg line {
- animation: docs-tgh-uiverse-button-barisdogansutcu-little-penguin-13 1s infinite;
+.puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download svg polyline, .puzel-uiverse-button-barisdogansutcu-little-penguin-13 .download svg line {
+ animation: docs-puzel-uiverse-button-barisdogansutcu-little-penguin-13 1s infinite;
 }
 
-@keyframes docs-tgh-uiverse-button-barisdogansutcu-little-penguin-13 {
+@keyframes docs-puzel-uiverse-button-barisdogansutcu-little-penguin-13 {
  0% {
   transform: translateY(0%);
  }

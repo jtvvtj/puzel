@@ -8,7 +8,7 @@ export interface ButtonGithubSuriyaChillyWasp20Props {
 export function ButtonGithubSuriyaChillyWasp20({ text = "Send Message", className }: ButtonGithubSuriyaChillyWasp20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-github-suriya-chilly-wasp-20 " + className : "tgh-uiverse-button-github-suriya-chilly-wasp-20"}
+      className={className ? "puzel-uiverse-button-github-suriya-chilly-wasp-20 " + className : "puzel-uiverse-button-github-suriya-chilly-wasp-20"}
       style={{ display: "contents" }}
     >
       <button>

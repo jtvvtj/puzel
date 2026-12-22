@@ -6,7 +6,7 @@ export interface LoaderSatyamchaudharydevStrangeTurkey17Props {
 export function LoaderSatyamchaudharydevStrangeTurkey17({ className }: LoaderSatyamchaudharydevStrangeTurkey17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-satyamchaudharydev-strange-turkey-17 " + className : "tgh-uiverse-loader-satyamchaudharydev-strange-turkey-17"}
+      className={className ? "puzel-uiverse-loader-satyamchaudharydev-strange-turkey-17 " + className : "puzel-uiverse-loader-satyamchaudharydev-strange-turkey-17"}
       style={{ display: "contents" }}
     >
       <div className="loader"><span /> <span /> <span /> <span /></div>

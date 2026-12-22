@@ -6,7 +6,7 @@ export interface LoaderBocikondFoolishSloth24Props {
 export function LoaderBocikondFoolishSloth24({ className }: LoaderBocikondFoolishSloth24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-bocikond-foolish-sloth-24 " + className : "tgh-uiverse-loader-bocikond-foolish-sloth-24"}
+      className={className ? "puzel-uiverse-loader-bocikond-foolish-sloth-24 " + className : "puzel-uiverse-loader-bocikond-foolish-sloth-24"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

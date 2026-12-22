@@ -1,6 +1,6 @@
 /* Inspired by: m3.material.io/components/progress-indicators/overview */
 
-.tgh-uiverse-loader-selfmadesystem-jolly-pig-52 .loader {
+.puzel-uiverse-loader-selfmadesystem-jolly-pig-52 .loader {
   width: 48px;
   /* Subpixels get cut off */
   overflow: visible;
@@ -12,10 +12,10 @@
 
   --duration: 8s;
 
-  animation: spin-tgh-uiverse-loader-selfmadesystem-jolly-pig-52 2s linear infinite;
+  animation: spin-puzel-uiverse-loader-selfmadesystem-jolly-pig-52 2s linear infinite;
 }
 
-@keyframes spin-tgh-uiverse-loader-selfmadesystem-jolly-pig-52 {
+@keyframes spin-puzel-uiverse-loader-selfmadesystem-jolly-pig-52 {
   0% {
     rotate: 0deg;
   }
@@ -25,14 +25,14 @@
   }
 }
 
-.tgh-uiverse-loader-selfmadesystem-jolly-pig-52 .active {
+.puzel-uiverse-loader-selfmadesystem-jolly-pig-52 .active {
   stroke: var(--active);
   stroke-linecap: round;
   stroke-dashoffset: 360;
-  animation: active-animation-tgh-uiverse-loader-selfmadesystem-jolly-pig-52 var(--duration) ease-in-out infinite;
+  animation: active-animation-puzel-uiverse-loader-selfmadesystem-jolly-pig-52 var(--duration) ease-in-out infinite;
 }
 
-@keyframes active-animation-tgh-uiverse-loader-selfmadesystem-jolly-pig-52 {
+@keyframes active-animation-puzel-uiverse-loader-selfmadesystem-jolly-pig-52 {
   0% {
     stroke-dasharray: 0 0 0 360 0 360;
   }
@@ -68,14 +68,14 @@
   }
 }
 
-.tgh-uiverse-loader-selfmadesystem-jolly-pig-52 .track {
+.puzel-uiverse-loader-selfmadesystem-jolly-pig-52 .track {
   stroke: var(--track);
   stroke-linecap: round;
   stroke-dashoffset: 360;
-  animation: track-animation-tgh-uiverse-loader-selfmadesystem-jolly-pig-52 var(--duration) ease-in-out infinite;
+  animation: track-animation-puzel-uiverse-loader-selfmadesystem-jolly-pig-52 var(--duration) ease-in-out infinite;
 }
 
-@keyframes track-animation-tgh-uiverse-loader-selfmadesystem-jolly-pig-52 {
+@keyframes track-animation-puzel-uiverse-loader-selfmadesystem-jolly-pig-52 {
   0% {
     stroke-dasharray: 0 20 320 40 320 40;
   }

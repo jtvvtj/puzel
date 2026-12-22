@@ -8,7 +8,7 @@ export interface TooltipVikas7754EvilMule52Props {
 export function TooltipVikas7754EvilMule52({ text = "LinkedIn", className }: TooltipVikas7754EvilMule52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-vikas7754-evil-mule-52 " + className : "tgh-uiverse-tooltip-vikas7754-evil-mule-52"}
+      className={className ? "puzel-uiverse-tooltip-vikas7754-evil-mule-52 " + className : "puzel-uiverse-tooltip-vikas7754-evil-mule-52"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

@@ -99,8 +99,8 @@ jobs:
       # Ubuntu 24.04 bloquea los espacios de nombres que usa el encierro
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: pnpm registry:build && pnpm puzel build-index
-      - run: pnpm --filter @tgh/puzel typecheck
-      - run: pnpm --filter @tgh/puzel test
+      - run: pnpm --filter @puzel/puzel typecheck
+      - run: pnpm --filter @puzel/puzel test
       - run: node packages/puzel/bin/puzel.mjs help
 
   pantalla:
@@ -121,15 +121,15 @@ jobs:
       # solo cambiaron textos: basta la prueba de que los tres idiomas tienen las mismas claves
       - name: Idiomas (mismas claves en español, inglés y chino)
         if: env.COMPLETA != 'true'
-        run: pnpm --filter @tgh/studio exec vitest run src/lib/idioma.test.ts
+        run: pnpm --filter @puzel/studio exec vitest run src/lib/idioma.test.ts
       - if: env.COMPLETA == 'true'
         run: pnpm registry:build && pnpm puzel build-index
       - if: env.COMPLETA == 'true'
-        run: pnpm --filter @tgh/studio typecheck
+        run: pnpm --filter @puzel/studio typecheck
       - if: env.COMPLETA == 'true'
-        run: pnpm --filter @tgh/studio test
+        run: pnpm --filter @puzel/studio test
       - if: env.COMPLETA == 'true'
-        run: pnpm --filter @tgh/studio build
+        run: pnpm --filter @puzel/studio build
 
   paquetes:
     name: Escritorio, catálogo, exportador y registro
@@ -148,7 +148,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Registro de componentes (validar y avisos de licencia)
         if: needs.detectar.outputs.registro == 'true'
-        run: pnpm registry:validate && pnpm --filter @tgh/registry notices -- --check
+        run: pnpm registry:validate && pnpm --filter @puzel/registry notices -- --check
       # turbo arma antes lo que cada paquete necesita (el registro, por ejemplo)
       - name: Tipos y pruebas de lo que cambió
         env:
@@ -158,10 +158,10 @@ jobs:
           REGISTRO: ${{ needs.detectar.outputs.registro }}
         run: |
           filtros=()
-          [[ $ESCRITORIO == true ]] && filtros+=(--filter=@tgh/escritorio)
-          [[ $CATALOGO == true ]] && filtros+=(--filter=@tgh/catalog)
-          [[ $EXPORTADOR == true ]] && filtros+=(--filter=@tgh/exporter)
-          [[ $REGISTRO == true ]] && filtros+=(--filter=@tgh/registry --filter=@tgh/html2jsx)
+          [[ $ESCRITORIO == true ]] && filtros+=(--filter=@puzel/escritorio)
+          [[ $CATALOGO == true ]] && filtros+=(--filter=@puzel/catalog)
+          [[ $EXPORTADOR == true ]] && filtros+=(--filter=@puzel/exporter)
+          [[ $REGISTRO == true ]] && filtros+=(--filter=@puzel/registry --filter=@puzel/html2jsx)
           echo "Paquetes: ${filtros[*]}"
           pnpm exec turbo run typecheck test --concurrency=1 "${filtros[@]}"
 

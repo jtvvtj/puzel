@@ -1,4 +1,4 @@
-.tgh-uiverse-card-steveblox-purple-panther-21 .card {
+.puzel-uiverse-card-steveblox-purple-panther-21 .card {
   width: 190px;
   height: 254px;
   backdrop-filter: blur(7px);
@@ -9,11 +9,11 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-steveblox-purple-panther-21 .card:hover {
+.puzel-uiverse-card-steveblox-purple-panther-21 .card:hover {
   box-shadow: 35px 35px 68px 0px rgba(157, 177, 255, 0.5);
 }
 
-.tgh-uiverse-card-steveblox-purple-panther-21 .card:active {
+.puzel-uiverse-card-steveblox-purple-panther-21 .card:active {
   transform: scale(0.95);
   border: 1px solid blue;
 }

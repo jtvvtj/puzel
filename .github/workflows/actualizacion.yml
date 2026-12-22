@@ -91,7 +91,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: pnpm install --frozen-lockfile --filter @puzel/escritorio
       - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends xvfb fuse3 libgtk-3-0t64 libnss3 libgbm1 libasound2t64 libxss1 libxtst6
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Bajar la versión publicada y revisar sus huellas
@@ -139,7 +139,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: pnpm install --frozen-lockfile --filter @puzel/escritorio
       - name: Bajar la versión publicada, revisar sus huellas e instalarla
         run: |
           gh release download "$ANTERIOR" -R "$REPO" -p Puzel-Instalador.exe -p SHA256SUMS.txt -D viejo
@@ -176,7 +176,7 @@ jobs:
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 24, cache: pnpm }
-      - run: pnpm install --frozen-lockfile --filter @tgh/escritorio
+      - run: pnpm install --frozen-lockfile --filter @puzel/escritorio
       - name: Bajar la versión publicada, revisar sus huellas y copiarla a Aplicaciones
         run: |
           gh release download "$ANTERIOR" -R "$REPO" -p Puzel-Mac-AppleSilicon.dmg -p SHA256SUMS.txt -D viejo

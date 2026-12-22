@@ -8,7 +8,7 @@ export interface CardEduardoAmaroMacielWittyGecko70Props {
 export function CardEduardoAmaroMacielWittyGecko70({ text = "Lorem Ipsum is simply dummy text of the printing and typesetting industry.", className }: CardEduardoAmaroMacielWittyGecko70Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 " + className : "tgh-uiverse-card-eduardo-amaro-maciel-witty-gecko-70"}
+      className={className ? "puzel-uiverse-card-eduardo-amaro-maciel-witty-gecko-70 " + className : "puzel-uiverse-card-eduardo-amaro-maciel-witty-gecko-70"}
       style={{ display: "contents" }}
     >
       <div className="container">

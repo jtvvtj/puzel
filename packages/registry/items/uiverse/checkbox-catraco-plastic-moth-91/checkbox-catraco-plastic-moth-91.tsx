@@ -6,7 +6,7 @@ export interface CheckboxCatracoPlasticMoth91Props {
 export function CheckboxCatracoPlasticMoth91({ className }: CheckboxCatracoPlasticMoth91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-catraco-plastic-moth-91 " + className : "tgh-uiverse-checkbox-catraco-plastic-moth-91"}
+      className={className ? "puzel-uiverse-checkbox-catraco-plastic-moth-91 " + className : "puzel-uiverse-checkbox-catraco-plastic-moth-91"}
       style={{ display: "contents" }}
     >
       <div className="heart-container" title="Like">

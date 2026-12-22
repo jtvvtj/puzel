@@ -8,7 +8,7 @@ export interface ButtonMilegeluToughCobra42Props {
 export function ButtonMilegeluToughCobra42({ text = "button", className }: ButtonMilegeluToughCobra42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-milegelu-tough-cobra-42 " + className : "tgh-uiverse-button-milegelu-tough-cobra-42"}
+      className={className ? "puzel-uiverse-button-milegelu-tough-cobra-42 " + className : "puzel-uiverse-button-milegelu-tough-cobra-42"}
       style={{ display: "contents" }}
     >
       <div>

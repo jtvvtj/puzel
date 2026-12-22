@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark {
   --icon-size: 24px;
   --icon-secondary-color: rgb(77, 77, 77);
   --icon-hover-color: rgb(97, 97, 97);
@@ -8,14 +8,14 @@
   --icon-anmt-duration: 0.3s;
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   display: none;
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark .bookmark {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark .bookmark {
   width: var(--icon-size);
   height: auto;
   fill: var(--icon-secondary-color);
@@ -38,7 +38,7 @@
   transform-origin: top;
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .bookmark::after {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .bookmark::after {
   content: "";
   position: absolute;
   width: 10px;
@@ -66,7 +66,7 @@
   padding: 1px;
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .bookmark::before {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .bookmark::before {
   content: "";
   position: absolute;
   border-radius: 50%;
@@ -76,38 +76,38 @@
 
 /* actions */
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark:hover .bookmark {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark:hover .bookmark {
   fill: var(--icon-hover-color);
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input:checked + .bookmark::after {
-  -webkit-animation: circles-tgh-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input:checked + .bookmark::after {
+  -webkit-animation: circles-puzel-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
     cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  animation: circles-tgh-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
+  animation: circles-puzel-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
     cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
   -webkit-animation-delay: var(--icon-anmt-duration);
   animation-delay: var(--icon-anmt-duration);
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input:checked + .bookmark {
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input:checked + .bookmark {
   fill: var(--icon-primary-color);
-  -webkit-animation: bookmark-tgh-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration) forwards;
-  animation: bookmark-tgh-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration) forwards;
+  -webkit-animation: bookmark-puzel-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration) forwards;
+  animation: bookmark-puzel-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration) forwards;
   -webkit-transition-delay: 0.3s;
   -o-transition-delay: 0.3s;
   transition-delay: 0.3s;
 }
 
-.tgh-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input:checked + .bookmark::before {
-  -webkit-animation: circle-tgh-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
+.puzel-uiverse-checkbox-tsiangana-hot-panther-73 .ui-bookmark input:checked + .bookmark::before {
+  -webkit-animation: circle-puzel-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
     cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  animation: circle-tgh-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
+  animation: circle-puzel-uiverse-checkbox-tsiangana-hot-panther-73 var(--icon-anmt-duration)
     cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
   -webkit-animation-delay: var(--icon-anmt-duration);
   animation-delay: var(--icon-anmt-duration);
 }
 
-@-webkit-keyframes bookmark-tgh-uiverse-checkbox-tsiangana-hot-panther-73 {
+@-webkit-keyframes bookmark-puzel-uiverse-checkbox-tsiangana-hot-panther-73 {
   50% {
     -webkit-transform: scaleY(0.6);
     transform: scaleY(0.6);
@@ -119,7 +119,7 @@
   }
 }
 
-@keyframes bookmark-tgh-uiverse-checkbox-tsiangana-hot-panther-73 {
+@keyframes bookmark-puzel-uiverse-checkbox-tsiangana-hot-panther-73 {
   50% {
     -webkit-transform: scaleY(0.6);
     transform: scaleY(0.6);
@@ -131,7 +131,7 @@
   }
 }
 
-@-webkit-keyframes circle-tgh-uiverse-checkbox-tsiangana-hot-panther-73 {
+@-webkit-keyframes circle-puzel-uiverse-checkbox-tsiangana-hot-panther-73 {
   from {
     width: 0;
     height: 0;
@@ -149,7 +149,7 @@
   }
 }
 
-@keyframes circle-tgh-uiverse-checkbox-tsiangana-hot-panther-73 {
+@keyframes circle-puzel-uiverse-checkbox-tsiangana-hot-panther-73 {
   from {
     width: 0;
     height: 0;
@@ -167,7 +167,7 @@
   }
 }
 
-@-webkit-keyframes circles-tgh-uiverse-checkbox-tsiangana-hot-panther-73 {
+@-webkit-keyframes circles-puzel-uiverse-checkbox-tsiangana-hot-panther-73 {
   from {
     -webkit-transform: scale(0);
     transform: scale(0);
@@ -184,7 +184,7 @@
   }
 }
 
-@keyframes circles-tgh-uiverse-checkbox-tsiangana-hot-panther-73 {
+@keyframes circles-puzel-uiverse-checkbox-tsiangana-hot-panther-73 {
   from {
     -webkit-transform: scale(0);
     transform: scale(0);

@@ -6,7 +6,7 @@ export interface SwitchTypeDeltaHappyMule45Props {
 export function SwitchTypeDeltaHappyMule45({ className }: SwitchTypeDeltaHappyMule45Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-type-delta-happy-mule-45 " + className : "tgh-uiverse-switch-type-delta-happy-mule-45"}
+      className={className ? "puzel-uiverse-switch-type-delta-happy-mule-45 " + className : "puzel-uiverse-switch-type-delta-happy-mule-45"}
       style={{ display: "contents" }}
     >
       <label

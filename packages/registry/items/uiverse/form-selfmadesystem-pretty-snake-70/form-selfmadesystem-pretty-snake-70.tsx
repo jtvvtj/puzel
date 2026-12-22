@@ -8,7 +8,7 @@ export interface FormSelfmadesystemPrettySnake70Props {
 export function FormSelfmadesystemPrettySnake70({ text = "Sign Up", className }: FormSelfmadesystemPrettySnake70Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-selfmadesystem-pretty-snake-70 " + className : "tgh-uiverse-form-selfmadesystem-pretty-snake-70"}
+      className={className ? "puzel-uiverse-form-selfmadesystem-pretty-snake-70 " + className : "puzel-uiverse-form-selfmadesystem-pretty-snake-70"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

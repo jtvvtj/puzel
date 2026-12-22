@@ -8,7 +8,7 @@ export interface CardZaninaYassineFastBobcat88Props {
 export function CardZaninaYassineFastBobcat88({ text = "Sign In", className }: CardZaninaYassineFastBobcat88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-zanina-yassine-fast-bobcat-88 " + className : "tgh-uiverse-card-zanina-yassine-fast-bobcat-88"}
+      className={className ? "puzel-uiverse-card-zanina-yassine-fast-bobcat-88 " + className : "puzel-uiverse-card-zanina-yassine-fast-bobcat-88"}
       style={{ display: "contents" }}
     >
       <div className="container">

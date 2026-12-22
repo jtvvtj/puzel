@@ -1,4 +1,4 @@
-.tgh-uiverse-button-adamgiebl-fluffy-liger-17 button {
+.puzel-uiverse-button-adamgiebl-fluffy-liger-17 button {
   background: linear-gradient(-45deg, #3f00b5, #9f69fe, #27c8b7, #3f00b5);
   background-size: 800% 400%;
   padding: 1em 2em;
@@ -9,20 +9,20 @@
   font-weight: 700;
   color: white;
   transition: all .5s ease-in-out;
-  animation: gradient-tgh-uiverse-button-adamgiebl-fluffy-liger-17 10s infinite cubic-bezier(.62, .28, .23, .99) both;
+  animation: gradient-puzel-uiverse-button-adamgiebl-fluffy-liger-17 10s infinite cubic-bezier(.62, .28, .23, .99) both;
 }
 
-.tgh-uiverse-button-adamgiebl-fluffy-liger-17 button:hover {
-  animation: gradient-tgh-uiverse-button-adamgiebl-fluffy-liger-17 3s infinite;
+.puzel-uiverse-button-adamgiebl-fluffy-liger-17 button:hover {
+  animation: gradient-puzel-uiverse-button-adamgiebl-fluffy-liger-17 3s infinite;
   transform: scale(1.05);
 }
 
-.tgh-uiverse-button-adamgiebl-fluffy-liger-17 button:active {
-  animation: gradient-tgh-uiverse-button-adamgiebl-fluffy-liger-17 3s infinite;
+.puzel-uiverse-button-adamgiebl-fluffy-liger-17 button:active {
+  animation: gradient-puzel-uiverse-button-adamgiebl-fluffy-liger-17 3s infinite;
   transform: scale(0.8);
 }
 
-@keyframes gradient-tgh-uiverse-button-adamgiebl-fluffy-liger-17 {
+@keyframes gradient-puzel-uiverse-button-adamgiebl-fluffy-liger-17 {
   0% {
     background-position: 0% 50%;
   }

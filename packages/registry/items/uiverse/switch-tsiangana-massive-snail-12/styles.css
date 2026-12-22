@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .switch {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .switch input {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .slider {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -30,7 +30,7 @@
   border: 1px solid #fff;
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .slider .fug .nav {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .slider .fug .nav {
   position: absolute;
   height: 1.4em;
   width: 1.5em;
@@ -42,22 +42,22 @@
   fill: #fff;
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .switch input:checked + .slider {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .switch input:checked + .slider {
   background-color: #2b4360;
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .switch input:focus + .slider {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .switch input:focus + .slider {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .switch input:checked + .slider .fug .nav {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .switch input:checked + .slider .fug .nav {
   transition: 0.4s;
   transform: translateX(1.3em) rotate(45deg);
   padding: 3px;
-  animation: 4s nav-tgh-uiverse-switch-tsiangana-massive-snail-12 linear infinite;
+  animation: 4s nav-puzel-uiverse-switch-tsiangana-massive-snail-12 linear infinite;
 }
 
-@keyframes nav-tgh-uiverse-switch-tsiangana-massive-snail-12 {
+@keyframes nav-puzel-uiverse-switch-tsiangana-massive-snail-12 {
   0% {
     transform: translateX(1.3em) rotate(45deg);
   }
@@ -84,39 +84,39 @@
   }
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .star {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .star {
   opacity: 0;
   transition: 0.2s linear;
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .switch input:checked + .slider .star {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .switch input:checked + .slider .star {
   opacity: 1;
   transition: 0.2s linear;
-  animation: 2s piscar-tgh-uiverse-switch-tsiangana-massive-snail-12 linear infinite;
+  animation: 2s piscar-puzel-uiverse-switch-tsiangana-massive-snail-12 linear infinite;
 }
 
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(1) {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(1) {
   position: absolute;
   top: 7px;
   left: 13px;
 }
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(2) {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(2) {
   position: absolute;
   top: 14px;
   left: 19px;
 }
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(3) {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(3) {
   position: absolute;
   top: 18px;
   left: 9px;
 }
-.tgh-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(4) {
+.puzel-uiverse-switch-tsiangana-massive-snail-12 .star:nth-last-child(4) {
   position: absolute;
   top: 23px;
   left: 24px;
 }
 
-@keyframes piscar-tgh-uiverse-switch-tsiangana-massive-snail-12 {
+@keyframes piscar-puzel-uiverse-switch-tsiangana-massive-snail-12 {
   0% {
     opacity: 1;
   }

@@ -10,7 +10,7 @@ export interface CountdownClockCountdownProps {
 export function CountdownClockCountdown({ text = "10", className }: CountdownClockCountdownProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="countdown font-mono text-2xl">

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-yogeshawghad0477-angry-ladybug-53 #h2 {
+.puzel-uiverse-loader-yogeshawghad0477-angry-ladybug-53 #h2 {
   color: white;
   mix-blend-mode: difference; /* this will change color of loading  text      */
   text-align: center;
@@ -11,7 +11,7 @@
   letter-spacing: 5px;
 }
 
-.tgh-uiverse-loader-yogeshawghad0477-angry-ladybug-53 .div {
+.puzel-uiverse-loader-yogeshawghad0477-angry-ladybug-53 .div {
   position: relative;
   top: 0px;
   left: 0%;
@@ -25,10 +25,10 @@
   box-shadow: 0 0 3px;
   -webkit-box-reflect: below 1px
     linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.4));
-  animation: gradientAnimation-tgh-uiverse-loader-yogeshawghad0477-angry-ladybug-53 10s linear infinite reverse;
+  animation: gradientAnimation-puzel-uiverse-loader-yogeshawghad0477-angry-ladybug-53 10s linear infinite reverse;
 }
 
-@keyframes gradientAnimation-tgh-uiverse-loader-yogeshawghad0477-angry-ladybug-53 {
+@keyframes gradientAnimation-puzel-uiverse-loader-yogeshawghad0477-angry-ladybug-53 {
   0% {
     background-position: 0;
   }
@@ -40,7 +40,7 @@
 
 /* Use media queries for responsiveness */
 @media (max-width: 768px) {
-  .tgh-uiverse-loader-yogeshawghad0477-angry-ladybug-53 .div {
+  .puzel-uiverse-loader-yogeshawghad0477-angry-ladybug-53 .div {
     width: 500px; /* Adjust width for smaller screens */
     left: 10%;
   }

@@ -8,7 +8,7 @@ export interface InputVinodjangid07GoodDonkey28Props {
 export function InputVinodjangid07GoodDonkey28({ text = "Add an image", className }: InputVinodjangid07GoodDonkey28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-vinodjangid07-good-donkey-28 " + className : "tgh-uiverse-input-vinodjangid07-good-donkey-28"}
+      className={className ? "puzel-uiverse-input-vinodjangid07-good-donkey-28 " + className : "puzel-uiverse-input-vinodjangid07-good-donkey-28"}
       style={{ display: "contents" }}
     >
       <div className="messageBox">

@@ -27,8 +27,8 @@ const post = (msg: FromPreview) => parent !== window && parent.postMessage(msg, 
 const setTheme = (t: string) => document.documentElement.classList.toggle('dark', t === 'dark')
 setTheme(params.get('theme') ?? 'light')
 
-window.addEventListener('error', (e) => post({ type: 'tgh:error', id, message: String(e.message || e.error) }))
-window.addEventListener('unhandledrejection', (e) => post({ type: 'tgh:error', id, message: String(e.reason?.message ?? e.reason) }))
+window.addEventListener('error', (e) => post({ type: 'puzel:error', id, message: String(e.message || e.error) }))
+window.addEventListener('unhandledrejection', (e) => post({ type: 'puzel:error', id, message: String(e.reason?.message ?? e.reason) }))
 
 class Boundary extends Component<{ children: ReactNode; resetKey: number }, { error: Error | null }> {
   state = { error: null as Error | null }
@@ -36,7 +36,7 @@ class Boundary extends Component<{ children: ReactNode; resetKey: number }, { er
     return { error }
   }
   componentDidCatch(error: Error) {
-    post({ type: 'tgh:error', id, message: error.message })
+    post({ type: 'puzel:error', id, message: error.message })
   }
   componentDidUpdate(prev: { resetKey: number }) {
     if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null })
@@ -59,7 +59,7 @@ function useIsolatedCss() {
     let el: HTMLStyleElement | null = null
     loadSource(item, item.css).then((css) => {
       el = document.createElement('style')
-      el.dataset.tgh = item.id
+      el.dataset.puzel = item.id
       el.textContent = css
       document.head.appendChild(el)
     })
@@ -93,25 +93,25 @@ function Preview() {
     load().catch((e) => {
       const message = String(e?.message ?? e)
       setLoadError(message)
-      post({ type: 'tgh:error', id, message })
+      post({ type: 'puzel:error', id, message })
     })
     const onMsg = (e: MessageEvent<ToPreview>) => {
       if (e.origin !== PUZEL || e.source !== window.parent) return
       const m = e.data
       if (!m || typeof m !== 'object') return
-      if (m.type === 'tgh:props') setProps({ ...initialProps(item), ...sanitizeProps(item, m.props) }), setResetKey((k) => k + 1)
-      else if (m.type === 'tgh:theme') setTheme(m.theme)
-      else if (m.type === 'tgh:remount') setResetKey((k) => k + 1)
+      if (m.type === 'puzel:props') setProps({ ...initialProps(item), ...sanitizeProps(item, m.props) }), setResetKey((k) => k + 1)
+      else if (m.type === 'puzel:theme') setTheme(m.theme)
+      else if (m.type === 'puzel:remount') setResetKey((k) => k + 1)
     }
     window.addEventListener('message', onMsg)
-    post({ type: 'tgh:ready', id })
+    post({ type: 'puzel:ready', id })
     return () => window.removeEventListener('message', onMsg)
   }, [])
 
   useEffect(() => {
     if (!C) return
-    post({ type: 'tgh:rendered', id })
-    const ro = new ResizeObserver(() => post({ type: 'tgh:size', id, height: document.documentElement.scrollHeight }))
+    post({ type: 'puzel:rendered', id })
+    const ro = new ResizeObserver(() => post({ type: 'puzel:size', id, height: document.documentElement.scrollHeight }))
     ro.observe(document.body)
     return () => ro.disconnect()
   }, [C])

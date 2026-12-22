@@ -1,8 +1,8 @@
-.tgh-uiverse-input-saidbl1-gentle-dragon-92 .inputBox {
+.puzel-uiverse-input-saidbl1-gentle-dragon-92 .inputBox {
   position: relative;
 }
 
-.tgh-uiverse-input-saidbl1-gentle-dragon-92 .inputBox input {
+.puzel-uiverse-input-saidbl1-gentle-dragon-92 .inputBox input {
   padding: 15px 20px;
   outline: none;
   background: transparent;
@@ -12,7 +12,7 @@
   font-size: 1em;
 }
 
-.tgh-uiverse-input-saidbl1-gentle-dragon-92 .inputBox span {
+.puzel-uiverse-input-saidbl1-gentle-dragon-92 .inputBox span {
   position: absolute;
   left: 0;
   padding: 15px 20px;
@@ -23,7 +23,7 @@
   letter-spacing: 0.1em;
 }
 
-.tgh-uiverse-input-saidbl1-gentle-dragon-92 .inputBox input:focus ~ span, .tgh-uiverse-input-saidbl1-gentle-dragon-92 .inputBox input:valid ~ span {
+.puzel-uiverse-input-saidbl1-gentle-dragon-92 .inputBox input:focus ~ span, .puzel-uiverse-input-saidbl1-gentle-dragon-92 .inputBox input:valid ~ span {
   font-size: 0.7em;
   transform: translateX(14px) translateY(-7.5px);
   padding: 0 5px;

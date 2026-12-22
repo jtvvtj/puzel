@@ -6,7 +6,7 @@ export interface LoaderDsb2004UglyYak77Props {
 export function LoaderDsb2004UglyYak77({ className }: LoaderDsb2004UglyYak77Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-dsb2004-ugly-yak-77 " + className : "tgh-uiverse-loader-dsb2004-ugly-yak-77"}
+      className={className ? "puzel-uiverse-loader-dsb2004-ugly-yak-77 " + className : "puzel-uiverse-loader-dsb2004-ugly-yak-77"}
       style={{ display: "contents" }}
     >
       <div id="Loading">

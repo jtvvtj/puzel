@@ -1,4 +1,4 @@
-.tgh-uiverse-button-cssbuttons-io-tame-panda-59 button {
+.puzel-uiverse-button-cssbuttons-io-tame-panda-59 button {
  font-size: 17px;
  font-family: inherit;
  font-weight: 700;
@@ -10,7 +10,7 @@
  background: linear-gradient(0deg, rgba(255,213,0,1) 0%, rgba(255,213,0,1) 47%, rgba(0,91,187,1) 47%, rgba(0,91,187,1) 100%);
 }
 
-.tgh-uiverse-button-cssbuttons-io-tame-panda-59 button .button-content {
+.puzel-uiverse-button-cssbuttons-io-tame-panda-59 button .button-content {
  display: flex;
  align-items: center;
  background: white;
@@ -19,7 +19,7 @@
  border-radius: 16px;
 }
 
-.tgh-uiverse-button-cssbuttons-io-tame-panda-59 button svg {
+.puzel-uiverse-button-cssbuttons-io-tame-panda-59 button svg {
  width: 22px;
  height: 22px;
  margin-right: 6px;
@@ -27,6 +27,6 @@
  transition: transform 0.3s;
 }
 
-.tgh-uiverse-button-cssbuttons-io-tame-panda-59 button:hover svg {
+.puzel-uiverse-button-cssbuttons-io-tame-panda-59 button:hover svg {
  transform: scale(1.2);
 }

@@ -6,7 +6,7 @@ export interface CheckboxEddybelSmartInsect43Props {
 export function CheckboxEddybelSmartInsect43({ className }: CheckboxEddybelSmartInsect43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-eddybel-smart-insect-43 " + className : "tgh-uiverse-checkbox-eddybel-smart-insect-43"}
+      className={className ? "puzel-uiverse-checkbox-eddybel-smart-insect-43 " + className : "puzel-uiverse-checkbox-eddybel-smart-insect-43"}
       style={{ display: "contents" }}
     >
       <label className="container">

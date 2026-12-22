@@ -1,0 +1,93 @@
+{
+  "name": "lottie-empty-state",
+  "title": "Estado vacío Lottie",
+  "description": "Estado vacío con una caja abierta y un documento flotando en bucle, título, descripción y acción.",
+  "library": "puzel-lottie",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "lottie",
+    "vacío",
+    "empty state",
+    "sin resultados"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LottieEmptyState",
+  "files": [
+    "lottie-empty-state.tsx",
+    "animation.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lottie-react"
+  ],
+  "registryDependencies": [
+    "puzel-lottie/lottie-player"
+  ],
+  "props": {
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#6366f1"
+    },
+    "surface": {
+      "type": "color",
+      "label": "Relleno de la caja",
+      "default": "#eef2ff"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 180,
+      "min": 80,
+      "max": 320,
+      "step": 4
+    },
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Todavía no hay nada por aquí"
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Descripción",
+      "default": "Cuando crees tu primer proyecto aparecerá en esta lista."
+    },
+    "actionLabel": {
+      "type": "text",
+      "label": "Botón",
+      "default": "Crear proyecto"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25
+    },
+    "children": {
+      "type": "slot",
+      "label": "Contenido extra (reemplaza el botón)"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 480,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-lottie/lottie-empty-state",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

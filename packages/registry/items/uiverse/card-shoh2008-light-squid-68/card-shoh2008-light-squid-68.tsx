@@ -8,7 +8,7 @@ export interface CardShoh2008LightSquid68Props {
 export function CardShoh2008LightSquid68({ text = "Title of Card", className }: CardShoh2008LightSquid68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-shoh2008-light-squid-68 " + className : "tgh-uiverse-card-shoh2008-light-squid-68"}
+      className={className ? "puzel-uiverse-card-shoh2008-light-squid-68 " + className : "puzel-uiverse-card-shoh2008-light-squid-68"}
       style={{ display: "contents" }}
     >
       <div className="container">

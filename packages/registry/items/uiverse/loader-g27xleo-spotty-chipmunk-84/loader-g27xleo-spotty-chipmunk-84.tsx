@@ -6,7 +6,7 @@ export interface LoaderG27xleoSpottyChipmunk84Props {
 export function LoaderG27xleoSpottyChipmunk84({ className }: LoaderG27xleoSpottyChipmunk84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-g27xleo-spotty-chipmunk-84 " + className : "tgh-uiverse-loader-g27xleo-spotty-chipmunk-84"}
+      className={className ? "puzel-uiverse-loader-g27xleo-spotty-chipmunk-84 " + className : "puzel-uiverse-loader-g27xleo-spotty-chipmunk-84"}
       style={{ display: "contents" }}
     >
       <svg

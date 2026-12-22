@@ -40,7 +40,7 @@ export function CodeView({ code, lang = 'tsx', maxHeight = 560, className, bare 
         tabIndex={0}
         role="region"
         aria-label={tr('pantalla-piezas-2.codigo.codigo_fuente')}
-        className="tgh-code overflow-auto text-[13px] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_pre]:!bg-transparent [&_pre]:p-4"
+        className="puzel-code overflow-auto text-[13px] leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset [&_pre]:!bg-transparent [&_pre]:p-4"
         style={{ maxHeight }}
       >
         {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <pre className="p-4 font-mono">{code}</pre>}

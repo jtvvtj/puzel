@@ -8,7 +8,7 @@ export interface ButtonLakshayArtPoliteTiger43Props {
 export function ButtonLakshayArtPoliteTiger43({ text = "Message", className }: ButtonLakshayArtPoliteTiger43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-lakshay-art-polite-tiger-43 " + className : "tgh-uiverse-button-lakshay-art-polite-tiger-43"}
+      className={className ? "puzel-uiverse-button-lakshay-art-polite-tiger-43 " + className : "puzel-uiverse-button-lakshay-art-polite-tiger-43"}
       style={{ display: "contents" }}
     >
       <button className="button">

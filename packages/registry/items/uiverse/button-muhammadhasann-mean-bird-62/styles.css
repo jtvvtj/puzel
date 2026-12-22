@@ -1,4 +1,4 @@
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button {
   --black-700: hsla(0 0% 12% / 1);
   --border_radius: 9999px;
   --transtion: 0.3s ease-in-out;
@@ -23,7 +23,7 @@
   transition: transform var(--transtion);
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button::before {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -43,7 +43,7 @@
   z-index: 0;
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button::after {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -68,14 +68,14 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button:is(:hover, :focus-visible) {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button:is(:hover, :focus-visible) {
   --active: 1;
 }
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button:active {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button:active {
   transform: scale(1);
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .dots_border {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .dots_border {
   --size_border: calc(100% + 2px);
 
   overflow: hidden;
@@ -93,7 +93,7 @@
   z-index: -10;
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .dots_border::before {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .dots_border::before {
   content: "";
   position: absolute;
   top: 30%;
@@ -107,23 +107,23 @@
   background-color: white;
 
   mask: linear-gradient(transparent 0%, white 120%);
-  animation: rotate-tgh-uiverse-button-muhammadhasann-mean-bird-62 2s linear infinite;
+  animation: rotate-puzel-uiverse-button-muhammadhasann-mean-bird-62 2s linear infinite;
 }
 
-@keyframes rotate-tgh-uiverse-button-muhammadhasann-mean-bird-62 {
+@keyframes rotate-puzel-uiverse-button-muhammadhasann-mean-bird-62 {
   to {
     transform: rotate(360deg);
   }
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle {
   position: relative;
   z-index: 10;
 
   width: 1.75rem;
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path {
   fill: currentColor;
   stroke: currentColor;
 
@@ -132,21 +132,21 @@
   color: hsl(0, 0%, 100%);
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button:is(:hover, :focus) .sparkle .path {
-  animation: path-tgh-uiverse-button-muhammadhasann-mean-bird-62 1.5s linear 0.5s infinite;
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button:is(:hover, :focus) .sparkle .path {
+  animation: path-puzel-uiverse-button-muhammadhasann-mean-bird-62 1.5s linear 0.5s infinite;
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path:nth-child(1) {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path:nth-child(1) {
   --scale_path_1: 1.2;
 }
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path:nth-child(2) {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path:nth-child(2) {
   --scale_path_2: 1.2;
 }
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path:nth-child(3) {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .sparkle .path:nth-child(3) {
   --scale_path_3: 1.2;
 }
 
-@keyframes path-tgh-uiverse-button-muhammadhasann-mean-bird-62 {
+@keyframes path-puzel-uiverse-button-muhammadhasann-mean-bird-62 {
   0%,
   34%,
   71%,
@@ -164,7 +164,7 @@
   }
 }
 
-.tgh-uiverse-button-muhammadhasann-mean-bird-62 .button .text_button {
+.puzel-uiverse-button-muhammadhasann-mean-bird-62 .button .text_button {
   position: relative;
   z-index: 10;
 

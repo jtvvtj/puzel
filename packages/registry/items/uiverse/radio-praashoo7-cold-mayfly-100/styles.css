@@ -1,10 +1,10 @@
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input {
   appearance: none;
   width: 2em;
   height: 2em;
@@ -14,13 +14,13 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input:hover {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input:hover {
   scale: 1.2;
   cursor: pointer;
   box-shadow: none;
 }
 
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input .plus1 {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input .plus1 {
   position: relative;
   top: 0.01em;
   left: -1.45em;
@@ -33,7 +33,7 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input .plus2 {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input .plus2 {
   position: relative;
   width: 1.3em;
   height: 0.2em;
@@ -43,11 +43,11 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input:checked {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input:checked {
   box-shadow: none;
 }
 
-.tgh-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input:checked + .plus1 {
+.puzel-uiverse-radio-praashoo7-cold-mayfly-100 .radio-input input:checked + .plus1 {
   transform: rotate(180deg);
   scale: 1;
 }

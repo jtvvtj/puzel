@@ -10,7 +10,7 @@ export interface ButtonMarcelodolzaFatZebra11Props {
 export function ButtonMarcelodolzaFatZebra11({ text = "S", className }: ButtonMarcelodolzaFatZebra11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-marcelodolza-fat-zebra-11 " + className : "tgh-uiverse-button-marcelodolza-fat-zebra-11"}
+      className={className ? "puzel-uiverse-button-marcelodolza-fat-zebra-11 " + className : "puzel-uiverse-button-marcelodolza-fat-zebra-11"}
       style={{ display: "contents" }}
     >
       <button className="button">

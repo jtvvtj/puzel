@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .tooltip-container {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .tooltip-container {
   position: relative;
   cursor: pointer;
   transition: all 0.2s;
@@ -6,7 +6,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .tooltip {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .tooltip {
   position: absolute;
   top: 0;
   left: 50%;
@@ -21,35 +21,35 @@
     5px 5px 15px rgba(0, 0, 0, 0.3), -5px -5px 15px rgba(255, 255, 255, 0.1);
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .profile {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .profile {
   background: #2a2b2f;
   border-radius: 10px 15px;
   padding: 10px;
   border: 1px solid rgba(11, 63, 95, 1);
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .tooltip-container:hover .tooltip {
   top: -150px;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon {
   text-decoration: none;
   color: #fff;
   display: block;
   position: relative;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .layer {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .layer {
   width: 55px;
   height: 55px;
   transition: transform 0.3s;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer {
   transform: rotate(-35deg) skew(20deg);
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .layer span {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .layer span {
   position: absolute;
   top: 0;
   left: 0;
@@ -60,15 +60,15 @@
   transition: all 0.3s;
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .layer span, .tgh-uiverse-tooltip-vikas7754-evil-mule-52 .text {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .layer span, .puzel-uiverse-tooltip-vikas7754-evil-mule-52 .text {
   color: #1da1f2;
   border-color: #1da1f2;
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover.layer span {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover.layer span {
   box-shadow: -1px 1px 3px #1da1f2;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon .text {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon .text {
   position: absolute;
   left: 50%;
   bottom: -5px;
@@ -77,43 +77,43 @@
   transform: translateX(-50%);
   transition: bottom 0.3s ease, opacity 0.3s ease;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .text {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .text {
   bottom: -35px;
   opacity: 1;
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(1) {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(1) {
   opacity: 0.2;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(2) {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(2) {
   opacity: 0.4;
   transform: translate(5px, -5px);
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(3) {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(3) {
   opacity: 0.6;
   transform: translate(10px, -10px);
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(4) {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(4) {
   opacity: 0.8;
   transform: translate(15px, -15px);
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(5) {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .icon:hover .layer span:nth-child(5) {
   opacity: 1;
   transform: translate(20px, -20px);
 }
 
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .layer span.fab {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .layer span.fab {
   font-size: 30px;
   line-height: 64px;
   text-align: center;
   fill: #1da1f2;
   background: #000;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .user {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .user {
   display: flex;
   gap: 10px;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .img {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .img {
   width: 50px;
   height: 50px;
   font-size: 25px;
@@ -125,18 +125,18 @@
   justify-content: center;
   background: #fff;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .name {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .name {
   font-size: 17px;
   font-weight: 700;
   color: #1da1f2;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .details {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .details {
   display: flex;
   flex-direction: column;
   gap: 0;
   color: #fff;
 }
-.tgh-uiverse-tooltip-vikas7754-evil-mule-52 .about {
+.puzel-uiverse-tooltip-vikas7754-evil-mule-52 .about {
   color: #ccc;
   padding-top: 5px;
 }

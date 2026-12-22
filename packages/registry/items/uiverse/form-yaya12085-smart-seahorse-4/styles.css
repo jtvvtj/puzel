@@ -1,4 +1,4 @@
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .form {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .form {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,11 +13,11 @@
   max-width: 320px;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .info {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .info {
   margin-bottom: 10px;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .title {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .title {
   color: #fff;
   font-size: 1.5rem;
   line-height: 1.8rem;
@@ -25,19 +25,19 @@
   letter-spacing: -0.025em;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .description {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .description {
   color: #fff;
   margin-top: 10px;
   font-size: 15px;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .form .inputs {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .form .inputs {
   display: flex;
   justify-content: space-between;
   gap: 10px;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .form .inputs input {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .form .inputs input {
   height: 2.5em;
   width: 2.5em;
   outline: none;
@@ -49,18 +49,18 @@
   background-color: rgb(255 255 255 / 0.05);
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .form .inputs input:focus {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .form .inputs input:focus {
   border: 1px solid rgb(99 102 241);
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .resend {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .resend {
   color: #fff;
   margin-top: 10px;
   font-size: 15px;
   text-align: center;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .resend-action {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .resend-action {
   text-decoration: none;
   cursor: pointer;
   margin-left: 6px;
@@ -68,11 +68,11 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .resend-action:hover {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .resend-action:hover {
   text-decoration: underline #2b8af7;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .validate {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .validate {
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -86,11 +86,11 @@
   transition: .3s ease;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .validate:hover {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .validate:hover {
   background-color: #3f4c6b;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .close {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .close {
   position: absolute;
   right: 10px;
   top: 10px;
@@ -105,6 +105,6 @@
   transition: .3s ease;
 }
 
-.tgh-uiverse-form-yaya12085-smart-seahorse-4 .close:hover {
+.puzel-uiverse-form-yaya12085-smart-seahorse-4 .close:hover {
   background-color: rgba(255, 0, 0, 0.603);
 }

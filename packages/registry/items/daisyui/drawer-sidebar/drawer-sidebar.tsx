@@ -8,7 +8,7 @@ export interface DrawerSidebarProps {
 export function DrawerSidebar({ text = "Sidebar Item 1", className }: DrawerSidebarProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="drawer">

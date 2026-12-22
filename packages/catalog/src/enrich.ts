@@ -189,7 +189,7 @@ export async function fetchScorecard(full: string, fetchFn: typeof fetch = fetch
   const url = `https://api.securityscorecards.dev/projects/github.com/${full}`
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      const res = await fetchFn(url, { headers: { Accept: 'application/json', 'User-Agent': 'tgh-catalog/0.1' } })
+      const res = await fetchFn(url, { headers: { Accept: 'application/json', 'User-Agent': 'puzel-catalog/0.1' } })
       if (res.status === 404) return { score: null, date: null, vulns: null, fetchedAt: new Date().toISOString() }
       if (res.ok) return parseScorecard((await res.json()) as ScorecardApi)
     } catch {

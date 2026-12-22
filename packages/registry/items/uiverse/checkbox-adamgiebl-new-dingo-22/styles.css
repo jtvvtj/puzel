@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox {
   display: flex;
   align-items: center;
   margin: 10px;
@@ -6,11 +6,11 @@
   color: black;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox input {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox input {
   display: none;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox .checkmark {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox .checkmark {
   width: 28px;
   height: 28px;
   border-radius: 10px;
@@ -21,7 +21,7 @@
   position: relative;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox .checkmark::after {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox .checkmark::after {
   content: "";
   width: 18px;
   height: 18px;
@@ -35,17 +35,17 @@
   transition: background-color 0.3s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox input:checked + .checkmark {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox input:checked + .checkmark {
   background-color: #22cc3f;
   box-shadow: rgba(0, 0, 0, 0.62) 0px 0px 5px inset, #22cc3f 0px 0px 0px 2px inset, #22cc3f 0px 0px 0px 24px inset,
         rgba(224, 224, 224, 0.45) 0px 1px 0px 0px;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox input:checked + .checkmark::after {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox input:checked + .checkmark::after {
   background-color: white;
 }
 
-.tgh-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox .label {
+.puzel-uiverse-checkbox-adamgiebl-new-dingo-22 .checkbox .label {
   margin-right: 10px;
   user-select: none;
   font-weight: 700;

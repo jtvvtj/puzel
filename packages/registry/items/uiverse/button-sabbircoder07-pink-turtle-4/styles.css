@@ -1,4 +1,4 @@
-.tgh-uiverse-button-sabbircoder07-pink-turtle-4 button {
+.puzel-uiverse-button-sabbircoder07-pink-turtle-4 button {
   font-family: "Lexend Deca", sans-serif;
   border: none;
   background-image: linear-gradient(to right top, #5FFBF1,#D16BA5,#86A8E7);
@@ -12,31 +12,31 @@
   transition: all 1s;
 }
 
-.tgh-uiverse-button-sabbircoder07-pink-turtle-4 .main-text {
+.puzel-uiverse-button-sabbircoder07-pink-turtle-4 .main-text {
   display: inline-block;
   transform: skew(-15deg);
 }
 
-.tgh-uiverse-button-sabbircoder07-pink-turtle-4 button:hover {
+.puzel-uiverse-button-sabbircoder07-pink-turtle-4 button:hover {
   transform: translateY(-3px);
   background-image: linear-gradient(to bottom, #D16BA5,#86A8E7,#5FFBF1);
   border-radius: 26px;
-  animation: pulsate-tgh-uiverse-button-sabbircoder07-pink-turtle-4 1s infinite;
+  animation: pulsate-puzel-uiverse-button-sabbircoder07-pink-turtle-4 1s infinite;
 }
 
-.tgh-uiverse-button-sabbircoder07-pink-turtle-4 button:hover span {
+.puzel-uiverse-button-sabbircoder07-pink-turtle-4 button:hover span {
   display: inline-block;
   transform: translateX(2px);
   transition: all 1s;
 }
 
-.tgh-uiverse-button-sabbircoder07-pink-turtle-4 button:focus {
+.puzel-uiverse-button-sabbircoder07-pink-turtle-4 button:focus {
   outline: none;
   border-radius: 26px;
-  animation: pulsate-tgh-uiverse-button-sabbircoder07-pink-turtle-4 1s infinite;
+  animation: pulsate-puzel-uiverse-button-sabbircoder07-pink-turtle-4 1s infinite;
 }
 
-@keyframes pulsate-tgh-uiverse-button-sabbircoder07-pink-turtle-4 {
+@keyframes pulsate-puzel-uiverse-button-sabbircoder07-pink-turtle-4 {
   0% {
     transform: scale(1);
     box-shadow: none;

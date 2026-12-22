@@ -1,6 +1,6 @@
 # Puzel
 
-Ve tu app como un puzzle y la arma con piezas de la biblioteca de tgh (9.600+ componentes y 11.600 apps del
+Ve tu app como un puzzle y la arma con piezas de la biblioteca de Puzel (9.600+ componentes y 11.600 apps del
 catálogo), para escribir menos código y **gastar menos tokens**.
 
 El ahorro sale de una regla: **el código de las piezas no pasa por el modelo**. El modelo ve fichas cortas
@@ -80,5 +80,5 @@ pnpm puzel agents --out <tu-proyecto>   # agente + config MCP para Claude Code, 
 
 ## Índice
 
-`pnpm --filter @tgh/puzel build-index` lo regenera desde `packages/registry/dist/manifest.json` (se crea solo si
+`pnpm --filter @puzel/puzel build-index` lo regenera desde `packages/registry/dist/manifest.json` (se crea solo si
 falta).

@@ -8,7 +8,7 @@ export interface CardFoxvidaanYoungOtter32Props {
 export function CardFoxvidaanYoungOtter32({ text = "Code to Infinity!", className }: CardFoxvidaanYoungOtter32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-foxvidaan-young-otter-32 " + className : "tgh-uiverse-card-foxvidaan-young-otter-32"}
+      className={className ? "puzel-uiverse-card-foxvidaan-young-otter-32 " + className : "puzel-uiverse-card-foxvidaan-young-otter-32"}
       style={{ display: "contents" }}
     >
       <div className="card">

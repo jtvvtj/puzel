@@ -1,4 +1,4 @@
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .card {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .card {
   position: relative;
   width: 350px;
   height: 180px;
@@ -19,7 +19,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .card:hover {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .card:hover {
   box-shadow: rgba(193, 44, 223, 0.19) 0px 10px 20px,
           rgba(193, 44, 223, 0.23) 0px 6px 6px,
           inset rgba(0, 0, 0, 0.19) 0px 10px 20px,
@@ -27,7 +27,7 @@
   border: 5px solid #b671d6;
 }
 
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .card-title {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .card-title {
   margin: 0;
   font-size: 18px;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
@@ -37,7 +37,7 @@
   cursor: default;
 }
 
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .card-des {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .card-des {
   margin: 0;
   font-size: 15px;
   font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
@@ -53,7 +53,7 @@
   cursor: default;
 }
 
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .card-text {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .card-text {
   position: absolute;
   margin: 0;
   font-size: 14px;
@@ -68,15 +68,15 @@
   gap: 3px;
   opacity: 0;
   transition: all ease-in-out 0.3s;
-  animation: textanimate-tgh-uiverse-card-akshat-patel28-tame-termite-90 0.8s alternate infinite;
+  animation: textanimate-puzel-uiverse-card-akshat-patel28-tame-termite-90 0.8s alternate infinite;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .card:hover > .card-text {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .card:hover > .card-text {
   opacity: 1;
 }
 
-@keyframes textanimate-tgh-uiverse-card-akshat-patel28-tame-termite-90 {
+@keyframes textanimate-puzel-uiverse-card-akshat-patel28-tame-termite-90 {
   0% {
     right: 20px;
   }
@@ -86,7 +86,7 @@
   }
 }
 
-.tgh-uiverse-card-akshat-patel28-tame-termite-90 .arrow-icon {
+.puzel-uiverse-card-akshat-patel28-tame-termite-90 .arrow-icon {
   font-size: 15px;
   font-weight: 500;
 }

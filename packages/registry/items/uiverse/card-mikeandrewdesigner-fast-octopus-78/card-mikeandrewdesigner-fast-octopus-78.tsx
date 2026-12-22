@@ -8,7 +8,7 @@ export interface CardMikeandrewdesignerFastOctopus78Props {
 export function CardMikeandrewdesignerFastOctopus78({ text = "MikeAndrewDesigner", className }: CardMikeandrewdesignerFastOctopus78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mikeandrewdesigner-fast-octopus-78 " + className : "tgh-uiverse-card-mikeandrewdesigner-fast-octopus-78"}
+      className={className ? "puzel-uiverse-card-mikeandrewdesigner-fast-octopus-78 " + className : "puzel-uiverse-card-mikeandrewdesigner-fast-octopus-78"}
       style={{ display: "contents" }}
     >
       <div className="e-card playing">

@@ -6,7 +6,7 @@ export interface PatternIsweatExeAncientBulldog55Props {
 export function PatternIsweatExeAncientBulldog55({ className }: PatternIsweatExeAncientBulldog55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-isweat-exe-ancient-bulldog-55 " + className : "tgh-uiverse-pattern-isweat-exe-ancient-bulldog-55"}
+      className={className ? "puzel-uiverse-pattern-isweat-exe-ancient-bulldog-55 " + className : "puzel-uiverse-pattern-isweat-exe-ancient-bulldog-55"}
       style={{ display: "contents" }}
     >
       <div className="container" />

@@ -6,7 +6,7 @@ export interface InputBenjimichLuckyBaboon4Props {
 export function InputBenjimichLuckyBaboon4({ className }: InputBenjimichLuckyBaboon4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-benjimich-lucky-baboon-4 " + className : "tgh-uiverse-input-benjimich-lucky-baboon-4"}
+      className={className ? "puzel-uiverse-input-benjimich-lucky-baboon-4 " + className : "puzel-uiverse-input-benjimich-lucky-baboon-4"}
       style={{ display: "contents" }}
     >
       <div className="container">

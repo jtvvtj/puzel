@@ -8,7 +8,7 @@ export interface TooltipBasicoProps {
 export function TooltipBasico({ buttonText = "Hover me", className }: TooltipBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tooltip" data-tip="hello"><button className="btn">{buttonText}</button></div>

@@ -8,7 +8,7 @@ export interface ListThirdColumnWrapsToNextRowProps {
 export function ListThirdColumnWrapsToNextRow({ description = "\"Remaining Reason\" became an instant hit, praised for its haunting sound and emotional depth. A viral performance brought it widespread recognition, making it one of Dio Lupa’s most iconic tracks.", className }: ListThirdColumnWrapsToNextRowProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="list bg-base-100 rounded-box shadow-md">

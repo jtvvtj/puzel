@@ -6,7 +6,7 @@ export interface InputNaelawadallahAngryDolphin56Props {
 export function InputNaelawadallahAngryDolphin56({ className }: InputNaelawadallahAngryDolphin56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-naelawadallah-angry-dolphin-56 " + className : "tgh-uiverse-input-naelawadallah-angry-dolphin-56"}
+      className={className ? "puzel-uiverse-input-naelawadallah-angry-dolphin-56 " + className : "puzel-uiverse-input-naelawadallah-angry-dolphin-56"}
       style={{ display: "contents" }}
     >
       <div className="search-header">

@@ -1,5 +1,5 @@
 /**
- * Batería de tareas del benchmark. Cada tarea es un pedido fijo (en español, sin mencionar tgh ni Puzel) y pruebas
+ * Batería de tareas del benchmark. Cada tarea es un pedido fijo (en español, sin mencionar Puzel) y pruebas
  * de aceptación automáticas. Las mismas tareas se corren con un agente solo y con Puzel; solo cuentan las corridas
  * que pasan sus pruebas.
  */

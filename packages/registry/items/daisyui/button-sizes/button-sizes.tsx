@@ -8,7 +8,7 @@ export interface ButtonSizesProps {
 export function ButtonSizes({ buttonText = "Xsmall", className }: ButtonSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <button className="btn btn-xs">{buttonText}</button>

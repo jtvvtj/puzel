@@ -1,4 +1,4 @@
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .button {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .button {
   height: fit-content;
   width: fit-content;
   background-color: #ebebeb;
@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .label {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .label {
   --shadow-color: 0deg 0% 73%;
   --shadow: 0px 0.3px 0.4px hsl(var(--shadow-color) / 0.21),
     0.1px 1.7px 2px -0.3px hsl(var(--shadow-color) / 0.23),
@@ -36,17 +36,17 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .label:has(button:hover) {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .label:has(button:hover) {
   transform: translate(0px, 4px);
   box-shadow: 0px 0px 0px 1px #fff, var(--shadow-hover);
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .label:has(button:active) {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .label:has(button:active) {
   transform: translate(0px, 8px);
   box-shadow: 0px 0px 0px 1px #fff;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .roundThing {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .roundThing {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -59,34 +59,34 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .button:hover .roundThing {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .button:hover .roundThing {
   box-shadow: inset 0px 8px 8px 0px #d8dad8, inset 0px -24px 24px 0px #f4f6f5;
   transition: all 300ms;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .roundThing p {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .roundThing p {
   font-weight: 700;
   color: #161616;
   letter-spacing: -0.03rem;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .svg {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .svg {
   height: 1.5rem;
   aspect-ratio: 1/1;
   transition: transform 300ms;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .button:hover .svg {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .button:hover .svg {
   transform: rotate(45deg);
-  animation: onHover-tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 750ms ease infinite both;
+  animation: onHover-puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 750ms ease infinite both;
   animation-delay: 300ms;
 }
 
-.tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 .button:active .svg {
+.puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 .button:active .svg {
   animation-play-state: paused;
 }
 
-@keyframes onHover-tgh-uiverse-button-uncannypotato69-cuddly-cougar-90 {
+@keyframes onHover-puzel-uiverse-button-uncannypotato69-cuddly-cougar-90 {
   50% {
     translate: 4px;
   }

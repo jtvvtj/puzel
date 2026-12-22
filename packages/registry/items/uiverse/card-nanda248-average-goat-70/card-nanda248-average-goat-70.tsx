@@ -6,7 +6,7 @@ export interface CardNanda248AverageGoat70Props {
 export function CardNanda248AverageGoat70({ className }: CardNanda248AverageGoat70Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-nanda248-average-goat-70 " + className : "tgh-uiverse-card-nanda248-average-goat-70"}
+      className={className ? "puzel-uiverse-card-nanda248-average-goat-70 " + className : "puzel-uiverse-card-nanda248-average-goat-70"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -6,7 +6,7 @@ export interface RatingMaskStar2WithGreen500ColorProps {
 export function RatingMaskStar2WithGreen500Color({ className }: RatingMaskStar2WithGreen500ColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="rating">

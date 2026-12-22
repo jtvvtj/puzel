@@ -8,7 +8,7 @@ export interface CardDldrsCowardlyHorse9Props {
 export function CardDldrsCowardlyHorse9({ text = "View Cart", className }: CardDldrsCowardlyHorse9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-dldrs-cowardly-horse-9 " + className : "tgh-uiverse-card-dldrs-cowardly-horse-9"}
+      className={className ? "puzel-uiverse-card-dldrs-cowardly-horse-9 " + className : "puzel-uiverse-card-dldrs-cowardly-horse-9"}
       style={{ display: "contents" }}
     >
       <div className="card">

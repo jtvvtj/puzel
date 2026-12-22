@@ -8,7 +8,7 @@ export interface ButtonSanthoshsjDevSlimyLionfish25Props {
 export function ButtonSanthoshsjDevSlimyLionfish25({ text = "Battery", className }: ButtonSanthoshsjDevSlimyLionfish25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25 " + className : "tgh-uiverse-button-santhoshsj-dev-slimy-lionfish-25"}
+      className={className ? "puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25 " + className : "puzel-uiverse-button-santhoshsj-dev-slimy-lionfish-25"}
       style={{ display: "contents" }}
     >
       <div className="container">

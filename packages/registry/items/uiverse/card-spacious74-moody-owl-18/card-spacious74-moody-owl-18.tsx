@@ -8,7 +8,7 @@ export interface CardSpacious74MoodyOwl18Props {
 export function CardSpacious74MoodyOwl18({ text = "Views", className }: CardSpacious74MoodyOwl18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-spacious74-moody-owl-18 " + className : "tgh-uiverse-card-spacious74-moody-owl-18"}
+      className={className ? "puzel-uiverse-card-spacious74-moody-owl-18 " + className : "puzel-uiverse-card-spacious74-moody-owl-18"}
       style={{ display: "contents" }}
     >
       <div className="outer">

@@ -10,7 +10,7 @@ export interface RadialProgressBasicoProps {
 export function RadialProgressBasico({ text = "70%", className }: RadialProgressBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div

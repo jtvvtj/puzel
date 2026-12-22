@@ -1,6 +1,6 @@
 /**
  * Editor en vivo (modo Playground) del detalle de un componente.
- * CodeMirror 6 → sucrase en un Web Worker → iframe preview.html?mode=playground (mensaje `tgh:code`).
+ * CodeMirror 6 → sucrase en un Web Worker → iframe preview.html?mode=playground (mensaje `puzel:code`).
  * Se carga con React.lazy para no sumar CodeMirror al bundle del libro.
  */
 import { PIEZAS } from '@/escritorio/origen'
@@ -8,7 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import CodeMirror, { EditorView, type ReactCodeMirrorRef } from '@uiw/react-codemirror'
 import { javascript } from '@codemirror/lang-javascript'
 import { AlertTriangle, CheckCircle2, Loader2, Play, RotateCcw } from '@/components/icons'
-import type { ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestEntry } from '@puzel/registry/schema'
 import { loadSource } from '@/lib/registry-detail'
 import { useTheme } from '@/lib/theme'
 import { previewUrl, type FromPreview, type ToPreview } from '@/preview/protocol'
@@ -72,7 +72,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
         return
       }
       lastCompiled.current = m.files
-      if (ready.current) send({ type: 'tgh:code', files: m.files, entry })
+      if (ready.current) send({ type: 'puzel:code', files: m.files, entry })
     }
     w.onerror = (e) => setStatus({ kind: 'error', message: tr('pantalla-shell.editor.compilador_fallo', { mensaje: e.message }) })
     return () => w.terminate()
@@ -99,12 +99,12 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
     const onMsg = (e: MessageEvent<FromPreview>) => {
       if (e.source !== iframe.current?.contentWindow || e.origin !== PIEZAS) return
       const m = e.data
-      if (m.type === 'tgh:ready') {
+      if (m.type === 'puzel:ready') {
         ready.current = true
-        send({ type: 'tgh:theme', theme })
-        if (lastCompiled.current) send({ type: 'tgh:code', files: lastCompiled.current, entry })
-      } else if (m.type === 'tgh:rendered') setStatus({ kind: 'ok' })
-      else if (m.type === 'tgh:error') setStatus({ kind: 'error', message: m.message })
+        send({ type: 'puzel:theme', theme })
+        if (lastCompiled.current) send({ type: 'puzel:code', files: lastCompiled.current, entry })
+      } else if (m.type === 'puzel:rendered') setStatus({ kind: 'ok' })
+      else if (m.type === 'puzel:error') setStatus({ kind: 'error', message: m.message })
     }
     window.addEventListener('message', onMsg)
     return () => window.removeEventListener('message', onMsg)
@@ -112,7 +112,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
   }, [entry])
 
   useEffect(() => {
-    if (ready.current) send({ type: 'tgh:theme', theme })
+    if (ready.current) send({ type: 'puzel:theme', theme })
   }, [theme])
 
   const src = useMemo(() => previewUrl({ id: item.id, mode: 'playground', theme }), [item.id, frameKey]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -147,7 +147,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
           ))}
         </div>
         <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <input type="checkbox" className="tgh-check" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> {t('pantalla-shell.editor.auto')}
+          <input type="checkbox" className="puzel-check" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> {t('pantalla-shell.editor.auto')}
         </label>
         {!auto && (
           <Button size="xs" variant="primary" onClick={() => compile(drafts)}>
@@ -190,7 +190,7 @@ export default function LiveEditor({ item, theme: previewTheme }: { item: Manife
           )}
         </div>
         <div className="flex min-w-0 flex-col">
-          <div className="tgh-dots relative h-[420px] lg:h-[560px]">
+          <div className="puzel-dots relative h-[420px] lg:h-[560px]">
             <iframe key={frameKey} ref={iframe} src={src} title={t('pantalla-shell.editor.playground_de', { titulo: item.title })} className="block h-full w-full border-0 bg-background" />
           </div>
         </div>

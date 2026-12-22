@@ -8,7 +8,7 @@ export interface CardBenjimichNervousGoose2Props {
 export function CardBenjimichNervousGoose2({ text = "Code to Infinity!", className }: CardBenjimichNervousGoose2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-benjimich-nervous-goose-2 " + className : "tgh-uiverse-card-benjimich-nervous-goose-2"}
+      className={className ? "puzel-uiverse-card-benjimich-nervous-goose-2 " + className : "puzel-uiverse-card-benjimich-nervous-goose-2"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -6,7 +6,7 @@ export interface LoaderWerlynrodriguezHardFox45Props {
 export function LoaderWerlynrodriguezHardFox45({ className }: LoaderWerlynrodriguezHardFox45Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-werlynrodriguez-hard-fox-45 " + className : "tgh-uiverse-loader-werlynrodriguez-hard-fox-45"}
+      className={className ? "puzel-uiverse-loader-werlynrodriguez-hard-fox-45 " + className : "puzel-uiverse-loader-werlynrodriguez-hard-fox-45"}
       style={{ display: "contents" }}
     >
       <div className="loader">

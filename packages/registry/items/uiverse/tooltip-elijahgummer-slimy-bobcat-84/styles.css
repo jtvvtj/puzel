@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-elijahgummer-slimy-bobcat-84 .tooltip-container {
+.puzel-uiverse-tooltip-elijahgummer-slimy-bobcat-84 .tooltip-container {
   --background: #22d3ee;
   position: relative;
   background: var(--background);
@@ -8,7 +8,7 @@
   padding: 0.7em 1.8em;
 }
 
-.tgh-uiverse-tooltip-elijahgummer-slimy-bobcat-84 .tooltip {
+.puzel-uiverse-tooltip-elijahgummer-slimy-bobcat-84 .tooltip {
   position: absolute;
   top: 100%;
   left: 50%;
@@ -27,7 +27,7 @@
   white-space: nowrap; /* Prevent text wrapping */
 }
 
-.tgh-uiverse-tooltip-elijahgummer-slimy-bobcat-84 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-elijahgummer-slimy-bobcat-84 .tooltip-container:hover .tooltip {
   top: -100%; /* Adjusted the tooltip position */
   opacity: 1;
   pointer-events: auto;

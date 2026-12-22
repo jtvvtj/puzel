@@ -8,7 +8,7 @@ export interface TooltipGharsh11032000SpottyZebra83Props {
 export function TooltipGharsh11032000SpottyZebra83({ text = "Uiverse.io", className }: TooltipGharsh11032000SpottyZebra83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83 " + className : "tgh-uiverse-tooltip-gharsh11032000-spotty-zebra-83"}
+      className={className ? "puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83 " + className : "puzel-uiverse-tooltip-gharsh11032000-spotty-zebra-83"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

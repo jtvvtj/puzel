@@ -1,4 +1,4 @@
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button {
   font: 18px;
   color: #fff;
   text-decoration: none;
@@ -12,14 +12,14 @@
   border: 1px solid;
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button span {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button span {
   position: relative;
   z-index: 0;
   display: flex;
   color: #fff;
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button .liquid {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button .liquid {
   position: absolute;
   top: -50px;
   left: 0;
@@ -31,7 +31,7 @@
   transition: 0.6s;
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button .liquid::after, .tgh-uiverse-button-shoh2008-brown-gecko-29 button .liquid::before {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button .liquid::after, .puzel-uiverse-button-shoh2008-brown-gecko-29 button .liquid::before {
   position: absolute;
   content: "🪐";
   width: 200%;
@@ -41,7 +41,7 @@
   transform: translate(-25%, -75%);
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button .liquid::after {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button .liquid::after {
   border-radius: 45%;
   background: rgba(20, 20, 20, 1);
   box-shadow: 0 0 10px 5px #33053C, inset 0 0 5px #33053C;
@@ -49,16 +49,16 @@
   opacity: 0.8;
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button .liquid::before {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button .liquid::before {
   content: "🚀";
   border-radius: 40%;
   box-shadow: 0 0 10px rgba(26, 26, 26, 0.5),
         inset 0 0 5px rgba(26, 26, 26, 0.5);
   background: rgba(26, 26, 26, 0.5);
-  animation: animate_3881-tgh-uiverse-button-shoh2008-brown-gecko-29 7s linear infinite;
+  animation: animate_3881-puzel-uiverse-button-shoh2008-brown-gecko-29 7s linear infinite;
 }
 
-@keyframes animate_3881-tgh-uiverse-button-shoh2008-brown-gecko-29 {
+@keyframes animate_3881-puzel-uiverse-button-shoh2008-brown-gecko-29 {
   0% {
     transform: translate(-25%, -75%) rotate(0);
   }
@@ -68,11 +68,11 @@
   }
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button:hover .liquid {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button:hover .liquid {
   top: -120px;
 }
 
-.tgh-uiverse-button-shoh2008-brown-gecko-29 button:hover {
+.puzel-uiverse-button-shoh2008-brown-gecko-29 button:hover {
   box-shadow: 0 0 5px #33053C, inset 0 0 5px #33053C;
   transition-delay: 0.2s;
 }

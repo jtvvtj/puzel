@@ -1,8 +1,8 @@
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .easter-animation {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .easter-animation {
   position: relative;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .egg {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .egg {
   position: relative;
   width: 150px;
   height: 200px;
@@ -19,15 +19,15 @@
     #ff595e 70%
   );
   overflow: hidden;
-  animation: bounce-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 1s linear infinite;
+  animation: bounce-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 1s linear infinite;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:before, .tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:after {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:before, .puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:after {
   position: absolute;
   content: "";
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:before {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:before {
   width: 200px;
   height: 100px;
   background-color: #1982c4;
@@ -35,7 +35,7 @@
   box-shadow: 0 -50px #ffca3a, 0 -65px #8ac926, 0 -90px #6a4c93, 0 -95px #ffca3a;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:after {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .egg:after {
   border-radius: 50%;
   width: 15px;
   height: 15px;
@@ -45,7 +45,7 @@
   box-shadow: -40px 0 #ffca3a, 40px 0 #ffca3a, -80px 0 #ffca3a, -120px 0 #ffca3a;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .eyes {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .eyes {
   position: absolute;
   background-color: #333;
   border-radius: 50%;
@@ -56,7 +56,7 @@
   box-shadow: 20px 0 #333;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .eyes:before {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .eyes:before {
   position: absolute;
   content: "";
   background-color: #fff;
@@ -68,7 +68,7 @@
   box-shadow: 20px 0 #fff;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .eyes:after {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .eyes:after {
   content: "";
   position: absolute;
   width: 200px;
@@ -78,7 +78,7 @@
   left: -100px;
 }
 
-@keyframes bounce-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 {
+@keyframes bounce-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 {
   0% {
     transform: scale(1, 1) translateY(0);
   }
@@ -102,7 +102,7 @@
   }
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .shadow {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .shadow {
   position: absolute;
   z-index: -1;
   background-color: rgba(0, 0, 0, 0.2);
@@ -111,10 +111,10 @@
   border-radius: 50%;
   left: 20px;
   top: 190px;
-  animation: move-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 1s linear infinite;
+  animation: move-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 1s linear infinite;
 }
 
-@keyframes move-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 {
+@keyframes move-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 {
   0% {
     transform: translateX(0);
   }
@@ -138,12 +138,12 @@
   }
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .clouds {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .clouds {
   position: absolute;
   width: 500px;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud1, .tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud2, .tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud3 {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud1, .puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud2, .puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud3 {
   position: absolute;
   background-color: white;
   width: 100px;
@@ -151,7 +151,7 @@
   border-radius: 100px;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud1:before, .tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud2:before, .tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud3:before {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud1:before, .puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud2:before, .puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud3:before {
   position: absolute;
   content: "";
   width: 40px;
@@ -162,28 +162,28 @@
   border-radius: 50%;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud1 {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud1 {
   top: -150px;
   z-index: -1;
-  animation: clouds-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 2s linear infinite;
+  animation: clouds-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 2s linear infinite;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud2 {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud2 {
   top: -70px;
   opacity: 0.5;
   transform: scale(0.7);
-  animation: clouds-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 1.8s linear infinite;
+  animation: clouds-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 1.8s linear infinite;
 }
 
-.tgh-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud3 {
+.puzel-uiverse-loader-vishnu1100-ordinary-cow-49 .cloud3 {
   top: -100px;
   opacity: 0.5;
   transform: scale(0.9);
-  animation: clouds-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 1.5s linear infinite;
+  animation: clouds-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 1.5s linear infinite;
   z-index: -2;
 }
 
-@keyframes clouds-tgh-uiverse-loader-vishnu1100-ordinary-cow-49 {
+@keyframes clouds-puzel-uiverse-loader-vishnu1100-ordinary-cow-49 {
   from {
     left: 500px;
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-input-cobp-lazy-frog-59 .container {
+.puzel-uiverse-input-cobp-lazy-frog-59 .container {
   --foreground-color-1: rgba(225, 225, 225, 0.5);
   --foreground-color-3: rgba(98, 98, 98, 0.3);
   --foreground-color-2: #ffffff;
@@ -17,7 +17,7 @@
     #cd3aad 100%
   );
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .container::after {
+.puzel-uiverse-input-cobp-lazy-frog-59 .container::after {
   content: "";
   position: absolute;
   top: 0;
@@ -29,7 +29,7 @@
   z-index: -1;
   box-shadow: 0 0 4px #ffffff, 0 0 50px 1px #ffffff, 0 0 50px 10px #cd3aad;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .container::before {
+.puzel-uiverse-input-cobp-lazy-frog-59 .container::before {
   content: "";
   position: absolute;
   bottom: 0;
@@ -41,7 +41,7 @@
   z-index: -1;
   box-shadow: 0 0 4px #ffffff, 0 0 10px 1px #ffffff, 0 0 50px 10px #4d3acd;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .shadow-container {
+.puzel-uiverse-input-cobp-lazy-frog-59 .shadow-container {
   position: absolute;
   border-radius: 16px;
   background-image: linear-gradient(
@@ -59,7 +59,7 @@
   transition: all 0.3s ease-in-out;
   z-index: -1;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .search-bar {
+.puzel-uiverse-input-cobp-lazy-frog-59 .search-bar {
   padding: 8px;
   background-color: var(--background-color-1);
   color: var(--foreground-color-1);
@@ -69,17 +69,17 @@
   border-radius: 14px;
   cursor: text;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .icon {
+.puzel-uiverse-input-cobp-lazy-frog-59 .icon {
   width: 32px;
   height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .icon svg {
+.puzel-uiverse-input-cobp-lazy-frog-59 .icon svg {
   padding: 4px;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .icon.filter {
+.puzel-uiverse-input-cobp-lazy-frog-59 .icon.filter {
   border: 2px solid transparent;
   background-image: linear-gradient(
     to top,
@@ -92,16 +92,16 @@
   color: var(--foreground-color-2);
   cursor: pointer;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .icon.filter svg {
+.puzel-uiverse-input-cobp-lazy-frog-59 .icon.filter svg {
   border-radius: 6px;
   background-color: var(--background-color-1);
   box-shadow: inset 0 3px 3px -2px #424242, inset 0 -3px 3px -2px #424242;
   transition: all 0.3s ease;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .icon.filter:hover svg {
+.puzel-uiverse-input-cobp-lazy-frog-59 .icon.filter:hover svg {
   scale: 1.1;
 }
-.tgh-uiverse-input-cobp-lazy-frog-59 .input {
+.puzel-uiverse-input-cobp-lazy-frog-59 .input {
   margin-left: 5px;
   background-color: transparent;
   border: none;

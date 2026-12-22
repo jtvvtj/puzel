@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './theme.css';
-@import '@tgh/registry/registry.css';
+@import '@puzel/registry/registry.css';
 
 html, body, #root { height: 100%; }
 body { margin: 0; -webkit-font-smoothing: antialiased; }

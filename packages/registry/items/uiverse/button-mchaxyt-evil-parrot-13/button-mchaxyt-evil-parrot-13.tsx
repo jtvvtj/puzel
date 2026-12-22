@@ -8,7 +8,7 @@ export interface ButtonMchaxytEvilParrot13Props {
 export function ButtonMchaxytEvilParrot13({ text = "Create", className }: ButtonMchaxytEvilParrot13Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-mchaxyt-evil-parrot-13 " + className : "tgh-uiverse-button-mchaxyt-evil-parrot-13"}
+      className={className ? "puzel-uiverse-button-mchaxyt-evil-parrot-13 " + className : "puzel-uiverse-button-mchaxyt-evil-parrot-13"}
       style={{ display: "contents" }}
     >
       <button className="button">

@@ -75,7 +75,7 @@ Todos respetan items existentes (no pisan un `item.json` salvo con `--force`).
 | --- | --- | --- |
 | publica un registry formato shadcn (`registry.json` + `r/<item>.json`) | `shadcn-registry.ts` → `importRegistryItem({ url, library, demoUrl, … })` | `magicui.ts`, `cult-ui.ts`, `kokonut-ui.ts` |
 | está en el directorio oficial de registries de shadcn | `shadcn-directory.ts --lib <id>` (o `--all`) | fancy, diceui, kibo-ui, reui, 8bitcn… |
-| publica HTML + CSS (o HTML + clases Tailwind) | `@tgh/html2jsx`: `buildHtmlItem()` + `writeRegistryItem()` (`@tgh/html2jsx/node`) | Uiverse, HyperUI, Flowbite, TailGrids |
+| publica HTML + CSS (o HTML + clases Tailwind) | `@puzel/html2jsx`: `buildHtmlItem()` + `writeRegistryItem()` (`@puzel/html2jsx/node`) | Uiverse, HyperUI, Flowbite, TailGrids |
 | es React Native | `rn-common.ts` | `rn-reusables.ts`, `gluestack.ts` |
 | necesita ajustes por item (props, preview, títulos) | un archivo `<lib>.overrides.ts` junto al importer | `magicui.overrides.ts`, `ui-layouts.overrides.ts` |
 
@@ -90,9 +90,9 @@ Un importer típico:
 ## 4. Validar y probar
 
 ```bash
-pnpm --filter @tgh/registry validate              # 0 errores
-pnpm --filter @tgh/studio smoke -- --lib mi-lib   # marca ok/broken y genera thumbnails
-pnpm --filter @tgh/registry notices               # regenera THIRD_PARTY_NOTICES.md y la tabla de docs/licencias.md
+pnpm --filter @puzel/registry validate              # 0 errores
+pnpm --filter @puzel/studio smoke -- --lib mi-lib   # marca ok/broken y genera thumbnails
+pnpm --filter @puzel/registry notices               # regenera THIRD_PARTY_NOTICES.md y la tabla de docs/licencias.md
 ```
 
 Los `broken` que no se puedan arreglar se quedan así (se ocultan del libro). Si la fuente tiene una página útil más

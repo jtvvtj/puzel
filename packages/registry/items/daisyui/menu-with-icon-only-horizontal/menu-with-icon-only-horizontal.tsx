@@ -6,7 +6,7 @@ export interface MenuWithIconOnlyHorizontalProps {
 export function MenuWithIconOnlyHorizontal({ className }: MenuWithIconOnlyHorizontalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="menu menu-horizontal bg-base-200 rounded-box">

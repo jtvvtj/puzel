@@ -8,7 +8,7 @@ export interface ButtonErcnersoyAverageWarthog24Props {
 export function ButtonErcnersoyAverageWarthog24({ text = "BUTTON", className }: ButtonErcnersoyAverageWarthog24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-ercnersoy-average-warthog-24 " + className : "tgh-uiverse-button-ercnersoy-average-warthog-24"}
+      className={className ? "puzel-uiverse-button-ercnersoy-average-warthog-24 " + className : "puzel-uiverse-button-ercnersoy-average-warthog-24"}
       style={{ display: "contents" }}
     >
       <button>{text}</button>

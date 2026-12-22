@@ -6,7 +6,7 @@ export interface LoaderTimtraylerChillyTurtle66Props {
 export function LoaderTimtraylerChillyTurtle66({ className }: LoaderTimtraylerChillyTurtle66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-timtrayler-chilly-turtle-66 " + className : "tgh-uiverse-loader-timtrayler-chilly-turtle-66"}
+      className={className ? "puzel-uiverse-loader-timtrayler-chilly-turtle-66 " + className : "puzel-uiverse-loader-timtrayler-chilly-turtle-66"}
       style={{ display: "contents" }}
     >
       <div className="spinner">

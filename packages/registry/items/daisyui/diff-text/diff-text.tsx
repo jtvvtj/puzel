@@ -8,7 +8,7 @@ export interface DiffTextProps {
 export function DiffText({ text = "DAISY", className }: DiffTextProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <figure className="diff aspect-16/9" tabIndex={0}>

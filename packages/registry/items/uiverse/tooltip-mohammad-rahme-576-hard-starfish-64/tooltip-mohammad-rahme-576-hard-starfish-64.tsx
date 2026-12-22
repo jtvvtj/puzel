@@ -8,7 +8,7 @@ export interface TooltipMohammadRahme576HardStarfish64Props {
 export function TooltipMohammadRahme576HardStarfish64({ text = "Share", className }: TooltipMohammadRahme576HardStarfish64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 " + className : "tgh-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64"}
+      className={className ? "puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64 " + className : "puzel-uiverse-tooltip-mohammad-rahme-576-hard-starfish-64"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

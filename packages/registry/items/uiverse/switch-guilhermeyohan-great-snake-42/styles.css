@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple {
   position: relative;
   width: 50px;
   height: 25px;
@@ -9,7 +9,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label {
   position: absolute;
   top: 0;
   left: 0;
@@ -21,7 +21,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label:after {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label:after {
   content: '';
   position: absolute;
   top: 1px;
@@ -34,23 +34,23 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple input[type="checkbox"]:checked + label {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple input[type="checkbox"]:checked + label {
   background: linear-gradient(to bottom, #4cd964, #5de24e);
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple input[type="checkbox"]:checked + label:after {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple input[type="checkbox"]:checked + label:after {
   transform: translateX(25px);
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label:hover {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label:hover {
   background: linear-gradient(to bottom, #b3b3b3, #e6e6e6);
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label:hover:after {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .checkbox-apple label:hover:after {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-.tgh-uiverse-switch-guilhermeyohan-great-snake-42 .yep {
+.puzel-uiverse-switch-guilhermeyohan-great-snake-42 .yep {
   position: absolute;
   top: 0;
   left: 0;

@@ -8,7 +8,7 @@ export interface CardAdmin12121FluffyVampirebat68Props {
 export function CardAdmin12121FluffyVampirebat68({ text = "How it works", className }: CardAdmin12121FluffyVampirebat68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-admin12121-fluffy-vampirebat-68 " + className : "tgh-uiverse-card-admin12121-fluffy-vampirebat-68"}
+      className={className ? "puzel-uiverse-card-admin12121-fluffy-vampirebat-68 " + className : "puzel-uiverse-card-admin12121-fluffy-vampirebat-68"}
       style={{ display: "contents" }}
     >
       <div className="wrapper">

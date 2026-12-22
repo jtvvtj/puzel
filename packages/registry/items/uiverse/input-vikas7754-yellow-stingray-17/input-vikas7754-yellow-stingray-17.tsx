@@ -6,7 +6,7 @@ export interface InputVikas7754YellowStingray17Props {
 export function InputVikas7754YellowStingray17({ className }: InputVikas7754YellowStingray17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-vikas7754-yellow-stingray-17 " + className : "tgh-uiverse-input-vikas7754-yellow-stingray-17"}
+      className={className ? "puzel-uiverse-input-vikas7754-yellow-stingray-17 " + className : "puzel-uiverse-input-vikas7754-yellow-stingray-17"}
       style={{ display: "contents" }}
     >
       <div className="circle-left" />

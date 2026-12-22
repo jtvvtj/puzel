@@ -8,7 +8,7 @@ export interface NotificationWittyhydraNervousZebra0Props {
 export function NotificationWittyhydraNervousZebra0({ text = "Next Level", className }: NotificationWittyhydraNervousZebra0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-wittyhydra-nervous-zebra-0 " + className : "tgh-uiverse-notification-wittyhydra-nervous-zebra-0"}
+      className={className ? "puzel-uiverse-notification-wittyhydra-nervous-zebra-0 " + className : "puzel-uiverse-notification-wittyhydra-nervous-zebra-0"}
       style={{ display: "contents" }}
     >
       <div className="notification">

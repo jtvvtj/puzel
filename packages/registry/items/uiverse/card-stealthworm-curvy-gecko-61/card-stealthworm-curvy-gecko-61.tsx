@@ -8,7 +8,7 @@ export interface CardStealthwormCurvyGecko61Props {
 export function CardStealthwormCurvyGecko61({ text = "viper viper viper viper", className }: CardStealthwormCurvyGecko61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-stealthworm-curvy-gecko-61 " + className : "tgh-uiverse-card-stealthworm-curvy-gecko-61"}
+      className={className ? "puzel-uiverse-card-stealthworm-curvy-gecko-61 " + className : "puzel-uiverse-card-stealthworm-curvy-gecko-61"}
       style={{ display: "contents" }}
     >
       <div className="card-border">

@@ -8,7 +8,7 @@ export interface CardMijailvillegasSmoothFirefox47Props {
 export function CardMijailvillegasSmoothFirefox47({ text = "Code to Infinity!", className }: CardMijailvillegasSmoothFirefox47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mijailvillegas-smooth-firefox-47 " + className : "tgh-uiverse-card-mijailvillegas-smooth-firefox-47"}
+      className={className ? "puzel-uiverse-card-mijailvillegas-smooth-firefox-47 " + className : "puzel-uiverse-card-mijailvillegas-smooth-firefox-47"}
       style={{ display: "contents" }}
     >
       <div className="card">

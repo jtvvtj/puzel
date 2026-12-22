@@ -8,7 +8,7 @@ export interface ButtonManishTamangWickedWasp100Props {
 export function ButtonManishTamangWickedWasp100({ text = "Send Message", className }: ButtonManishTamangWickedWasp100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-manish-tamang-wicked-wasp-100 " + className : "tgh-uiverse-button-manish-tamang-wicked-wasp-100"}
+      className={className ? "puzel-uiverse-button-manish-tamang-wicked-wasp-100 " + className : "puzel-uiverse-button-manish-tamang-wicked-wasp-100"}
       style={{ display: "contents" }}
     >
       <button className="send-message-btn">

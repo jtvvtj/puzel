@@ -12,7 +12,7 @@ export interface ModalPopoverModalClosesWhenClickedProps {
 export function ModalPopoverModalClosesWhenClicked({ title = "Hello!", description = "Press ESC key or click the button below to close", buttonText = "Open", className }: ModalPopoverModalClosesWhenClickedProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* The button's popovertarget attribute points to the modal's ID. ID must be unique for each modal */}

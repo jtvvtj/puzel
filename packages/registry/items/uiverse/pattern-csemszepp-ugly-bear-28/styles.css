@@ -1,4 +1,4 @@
-.tgh-uiverse-pattern-csemszepp-ugly-bear-28 .container {
+.puzel-uiverse-pattern-csemszepp-ugly-bear-28 .container {
   width: 100%;
   height: 100%;
   position: relative;
@@ -7,7 +7,7 @@
   --mask: linear-gradient(red, rgba(0, 0, 0, 0.45));
 }
 
-.tgh-uiverse-pattern-csemszepp-ugly-bear-28 .container::before {
+.puzel-uiverse-pattern-csemszepp-ugly-bear-28 .container::before {
   position: absolute;
   top: 0;
   right: 0;

@@ -8,7 +8,7 @@ export interface ButtonAurellsoleilQuietHorse20Props {
 export function ButtonAurellsoleilQuietHorse20({ text = "Send Message", className }: ButtonAurellsoleilQuietHorse20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-aurellsoleil-quiet-horse-20 " + className : "tgh-uiverse-button-aurellsoleil-quiet-horse-20"}
+      className={className ? "puzel-uiverse-button-aurellsoleil-quiet-horse-20 " + className : "puzel-uiverse-button-aurellsoleil-quiet-horse-20"}
       style={{ display: "contents" }}
     >
       <div className="container">

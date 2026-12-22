@@ -8,7 +8,7 @@ export interface ChatStartAndChatEndProps {
 export function ChatStartAndChatEnd({ text = "You underestimate my power!", className }: ChatStartAndChatEndProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="chat chat-start">

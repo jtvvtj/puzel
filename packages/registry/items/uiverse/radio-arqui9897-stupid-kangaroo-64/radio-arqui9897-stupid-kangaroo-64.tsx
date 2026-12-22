@@ -6,7 +6,7 @@ export interface RadioArqui9897StupidKangaroo64Props {
 export function RadioArqui9897StupidKangaroo64({ className }: RadioArqui9897StupidKangaroo64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-arqui9897-stupid-kangaroo-64 " + className : "tgh-uiverse-radio-arqui9897-stupid-kangaroo-64"}
+      className={className ? "puzel-uiverse-radio-arqui9897-stupid-kangaroo-64 " + className : "puzel-uiverse-radio-arqui9897-stupid-kangaroo-64"}
       style={{ display: "contents" }}
     >
       <label>

@@ -6,7 +6,7 @@ export interface ButtonJdmEncompassCleverLizard42Props {
 export function ButtonJdmEncompassCleverLizard42({ className }: ButtonJdmEncompassCleverLizard42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-jdm-encompass-clever-lizard-42 " + className : "tgh-uiverse-button-jdm-encompass-clever-lizard-42"}
+      className={className ? "puzel-uiverse-button-jdm-encompass-clever-lizard-42 " + className : "puzel-uiverse-button-jdm-encompass-clever-lizard-42"}
       style={{ display: "contents" }}
     >
       <button className="button">

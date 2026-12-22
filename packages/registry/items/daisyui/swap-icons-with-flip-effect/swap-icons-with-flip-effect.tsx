@@ -6,7 +6,7 @@ export interface SwapIconsWithFlipEffectProps {
 export function SwapIconsWithFlipEffect({ className }: SwapIconsWithFlipEffectProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="swap swap-flip text-9xl">

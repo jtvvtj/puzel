@@ -8,7 +8,7 @@ export interface ButtonSpacious74PlasticBulldog78Props {
 export function ButtonSpacious74PlasticBulldog78({ text = "Send Message", className }: ButtonSpacious74PlasticBulldog78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-spacious74-plastic-bulldog-78 " + className : "tgh-uiverse-button-spacious74-plastic-bulldog-78"}
+      className={className ? "puzel-uiverse-button-spacious74-plastic-bulldog-78 " + className : "puzel-uiverse-button-spacious74-plastic-bulldog-78"}
       style={{ display: "contents" }}
     >
       <button className="button">

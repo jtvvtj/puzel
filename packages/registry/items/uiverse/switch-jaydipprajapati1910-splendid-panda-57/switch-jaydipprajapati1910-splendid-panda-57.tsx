@@ -6,7 +6,7 @@ export interface SwitchJaydipprajapati1910SplendidPanda57Props {
 export function SwitchJaydipprajapati1910SplendidPanda57({ className }: SwitchJaydipprajapati1910SplendidPanda57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-jaydipprajapati1910-splendid-panda-57 " + className : "tgh-uiverse-switch-jaydipprajapati1910-splendid-panda-57"}
+      className={className ? "puzel-uiverse-switch-jaydipprajapati1910-splendid-panda-57 " + className : "puzel-uiverse-switch-jaydipprajapati1910-splendid-panda-57"}
       style={{ display: "contents" }}
     >
       <div className="btn-container">

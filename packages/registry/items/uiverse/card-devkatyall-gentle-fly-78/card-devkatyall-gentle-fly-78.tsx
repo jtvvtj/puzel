@@ -6,7 +6,7 @@ export interface CardDevkatyallGentleFly78Props {
 export function CardDevkatyallGentleFly78({ className }: CardDevkatyallGentleFly78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-devkatyall-gentle-fly-78 " + className : "tgh-uiverse-card-devkatyall-gentle-fly-78"}
+      className={className ? "puzel-uiverse-card-devkatyall-gentle-fly-78 " + className : "puzel-uiverse-card-devkatyall-gentle-fly-78"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-zjssun-curly-seahorse-76 .button {
+.puzel-uiverse-button-zjssun-curly-seahorse-76 .button {
   position: relative;
   padding: 10px 22px;
   border-radius: 6px;
@@ -9,11 +9,11 @@
   transition: all 0.2s ease;
 }
 
-.tgh-uiverse-button-zjssun-curly-seahorse-76 .button:active {
+.puzel-uiverse-button-zjssun-curly-seahorse-76 .button:active {
   transform: scale(0.96);
 }
 
-.tgh-uiverse-button-zjssun-curly-seahorse-76 .button:before, .tgh-uiverse-button-zjssun-curly-seahorse-76 .button:after {
+.puzel-uiverse-button-zjssun-curly-seahorse-76 .button:before, .puzel-uiverse-button-zjssun-curly-seahorse-76 .button:after {
   position: absolute;
   content: "";
   width: 150%;
@@ -24,7 +24,7 @@
   background-repeat: no-repeat;
 }
 
-.tgh-uiverse-button-zjssun-curly-seahorse-76 .button:hover:before {
+.puzel-uiverse-button-zjssun-curly-seahorse-76 .button:hover:before {
   top: -70%;
   background-image: radial-gradient(circle, #7d2ae8 20%, transparent 20%),
     radial-gradient(circle, transparent 20%, #7d2ae8 20%, transparent 30%),
@@ -38,10 +38,10 @@
   background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%,
     10% 10%, 18% 18%;
   background-position: 50% 120%;
-  animation: greentopBubbles-tgh-uiverse-button-zjssun-curly-seahorse-76 0.6s ease;
+  animation: greentopBubbles-puzel-uiverse-button-zjssun-curly-seahorse-76 0.6s ease;
 }
 
-@keyframes greentopBubbles-tgh-uiverse-button-zjssun-curly-seahorse-76 {
+@keyframes greentopBubbles-puzel-uiverse-button-zjssun-curly-seahorse-76 {
   0% {
     background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%,
       40% 90%, 55% 90%, 70% 90%;
@@ -59,7 +59,7 @@
   }
 }
 
-.tgh-uiverse-button-zjssun-curly-seahorse-76 .button:hover::after {
+.puzel-uiverse-button-zjssun-curly-seahorse-76 .button:hover::after {
   bottom: -70%;
   background-image: radial-gradient(circle, #7d2ae8 20%, transparent 20%),
     radial-gradient(circle, #7d2ae8 20%, transparent 20%),
@@ -70,10 +70,10 @@
     radial-gradient(circle, #7d2ae8 20%, transparent 20%);
   background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 20% 20%, 18% 18%;
   background-position: 50% 0%;
-  animation: greenbottomBubbles-tgh-uiverse-button-zjssun-curly-seahorse-76 0.6s ease;
+  animation: greenbottomBubbles-puzel-uiverse-button-zjssun-curly-seahorse-76 0.6s ease;
 }
 
-@keyframes greenbottomBubbles-tgh-uiverse-button-zjssun-curly-seahorse-76 {
+@keyframes greenbottomBubbles-puzel-uiverse-button-zjssun-curly-seahorse-76 {
   0% {
     background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%,
       70% -10%, 70% 0%;

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-metablue2000-hard-fly-61 .button {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .button {
   cursor: pointer;
   border-radius: 15px;
   border: solid 3px #a86bdd;
@@ -15,36 +15,36 @@
   transition: all 0.4s ease-in-out;
 }
 
-.tgh-uiverse-button-metablue2000-hard-fly-61 .arrow {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .arrow {
   padding: 5px;
   width: 55px;
   transition: all 0.4s ease-in-out;
 }
 
-.tgh-uiverse-button-metablue2000-hard-fly-61 .msg {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .msg {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tgh-uiverse-button-metablue2000-hard-fly-61 .button:hover .arrow {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .button:hover .arrow {
   transform: translateX(5px);
 }
 
-.tgh-uiverse-button-metablue2000-hard-fly-61 .button:hover {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .button:hover {
   transform: translateX(10px);
 }
 
-.tgh-uiverse-button-metablue2000-hard-fly-61 .button p span {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .button p span {
   display: inline-block;
   opacity: 1;
   animation: slideDown 0.8s ease forwards calc(var(--i) * 0.03s);
 }
-.tgh-uiverse-button-metablue2000-hard-fly-61 .button:hover p span {
+.puzel-uiverse-button-metablue2000-hard-fly-61 .button:hover p span {
   opacity: 1;
-  animation: wave-tgh-uiverse-button-metablue2000-hard-fly-61 0.5s ease forwards calc(var(--i) * 0.02s);
+  animation: wave-puzel-uiverse-button-metablue2000-hard-fly-61 0.5s ease forwards calc(var(--i) * 0.02s);
 }
-@keyframes wave-tgh-uiverse-button-metablue2000-hard-fly-61 {
+@keyframes wave-puzel-uiverse-button-metablue2000-hard-fly-61 {
   30% {
     opacity: 1;
     transform: translateY(12px) translateX(0) rotate(0);

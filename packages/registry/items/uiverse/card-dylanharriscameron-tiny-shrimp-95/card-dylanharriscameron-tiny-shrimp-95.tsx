@@ -8,7 +8,7 @@ export interface CardDylanharriscameronTinyShrimp95Props {
 export function CardDylanharriscameronTinyShrimp95({ text = "Hover me", className }: CardDylanharriscameronTinyShrimp95Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95 " + className : "tgh-uiverse-card-dylanharriscameron-tiny-shrimp-95"}
+      className={className ? "puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95 " + className : "puzel-uiverse-card-dylanharriscameron-tiny-shrimp-95"}
       style={{ display: "contents" }}
     >
       <div className="container">

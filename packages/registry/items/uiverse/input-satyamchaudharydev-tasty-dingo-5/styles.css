@@ -1,5 +1,5 @@
 /* this is a recreation of twitter search in css */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .form {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .form {
   --input-text-color: #fff;
   --input-bg-color: #283542;
   --focus-input-bg-color: transparent;
@@ -10,7 +10,7 @@
   --gap: 0.9rem;
 }
 /* form style */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .form {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .form {
   font-size: 0.9rem;
   display: flex;
   gap: 0.5rem;
@@ -20,7 +20,7 @@
   isolation: isolate;
 }
 /* a fancy bg for showing background and border when focus. */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .fancy-bg {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .fancy-bg {
   position: absolute;
   width: 100%;
   inset: 0;
@@ -32,7 +32,7 @@
   box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
 }
 /* label styling */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 label {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 label {
   width: 100%;
   padding: 0.8em;
   height: 40px;
@@ -41,21 +41,21 @@
   align-items: center;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .search, .tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .close-btn {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .search, .puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .close-btn {
   position: absolute;
 }
 /* styling search-icon */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .search {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .search {
   fill: var(--text-color);
   left: var(--inline-padding-of-input);
 }
 /* svg -- size */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 svg {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 svg {
   width: 17px;
   display: block;
 }
 /* styling of close button */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .close-btn {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .close-btn {
   border: none;
   right: var(--inline-padding-of-input);
   box-sizing: border-box;
@@ -72,7 +72,7 @@
   visibility: hidden;
 }
 /* styling of input */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input {
   color: var(--input-text-color);
   width: 100%;
   margin-inline: min(2em,calc(var(--inline-padding-of-input) + var(--gap)));
@@ -80,29 +80,29 @@
   border: none;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:focus {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:focus {
   outline: none;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input::placeholder {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input::placeholder {
   color: var(--text-color)
 }
 /* input background change in focus */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:focus ~ .fancy-bg {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:focus ~ .fancy-bg {
   border: 1px solid var(--active-color);
   background: var(--focus-input-bg-color);
 }
 /* search icon color change in focus */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:focus ~ .search {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:focus ~ .search {
   fill: var(--active-color);
 }
 /* showing close button when typing */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:valid ~ .close-btn {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 .input:valid ~ .close-btn {
   opacity: 1;
   visibility: visible;
 }
 /* this is for the default background in input,when selecting autofill options -- you can remove this code if you do not want to override the browser style.  */
-.tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill, .tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill:hover, .tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill:focus, .tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill:active {
+.puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill, .puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill:hover, .puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill:focus, .puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 input:-webkit-autofill:active {
   -webkit-transition: "color 9999s ease-out, background-color 9999s ease-out";
   -webkit-transition-delay: 9999s;
 }

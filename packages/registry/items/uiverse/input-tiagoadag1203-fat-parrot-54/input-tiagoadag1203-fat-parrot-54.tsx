@@ -6,7 +6,7 @@ export interface InputTiagoadag1203FatParrot54Props {
 export function InputTiagoadag1203FatParrot54({ className }: InputTiagoadag1203FatParrot54Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-tiagoadag1203-fat-parrot-54 " + className : "tgh-uiverse-input-tiagoadag1203-fat-parrot-54"}
+      className={className ? "puzel-uiverse-input-tiagoadag1203-fat-parrot-54 " + className : "puzel-uiverse-input-tiagoadag1203-fat-parrot-54"}
       style={{ display: "contents" }}
     >
       <input placeholder="type it" className="input" name="text" type="text" />

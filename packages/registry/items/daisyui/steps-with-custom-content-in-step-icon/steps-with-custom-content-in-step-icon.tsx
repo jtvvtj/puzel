@@ -8,7 +8,7 @@ export interface StepsWithCustomContentInStepIconProps {
 export function StepsWithCustomContentInStepIcon({ text = "Step 1", className }: StepsWithCustomContentInStepIconProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="steps">

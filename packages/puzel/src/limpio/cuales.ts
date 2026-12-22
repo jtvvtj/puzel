@@ -68,7 +68,7 @@ export function motivoParaSaltar(rel: string, ctx: Contexto, leer?: () => Buffer
   return null
 }
 
-/** Bibliotecas de piezas conocidas: las del registry de tgh y las que anotó puzel.json en la app. */
+/** Bibliotecas de piezas conocidas: las del registry de Puzel y las que anotó puzel.json en la app. */
 export function bibliotecasDe(dir: string): Set<string> {
   const libs = new Set<string>()
   try {

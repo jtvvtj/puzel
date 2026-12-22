@@ -8,7 +8,7 @@ export interface CardPraashoo7HorriblePenguin32Props {
 export function CardPraashoo7HorriblePenguin32({ text = "Resume", className }: CardPraashoo7HorriblePenguin32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-praashoo7-horrible-penguin-32 " + className : "tgh-uiverse-card-praashoo7-horrible-penguin-32"}
+      className={className ? "puzel-uiverse-card-praashoo7-horrible-penguin-32 " + className : "puzel-uiverse-card-praashoo7-horrible-penguin-32"}
       style={{ display: "contents" }}
     >
       <div className="card">

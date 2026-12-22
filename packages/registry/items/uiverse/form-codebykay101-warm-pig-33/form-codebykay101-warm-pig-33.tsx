@@ -8,7 +8,7 @@ export interface FormCodebykay101WarmPig33Props {
 export function FormCodebykay101WarmPig33({ text = "Send message →", className }: FormCodebykay101WarmPig33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-codebykay101-warm-pig-33 " + className : "tgh-uiverse-form-codebykay101-warm-pig-33"}
+      className={className ? "puzel-uiverse-form-codebykay101-warm-pig-33 " + className : "puzel-uiverse-form-codebykay101-warm-pig-33"}
       style={{ display: "contents" }}
     >
       <div className="container">

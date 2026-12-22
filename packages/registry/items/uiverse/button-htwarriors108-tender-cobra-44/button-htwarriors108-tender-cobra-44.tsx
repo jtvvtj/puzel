@@ -10,7 +10,7 @@ export interface ButtonHtwarriors108TenderCobra44Props {
 export function ButtonHtwarriors108TenderCobra44({ text = "i love it", className }: ButtonHtwarriors108TenderCobra44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-htwarriors108-tender-cobra-44 " + className : "tgh-uiverse-button-htwarriors108-tender-cobra-44"}
+      className={className ? "puzel-uiverse-button-htwarriors108-tender-cobra-44 " + className : "puzel-uiverse-button-htwarriors108-tender-cobra-44"}
       style={{ display: "contents" }}
     >
       <button style={{ "--i": "#a955ff", "--j": "#ea51ff" } as CSSProperties}>

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-ahemtan-strong-impala-57 button {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button {
   position: relative;
   background: #6a92ef;
   color: white;
@@ -8,7 +8,7 @@
   border: none;
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button::after {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button::after {
   content: '';
   width: 80%;
   height: 40%;
@@ -25,12 +25,12 @@
   transition: opacity .4s;
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 .text {
+.puzel-uiverse-button-ahemtan-strong-impala-57 .text {
   position: relative;
   z-index: 10;
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button svg {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button svg {
   position: absolute;
   inset: 0;
   margin: auto;
@@ -39,52 +39,52 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 svg.star {
+.puzel-uiverse-button-ahemtan-strong-impala-57 svg.star {
   width: 18px;
   transform: translate(-25px, -6px) rotate(55deg);
   filter: blur(.4px);
   color: hsl(210, 40%, 47%);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 svg.moon {
+.puzel-uiverse-button-ahemtan-strong-impala-57 svg.moon {
   width: 18px;
   transform: translate(7px, -14) rotate(80deg);
   filter: blur(.5px);
   color: hsl(210, 40%, 47%);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 svg.meteor {
+.puzel-uiverse-button-ahemtan-strong-impala-57 svg.meteor {
   width: 16px;
   transform: translate(34px, -4px) rotate(-45deg);
   filter: blur(.4px);
   color: hsl(210, 40%, 47%);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:active {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:active {
   color: #ffffff;
   transform: scale(1.2);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover::after {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:hover::after {
   opacity: 1;
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:hover {
   transform: scale(1.3);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:hover svg {
   opacity: 1;
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg.star {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:hover svg.star {
   transform: translate(-55px, -20px) rotate(55deg) scale(1.8);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg.moon {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:hover svg.moon {
   transform: translate(50px, -32px) rotate(0deg) scale(1.4);
 }
 
-.tgh-uiverse-button-ahemtan-strong-impala-57 button:hover svg.meteor {
+.puzel-uiverse-button-ahemtan-strong-impala-57 button:hover svg.meteor {
   transform: translate(28px, 30px) rotate(260deg) scale(2);
 }

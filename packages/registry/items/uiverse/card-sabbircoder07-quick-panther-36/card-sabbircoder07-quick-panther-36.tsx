@@ -8,7 +8,7 @@ export interface CardSabbircoder07QuickPanther36Props {
 export function CardSabbircoder07QuickPanther36({ text = "Continue", className }: CardSabbircoder07QuickPanther36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sabbircoder07-quick-panther-36 " + className : "tgh-uiverse-card-sabbircoder07-quick-panther-36"}
+      className={className ? "puzel-uiverse-card-sabbircoder07-quick-panther-36 " + className : "puzel-uiverse-card-sabbircoder07-quick-panther-36"}
       style={{ display: "contents" }}
     >
       <div className="results-summary-container">

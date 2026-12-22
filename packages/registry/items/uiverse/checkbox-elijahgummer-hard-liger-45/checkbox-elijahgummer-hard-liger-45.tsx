@@ -6,7 +6,7 @@ export interface CheckboxElijahgummerHardLiger45Props {
 export function CheckboxElijahgummerHardLiger45({ className }: CheckboxElijahgummerHardLiger45Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-elijahgummer-hard-liger-45 " + className : "tgh-uiverse-checkbox-elijahgummer-hard-liger-45"}
+      className={className ? "puzel-uiverse-checkbox-elijahgummer-hard-liger-45 " + className : "puzel-uiverse-checkbox-elijahgummer-hard-liger-45"}
       style={{ display: "contents" }}
     >
       <input id="bookmark" type="checkbox" />

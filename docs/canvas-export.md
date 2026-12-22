@@ -15,7 +15,7 @@ Clases de Tailwind escritas a mano (bloques **CustomJSX** o props `className`) s
 del lienzo con `@tailwindcss/browser`, que solo se carga si el proyecto las usa. El export no lo necesita: el proyecto
 Vite compila sus clases con su propio Tailwind. E2E: `apps/studio/e2e/canvas-tailwind.spec.ts`.
 
-Viewports móvil / tablet / escritorio, autoguardado en `localStorage` (`tgh:canvas:v1`) e import/export del JSON de Puck.
+Viewports móvil / tablet / escritorio, autoguardado en `localStorage` (`puzel:canvas:v1`) e import/export del JSON de Puck.
 Los proyectos importados se sanean (`sanitizeData`) antes de cargarse.
 
 ## Export a proyecto web (Vite)
@@ -42,6 +42,6 @@ Botón: `ExportExpoButton.tsx`.
 
 ## Pruebas
 
-- `pnpm --filter @tgh/exporter test` — casos y snapshots del generador web, primitivas/extras del canvas y export Expo.
+- `pnpm --filter @puzel/exporter test` — casos y snapshots del generador web, primitivas/extras del canvas y export Expo.
 - Pendiente (fase B): e2e con Playwright — abrir el libro, agregar 3 componentes al canvas, cambiar a móvil, exportar ZIP,
   descomprimir y `pnpm i && pnpm build` sin errores.

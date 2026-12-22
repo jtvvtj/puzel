@@ -10,7 +10,7 @@ export interface RadialProgressDifferentValuesProps {
 export function RadialProgressDifferentValues({ text = "100%", className }: RadialProgressDifferentValuesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div

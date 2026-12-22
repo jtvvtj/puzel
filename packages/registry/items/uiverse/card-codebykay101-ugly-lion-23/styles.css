@@ -1,11 +1,11 @@
-.tgh-uiverse-card-codebykay101-ugly-lion-23 .container {
+.puzel-uiverse-card-codebykay101-ugly-lion-23 .container {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.tgh-uiverse-card-codebykay101-ugly-lion-23 .container .glass {
+.puzel-uiverse-card-codebykay101-ugly-lion-23 .container .glass {
   position: relative;
   width: 180px;
   height: 200px;
@@ -22,12 +22,12 @@
   transform: rotate(calc(var(--r) * 1deg));
 }
 
-.tgh-uiverse-card-codebykay101-ugly-lion-23 .container:hover .glass {
+.puzel-uiverse-card-codebykay101-ugly-lion-23 .container:hover .glass {
   transform: rotate(0deg);
   margin: 0 10px;
 }
 
-.tgh-uiverse-card-codebykay101-ugly-lion-23 .container .glass::before {
+.puzel-uiverse-card-codebykay101-ugly-lion-23 .container .glass::before {
   content: attr(data-text);
   position: absolute;
   bottom: 0;
@@ -39,7 +39,7 @@
   align-items: center;
   color: #fff;
 }
-.tgh-uiverse-card-codebykay101-ugly-lion-23 .container .glass svg {
+.puzel-uiverse-card-codebykay101-ugly-lion-23 .container .glass svg {
   font-size: 2.5em;
   fill: #fff;
 }

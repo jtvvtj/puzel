@@ -8,7 +8,7 @@ export interface FormKhelversHonestLionfish67Props {
 export function FormKhelversHonestLionfish67({ text = "Continue", className }: FormKhelversHonestLionfish67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-khelvers-honest-lionfish-67 " + className : "tgh-uiverse-form-khelvers-honest-lionfish-67"}
+      className={className ? "puzel-uiverse-form-khelvers-honest-lionfish-67 " + className : "puzel-uiverse-form-khelvers-honest-lionfish-67"}
       style={{ display: "contents" }}
     >
       <div id="Container">

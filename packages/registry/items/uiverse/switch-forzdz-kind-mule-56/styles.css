@@ -1,34 +1,34 @@
-.tgh-uiverse-switch-forzdz-kind-mule-56 .rating {
+.puzel-uiverse-switch-forzdz-kind-mule-56 .rating {
   display: inline-block;
   opacity: 1;
 }
 
-.tgh-uiverse-switch-forzdz-kind-mule-56 .rating input {
+.puzel-uiverse-switch-forzdz-kind-mule-56 .rating input {
   display: none;
   opacity: 1;
 }
 
-.tgh-uiverse-switch-forzdz-kind-mule-56 .rating label {
+.puzel-uiverse-switch-forzdz-kind-mule-56 .rating label {
   float: right;
   cursor: pointer;
   color: #ccc;
   transition: color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 
-.tgh-uiverse-switch-forzdz-kind-mule-56 .rating label:before {
+.puzel-uiverse-switch-forzdz-kind-mule-56 .rating label:before {
   content: '\2605';
   font-size: 30px;
   transition: color 0.3s;
 }
 
-.tgh-uiverse-switch-forzdz-kind-mule-56 .rating input:checked ~ label, .tgh-uiverse-switch-forzdz-kind-mule-56 .rating label:hover, .tgh-uiverse-switch-forzdz-kind-mule-56 .rating label:hover ~ label {
+.puzel-uiverse-switch-forzdz-kind-mule-56 .rating input:checked ~ label, .puzel-uiverse-switch-forzdz-kind-mule-56 .rating label:hover, .puzel-uiverse-switch-forzdz-kind-mule-56 .rating label:hover ~ label {
   color: #ffc300;
   transform: scale(1.2);
   transition: color 0.3s, transform 0.3s, box-shadow 0.3s;
-  animation: bounce-tgh-uiverse-switch-forzdz-kind-mule-56 0.5s ease-in-out alternate;
+  animation: bounce-puzel-uiverse-switch-forzdz-kind-mule-56 0.5s ease-in-out alternate;
 }
 
-@keyframes bounce-tgh-uiverse-switch-forzdz-kind-mule-56 {
+@keyframes bounce-puzel-uiverse-switch-forzdz-kind-mule-56 {
   to {
     transform: scale(1.3);
   }

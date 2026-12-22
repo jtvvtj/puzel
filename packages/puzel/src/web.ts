@@ -15,11 +15,11 @@ import type { Analisis } from './analyze'
 import type { Puzel } from './index'
 import { BLUEPRINTS } from './lexicon'
 import type { PuzzleMap } from './map'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 import { RULE_LABEL, type RuleId } from './rules'
 
 const HTML_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'mapa.html')
-const THUMBS_DIR = join(TGH_ROOT, 'apps', 'studio', 'public', 'thumbs')
+const THUMBS_DIR = join(PUZEL_ROOT, 'apps', 'studio', 'public', 'thumbs')
 
 export type Estado = 'encajada' | 'cambiada' | 'a-mano' | 'falta'
 

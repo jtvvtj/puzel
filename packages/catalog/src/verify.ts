@@ -618,7 +618,7 @@ export function verifyTarget(t: CloneTarget, opts: VerifyOpts, env: VerifyEnv): 
   const pm = detectPackageManager(files, pkg)
   const compose = COMPOSE_FILES.find((f) => files.includes(f))
   const useDocker = !opts.host && dockerAvailable(env)
-  const name = `tgh-verify-${t.id.replace(/[^a-z0-9]/g, '-').slice(0, 40)}-${t0 % 100000}`
+  const name = `puzel-verify-${t.id.replace(/[^a-z0-9]/g, '-').slice(0, 40)}-${t0 % 100000}`
   const logLines: string[] = []
   const note = (m: string) => {
     logLines.push(m)

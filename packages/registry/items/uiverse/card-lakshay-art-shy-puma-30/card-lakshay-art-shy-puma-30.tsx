@@ -6,7 +6,7 @@ export interface CardLakshayArtShyPuma30Props {
 export function CardLakshayArtShyPuma30({ className }: CardLakshayArtShyPuma30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-lakshay-art-shy-puma-30 " + className : "tgh-uiverse-card-lakshay-art-shy-puma-30"}
+      className={className ? "puzel-uiverse-card-lakshay-art-shy-puma-30 " + className : "puzel-uiverse-card-lakshay-art-shy-puma-30"}
       style={{ display: "contents" }}
     >
       <div className="one-div" />

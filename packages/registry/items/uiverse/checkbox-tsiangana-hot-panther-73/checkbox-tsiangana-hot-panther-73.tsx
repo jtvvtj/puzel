@@ -6,7 +6,7 @@ export interface CheckboxTsianganaHotPanther73Props {
 export function CheckboxTsianganaHotPanther73({ className }: CheckboxTsianganaHotPanther73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-tsiangana-hot-panther-73 " + className : "tgh-uiverse-checkbox-tsiangana-hot-panther-73"}
+      className={className ? "puzel-uiverse-checkbox-tsiangana-hot-panther-73 " + className : "puzel-uiverse-checkbox-tsiangana-hot-panther-73"}
       style={{ display: "contents" }}
     >
       <label className="ui-bookmark">

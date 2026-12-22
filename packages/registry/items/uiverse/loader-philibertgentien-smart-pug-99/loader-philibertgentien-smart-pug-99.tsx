@@ -6,7 +6,7 @@ export interface LoaderPhilibertgentienSmartPug99Props {
 export function LoaderPhilibertgentienSmartPug99({ className }: LoaderPhilibertgentienSmartPug99Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-philibertgentien-smart-pug-99 " + className : "tgh-uiverse-loader-philibertgentien-smart-pug-99"}
+      className={className ? "puzel-uiverse-loader-philibertgentien-smart-pug-99 " + className : "puzel-uiverse-loader-philibertgentien-smart-pug-99"}
       style={{ display: "contents" }}
     >
       <svg

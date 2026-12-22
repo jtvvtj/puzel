@@ -6,7 +6,7 @@ export interface LoaderDavidMohseniSmartCow19Props {
 export function LoaderDavidMohseniSmartCow19({ className }: LoaderDavidMohseniSmartCow19Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-david-mohseni-smart-cow-19 " + className : "tgh-uiverse-loader-david-mohseni-smart-cow-19"}
+      className={className ? "puzel-uiverse-loader-david-mohseni-smart-cow-19 " + className : "puzel-uiverse-loader-david-mohseni-smart-cow-19"}
       style={{ display: "contents" }}
     >
       <div className="ball" />

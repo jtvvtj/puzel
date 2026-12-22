@@ -16,7 +16,7 @@ import { realVerifyEnv } from '../src/verify-env'
 const args = process.argv.slice(2).filter((a) => a !== '--')
 const keep = args.includes('--keep')
 const outIdx = args.indexOf('--out')
-const outDir = outIdx >= 0 ? args[outIdx + 1]! : join(process.env.TMPDIR ?? '/tmp', 'tgh-review')
+const outDir = outIdx >= 0 ? args[outIdx + 1]! : join(process.env.TMPDIR ?? '/tmp', 'puzel-review')
 const id = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--out')
 if (!id) {
   console.error('Uso: pnpm apps:review <id> [--keep] [--out <dir>]')

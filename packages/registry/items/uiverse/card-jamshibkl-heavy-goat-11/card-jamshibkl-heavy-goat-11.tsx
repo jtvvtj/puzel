@@ -8,7 +8,7 @@ export interface CardJamshibklHeavyGoat11Props {
 export function CardJamshibklHeavyGoat11({ text = "Code to Infinity!", className }: CardJamshibklHeavyGoat11Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-jamshibkl-heavy-goat-11 " + className : "tgh-uiverse-card-jamshibkl-heavy-goat-11"}
+      className={className ? "puzel-uiverse-card-jamshibkl-heavy-goat-11 " + className : "puzel-uiverse-card-jamshibkl-heavy-goat-11"}
       style={{ display: "contents" }}
     >
       <div className="card">

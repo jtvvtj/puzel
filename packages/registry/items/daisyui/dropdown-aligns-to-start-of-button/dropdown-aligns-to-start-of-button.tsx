@@ -8,7 +8,7 @@ export interface DropdownAlignsToStartOfButtonProps {
 export function DropdownAlignsToStartOfButton({ text = "Item 1", className }: DropdownAlignsToStartOfButtonProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="dropdown dropdown-start">

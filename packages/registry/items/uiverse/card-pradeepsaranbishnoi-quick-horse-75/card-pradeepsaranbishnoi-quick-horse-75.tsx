@@ -8,7 +8,7 @@ export interface CardPradeepsaranbishnoiQuickHorse75Props {
 export function CardPradeepsaranbishnoiQuickHorse75({ text = "Wallet", className }: CardPradeepsaranbishnoiQuickHorse75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 " + className : "tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75"}
+      className={className ? "puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 " + className : "puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75"}
       style={{ display: "contents" }}
     >
       <div className="card wallet">

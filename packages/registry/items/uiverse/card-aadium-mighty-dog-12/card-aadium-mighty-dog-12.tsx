@@ -6,7 +6,7 @@ export interface CardAadiumMightyDog12Props {
 export function CardAadiumMightyDog12({ className }: CardAadiumMightyDog12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-aadium-mighty-dog-12 " + className : "tgh-uiverse-card-aadium-mighty-dog-12"}
+      className={className ? "puzel-uiverse-card-aadium-mighty-dog-12 " + className : "puzel-uiverse-card-aadium-mighty-dog-12"}
       style={{ display: "contents" }}
     >
       <div className="card">

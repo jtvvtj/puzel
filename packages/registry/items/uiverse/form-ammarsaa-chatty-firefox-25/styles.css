@@ -1,4 +1,4 @@
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -11,7 +11,7 @@
   border: 1px solid #333;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .title {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .title {
   font-size: 28px;
   font-weight: 600;
   letter-spacing: -1px;
@@ -22,18 +22,18 @@
   color: #00bfff;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .title::before {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .title::before {
   width: 18px;
   height: 18px;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .title::after {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .title::after {
   width: 18px;
   height: 18px;
-  animation: pulse-tgh-uiverse-form-ammarsaa-chatty-firefox-25 1s linear infinite;
+  animation: pulse-puzel-uiverse-form-ammarsaa-chatty-firefox-25 1s linear infinite;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .title::before, .tgh-uiverse-form-ammarsaa-chatty-firefox-25 .title::after {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .title::before, .puzel-uiverse-form-ammarsaa-chatty-firefox-25 .title::after {
   position: absolute;
   content: "";
   height: 16px;
@@ -43,34 +43,34 @@
   background-color: #00bfff;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .message, .tgh-uiverse-form-ammarsaa-chatty-firefox-25 .signin {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .message, .puzel-uiverse-form-ammarsaa-chatty-firefox-25 .signin {
   font-size: 14.5px;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .signin {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .signin {
   text-align: center;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .signin a:hover {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .signin a:hover {
   text-decoration: underline royalblue;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .signin a {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .signin a {
   color: #00bfff;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .flex {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .flex {
   display: flex;
   width: 100%;
   gap: 6px;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form label {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form label {
   position: relative;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input {
   background-color: #333;
   color: #fff;
   width: 100%;
@@ -80,7 +80,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input + span {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input + span {
   color: rgba(255, 255, 255, 0.5);
   position: absolute;
   left: 10px;
@@ -90,23 +90,23 @@
   transition: 0.3s ease;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input:placeholder-shown + span {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input:placeholder-shown + span {
   top: 12.5px;
   font-size: 0.9em;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input:focus + span, .tgh-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input:valid + span {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input:focus + span, .puzel-uiverse-form-ammarsaa-chatty-firefox-25 .form label .input:valid + span {
   color: #00bfff;
   top: 0px;
   font-size: 0.7em;
   font-weight: 600;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .input {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .input {
   font-size: medium;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .submit {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .submit {
   border: none;
   outline: none;
   padding: 10px;
@@ -117,11 +117,11 @@
   background-color: #00bfff;
 }
 
-.tgh-uiverse-form-ammarsaa-chatty-firefox-25 .submit:hover {
+.puzel-uiverse-form-ammarsaa-chatty-firefox-25 .submit:hover {
   background-color: #00bfff96;
 }
 
-@keyframes pulse-tgh-uiverse-form-ammarsaa-chatty-firefox-25 {
+@keyframes pulse-puzel-uiverse-form-ammarsaa-chatty-firefox-25 {
   from {
     transform: scale(0.9);
     opacity: 1;

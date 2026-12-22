@@ -1,11 +1,11 @@
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__group {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__group {
   position: relative;
   padding: 20px 0 0;
   width: 100%;
   max-width: 180px;
 }
 
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field {
   font-family: inherit;
   width: 100%;
   border: none;
@@ -18,17 +18,17 @@
   transition: border-color 0.2s;
 }
 
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field::placeholder {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field::placeholder {
   color: transparent;
 }
 
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:placeholder-shown ~ .form__label {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:placeholder-shown ~ .form__label {
   font-size: 17px;
   cursor: text;
   top: 20px;
 }
 
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__label {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__label {
   position: absolute;
   top: 0;
   display: block;
@@ -38,7 +38,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:focus {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:focus {
   padding-bottom: 6px;
   font-weight: 700;
   border-width: 3px;
@@ -46,7 +46,7 @@
   border-image-slice: 1;
 }
 
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:focus ~ .form__label {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:focus ~ .form__label {
   position: absolute;
   top: 0;
   display: block;
@@ -57,6 +57,6 @@
 }
 
 /* reset input */
-.tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:required, .tgh-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:invalid {
+.puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:required, .puzel-uiverse-input-mrhyddenn-fluffy-bird-66 .form__field:invalid {
   box-shadow: none;
 }

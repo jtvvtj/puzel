@@ -1,4 +1,4 @@
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button {
   cursor: pointer;
   border: none;
   background: #7808d0;
@@ -16,10 +16,10 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button__text {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button__text {
   position: absolute;
   inset: 0;
-  animation: text-rotation-tgh-uiverse-button-creatlydev-fresh-goose-83 8s linear infinite;
+  animation: text-rotation-puzel-uiverse-button-creatlydev-fresh-goose-83 8s linear infinite;
 
   > span {
     position: absolute;
@@ -28,7 +28,7 @@
   }
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button__circle {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button__circle {
   position: relative;
   width: 40px;
   height: 40px;
@@ -41,31 +41,31 @@
   justify-content: center;
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button__icon--copy {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button__icon--copy {
   position: absolute;
   transform: translate(-150%, 150%);
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button:hover {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button:hover {
   background: #000;
   transform: scale(1.05);
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button:hover .button__icon {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button:hover .button__icon {
   color: #000;
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button:hover .button__icon:first-child {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button:hover .button__icon:first-child {
   transition: transform 0.3s ease-in-out;
   transform: translate(150%, -150%);
 }
 
-.tgh-uiverse-button-creatlydev-fresh-goose-83 .button:hover .button__icon--copy {
+.puzel-uiverse-button-creatlydev-fresh-goose-83 .button:hover .button__icon--copy {
   transition: transform 0.3s ease-in-out 0.1s;
   transform: translate(0);
 }
 
-@keyframes text-rotation-tgh-uiverse-button-creatlydev-fresh-goose-83 {
+@keyframes text-rotation-puzel-uiverse-button-creatlydev-fresh-goose-83 {
   to {
     rotate: 360deg;
   }

@@ -6,7 +6,7 @@ export interface TooltipSelfmadesystemNeatEmu37Props {
 export function TooltipSelfmadesystemNeatEmu37({ className }: TooltipSelfmadesystemNeatEmu37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 " + className : "tgh-uiverse-tooltip-selfmadesystem-neat-emu-37"}
+      className={className ? "puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 " + className : "puzel-uiverse-tooltip-selfmadesystem-neat-emu-37"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

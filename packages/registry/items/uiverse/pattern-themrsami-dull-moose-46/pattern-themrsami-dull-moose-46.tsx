@@ -6,7 +6,7 @@ export interface PatternThemrsamiDullMoose46Props {
 export function PatternThemrsamiDullMoose46({ className }: PatternThemrsamiDullMoose46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-themrsami-dull-moose-46 " + className : "tgh-uiverse-pattern-themrsami-dull-moose-46"}
+      className={className ? "puzel-uiverse-pattern-themrsami-dull-moose-46 " + className : "puzel-uiverse-pattern-themrsami-dull-moose-46"}
       style={{ display: "contents" }}
     >
       <div className="container" />

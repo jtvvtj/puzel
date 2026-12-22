@@ -6,7 +6,7 @@ export interface CheckboxJack17432ShaggyEarwig15Props {
 export function CheckboxJack17432ShaggyEarwig15({ className }: CheckboxJack17432ShaggyEarwig15Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-jack17432-shaggy-earwig-15 " + className : "tgh-uiverse-checkbox-jack17432-shaggy-earwig-15"}
+      className={className ? "puzel-uiverse-checkbox-jack17432-shaggy-earwig-15 " + className : "puzel-uiverse-checkbox-jack17432-shaggy-earwig-15"}
       style={{ display: "contents" }}
     >
       <label htmlFor="check" className="menuButton">

@@ -6,7 +6,7 @@ export interface ButtonAkshatPatel28BrownPanther60Props {
 export function ButtonAkshatPatel28BrownPanther60({ className }: ButtonAkshatPatel28BrownPanther60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-akshat-patel28-brown-panther-60 " + className : "tgh-uiverse-button-akshat-patel28-brown-panther-60"}
+      className={className ? "puzel-uiverse-button-akshat-patel28-brown-panther-60 " + className : "puzel-uiverse-button-akshat-patel28-brown-panther-60"}
       style={{ display: "contents" }}
     >
       <div className="button-container">

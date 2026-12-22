@@ -8,7 +8,7 @@ export interface ButtonFadhilmagassProudQuail48Props {
 export function ButtonFadhilmagassProudQuail48({ text = "Explore Space", className }: ButtonFadhilmagassProudQuail48Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-fadhilmagass-proud-quail-48 " + className : "tgh-uiverse-button-fadhilmagass-proud-quail-48"}
+      className={className ? "puzel-uiverse-button-fadhilmagass-proud-quail-48 " + className : "puzel-uiverse-button-fadhilmagass-proud-quail-48"}
       style={{ display: "contents" }}
     >
       <button className="space-button">

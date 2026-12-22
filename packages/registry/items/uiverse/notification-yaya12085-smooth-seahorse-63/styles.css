@@ -1,4 +1,4 @@
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .notification {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .notification {
   width: 300px;
   height: 70px;
   background: #fff;
@@ -10,16 +10,16 @@
   box-shadow: 0px 42px 53px 13px rgba(0,0,0,0.1);
   padding: 2px;
   position: relative;
-  animation: appear-tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .6s linear alternate-reverse infinite;
+  animation: appear-puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .6s linear alternate-reverse infinite;
   transition: all .6s ease;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .icon {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .icon {
   height: 100%;
   transition: transform .6s ease;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .messages {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .messages {
   height: 100%;
   flex: 1;
   display: flex;
@@ -28,7 +28,7 @@
   padding: 4px;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .title {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .title {
   font-size: 0.95rem;
   line-height: 1rem;
   font-weight: 700;
@@ -36,12 +36,12 @@
   color: #494949;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .description {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .description {
   font-size: 13px;
   margin-bottom: 4px;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .level {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .level {
   color: #7d5cf5;
   font-weight: 600;
   background-color: #7d5cf53f;
@@ -54,21 +54,21 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .level svg {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .level svg {
   height: 140%;
   background-color: #7d5cf5;
   border-radius: 6px;
   margin-right: 4px;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .action {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .action {
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .action button {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .action button {
   padding: 0.5rem  1rem;
   background-color: #7d5cf5;
   color: #ffffff;
@@ -84,20 +84,20 @@
   margin-right: 6px;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .notification:hover .icon {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .notification:hover .icon {
   transform: rotate(45deg);
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .action button:hover {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .action button:hover {
   height: 100%;
   margin-right: 0;
 }
 
-.tgh-uiverse-notification-yaya12085-smooth-seahorse-63 .action button:active {
+.puzel-uiverse-notification-yaya12085-smooth-seahorse-63 .action button:active {
   background-color: #4dec48;
 }
 
-@keyframes appear-tgh-uiverse-notification-yaya12085-smooth-seahorse-63 {
+@keyframes appear-puzel-uiverse-notification-yaya12085-smooth-seahorse-63 {
   from {
     transform: scale(0.98);
   }

@@ -6,7 +6,7 @@ export interface SwitchVinodjangid07BreezyGoose71Props {
 export function SwitchVinodjangid07BreezyGoose71({ className }: SwitchVinodjangid07BreezyGoose71Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-vinodjangid07-breezy-goose-71 " + className : "tgh-uiverse-switch-vinodjangid07-breezy-goose-71"}
+      className={className ? "puzel-uiverse-switch-vinodjangid07-breezy-goose-71 " + className : "puzel-uiverse-switch-vinodjangid07-breezy-goose-71"}
       style={{ display: "contents" }}
     >
       <label htmlFor="checkboxInput" className="bookmark">

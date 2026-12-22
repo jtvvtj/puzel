@@ -8,7 +8,7 @@ export interface ButtonStealthwormSpottyHorse48Props {
 export function ButtonStealthwormSpottyHorse48({ text = "SPACE", className }: ButtonStealthwormSpottyHorse48Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-stealthworm-spotty-horse-48 " + className : "tgh-uiverse-button-stealthworm-spotty-horse-48"}
+      className={className ? "puzel-uiverse-button-stealthworm-spotty-horse-48 " + className : "puzel-uiverse-button-stealthworm-spotty-horse-48"}
       style={{ display: "contents" }}
     >
       <button className="btn" type="button">

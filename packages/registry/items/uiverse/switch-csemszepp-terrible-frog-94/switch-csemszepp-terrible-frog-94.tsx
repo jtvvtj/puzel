@@ -6,7 +6,7 @@ export interface SwitchCsemszeppTerribleFrog94Props {
 export function SwitchCsemszeppTerribleFrog94({ className }: SwitchCsemszeppTerribleFrog94Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-csemszepp-terrible-frog-94 " + className : "tgh-uiverse-switch-csemszepp-terrible-frog-94"}
+      className={className ? "puzel-uiverse-switch-csemszepp-terrible-frog-94 " + className : "puzel-uiverse-switch-csemszepp-terrible-frog-94"}
       style={{ display: "contents" }}
     >
       <div className="form">

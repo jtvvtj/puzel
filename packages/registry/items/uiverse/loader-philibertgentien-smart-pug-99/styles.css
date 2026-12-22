@@ -1,27 +1,27 @@
-.tgh-uiverse-loader-philibertgentien-smart-pug-99 .pl, .tgh-uiverse-loader-philibertgentien-smart-pug-99 .pl__worm {
+.puzel-uiverse-loader-philibertgentien-smart-pug-99 .pl, .puzel-uiverse-loader-philibertgentien-smart-pug-99 .pl__worm {
  animation-duration: 4s;
  animation-iteration-count: infinite;
 }
 
-.tgh-uiverse-loader-philibertgentien-smart-pug-99 .pl {
- animation-name: bump5-tgh-uiverse-loader-philibertgentien-smart-pug-99;
+.puzel-uiverse-loader-philibertgentien-smart-pug-99 .pl {
+ animation-name: bump5-puzel-uiverse-loader-philibertgentien-smart-pug-99;
  animation-timing-function: linear;
  width: 5em;
  height: 5em;
 }
 
-.tgh-uiverse-loader-philibertgentien-smart-pug-99 .pl__ring {
+.puzel-uiverse-loader-philibertgentien-smart-pug-99 .pl__ring {
  stroke: hsla(var(--hue),10%,10%,0.1);
  transition: stroke 0.3s;
 }
 
-.tgh-uiverse-loader-philibertgentien-smart-pug-99 .pl__worm {
- animation-name: worm5-tgh-uiverse-loader-philibertgentien-smart-pug-99;
+.puzel-uiverse-loader-philibertgentien-smart-pug-99 .pl__worm {
+ animation-name: worm5-puzel-uiverse-loader-philibertgentien-smart-pug-99;
  animation-timing-function: cubic-bezier(0.42,0.17,0.75,0.83);
 }
 
 /* Animations */
-@keyframes bump5-tgh-uiverse-loader-philibertgentien-smart-pug-99 {
+@keyframes bump5-puzel-uiverse-loader-philibertgentien-smart-pug-99 {
  from,
   42%,
   46%,
@@ -70,7 +70,7 @@
  }
 }
 
-@keyframes worm5-tgh-uiverse-loader-philibertgentien-smart-pug-99 {
+@keyframes worm5-puzel-uiverse-loader-philibertgentien-smart-pug-99 {
  from {
   stroke-dashoffset: 10;
  }

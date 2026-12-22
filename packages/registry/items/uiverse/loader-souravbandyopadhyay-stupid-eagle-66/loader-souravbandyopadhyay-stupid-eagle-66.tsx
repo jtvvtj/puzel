@@ -6,7 +6,7 @@ export interface LoaderSouravbandyopadhyayStupidEagle66Props {
 export function LoaderSouravbandyopadhyayStupidEagle66({ className }: LoaderSouravbandyopadhyayStupidEagle66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-souravbandyopadhyay-stupid-eagle-66 " + className : "tgh-uiverse-loader-souravbandyopadhyay-stupid-eagle-66"}
+      className={className ? "puzel-uiverse-loader-souravbandyopadhyay-stupid-eagle-66 " + className : "puzel-uiverse-loader-souravbandyopadhyay-stupid-eagle-66"}
       style={{ display: "contents" }}
     >
       <svg

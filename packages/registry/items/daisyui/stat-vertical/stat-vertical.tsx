@@ -8,7 +8,7 @@ export interface StatVerticalProps {
 export function StatVertical({ text = "Jan 1st - Feb 1st", className }: StatVerticalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stats stats-vertical shadow">

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-shoh2008-curly-wombat-86 .loader {
+.puzel-uiverse-loader-shoh2008-curly-wombat-86 .loader {
   width: 148px;
   height: 148px;
   border-radius: 50%;
@@ -11,10 +11,10 @@
   background-position: 24px center, 8px center, -8px center, -24px center;
   position: relative;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.15) inset;
-  animation: flash-tgh-uiverse-loader-shoh2008-curly-wombat-86 1s linear infinite;
+  animation: flash-puzel-uiverse-loader-shoh2008-curly-wombat-86 1s linear infinite;
 }
 
-.tgh-uiverse-loader-shoh2008-curly-wombat-86 .loader::before, .tgh-uiverse-loader-shoh2008-curly-wombat-86 .loader::after {
+.puzel-uiverse-loader-shoh2008-curly-wombat-86 .loader::before, .puzel-uiverse-loader-shoh2008-curly-wombat-86 .loader::after {
   content: '';
   position: absolute;
   border: 1px solid #ccc;
@@ -27,13 +27,13 @@
   background: #fff;
 }
 
-.tgh-uiverse-loader-shoh2008-curly-wombat-86 .loader::before {
+.puzel-uiverse-loader-shoh2008-curly-wombat-86 .loader::before {
   width: 0px;
   height: 64px;
   transform: translate(-50% , 18px);
 }
 
-@keyframes flash-tgh-uiverse-loader-shoh2008-curly-wombat-86 {
+@keyframes flash-puzel-uiverse-loader-shoh2008-curly-wombat-86 {
   0% {
     background-image: radial-gradient(#DDD 4px, #0000  0),
         radial-gradient(#DDD 4px, #0000  0),

@@ -5,12 +5,12 @@ import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { adaptadores, agregarAdaptador, CARPETA_ADAPTADORES, conexionesAgregadas } from '../src/adaptadores'
 import { cargarConexiones } from '../src/conexiones'
-import { TGH_ROOT } from '../src/paths'
+import { PUZEL_ROOT } from '../src/paths'
 
 const lista = adaptadores()
 const catalogo = cargarConexiones()
 const textos = (i: string, id: string) => {
-  const f = join(TGH_ROOT, 'data', 'idiomas', i, `adaptador-${id}.json`)
+  const f = join(PUZEL_ROOT, 'data', 'idiomas', i, `adaptador-${id}.json`)
   return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as Record<string, string>) : {}
 }
 
@@ -129,7 +129,7 @@ describe('la tienda en el taller y en «Terminar»', () => {
     expect(c.conexiones.find((x) => x.id === 'starken')!.adaptador).toBeNull()
   })
   it('la traducción de «qué hace» en español es la misma del catálogo (si cambias uno, cambia el otro)', () => {
-    const d = join(TGH_ROOT, 'data', 'idiomas', 'es')
+    const d = join(PUZEL_ROOT, 'data', 'idiomas', 'es')
     const es = Object.assign({}, ...readdirSync(d).filter((f) => /^conexiones-(catalogo|region-[a-z-]+)\.json$/.test(f)).map((f) => JSON.parse(readFileSync(join(d, f), 'utf8')))) as Record<string, string>
     for (const c of catalogo.conexiones.filter((x) => x.estado === 'activo')) expect([c.id, es[`conexiones.cat.${c.id.replace(/-/g, '_')}.que_hace`]]).toEqual([c.id, c.que_hace])
   })

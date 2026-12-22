@@ -1,4 +1,4 @@
-.tgh-uiverse-card-g4b413l-good-crab-75 .card {
+.puzel-uiverse-card-g4b413l-good-crab-75 .card {
   width: 190px;
   height: 254px;
   transition: all 0.2s;
@@ -6,7 +6,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-g4b413l-good-crab-75 .card-inner {
+.puzel-uiverse-card-g4b413l-good-crab-75 .card-inner {
   width: inherit;
   height: inherit;
   background: rgba(255,255,255,.05);
@@ -15,37 +15,37 @@
   border-radius: 8px;
 }
 
-.tgh-uiverse-card-g4b413l-good-crab-75 .card:hover {
+.puzel-uiverse-card-g4b413l-good-crab-75 .card:hover {
   transform: scale(1.04) rotate(1deg);
 }
 
-.tgh-uiverse-card-g4b413l-good-crab-75 .circle {
+.puzel-uiverse-card-g4b413l-good-crab-75 .circle {
   width: 100px;
   height: 100px;
   background: radial-gradient(#b0e633, #53ef7d);
   border-radius: 50%;
   position: absolute;
-  animation: move-up6-tgh-uiverse-card-g4b413l-good-crab-75 2s ease-in infinite alternate-reverse;
+  animation: move-up6-puzel-uiverse-card-g4b413l-good-crab-75 2s ease-in infinite alternate-reverse;
 }
 
-.tgh-uiverse-card-g4b413l-good-crab-75 .circle:nth-child(1) {
+.puzel-uiverse-card-g4b413l-good-crab-75 .circle:nth-child(1) {
   top: -25px;
   left: -25px;
 }
 
-.tgh-uiverse-card-g4b413l-good-crab-75 .circle:nth-child(2) {
+.puzel-uiverse-card-g4b413l-good-crab-75 .circle:nth-child(2) {
   bottom: -25px;
   right: -25px;
-  animation-name: move-down1-tgh-uiverse-card-g4b413l-good-crab-75;
+  animation-name: move-down1-puzel-uiverse-card-g4b413l-good-crab-75;
 }
 
-@keyframes move-up6-tgh-uiverse-card-g4b413l-good-crab-75 {
+@keyframes move-up6-puzel-uiverse-card-g4b413l-good-crab-75 {
   to {
     transform: translateY(-10px);
   }
 }
 
-@keyframes move-down1-tgh-uiverse-card-g4b413l-good-crab-75 {
+@keyframes move-down1-puzel-uiverse-card-g4b413l-good-crab-75 {
   to {
     transform: translateY(10px);
   }

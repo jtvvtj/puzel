@@ -8,7 +8,7 @@ export interface CardKalifpermadiGrumpyTreefrog72Props {
 export function CardKalifpermadiGrumpyTreefrog72({ text = "Code to Infinity!", className }: CardKalifpermadiGrumpyTreefrog72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72 " + className : "tgh-uiverse-card-kalifpermadi-grumpy-treefrog-72"}
+      className={className ? "puzel-uiverse-card-kalifpermadi-grumpy-treefrog-72 " + className : "puzel-uiverse-card-kalifpermadi-grumpy-treefrog-72"}
       style={{ display: "contents" }}
     >
       <div className="card">

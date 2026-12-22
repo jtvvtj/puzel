@@ -1,8 +1,8 @@
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container {
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container {
   transition: 200ms ease;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .button {
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .button {
   position: relative;
   display: flex;
   align-items: center;
@@ -14,7 +14,7 @@
   transition: 500ms ease;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .button p {
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .button p {
   font-size: 20px;
   font-weight: bold;
   background: rgb(137,60,21);
@@ -23,7 +23,7 @@
   -webkit-text-fill-color: transparent;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .button::before {
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .button::before {
   position: absolute;
   content: '';
   width: 190px;
@@ -35,31 +35,31 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container:hover .button::before {
-  animation: golden-tgh-uiverse-button-ksaplay-lazy-lion-26 5s infinite alternate ease-in-out;
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container:hover .button::before {
+  animation: golden-puzel-uiverse-button-ksaplay-lazy-lion-26 5s infinite alternate ease-in-out;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container:hover .button p {
-  animation: golden-tgh-uiverse-button-ksaplay-lazy-lion-26 5s infinite alternate ease-in-out;
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container:hover .button p {
+  animation: golden-puzel-uiverse-button-ksaplay-lazy-lion-26 5s infinite alternate ease-in-out;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container:hover {
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container:hover {
   transform: scale(1.1);
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container:active {
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container:active {
   transform: scale(1);
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container:active .button::before {
-  animation: golden-tgh-uiverse-button-ksaplay-lazy-lion-26 1s infinite alternate ease-in-out;
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container:active .button::before {
+  animation: golden-puzel-uiverse-button-ksaplay-lazy-lion-26 1s infinite alternate ease-in-out;
 }
 
-.tgh-uiverse-button-ksaplay-lazy-lion-26 .container:active .button p {
-  animation: golden-tgh-uiverse-button-ksaplay-lazy-lion-26 1s infinite alternate ease-in-out;
+.puzel-uiverse-button-ksaplay-lazy-lion-26 .container:active .button p {
+  animation: golden-puzel-uiverse-button-ksaplay-lazy-lion-26 1s infinite alternate ease-in-out;
 }
 
-@keyframes golden-tgh-uiverse-button-ksaplay-lazy-lion-26 {
+@keyframes golden-puzel-uiverse-button-ksaplay-lazy-lion-26 {
   0% {
     background-size: 100%;
     background-position: 50%;

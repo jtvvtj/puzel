@@ -1,4 +1,4 @@
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card {
   width: 320px;
   height: 220px;
   perspective: 1000px;
@@ -7,7 +7,7 @@
   box-shadow: 1px 1px 20px #c7c7c7;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta {
   width: 100%;
   height: 180px;
   position: absolute;
@@ -17,23 +17,23 @@
   justify-content: center;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .component {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .component {
   height: 23px;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cores {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cores {
   width: 80px;
   height: 180px;
   cursor: pointer;
   transition: 0.3s linear;
   overflow: hidden;
 }
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cores:hover {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cores:hover {
   width: 120px;
   transition: 0.4s linear;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .circle {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .circle {
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -45,22 +45,22 @@
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor1 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor1 {
   background-color: #0e3746;
   border-radius: 0px 0px 0px 10px;
 }
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor2 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor2 {
   background-color: #eae8dc;
 }
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor3 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor3 {
   background-color: #f4f2ec;
 }
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor4 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cor4 {
   background-color: #be2623;
   border-radius: 0px 0px 10px 0px;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cores .nome {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .cores .nome {
   width: 100%;
   height: 30px;
   background-color: #fff;
@@ -70,7 +70,7 @@
   font-weight: 550;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .func {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .card .paleta .func {
   width: 100px;
   display: block;
   transform: rotate(-90deg);
@@ -84,7 +84,7 @@
   font-weight: 500;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div1 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div1 {
   cursor: pointer;
   transition: background-color 0.3s;
   position: absolute;
@@ -93,7 +93,7 @@
   height: 150px;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div2 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div2 {
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -107,14 +107,14 @@
   display: none;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div1:hover + .div2 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div1:hover + .div2 {
   background-color: #0e3746;
   display: flex;
   color: #fff;
-  animation: cssAnimation_0-tgh-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
+  animation: cssAnimation_0-puzel-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div3 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div3 {
   cursor: pointer;
   transition: background-color 0.3s;
   position: absolute;
@@ -123,7 +123,7 @@
   height: 150px;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div4 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div4 {
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -137,14 +137,14 @@
   display: none;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div3:hover + .div4 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div3:hover + .div4 {
   background-color: #eae8dc;
   display: flex;
   color: #fff;
-  animation: cssAnimation_0-tgh-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
+  animation: cssAnimation_0-puzel-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div5 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div5 {
   cursor: pointer;
   transition: background-color 0.3s;
   position: absolute;
@@ -153,7 +153,7 @@
   height: 150px;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div6 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div6 {
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -167,14 +167,14 @@
   display: none;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div5:hover + .div6 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div5:hover + .div6 {
   background-color: #f4f2ec;
   display: flex;
   color: #fff;
-  animation: cssAnimation_0-tgh-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
+  animation: cssAnimation_0-puzel-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div7 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div7 {
   cursor: pointer;
   transition: background-color 0.3s;
   position: absolute;
@@ -183,7 +183,7 @@
   height: 150px;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div8 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div8 {
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -197,14 +197,14 @@
   display: none;
 }
 
-.tgh-uiverse-card-tsiangana-brave-kangaroo-28 .div7:hover + .div8 {
+.puzel-uiverse-card-tsiangana-brave-kangaroo-28 .div7:hover + .div8 {
   background-color: #be2623;
   display: flex;
   color: #fff;
-  animation: cssAnimation_0-tgh-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
+  animation: cssAnimation_0-puzel-uiverse-card-tsiangana-brave-kangaroo-28 1512ms 1 ease-out;
 }
 
-@keyframes cssAnimation_0-tgh-uiverse-card-tsiangana-brave-kangaroo-28 {
+@keyframes cssAnimation_0-puzel-uiverse-card-tsiangana-brave-kangaroo-28 {
   to {
     transform: rotate(360deg) translate(0px, 0px);
   }

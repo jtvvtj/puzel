@@ -1,13 +1,13 @@
 /**
- * `add`: encaja piezas en un proyecto sin que su código pase por el modelo. Usa el exportador de tgh (las mismas
+ * `add`: encaja piezas en un proyecto sin que su código pase por el modelo. Usa el exportador de Puzel (las mismas
  * reglas que «Exportar» del canvas: dependencias transitivas, imports reescritos, CSS y licencias) y escribe solo
  * lo que falta. Nunca pisa archivos existentes. Devuelve lo mínimo para usarlas: rutas, comando de instalación y uso.
  */
 import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { dirname, join, posix, resolve, sep } from 'node:path'
-import { codeOnlyFiles, exportProject, type ManifestLike, type ManifestEntry } from '@tgh/exporter'
-import { VIEW_PROP } from '@tgh/exporter/registry-node'
-import { REGISTRY_DIR, TGH_ROOT } from './paths'
+import { codeOnlyFiles, exportProject, type ManifestLike, type ManifestEntry } from '@puzel/exporter'
+import { VIEW_PROP, idNuevo } from '@puzel/exporter/registry-node'
+import { REGISTRY_DIR, PUZEL_ROOT } from './paths'
 import { t } from './idioma'
 import { propSummary, usageSnippet } from './build'
 import { CREDITS_FILE, LEGACY_NOTICES_FILE, creditsMd, pieceOfPath, withOrigin } from './credits'
@@ -133,7 +133,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   // piezas ya instaladas con Puzel antes: se incluyen para regenerar los avisos de licencia completos
   const manifestPath = join(fp.dir, MANIFEST_FILE)
   const saved = JSON.parse(readOr(manifestPath) ?? '{"pieces":[]}') as { pieces: string[]; added?: Record<string, string> }
-  const prev = saved.pieces
+  const prev = saved.pieces.map(idNuevo) // tgh-mobile/… de antes de llamarse Puzel
   const all = [...new Set([...prev, ...chosen.map((c) => c.id)])].filter((id) => byId.has(id))
 
   const result = await exportProject({
@@ -143,7 +143,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     loadSource: async (item, file) => readFileSync(join(REGISTRY_DIR, item.dir, file), 'utf8'),
     loadLibSource: async (p) => readOr(join(REGISTRY_DIR, 'lib', p)),
     loadLicense: async (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')),
-    themeCss: readOr(join(TGH_ROOT, 'apps', 'studio', 'src', 'styles', 'theme.css')) ?? '',
+    themeCss: readOr(join(PUZEL_ROOT, 'apps', 'studio', 'src', 'styles', 'theme.css')) ?? '',
     excludeRestricted: !o.allowRestricted,
   })
   const scaffold = !!o.scaffold
@@ -180,12 +180,12 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
     const owner = byId.get(pieceOfPath(path) ?? '')
     put(rel, owner ? withOrigin(rel, code, owner, libs.get(owner.library)) : code, false, owner?.id)
   }
-  // CSS: con tema shadcn propio, solo el CSS de las piezas; si no, el tema de tgh completo
-  const css = files['src/tgh-styles.css'] ?? ''
+  // CSS: con tema shadcn propio, solo el CSS de las piezas; si no, el tema de Puzel completo
+  const css = files['src/puzel-styles.css'] ?? ''
   const pieceCss = css.split('\n').filter((l) => l.startsWith('@import "./components/')).join('\n')
   const cssRel = posix.join(src, 'puzel.css')
-  // tema propio (shadcn) o la base que creó Puzel (su index.css ya trae el tema de tgh): solo el CSS de las piezas
-  const themed = fp.shadcn || hasTghTheme(fp.dir, src)
+  // tema propio (shadcn) o la base que creó Puzel (su index.css ya trae el tema de Puzel): solo el CSS de las piezas
+  const themed = fp.shadcn || hasPuzelTheme(fp.dir, src)
   const cssContent = themed ? pieceCss : css.replace(/^@import "tailwindcss";\n?/m, fp.tailwind ? '' : '@import "tailwindcss";\n')
   let cssOut: AddResult['css'] = null
   // en la base nueva, src/index.css del exportador ya trae el tema y el CSS de las piezas
@@ -203,7 +203,7 @@ export async function addPieces(ids: string[], fp: Fingerprint, o: AddOptions = 
   const warnings = result.warnings.slice(0, 8)
   if (existsSync(join(fp.dir, LEGACY_NOTICES_FILE))) warnings.push(t('cli-2.add.notices_reemplazado', { archivo: LEGACY_NOTICES_FILE, nuevo: CREDITS_FILE }))
   // se conserva lo demás de puzel.json (agente y modelos elegidos con `puzel open`)
-  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel (tgh). Créditos en CREDITS.md' }, null, 2) + '\n')
+  if (write) writeFileSync(safeTarget(fp.dir, MANIFEST_FILE), JSON.stringify({ ...saved, pieces: all, added, note: 'Piezas instaladas con Puzel. Créditos en CREDITS.md' }, null, 2) + '\n')
   if (write && Object.keys(hashes).length) {
     for (const h of Object.values(hashes)) saveOriginal(fp.dir, h.content)
     updateEstado(fp.dir, (e) => {
@@ -247,12 +247,12 @@ const MAIN_CSS = ['index.css', 'main.css', 'globals.css', 'app/globals.css', 'st
  * Importa el CSS de las piezas en el CSS principal del proyecto (una sola vez). Va después de `@import "tailwindcss"`
  * (o al principio: los @import deben ir antes que cualquier regla). Devuelve el archivo tocado, o null si no lo hay.
  */
-/** ¿El CSS principal ya trae el tema de tgh? (la base que crea Puzel lo incluye en src/index.css) */
-function hasTghTheme(dir: string, src: string): boolean {
-  for (const r of src ? [src, ''] : ['']) for (const c of MAIN_CSS) if (readOr(join(dir, r, c))?.includes(TGH_THEME_MARK)) return true
+/** ¿El CSS principal ya trae el tema de Puzel? (la base que crea Puzel lo incluye en src/index.css) */
+function hasPuzelTheme(dir: string, src: string): boolean {
+  for (const r of src ? [src, ''] : ['']) for (const c of MAIN_CSS) if (readOr(join(dir, r, c))?.includes(PUZEL_THEME_MARK)) return true
   return false
 }
-const TGH_THEME_MARK = 'Compartidos por el Studio y el runtime de preview'
+const PUZEL_THEME_MARK = 'Compartidos por el Studio y el runtime de preview'
 
 export function importCss(dir: string, src: string, cssRel: string): string | null {
   const roots = src ? [src, ''] : ['']
@@ -284,7 +284,7 @@ export function regenerateCredits(projectDir: string, o: { write?: boolean } = {
   if (!raw) throw new Error(t('cli-2.add.credits.sin_manifiesto', { archivo: MANIFEST_FILE, dir: projectDir }))
   const saved = JSON.parse(raw) as { pieces: string[]; added?: Record<string, string> }
   const today = new Date().toISOString().slice(0, 10)
-  const md = creditsMd(saved.pieces.map((id) => ({ id, addedAt: saved.added?.[id] ?? today })), manifest, (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')))
+  const md = creditsMd(saved.pieces.map((id) => ({ id: idNuevo(id), addedAt: saved.added?.[id] ?? today })), manifest, (lib) => readOr(join(REGISTRY_DIR, 'items', lib, 'LICENSE')))
   if (o.write ?? true) writeFileSync(safeTarget(projectDir, CREDITS_FILE), md + '\n')
   return md
 }

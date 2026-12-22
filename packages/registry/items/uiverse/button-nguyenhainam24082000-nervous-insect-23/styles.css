@@ -1,4 +1,4 @@
-.tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 .background-button {
+.puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 .background-button {
   background: repeating-linear-gradient(
     45deg,
     #3c2209 0 20px,
@@ -13,7 +13,7 @@
   outline: 2px solid black;
 }
 
-.tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 .background-button::before {
+.puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 .background-button::before {
   content: "";
   display: inline-block;
   position: absolute;
@@ -25,7 +25,7 @@
   border: 2px solid #3c2209;
 }
 
-.tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 .button {
+.puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 .button {
   background: #cc2a1f;
   width: 65%;
   height: 65%;
@@ -44,22 +44,22 @@
   border: 2px solid black;
 }
 
-.tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 .button:active {
+.puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 .button:active {
   -webkit-box-shadow: 0 1px 1px 1px #8C0606;
   box-shadow: 0 1px 1px 1px #8C0606;
   top: 15%;
 }
 
-.tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 .background-button:has(.button:active) + .emergency {
+.puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 .background-button:has(.button:active) + .emergency {
   display: block;
   -webkit-transform: rotate(0deg) scaleY(1);
   -ms-transform: rotate(0deg) scaleY(1);
   transform: rotate(0deg) scaleY(1);
-  -webkit-animation: anims-tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 0.25s cubic-bezier(0.075, 0.82, 0.165, 1);
-  animation: anims-tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 0.25s cubic-bezier(0.075, 0.82, 0.165, 1);
+  -webkit-animation: anims-puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 0.25s cubic-bezier(0.075, 0.82, 0.165, 1);
+  animation: anims-puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 0.25s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
-@keyframes anims-tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 {
+@keyframes anims-puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 {
   0% {
     -webkit-transform: rotate(-30deg) scaleY(0.25);
     transform: rotate(-30deg) scaleY(0.25);
@@ -71,7 +71,7 @@
   }
 }
 
-.tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 .emergency {
+.puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 .emergency {
   position: absolute;
   display: none;
 }

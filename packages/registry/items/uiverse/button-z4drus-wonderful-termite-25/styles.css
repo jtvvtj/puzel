@@ -1,22 +1,22 @@
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-container {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-container {
   display: flex;
   justify-content: center;
   margin: 20px;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .material-icons {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .material-icons {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-text {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-text {
   margin-left: 6px;
   font-weight: 600;
   color: black;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-3d {
   -webkit-appearance: none;
   appearance: none;
   position: relative;
@@ -32,7 +32,7 @@
   border-radius: 20px;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-top {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-top {
   display: flex;
 
   align-items: center;
@@ -46,13 +46,13 @@
   transition: transform 0.3s, border-radius 0.3s, background 10s;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-top {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-top {
   border-radius: 10px 10px 8px 8px / 8px;
   transform: translateY(2px);
   background-image: linear-gradient(to bottom, #ffffff, #e7e7e7);
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-bottom {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-bottom {
   position: absolute;
   z-index: 1;
   bottom: 4px;
@@ -66,11 +66,11 @@
   transition: border-radius 0.2s, padding-top 0.2s;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-bottom {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-bottom {
   border-radius: 10px 10px 8px 8px / 8px;
   padding-top: 0;
 }
 
-.tgh-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-base {
+.puzel-uiverse-button-z4drus-wonderful-termite-25 .button-3d:active .button-base {
   border-radius: 10px 10px 8px 8px / 8px;
 }

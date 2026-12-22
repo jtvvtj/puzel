@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-shoh2008-weak-chipmunk-86 .loader {
+.puzel-uiverse-loader-shoh2008-weak-chipmunk-86 .loader {
   height: 150px;
   width: 100px;
   border-radius: 55px 55px 10px 10px;
@@ -16,10 +16,10 @@
   background-position: 0px 0px;
   background-size: auto 175px;
   background-repeat: repeat-y;
-  animation: colorShift-tgh-uiverse-loader-shoh2008-weak-chipmunk-86 6s linear infinite;
+  animation: colorShift-puzel-uiverse-loader-shoh2008-weak-chipmunk-86 6s linear infinite;
 }
 
-.tgh-uiverse-loader-shoh2008-weak-chipmunk-86 .loader:before {
+.puzel-uiverse-loader-shoh2008-weak-chipmunk-86 .loader:before {
   content: '';
   position: absolute;
   left: 10px;
@@ -30,7 +30,7 @@
   background: rgba(255, 255, 255, 0.5);
 }
 
-.tgh-uiverse-loader-shoh2008-weak-chipmunk-86 .loader:after {
+.puzel-uiverse-loader-shoh2008-weak-chipmunk-86 .loader:after {
   content: "";
   position: absolute;
   left: 50%;
@@ -43,7 +43,7 @@
   border-radius: 0 0 12px 12px;
 }
 
-@keyframes colorShift-tgh-uiverse-loader-shoh2008-weak-chipmunk-86 {
+@keyframes colorShift-puzel-uiverse-loader-shoh2008-weak-chipmunk-86 {
   to {
     background-position: 0 175px
   }

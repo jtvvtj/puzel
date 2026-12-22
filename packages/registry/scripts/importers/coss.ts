@@ -12,7 +12,7 @@
  *    `base-ui/*` (re-exports) → @base-ui/react/*.
  *
  * Reescrituras: @/registry/default/ui/x → @reg/coss/x/x · next/link → <a> · @daypicker/react → react-day-picker.
- * Los items que importan paquetes npm no instalados en @tgh/registry se omiten (y sus dependientes).
+ * Los items que importan paquetes npm no instalados en @puzel/registry se omiten (y sus dependientes).
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join, posix } from 'node:path'

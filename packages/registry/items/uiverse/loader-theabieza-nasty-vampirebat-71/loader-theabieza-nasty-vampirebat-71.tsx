@@ -6,7 +6,7 @@ export interface LoaderTheabiezaNastyVampirebat71Props {
 export function LoaderTheabiezaNastyVampirebat71({ className }: LoaderTheabiezaNastyVampirebat71Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-theabieza-nasty-vampirebat-71 " + className : "tgh-uiverse-loader-theabieza-nasty-vampirebat-71"}
+      className={className ? "puzel-uiverse-loader-theabieza-nasty-vampirebat-71 " + className : "puzel-uiverse-loader-theabieza-nasty-vampirebat-71"}
       style={{ display: "contents" }}
     >
       <div className="container">

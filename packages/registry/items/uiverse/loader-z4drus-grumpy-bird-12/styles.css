@@ -1,4 +1,4 @@
-@keyframes spin-tgh-uiverse-loader-z4drus-grumpy-bird-12 {
+@keyframes spin-puzel-uiverse-loader-z4drus-grumpy-bird-12 {
   0% {
     transform: rotateY(0deg) translateZ(0);
   }
@@ -7,7 +7,7 @@
   }
 }
 
-.tgh-uiverse-loader-z4drus-grumpy-bird-12 {
+.puzel-uiverse-loader-z4drus-grumpy-bird-12 {
   height: 100%;
   margin: 0;
   display: flex;
@@ -15,7 +15,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-loader-z4drus-grumpy-bird-12 .meteor {
+.puzel-uiverse-loader-z4drus-grumpy-bird-12 .meteor {
   width: 150px;
   height: 150px;
   background: linear-gradient(
@@ -25,12 +25,12 @@
   );
   border-radius: 50%;
   position: relative;
-  animation: spin-tgh-uiverse-loader-z4drus-grumpy-bird-12 3s linear infinite;
+  animation: spin-puzel-uiverse-loader-z4drus-grumpy-bird-12 3s linear infinite;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
   transform-style: preserve-3d;
 }
 
-.tgh-uiverse-loader-z4drus-grumpy-bird-12 .meteor::before, .tgh-uiverse-loader-z4drus-grumpy-bird-12 .meteor::after {
+.puzel-uiverse-loader-z4drus-grumpy-bird-12 .meteor::before, .puzel-uiverse-loader-z4drus-grumpy-bird-12 .meteor::after {
   content: "";
   position: absolute;
   top: 0;
@@ -41,10 +41,10 @@
   background: inherit;
 }
 
-.tgh-uiverse-loader-z4drus-grumpy-bird-12 .meteor::before {
+.puzel-uiverse-loader-z4drus-grumpy-bird-12 .meteor::before {
   transform: translateZ(-15px);
 }
 
-.tgh-uiverse-loader-z4drus-grumpy-bird-12 .meteor::after {
+.puzel-uiverse-loader-z4drus-grumpy-bird-12 .meteor::after {
   transform: translateZ(15px);
 }

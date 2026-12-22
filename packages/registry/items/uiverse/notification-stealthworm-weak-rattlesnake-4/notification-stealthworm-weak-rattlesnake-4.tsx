@@ -8,7 +8,7 @@ export interface NotificationStealthwormWeakRattlesnake4Props {
 export function NotificationStealthwormWeakRattlesnake4({ text = "CONGRATULATIONS !!!", className }: NotificationStealthwormWeakRattlesnake4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-stealthworm-weak-rattlesnake-4 " + className : "tgh-uiverse-notification-stealthworm-weak-rattlesnake-4"}
+      className={className ? "puzel-uiverse-notification-stealthworm-weak-rattlesnake-4 " + className : "puzel-uiverse-notification-stealthworm-weak-rattlesnake-4"}
       style={{ display: "contents" }}
     >
       <div className="notification">

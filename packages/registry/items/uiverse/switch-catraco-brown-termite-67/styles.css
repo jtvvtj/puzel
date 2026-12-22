@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name {
   --dark-sky: #5050e5;
   --moon: #ffd365;
   --light-sky: #35d5e5;
@@ -13,7 +13,7 @@
   transition: all .5s;
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .back {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .back {
   background-color: var(--dark-sky);
   position: absolute;
   width: 100%;
@@ -23,25 +23,25 @@
   transition: .5s ease-in-out;
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox {
   opacity: 0;
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox:checked ~ .back {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox:checked ~ .back {
   background-color: var(--light-sky);
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox:checked ~ .moon {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox:checked ~ .moon {
   transform: translate(100%) rotate(180deg);
   opacity: 0;
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox:checked ~ .sun {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .checkbox:checked ~ .sun {
   transform: translate(100%) rotate(180deg);
   opacity: 1;
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .moon {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .moon {
   position: absolute;
   left: 0;
   top: 0;
@@ -51,7 +51,7 @@
   transition: .5s;
 }
 
-.tgh-uiverse-switch-catraco-brown-termite-67 .switch-name .sun {
+.puzel-uiverse-switch-catraco-brown-termite-67 .switch-name .sun {
   position: absolute;
   left: 0;
   top: 0;

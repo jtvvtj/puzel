@@ -6,7 +6,7 @@ export interface SwitchIlkhoeriBlueZebra2Props {
 export function SwitchIlkhoeriBlueZebra2({ className }: SwitchIlkhoeriBlueZebra2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-ilkhoeri-blue-zebra-2 " + className : "tgh-uiverse-switch-ilkhoeri-blue-zebra-2"}
+      className={className ? "puzel-uiverse-switch-ilkhoeri-blue-zebra-2 " + className : "puzel-uiverse-switch-ilkhoeri-blue-zebra-2"}
       style={{ display: "contents" }}
     >
       <div className="switch-wrap">

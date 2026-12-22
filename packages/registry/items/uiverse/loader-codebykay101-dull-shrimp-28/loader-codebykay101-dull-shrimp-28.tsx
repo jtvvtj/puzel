@@ -8,7 +8,7 @@ export interface LoaderCodebykay101DullShrimp28Props {
 export function LoaderCodebykay101DullShrimp28({ className }: LoaderCodebykay101DullShrimp28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-codebykay101-dull-shrimp-28 " + className : "tgh-uiverse-loader-codebykay101-dull-shrimp-28"}
+      className={className ? "puzel-uiverse-loader-codebykay101-dull-shrimp-28 " + className : "puzel-uiverse-loader-codebykay101-dull-shrimp-28"}
       style={{ display: "contents" }}
     >
       <div className="container">

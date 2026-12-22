@@ -1,4 +1,4 @@
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn {
   position: relative;
   display: flex;
   align-items: center;
@@ -13,13 +13,13 @@
   transition: .2s ease;
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .text {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .text {
   font-size: 1.2em;
   color: white;
   z-index: 1;
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn::before {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn::before {
   position: absolute;
   content: '';
   width: 120%;
@@ -27,7 +27,7 @@
   background-image: linear-gradient(135deg, rgba(0,5,255,1) 0%, rgba(255,0,159,1) 100%);
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn::after {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn::after {
   position: absolute;
   content: '';
   width: 88%;
@@ -39,28 +39,28 @@
   transition: 100ms ease;
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn:hover.btn {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn:hover.btn {
   transform: scale(1.1);
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn:hover.btn::after {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn:hover.btn::after {
   opacity: .5;
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn:hover.btn::before {
-  animation: turn_4810-tgh-uiverse-button-ksaplay-strong-panther-58 .4s infinite linear;
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn:hover.btn::before {
+  animation: turn_4810-puzel-uiverse-button-ksaplay-strong-panther-58 .4s infinite linear;
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn:active.btn {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn:active.btn {
   transform: scale(1.05);
 }
 
-.tgh-uiverse-button-ksaplay-strong-panther-58 .btn:active.btn::before {
+.puzel-uiverse-button-ksaplay-strong-panther-58 .btn:active.btn::before {
   transform: scale(1.05);
-  animation: turn_4810-tgh-uiverse-button-ksaplay-strong-panther-58 .2s infinite linear;
+  animation: turn_4810-puzel-uiverse-button-ksaplay-strong-panther-58 .2s infinite linear;
 }
 
-@keyframes turn_4810-tgh-uiverse-button-ksaplay-strong-panther-58 {
+@keyframes turn_4810-puzel-uiverse-button-ksaplay-strong-panther-58 {
   0% {
     transform: rotate(0deg);
   }

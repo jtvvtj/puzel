@@ -1,14 +1,14 @@
-.tgh-uiverse-input-catraco-wet-quail-86 .container {
+.puzel-uiverse-input-catraco-wet-quail-86 .container {
   --light: rgb(255, 255, 255);
   --dark: rgb(50, 50, 50);
   --br: 8px;
 }
 
-.tgh-uiverse-input-catraco-wet-quail-86 .container:hover .title {
+.puzel-uiverse-input-catraco-wet-quail-86 .container:hover .title {
   opacity: 1;
 }
 
-.tgh-uiverse-input-catraco-wet-quail-86 .input {
+.puzel-uiverse-input-catraco-wet-quail-86 .input {
   background-color: transparent;
   border: 2px solid white;
   color: var(--light);
@@ -20,11 +20,11 @@
   transition: .2s ease-in-out;
 }
 
-.tgh-uiverse-input-catraco-wet-quail-86 .input:focus {
+.puzel-uiverse-input-catraco-wet-quail-86 .input:focus {
   opacity: 1;
 }
 
-.tgh-uiverse-input-catraco-wet-quail-86 .title {
+.puzel-uiverse-input-catraco-wet-quail-86 .title {
   border-radius: var(--br);
   transform: translate(-50%, -150%);
   background-color: var(--light);
@@ -39,7 +39,7 @@
   left: 50%;
 }
 
-.tgh-uiverse-input-catraco-wet-quail-86 .title::before {
+.puzel-uiverse-input-catraco-wet-quail-86 .title::before {
   transform: translate(-50%, 50%) rotate(45deg);
   background-color: var(--light);
   position: absolute;

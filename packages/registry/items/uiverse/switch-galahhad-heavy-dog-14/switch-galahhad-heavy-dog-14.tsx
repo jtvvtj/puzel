@@ -6,7 +6,7 @@ export interface SwitchGalahhadHeavyDog14Props {
 export function SwitchGalahhadHeavyDog14({ className }: SwitchGalahhadHeavyDog14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-galahhad-heavy-dog-14 " + className : "tgh-uiverse-switch-galahhad-heavy-dog-14"}
+      className={className ? "puzel-uiverse-switch-galahhad-heavy-dog-14 " + className : "puzel-uiverse-switch-galahhad-heavy-dog-14"}
       style={{ display: "contents" }}
     >
       <label className="ui-switch">

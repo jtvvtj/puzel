@@ -6,7 +6,7 @@ export interface LoaderBhaveshxrawatUnluckyWolverine79Props {
 export function LoaderBhaveshxrawatUnluckyWolverine79({ className }: LoaderBhaveshxrawatUnluckyWolverine79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-bhaveshxrawat-unlucky-wolverine-79 " + className : "tgh-uiverse-loader-bhaveshxrawat-unlucky-wolverine-79"}
+      className={className ? "puzel-uiverse-loader-bhaveshxrawat-unlucky-wolverine-79 " + className : "puzel-uiverse-loader-bhaveshxrawat-unlucky-wolverine-79"}
       style={{ display: "contents" }}
     >
       <div className="loader">

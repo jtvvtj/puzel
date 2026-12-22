@@ -1,4 +1,4 @@
-.tgh-uiverse-input-absolutestrange-smart-turtle-82 input {
+.puzel-uiverse-input-absolutestrange-smart-turtle-82 input {
   display: inline-block;
   max-width: 196px;
   -webkit-box-sizing: content-box;
@@ -20,17 +20,17 @@
   transform: rotateX(-16.62deg) rotateY(-28.64788975654116deg);
 }
 
-.tgh-uiverse-input-absolutestrange-smart-turtle-82 input:hover {
+.puzel-uiverse-input-absolutestrange-smart-turtle-82 input:hover {
   -webkit-transform: rotateX(-15.62deg) rotateY(-23.65deg);
   transform: rotateX(-15.62deg) rotateY(-23.65deg);
 }
 
-.tgh-uiverse-input-absolutestrange-smart-turtle-82 .search__icon {
+.puzel-uiverse-input-absolutestrange-smart-turtle-82 .search__icon {
   height: 1.3em;
   width: 1.3em;
   fill: #b4b4b4;
 }
 
-.tgh-uiverse-input-absolutestrange-smart-turtle-82 input:focus {
+.puzel-uiverse-input-absolutestrange-smart-turtle-82 input:focus {
   outline: none;
 }

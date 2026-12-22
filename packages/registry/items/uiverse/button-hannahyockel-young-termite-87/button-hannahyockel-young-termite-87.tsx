@@ -8,7 +8,7 @@ export interface ButtonHannahyockelYoungTermite87Props {
 export function ButtonHannahyockelYoungTermite87({ text = "remove", className }: ButtonHannahyockelYoungTermite87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-hannahyockel-young-termite-87 " + className : "tgh-uiverse-button-hannahyockel-young-termite-87"}
+      className={className ? "puzel-uiverse-button-hannahyockel-young-termite-87 " + className : "puzel-uiverse-button-hannahyockel-young-termite-87"}
       style={{ display: "contents" }}
     >
       <button className="tooltip">

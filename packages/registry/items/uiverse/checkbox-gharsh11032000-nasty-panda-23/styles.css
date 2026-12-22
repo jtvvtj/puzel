@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container input {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -7,7 +7,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -17,7 +17,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .checkmark {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -28,19 +28,19 @@
 }
 
 /* When the checkbox is checked */
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container input:checked ~ .checkmark {
   border-image: linear-gradient(-45deg, #f89b29 0%, #ff0f7b 100% );
   border-image-slice: 1;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .checkmark:after {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .checkmark:after {
   content: "";
   position: absolute;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container .checkmark:after {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container .checkmark:after {
   left: 0.45em;
   top: -2em;
   width: 0.25em;
@@ -51,7 +51,7 @@
   transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
 }
 
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container .checkmark::before {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container .checkmark::before {
   left: 0.45em;
   top: 2em;
   width: 0.25em;
@@ -62,6 +62,6 @@
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-gharsh11032000-nasty-panda-23 .container input:checked ~ .checkmark:after {
   top: 0.25em;
 }

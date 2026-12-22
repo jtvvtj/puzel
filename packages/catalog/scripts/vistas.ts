@@ -3,7 +3,7 @@
  * solo las direcciones de sus primeras capturas (readme-vista.ts) y, en programas de terminal, su primer ejemplo de uso.
  * Así el motor no baja el README cada vez. Usa raw.githubusercontent.com en el SHA revisado (no gasta la cuota de la API).
  * Lo que no cambió de SHA no se vuelve a bajar.
- *   pnpm --filter @tgh/catalog exec tsx scripts/vistas.ts [--a-la-vez 8] [--limit 50] [--force]
+ *   pnpm --filter @puzel/catalog exec tsx scripts/vistas.ts [--a-la-vez 8] [--limit 50] [--force]
  */
 import pLimit from 'p-limit'
 import { join } from 'node:path'

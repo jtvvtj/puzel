@@ -6,7 +6,7 @@ export interface SwitchRaspberrybeeCalmDeer81Props {
 export function SwitchRaspberrybeeCalmDeer81({ className }: SwitchRaspberrybeeCalmDeer81Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-raspberrybee-calm-deer-81 " + className : "tgh-uiverse-switch-raspberrybee-calm-deer-81"}
+      className={className ? "puzel-uiverse-switch-raspberrybee-calm-deer-81 " + className : "puzel-uiverse-switch-raspberrybee-calm-deer-81"}
       style={{ display: "contents" }}
     >
       <label className="switch"><input type="checkbox" /> <span className="slider" /></label>

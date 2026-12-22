@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-bocikond-foolish-sloth-24 .loader {
+.puzel-uiverse-loader-bocikond-foolish-sloth-24 .loader {
   /* color of choise */
   --clr: #05A8AA;
   /* loading time of choice */
@@ -17,7 +17,7 @@
   /* rotate if you want/need vertical loader */
 }
 
-.tgh-uiverse-loader-bocikond-foolish-sloth-24 .loader::after {
+.puzel-uiverse-loader-bocikond-foolish-sloth-24 .loader::after {
   content: '';
   position: absolute;
   top: 0;
@@ -26,10 +26,10 @@
   height: 100%;
   background-color: var(--clr);
   z-index: 2;
-  animation: loading-tgh-uiverse-loader-bocikond-foolish-sloth-24 var(--load-time) ease-in-out infinite;
+  animation: loading-puzel-uiverse-loader-bocikond-foolish-sloth-24 var(--load-time) ease-in-out infinite;
 }
 
-@keyframes loading-tgh-uiverse-loader-bocikond-foolish-sloth-24 {
+@keyframes loading-puzel-uiverse-loader-bocikond-foolish-sloth-24 {
   0% {
     width: 0%;
   }

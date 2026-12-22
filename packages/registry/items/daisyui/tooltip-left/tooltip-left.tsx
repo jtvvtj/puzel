@@ -8,7 +8,7 @@ export interface TooltipLeftProps {
 export function TooltipLeft({ buttonText = "Left start", className }: TooltipLeftProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tooltip tooltip-open tooltip-left tooltip-start" data-tip="hello">

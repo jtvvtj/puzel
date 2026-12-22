@@ -1,5 +1,5 @@
 /* In this section you start by assigning a shape to the letter and an assigned size. */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card {
   --rounded: 20px;
   --size: 270px;
   width: var(--size);
@@ -12,7 +12,7 @@
 }
 
 /* With the before property assigns the gradient that will be used as background for the chart. */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card::before {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card::before {
   --size: 100%;
   --blur: 20px;
   content: "";
@@ -31,7 +31,7 @@
 }
 
 /* Cover the chart with a light white tone, this helps the gradient colors to be less aggressive. */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card::after {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card::after {
   --size: 100%;
   content: "";
   position: absolute;
@@ -43,7 +43,7 @@
 /* 
 In this section you define where the video cover will be displayed.
 Modify the background-image with the address of the cover to use. */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card__view {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card__view {
   position: absolute;
   height: 55%;
   left: 0;
@@ -60,18 +60,18 @@ Modify the background-image with the address of the cover to use. */
 /* Place in the HTML an "iframe" tag with the address of the youtube video to show as preview. 
    The iframe tag must be a child of the div with the class "card__view".
    Also place a class with name "preview__video". */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card:hover .preview__video {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card:hover .preview__video {
   opacity: 100;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .preview__video {
+.puzel-uiverse-card-eddybel-stale-mule-90 .preview__video {
   transition: opacity 300ms;
   opacity: 0;
 }
 
 
 /* In this section you define the size and position of the section that will contain the video content. */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card__content {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card__content {
   position: absolute;
   z-index: 2;
   width: 100%;
@@ -87,7 +87,7 @@ Modify the background-image with the address of the cover to use. */
   justify-content: space-between;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__video__name {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__video__name {
   font-size: 0.8em;
   margin-bottom: 10px;
   max-height: 50%;
@@ -97,7 +97,7 @@ Modify the background-image with the address of the cover to use. */
   color: #000;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__data {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__data {
   display: flex;
   align-items: center;
   width: 100%;
@@ -106,7 +106,7 @@ Modify the background-image with the address of the cover to use. */
 }
 
 /* In this section you assign the image of the channel that owns the video, modify the parameter "background-image" by the address of the channel cover. */
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__img {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__img {
   --size-channel: 35px;
   --rounded: 50%;
   --duration: 300ms;
@@ -126,32 +126,32 @@ Modify the background-image with the address of the cover to use. */
   radial-gradient(at 93% 34%, hsla(191,88%,75%,1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__img:hover {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__img:hover {
   transform: scale(1.08);
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__data__text {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__data__text {
   display: flex;
   flex-direction: column;
   gap: 5px;
   width: 100%;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__subdata {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__subdata {
   display: flex;
   gap: 10px;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__name {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__name {
   font-size: 0.8em;
   transition: color 400ms;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .channel__views, .tgh-uiverse-card-eddybel-stale-mule-90 .channel__date {
+.puzel-uiverse-card-eddybel-stale-mule-90 .channel__views, .puzel-uiverse-card-eddybel-stale-mule-90 .channel__date {
   font-size: 0.6em;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card__view__data {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card__view__data {
   position: absolute;
   bottom: 0;
   width: 100%;
@@ -163,7 +163,7 @@ Modify the background-image with the address of the cover to use. */
   pointer-events: none;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card__lenght, .tgh-uiverse-card-eddybel-stale-mule-90 .card__play__icon, .tgh-uiverse-card-eddybel-stale-mule-90 .card__view__preview {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card__lenght, .puzel-uiverse-card-eddybel-stale-mule-90 .card__play__icon, .puzel-uiverse-card-eddybel-stale-mule-90 .card__view__preview {
   background: rgba(0, 0, 0, 0.5);
   padding: 5px;
   border-radius: 6px;
@@ -172,26 +172,26 @@ Modify the background-image with the address of the cover to use. */
   color: rgba(255, 255, 255, 0.7);
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card__play__icon {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card__play__icon {
   display: flex;
   justify-content: center;
   align-items: center;
   min-width: 30px;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card__view__preview {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card__view__preview {
   opacity: 0;
   transform: translateY(-10px);
   transition: opacity 900ms, transform 900ms;
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card:hover .card__view__preview {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card:hover .card__view__preview {
   opacity: 100;
   transform: translateY(0px);
 }
 
 /* List of other colors you can use */
-.tgh-uiverse-card-eddybel-stale-mule-90 .card:nth-child(2n)::before {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card:nth-child(2n)::before {
   background-color: #ffd399;
   background-image: radial-gradient(at 15% 65%, hsla(249,84%,60%,1) 0px, transparent 50%),
  radial-gradient(at 38% 24%, hsla(197,80%,66%,1) 0px, transparent 50%),
@@ -202,7 +202,7 @@ Modify the background-image with the address of the cover to use. */
  radial-gradient(at 15% 61%, hsla(248,75%,64%,1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card:nth-child(3n)::before {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card:nth-child(3n)::before {
   background-color: #99b3ff;
   background-image: radial-gradient(at 93% 72%, hsla(293,71%,70%,1) 0px, transparent 50%),
   radial-gradient(at 28% 37%, hsla(252,81%,71%,1) 0px, transparent 50%),
@@ -213,7 +213,7 @@ Modify the background-image with the address of the cover to use. */
   radial-gradient(at 89% 22%, hsla(286,64%,72%,1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card:nth-child(4n)::before {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card:nth-child(4n)::before {
   background-color: #e2ff99;
   background-image: radial-gradient(at 22% 80%, hsla(265,77%,67%,1) 0px, transparent 50%),
   radial-gradient(at 91% 77%, hsla(292,60%,78%,1) 0px, transparent 50%),
@@ -224,7 +224,7 @@ Modify the background-image with the address of the cover to use. */
   radial-gradient(at 62% 77%, hsla(112,88%,75%,1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-card-eddybel-stale-mule-90 .card:nth-child(5n)::before {
+.puzel-uiverse-card-eddybel-stale-mule-90 .card:nth-child(5n)::before {
   background-color: #99d1ff;
   background-image: radial-gradient(at 21% 94%, hsla(270,95%,76%,1) 0px, transparent 50%),
   radial-gradient(at 56% 5%, hsla(252,65%,79%,1) 0px, transparent 50%),

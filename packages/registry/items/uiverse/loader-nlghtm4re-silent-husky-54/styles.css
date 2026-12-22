@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-nlghtm4re-silent-husky-54 .loader {
+.puzel-uiverse-loader-nlghtm4re-silent-husky-54 .loader {
   width: 60%;
   height: 10px;
   border-radius: 2px;
@@ -6,23 +6,23 @@
   position: absolute;
 }
 
-.tgh-uiverse-loader-nlghtm4re-silent-husky-54 .loader::before {
+.puzel-uiverse-loader-nlghtm4re-silent-husky-54 .loader::before {
   content: "";
   position: absolute;
   background-color: rgb(9, 188, 9);
   width: 0%;
   height: 100%;
   border-radius: 2px;
-  animation: load-tgh-uiverse-loader-nlghtm4re-silent-husky-54 3.5s ease-in-out infinite;
+  animation: load-puzel-uiverse-loader-nlghtm4re-silent-husky-54 3.5s ease-in-out infinite;
   box-shadow: rgb(9, 188, 9) 0px 2px 29px 0px;
 }
 
-.tgh-uiverse-loader-nlghtm4re-silent-husky-54 .container {
+.puzel-uiverse-loader-nlghtm4re-silent-husky-54 .container {
   display: flex;
   justify-content: center;
 }
 
-@keyframes load-tgh-uiverse-loader-nlghtm4re-silent-husky-54 {
+@keyframes load-puzel-uiverse-loader-nlghtm4re-silent-husky-54 {
   50% {
     width: 100%;
   }

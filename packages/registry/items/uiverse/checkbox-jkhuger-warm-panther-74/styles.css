@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist {
   --background: #fff;
   --text: #414856;
   --check: #4f29f0;
@@ -19,7 +19,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label {
   color: var(--text);
   position: relative;
   cursor: pointer;
@@ -30,12 +30,12 @@
   margin-right: 20px;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label::before, .tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label::after {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label::before, .puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label::after {
   content: "";
   position: absolute;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label::before {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label::before {
   height: 2px;
   width: 8px;
   left: -27px;
@@ -44,7 +44,7 @@
   transition: background 0.3s ease;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label:after {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist label:after {
   height: 4px;
   width: 4px;
   top: 8px;
@@ -52,7 +52,7 @@
   border-radius: 50%;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"] {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"] {
   -webkit-appearance: none;
   -moz-appearance: none;
   position: relative;
@@ -68,7 +68,7 @@
   margin-right: 20px;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::before, .tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::after {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::before, .puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::after {
   content: "";
   position: absolute;
   height: 2px;
@@ -77,41 +77,41 @@
   border-radius: 2px;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::before {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::before {
   width: 0px;
   right: 60%;
   transform-origin: right bottom;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::after {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]::after {
   width: 0px;
   left: 40%;
   transform-origin: left bottom;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked::before {
-  animation: check-01-tgh-uiverse-checkbox-jkhuger-warm-panther-74 0.4s ease forwards;
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked::before {
+  animation: check-01-puzel-uiverse-checkbox-jkhuger-warm-panther-74 0.4s ease forwards;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked::after {
-  animation: check-02-tgh-uiverse-checkbox-jkhuger-warm-panther-74 0.4s ease forwards;
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked::after {
+  animation: check-02-puzel-uiverse-checkbox-jkhuger-warm-panther-74 0.4s ease forwards;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked + label {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked + label {
   color: var(--disabled);
-  animation: move-tgh-uiverse-checkbox-jkhuger-warm-panther-74 0.3s ease 0.1s forwards;
+  animation: move-puzel-uiverse-checkbox-jkhuger-warm-panther-74 0.3s ease 0.1s forwards;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked + label::before {
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked + label::before {
   background: var(--disabled);
-  animation: slice-tgh-uiverse-checkbox-jkhuger-warm-panther-74 0.4s ease forwards;
+  animation: slice-puzel-uiverse-checkbox-jkhuger-warm-panther-74 0.4s ease forwards;
 }
 
-.tgh-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked + label::after {
-  animation: firework-tgh-uiverse-checkbox-jkhuger-warm-panther-74 0.5s ease forwards 0.1s;
+.puzel-uiverse-checkbox-jkhuger-warm-panther-74 #checklist input[type="checkbox"]:checked + label::after {
+  animation: firework-puzel-uiverse-checkbox-jkhuger-warm-panther-74 0.5s ease forwards 0.1s;
 }
 
-@keyframes move-tgh-uiverse-checkbox-jkhuger-warm-panther-74 {
+@keyframes move-puzel-uiverse-checkbox-jkhuger-warm-panther-74 {
   50% {
     padding-left: 8px;
     padding-right: 0px;
@@ -122,7 +122,7 @@
   }
 }
 
-@keyframes slice-tgh-uiverse-checkbox-jkhuger-warm-panther-74 {
+@keyframes slice-puzel-uiverse-checkbox-jkhuger-warm-panther-74 {
   60% {
     width: 100%;
     left: 4px;
@@ -135,7 +135,7 @@
   }
 }
 
-@keyframes check-01-tgh-uiverse-checkbox-jkhuger-warm-panther-74 {
+@keyframes check-01-puzel-uiverse-checkbox-jkhuger-warm-panther-74 {
   0% {
     width: 4px;
     top: auto;
@@ -161,7 +161,7 @@
   }
 }
 
-@keyframes check-02-tgh-uiverse-checkbox-jkhuger-warm-panther-74 {
+@keyframes check-02-puzel-uiverse-checkbox-jkhuger-warm-panther-74 {
   0% {
     width: 4px;
     top: auto;
@@ -187,7 +187,7 @@
   }
 }
 
-@keyframes firework-tgh-uiverse-checkbox-jkhuger-warm-panther-74 {
+@keyframes firework-puzel-uiverse-checkbox-jkhuger-warm-panther-74 {
   0% {
     opacity: 1;
     box-shadow: 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0;

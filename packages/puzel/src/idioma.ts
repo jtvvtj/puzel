@@ -9,7 +9,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 
 export type Idioma = 'es' | 'en' | 'zh'
 export type Variables = Record<string, string | number | null | undefined>
@@ -25,8 +25,8 @@ export function ponerIdioma(x: unknown) {
 /** El código de idioma para fechas y números: es → 'es', en → 'en', zh → 'zh-Hans'. Sin argumento, el idioma actual. */
 export const localeDe = (i: Idioma = actual) => ({ es: 'es', en: 'en', zh: 'zh-Hans' })[i] ?? 'es'
 
-/** Los textos van con Puzel: en la raíz de datos (PUZEL_TGH_ROOT) o, si ahí no están (pruebas con otra raíz), junto a este código. */
-const CARPETA = [join(TGH_ROOT, 'data', 'idiomas'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'idiomas')].find((d) => existsSync(join(d, 'es'))) ?? join(TGH_ROOT, 'data', 'idiomas')
+/** Los textos van con Puzel: en la raíz de datos (PUZEL_ROOT) o, si ahí no están (pruebas con otra raíz), junto a este código. */
+const CARPETA = [join(PUZEL_ROOT, 'data', 'idiomas'), join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'idiomas')].find((d) => existsSync(join(d, 'es'))) ?? join(PUZEL_ROOT, 'data', 'idiomas')
 const cache = new Map<Idioma, Record<string, string>>()
 /** Junta todos los archivos de un idioma. `carpeta` solo para pruebas. */
 export function textosDe(i: Idioma, carpeta = CARPETA): Record<string, string> {

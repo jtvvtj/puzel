@@ -8,7 +8,7 @@ export interface Card0xnihilismNastyHusky13Props {
 export function Card0xnihilismNastyHusky13({ text = "Click me", className }: Card0xnihilismNastyHusky13Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-0xnihilism-nasty-husky-13 " + className : "tgh-uiverse-card-0xnihilism-nasty-husky-13"}
+      className={className ? "puzel-uiverse-card-0xnihilism-nasty-husky-13 " + className : "puzel-uiverse-card-0xnihilism-nasty-husky-13"}
       style={{ display: "contents" }}
     >
       <div className="card">

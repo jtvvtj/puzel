@@ -8,7 +8,7 @@ export interface ButtonMrez321TameSquid31Props {
 export function ButtonMrez321TameSquid31({ text = "Send Message", className }: ButtonMrez321TameSquid31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-mrez321-tame-squid-31 " + className : "tgh-uiverse-button-mrez321-tame-squid-31"}
+      className={className ? "puzel-uiverse-button-mrez321-tame-squid-31 " + className : "puzel-uiverse-button-mrez321-tame-squid-31"}
       style={{ display: "contents" }}
     >
       <button className="button">

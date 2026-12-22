@@ -6,7 +6,7 @@ export interface CheckboxMrpumps31232HeavyBear50Props {
 export function CheckboxMrpumps31232HeavyBear50({ className }: CheckboxMrpumps31232HeavyBear50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50 " + className : "tgh-uiverse-checkbox-mrpumps31232-heavy-bear-50"}
+      className={className ? "puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50 " + className : "puzel-uiverse-checkbox-mrpumps31232-heavy-bear-50"}
       style={{ display: "contents" }}
     >
       <label className="checkbox">

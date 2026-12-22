@@ -8,7 +8,7 @@ export interface NotificationAlexruixGentleOctopus87Props {
 export function NotificationAlexruixGentleOctopus87({ text = "level 15!", className }: NotificationAlexruixGentleOctopus87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-alexruix-gentle-octopus-87 " + className : "tgh-uiverse-notification-alexruix-gentle-octopus-87"}
+      className={className ? "puzel-uiverse-notification-alexruix-gentle-octopus-87 " + className : "puzel-uiverse-notification-alexruix-gentle-octopus-87"}
       style={{ display: "contents" }}
     >
       <div className="box-avatar">

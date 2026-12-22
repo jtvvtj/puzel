@@ -6,7 +6,7 @@ export interface CardShadowfax29WickedBaboon62Props {
 export function CardShadowfax29WickedBaboon62({ className }: CardShadowfax29WickedBaboon62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-shadowfax29-wicked-baboon-62 " + className : "tgh-uiverse-card-shadowfax29-wicked-baboon-62"}
+      className={className ? "puzel-uiverse-card-shadowfax29-wicked-baboon-62 " + className : "puzel-uiverse-card-shadowfax29-wicked-baboon-62"}
       style={{ display: "contents" }}
     >
       <div className="card"><div className="cloud" /><div className="shadow" /></div>

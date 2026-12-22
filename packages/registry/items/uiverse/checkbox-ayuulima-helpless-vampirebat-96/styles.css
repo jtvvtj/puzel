@@ -1,9 +1,9 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container input {
+.puzel-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container input {
   display: none;
 }
 
-.tgh-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container {
+.puzel-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -12,7 +12,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.tgh-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .checkmark {
+.puzel-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -24,7 +24,7 @@
   --spread: 50px;
 }
 
-.tgh-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container input:checked ~ .checkmark {
   background-color: #000000;
   box-shadow: -10px -10px var(--spread) 0px rgb(17, 0, 248),
     0 -10px var(--spread) 0px rgb(243, 11, 243),
@@ -36,7 +36,7 @@
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .checkmark:after {
+.puzel-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .checkmark:after {
   content: "";
   position: absolute;
   transform: rotate(0deg);
@@ -50,7 +50,7 @@
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-ayuulima-helpless-vampirebat-96 .container input:checked ~ .checkmark:after {
   left: 0.45em;
   top: 0.25em;
   width: 0.25em;

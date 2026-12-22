@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-iamrippon-quiet-hound-73 .loader {
+.puzel-uiverse-loader-iamrippon-quiet-hound-73 .loader {
   position: relative;
   width: 100px;
   height: 100px;
@@ -10,19 +10,19 @@
   border: 8px solid transparent;
   border-top-color: #03dac6;
   border-bottom-color: #6200ea;
-  animation: spin-tgh-uiverse-loader-iamrippon-quiet-hound-73 2s linear infinite;
+  animation: spin-puzel-uiverse-loader-iamrippon-quiet-hound-73 2s linear infinite;
 }
 
-.tgh-uiverse-loader-iamrippon-quiet-hound-73 .loader::before {
+.puzel-uiverse-loader-iamrippon-quiet-hound-73 .loader::before {
   content: "1";
   position: absolute;
   font-size: 24px;
   font-weight: bold;
   color: white;
-  animation: count-tgh-uiverse-loader-iamrippon-quiet-hound-73 10s linear infinite;
+  animation: count-puzel-uiverse-loader-iamrippon-quiet-hound-73 10s linear infinite;
 }
 
-@keyframes spin-tgh-uiverse-loader-iamrippon-quiet-hound-73 {
+@keyframes spin-puzel-uiverse-loader-iamrippon-quiet-hound-73 {
   0% {
     transform: rotate(0deg);
   }
@@ -31,7 +31,7 @@
   }
 }
 
-@keyframes count-tgh-uiverse-loader-iamrippon-quiet-hound-73 {
+@keyframes count-puzel-uiverse-loader-iamrippon-quiet-hound-73 {
   0% {
     content: "1";
   }

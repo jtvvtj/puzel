@@ -8,7 +8,7 @@ export interface ButtonNawsomeUnluckyMayfly5Props {
 export function ButtonNawsomeUnluckyMayfly5({ text = "Continue Application", className }: ButtonNawsomeUnluckyMayfly5Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-nawsome-unlucky-mayfly-5 " + className : "tgh-uiverse-button-nawsome-unlucky-mayfly-5"}
+      className={className ? "puzel-uiverse-button-nawsome-unlucky-mayfly-5 " + className : "puzel-uiverse-button-nawsome-unlucky-mayfly-5"}
       style={{ display: "contents" }}
     >
       <button className="continue-application">

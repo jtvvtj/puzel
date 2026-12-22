@@ -6,7 +6,7 @@ export interface SelectGhostNoBackgroundProps {
 export function SelectGhostNoBackground({ className }: SelectGhostNoBackgroundProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <select className="select select-ghost" defaultValue="Pick a font">

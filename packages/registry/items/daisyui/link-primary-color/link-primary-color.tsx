@@ -8,7 +8,7 @@ export interface LinkPrimaryColorProps {
 export function LinkPrimaryColor({ text = "Click me", className }: LinkPrimaryColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <a className="link link-primary">{text}</a>

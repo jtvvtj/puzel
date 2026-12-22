@@ -8,7 +8,7 @@ export interface FormVinodjangid07OrdinaryStingray51Props {
 export function FormVinodjangid07OrdinaryStingray51({ text = "Resend Code", className }: FormVinodjangid07OrdinaryStingray51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 " + className : "tgh-uiverse-form-vinodjangid07-ordinary-stingray-51"}
+      className={className ? "puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 " + className : "puzel-uiverse-form-vinodjangid07-ordinary-stingray-51"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="otp-Form">

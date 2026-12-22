@@ -1,7 +1,7 @@
 import { useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { FolderOpen, Heart, PanelLeftClose, PanelLeftOpen, Search, SearchX, SlidersHorizontal, X } from '@/components/icons'
-import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestIndexEntry as ManifestEntry } from '@puzel/registry/schema'
 import { index as manifest, librariesById } from '@/lib/registry-index'
 import { removeFromCollection, useCollections, useLibrary, startLibrary } from '@/lib/collections'
 import { cn } from '@/lib/cn'
@@ -62,10 +62,10 @@ export function BookPage() {
   const scrollRef = useRef<HTMLElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
 
-  const [sort, setSortState] = useState<SortKey>(() => readPref<SortKey>('tgh-book-sort', 'relevance'))
-  const setSort = (k: SortKey) => (setSortState(k), writePref('tgh-book-sort', k))
-  const [sidebar, setSidebarState] = useState<boolean>(() => readPref('tgh-book-sidebar', true))
-  const setSidebar = (v: boolean) => (setSidebarState(v), writePref('tgh-book-sidebar', v))
+  const [sort, setSortState] = useState<SortKey>(() => readPref<SortKey>('puzel-book-sort', 'relevance'))
+  const setSort = (k: SortKey) => (setSortState(k), writePref('puzel-book-sort', k))
+  const [sidebar, setSidebarState] = useState<boolean>(() => readPref('puzel-book-sidebar', true))
+  const setSidebar = (v: boolean) => (setSidebarState(v), writePref('puzel-book-sidebar', v))
   const [drawer, setDrawer] = useState(false)
 
   // búsqueda: input local inmediato, URL con un pequeño debounce
@@ -80,7 +80,7 @@ export function BookPage() {
   const dq = useDeferredValue(q)
 
   // la grilla real ya está: fuera las tarjetas estáticas de index.html (src/lib/book-head.ts), antes de pintar
-  useLayoutEffect(() => document.getElementById('tgh-book-head')?.remove(), [])
+  useLayoutEffect(() => document.getElementById('puzel-book-head')?.remove(), [])
 
   useEffect(() => {
     startLibrary()
@@ -88,8 +88,8 @@ export function BookPage() {
   }, [])
 
   // el estado (verificado / sin probar) vive en una preferencia local: no forma parte del schema de la URL
-  const [statusSel, setStatusSelState] = useState<string[]>(() => readPref<string[]>('tgh-book-status', []))
-  const setStatusSel = (v: string[]) => (setStatusSelState(v), writePref('tgh-book-status', v))
+  const [statusSel, setStatusSelState] = useState<string[]>(() => readPref<string[]>('puzel-book-status', []))
+  const setStatusSel = (v: string[]) => (setStatusSelState(v), writePref('puzel-book-status', v))
   const selected = useMemo(
     () =>
       ({ cat: parseList(s.cat), lib: parseList(s.lib), lic: parseList(s.lic), platform: parseList(s.platform), status: statusSel }) as Record<FacetKey, string[]>,

@@ -1,6 +1,6 @@
 /* CSS Challange card made by: csozi | Website: www.csozi.hu*/
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .card {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .card {
   background-color: #161617;
   height: 290px;
   width: 230px;
@@ -10,7 +10,7 @@
   border-radius: 20px;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .card::before {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .card::before {
   content: '';
   background: linear-gradient(233deg, #091296, #580aab, #9e45af, #e54dd3);
   height: 298px;
@@ -22,7 +22,7 @@
   border-radius: 24px;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .heading {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .heading {
   line-height: 10px;
   font-size: 18px;
   text-align: center;
@@ -30,20 +30,20 @@
   color: white;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .heading span {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .heading span {
   position: relative;
   top: 22px;
   font-size: 50px;
   font-weight: bolder;
   background: linear-gradient(233deg, #091296, #580aab, #9e45af, #e54dd3);
   background-size: 400% 400%;
-  animation: galaxy_background-tgh-uiverse-card-csozidev-neat-jellyfish-86 7s ease infinite;
+  animation: galaxy_background-puzel-uiverse-card-csozidev-neat-jellyfish-86 7s ease infinite;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   z-index: 10;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .heading span::after {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .heading span::after {
   content: 'Galaxy';
   position: absolute;
   padding-top: 20px;
@@ -57,11 +57,11 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: rgba(0, 0, 0, 0);
-  animation: infinite galaxy_bg_dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3s linear;
+  animation: infinite galaxy_bg_dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3s linear;
   pointer-events: none;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item {
   color: white;
   font-weight: bold;
   width: fit-content;
@@ -71,28 +71,28 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--create:hover {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--create:hover {
   color: #9e45af;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--post:hover {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--post:hover {
   color: #580aab;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire:hover {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire:hover {
   color: #e54dd3;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item svg {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item svg {
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--create {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--create {
   top: 80px;
   left: 15px;
   rotate: -5deg;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--create::before {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--create::before {
   content: '';
   position: absolute;
   height: 6px;
@@ -101,13 +101,13 @@
   background-color: white;
   top: 25px;
   left: 80px;
-  animation: infinite dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
+  animation: infinite dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
   animation-delay: 0s;
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--create::after {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--create::after {
   content: '';
   position: absolute;
   height: 6px;
@@ -116,19 +116,19 @@
   background-color: white;
   top: 40px;
   left: 95px;
-  animation: infinite dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
+  animation: infinite dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
   animation-delay: 0.5s;
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--post {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--post {
   top: 130px;
   right: 20px;
   rotate: 6deg;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--post::before {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--post::before {
   content: '';
   position: absolute;
   height: 6px;
@@ -137,13 +137,13 @@
   background-color: white;
   bottom: 25px;
   right: 70px;
-  animation: infinite dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
+  animation: infinite dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
   animation-delay: 1s;
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--post::after {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--post::after {
   content: '';
   position: absolute;
   height: 6px;
@@ -152,19 +152,19 @@
   background-color: white;
   top: 30px;
   right: 55px;
-  animation: infinite dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
+  animation: infinite dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
   animation-delay: 1.5s;
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire {
   top: 180px;
   left: 20px;
   rotate: -3deg;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire::before {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire::before {
   content: '';
   position: absolute;
   height: 6px;
@@ -173,13 +173,13 @@
   background-color: white;
   bottom: 27px;
   left: 110px;
-  animation: infinite dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
+  animation: infinite dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
   animation-delay: 2s;
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire::after {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item--inspire::after {
   content: '';
   position: absolute;
   height: 6px;
@@ -188,18 +188,18 @@
   background-color: white;
   bottom: 20px;
   left: 90px;
-  animation: infinite dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
+  animation: infinite dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 3.5s;
   animation-delay: 2.5s;
   scale: 0;
   opacity: 0;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .item span {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .item span {
   position: relative;
   bottom: 5px;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .card button {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .card button {
   position: absolute;
   bottom: 10px;
   width: calc(100% - 20px);
@@ -217,12 +217,12 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-csozidev-neat-jellyfish-86 .card button:hover {
+.puzel-uiverse-card-csozidev-neat-jellyfish-86 .card button:hover {
   background-position: 100% 100%;
   translate: 0px -2px;
 }
 
-@keyframes dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 {
+@keyframes dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 {
   0% {
     scale: 0;
     opacity: 0;
@@ -244,7 +244,7 @@
   }
 }
 
-@keyframes galaxy_background-tgh-uiverse-card-csozidev-neat-jellyfish-86 {
+@keyframes galaxy_background-puzel-uiverse-card-csozidev-neat-jellyfish-86 {
   0% {
     background-position: 0% 50%
   }
@@ -258,7 +258,7 @@
   }
 }
 
-@keyframes galaxy_bg_dots-tgh-uiverse-card-csozidev-neat-jellyfish-86 {
+@keyframes galaxy_bg_dots-puzel-uiverse-card-csozidev-neat-jellyfish-86 {
   from {
     background-position: 0px 0px;
   }

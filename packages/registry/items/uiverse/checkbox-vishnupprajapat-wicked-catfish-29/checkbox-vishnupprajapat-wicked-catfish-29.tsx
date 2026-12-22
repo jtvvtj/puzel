@@ -8,7 +8,7 @@ export interface CheckboxVishnupprajapatWickedCatfish29Props {
 export function CheckboxVishnupprajapatWickedCatfish29({ text = "Checkbox", className }: CheckboxVishnupprajapatWickedCatfish29Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 " + className : "tgh-uiverse-checkbox-vishnupprajapat-wicked-catfish-29"}
+      className={className ? "puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29 " + className : "puzel-uiverse-checkbox-vishnupprajapat-wicked-catfish-29"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-46">

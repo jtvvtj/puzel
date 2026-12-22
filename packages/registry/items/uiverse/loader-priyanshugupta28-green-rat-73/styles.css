@@ -1,25 +1,25 @@
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader-container {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader-container {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%
 }
 
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader {
   width: 80px;
   height: 80px;
   position: relative;
 }
 
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle {
   position: absolute;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  animation: pulse-tgh-uiverse-loader-priyanshugupta28-green-rat-73 1.2s infinite ease-in-out;
+  animation: pulse-puzel-uiverse-loader-priyanshugupta28-green-rat-73 1.2s infinite ease-in-out;
 }
 
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(1) {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(1) {
   top: 0;
   left: 30px;
   background-color: #4158D0;
@@ -27,7 +27,7 @@
   box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
 }
 
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(2) {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(2) {
   top: 30px;
   left: 60px;
   background-color: #0093E9;
@@ -36,7 +36,7 @@
   box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
 }
 
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(3) {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(3) {
   top: 60px;
   left: 30px;
   background-color: #00DBDE;
@@ -45,7 +45,7 @@
   box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
 }
 
-.tgh-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(4) {
+.puzel-uiverse-loader-priyanshugupta28-green-rat-73 .loader .circle:nth-child(4) {
   top: 30px;
   left: 0;
   background-color: #3EECAC;
@@ -54,7 +54,7 @@
   box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
 }
 
-@keyframes pulse-tgh-uiverse-loader-priyanshugupta28-green-rat-73 {
+@keyframes pulse-puzel-uiverse-loader-priyanshugupta28-green-rat-73 {
   0% {
     transform: scale(1);
   }

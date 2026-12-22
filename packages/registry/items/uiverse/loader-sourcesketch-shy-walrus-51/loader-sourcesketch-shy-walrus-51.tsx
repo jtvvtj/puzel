@@ -8,7 +8,7 @@ export interface LoaderSourcesketchShyWalrus51Props {
 export function LoaderSourcesketchShyWalrus51({ text = "Loading…", className }: LoaderSourcesketchShyWalrus51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-sourcesketch-shy-walrus-51 " + className : "tgh-uiverse-loader-sourcesketch-shy-walrus-51"}
+      className={className ? "puzel-uiverse-loader-sourcesketch-shy-walrus-51 " + className : "puzel-uiverse-loader-sourcesketch-shy-walrus-51"}
       style={{ display: "contents" }}
     >
       <div className="cell">

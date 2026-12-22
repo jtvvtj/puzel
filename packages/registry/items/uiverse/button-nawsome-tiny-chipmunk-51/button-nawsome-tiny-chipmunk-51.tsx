@@ -6,7 +6,7 @@ export interface ButtonNawsomeTinyChipmunk51Props {
 export function ButtonNawsomeTinyChipmunk51({ className }: ButtonNawsomeTinyChipmunk51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-nawsome-tiny-chipmunk-51 " + className : "tgh-uiverse-button-nawsome-tiny-chipmunk-51"}
+      className={className ? "puzel-uiverse-button-nawsome-tiny-chipmunk-51 " + className : "puzel-uiverse-button-nawsome-tiny-chipmunk-51"}
       style={{ display: "contents" }}
     >
       <div className="buttons">

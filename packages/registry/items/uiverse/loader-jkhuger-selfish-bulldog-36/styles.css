@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center {
   position: absolute;
   top: 50%;
   left: 0;
@@ -11,7 +11,7 @@
   transition: all 500ms linear;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .section-path {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .section-path {
   position: relative;
   width: 238px;
   height: 76px;
@@ -27,7 +27,7 @@
   transition: all 300ms linear;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe {
   position: relative;
   width: 66px;
   height: 66px;
@@ -36,12 +36,12 @@
   margin-left: 2px;
   border-radius: 50%;
   box-shadow: 0 10px 40px rgba(0,0,0,0.65);
-  animation: rotateBall-tgh-uiverse-loader-jkhuger-selfish-bulldog-36 4s ease infinite;
+  animation: rotateBall-puzel-uiverse-loader-jkhuger-selfish-bulldog-36 4s ease infinite;
   -webkit-transition: all 300ms linear;
   transition: all 300ms linear;
 }
 
-@keyframes rotateBall-tgh-uiverse-loader-jkhuger-selfish-bulldog-36 {
+@keyframes rotateBall-puzel-uiverse-loader-jkhuger-selfish-bulldog-36 {
   0% {
     transform: translateX(0);
   }
@@ -55,7 +55,7 @@
   }
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe:after {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe:after {
   position: absolute;
   width: 5px;
   height: 12px;
@@ -68,7 +68,7 @@
   box-shadow: 0 0 14px 7px rgba(255, 255, 255, 0.1);
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe:before {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe:before {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -83,16 +83,16 @@
   transition: all 300ms linear;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper {
   position: absolute;
   width: 528px;
   height: 528px;
   top: 0;
   left: -462px;
-  animation: moveBall-tgh-uiverse-loader-jkhuger-selfish-bulldog-36 4s ease infinite;
+  animation: moveBall-puzel-uiverse-loader-jkhuger-selfish-bulldog-36 4s ease infinite;
 }
 
-@keyframes moveBall-tgh-uiverse-loader-jkhuger-selfish-bulldog-36 {
+@keyframes moveBall-puzel-uiverse-loader-jkhuger-selfish-bulldog-36 {
   0% {
     left: -462px;
   }
@@ -106,7 +106,7 @@
   }
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span {
   position: absolute;
   width: 33px;
   height: 528px;
@@ -116,81 +116,81 @@
   box-shadow: inset 0 0 25px #5c487c;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(2) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(2) {
   left: 33px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(3) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(3) {
   left: 66px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(4) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(4) {
   left: 99px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(5) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(5) {
   left: 132px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(6) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(6) {
   left: 165px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(7) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(7) {
   left: 198px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(8) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(8) {
   left: 231px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(9) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(9) {
   left: 264px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(10) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(10) {
   left: 297px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(11) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(11) {
   left: 330px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(12) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(12) {
   left: 363px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(13) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(13) {
   left: 396px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(14) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(14) {
   left: 429px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(15) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(15) {
   left: 462px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(16) {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .globe .wrapper span:nth-child(16) {
   left: 495px;
   background-color: #503e6d;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 #switch, .tgh-uiverse-loader-jkhuger-selfish-bulldog-36 #circle {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 #switch, .puzel-uiverse-loader-jkhuger-selfish-bulldog-36 #circle {
   cursor: pointer;
   -webkit-transition: all 300ms linear;
   transition: all 300ms linear;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 #switch {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 #switch {
   width: 70px;
   height: 8px;
   margin: 0 auto;
@@ -204,7 +204,7 @@
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 #circle {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 #circle {
   position: absolute;
   top: -11px;
   left: 5px;
@@ -215,23 +215,23 @@
   background: #000;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .switched {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .switched {
   border-color: #000 !important;
   background: #8167a9 !important;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .switched #circle {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .switched #circle {
   left: 35px;
   background: #fff;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span {
   position: relative;
   padding: 4px 10px;
   margin: 0 5px;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span:before {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span:before {
   position: absolute;
   content: '';
   width: 100%;
@@ -246,7 +246,7 @@
   transition: all 300ms linear;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span:after {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span:after {
   position: absolute;
   content: '';
   width: calc(100% - 10px);
@@ -260,6 +260,6 @@
   transition: all 300ms linear;
 }
 
-.tgh-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span:nth-child(2):after {
+.puzel-uiverse-loader-jkhuger-selfish-bulldog-36 .section-center p span:nth-child(2):after {
   opacity: 0;
 }

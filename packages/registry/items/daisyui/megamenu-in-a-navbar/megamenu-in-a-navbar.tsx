@@ -8,7 +8,7 @@ export interface MegamenuInANavbarProps {
 export function MegamenuInANavbar({ buttonText = "One", className }: MegamenuInANavbarProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="navbar bg-base-100 shadow-sm">

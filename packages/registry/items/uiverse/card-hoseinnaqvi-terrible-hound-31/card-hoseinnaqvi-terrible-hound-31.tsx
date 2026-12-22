@@ -6,7 +6,7 @@ export interface CardHoseinnaqviTerribleHound31Props {
 export function CardHoseinnaqviTerribleHound31({ className }: CardHoseinnaqviTerribleHound31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-hoseinnaqvi-terrible-hound-31 " + className : "tgh-uiverse-card-hoseinnaqvi-terrible-hound-31"}
+      className={className ? "puzel-uiverse-card-hoseinnaqvi-terrible-hound-31 " + className : "puzel-uiverse-card-hoseinnaqvi-terrible-hound-31"}
       style={{ display: "contents" }}
     >
       <div className="one-div" />

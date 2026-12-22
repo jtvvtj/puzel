@@ -8,7 +8,7 @@ export interface ButtonEscannordWhiteStarfish13Props {
 export function ButtonEscannordWhiteStarfish13({ text = "Send Message", className }: ButtonEscannordWhiteStarfish13Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-escannord-white-starfish-13 " + className : "tgh-uiverse-button-escannord-white-starfish-13"}
+      className={className ? "puzel-uiverse-button-escannord-white-starfish-13 " + className : "puzel-uiverse-button-escannord-white-starfish-13"}
       style={{ display: "contents" }}
     >
       <button className="button">

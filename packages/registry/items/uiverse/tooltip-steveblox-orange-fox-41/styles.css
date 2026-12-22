@@ -1,5 +1,5 @@
 /* Material Design 3 tooltip */
-.tgh-uiverse-tooltip-steveblox-orange-fox-41 .tooltip-container {
+.puzel-uiverse-tooltip-steveblox-orange-fox-41 .tooltip-container {
   position: relative;
   background: #e8def8;
   color: #1d192b;
@@ -10,11 +10,11 @@
   font-family: Montserrat, sans-serif;
   border-radius: 50px;
 }
-.tgh-uiverse-tooltip-steveblox-orange-fox-41 .tooltip-container .text {
+.puzel-uiverse-tooltip-steveblox-orange-fox-41 .tooltip-container .text {
   font-weight: bold;
 }
 
-.tgh-uiverse-tooltip-steveblox-orange-fox-41 .tooltip {
+.puzel-uiverse-tooltip-steveblox-orange-fox-41 .tooltip {
   transform-origin: center left;
   scale: 0;
   position: absolute;
@@ -30,16 +30,16 @@
   min-width: 312px;
 }
 
-.tgh-uiverse-tooltip-steveblox-orange-fox-41 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-steveblox-orange-fox-41 .tooltip-container:hover .tooltip {
   scale: 1;
 }
 
-.tgh-uiverse-tooltip-steveblox-orange-fox-41 .tooltip .title {
+.puzel-uiverse-tooltip-steveblox-orange-fox-41 .tooltip .title {
   font-weight: bold;
   font-size: 1em;
 }
 
-.tgh-uiverse-tooltip-steveblox-orange-fox-41 .tooltip .content {
+.puzel-uiverse-tooltip-steveblox-orange-fox-41 .tooltip .content {
   font-size: 0.85em;
   font-weight: semibold;
 }

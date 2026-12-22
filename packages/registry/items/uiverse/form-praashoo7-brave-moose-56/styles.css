@@ -1,4 +1,4 @@
-.tgh-uiverse-form-praashoo7-brave-moose-56 .form {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -10,19 +10,19 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .form:hover {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .form:hover {
   transform: scale(1.05);
   border: 1px solid black;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 #heading {
+.puzel-uiverse-form-praashoo7-brave-moose-56 #heading {
   text-align: center;
   margin: 2em;
   color: rgb(255, 255, 255);
   font-size: 1.2em;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .field {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .field {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -36,13 +36,13 @@
   box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .input-icon {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .input-icon {
   height: 1.3em;
   width: 1.3em;
   fill: white;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .input-field {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .input-field {
   background: none;
   border: none;
   outline: none;
@@ -50,14 +50,14 @@
   color: #d3d3d3;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .form .btn {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .form .btn {
   display: flex;
   justify-content: center;
   flex-direction: row;
   margin-top: 2.5em;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .button1 {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .button1 {
   padding: 0.5em;
   padding-left: 1.1em;
   padding-right: 1.1em;
@@ -70,12 +70,12 @@
   color: white;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .button1:hover {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .button1:hover {
   background-color: black;
   color: white;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .button2 {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .button2 {
   padding: 0.5em;
   padding-left: 2.3em;
   padding-right: 2.3em;
@@ -87,12 +87,12 @@
   color: white;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .button2:hover {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .button2:hover {
   background-color: black;
   color: white;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .button3 {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .button3 {
   margin-bottom: 3em;
   padding: 0.5em;
   border-radius: 5px;
@@ -103,7 +103,7 @@
   color: white;
 }
 
-.tgh-uiverse-form-praashoo7-brave-moose-56 .button3:hover {
+.puzel-uiverse-form-praashoo7-brave-moose-56 .button3:hover {
   background-color: red;
   color: white;
 }

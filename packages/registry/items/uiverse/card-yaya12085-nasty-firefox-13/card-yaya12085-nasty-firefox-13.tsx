@@ -8,7 +8,7 @@ export interface CardYaya12085NastyFirefox13Props {
 export function CardYaya12085NastyFirefox13({ text = "Track my package", className }: CardYaya12085NastyFirefox13Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-yaya12085-nasty-firefox-13 " + className : "tgh-uiverse-card-yaya12085-nasty-firefox-13"}
+      className={className ? "puzel-uiverse-card-yaya12085-nasty-firefox-13 " + className : "puzel-uiverse-card-yaya12085-nasty-firefox-13"}
       style={{ display: "contents" }}
     >
       <div className="card">

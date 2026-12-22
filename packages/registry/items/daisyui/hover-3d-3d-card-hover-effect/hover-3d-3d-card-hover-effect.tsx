@@ -8,7 +8,7 @@ export interface Hover3d3dCardHoverEffectProps {
 export function Hover3d3dCardHoverEffect({ text = "0210 8820 1150 0222", className }: Hover3d3dCardHoverEffectProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <a href="#" className="hover-3d my-12 mx-2 cursor-pointer">

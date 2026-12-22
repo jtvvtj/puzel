@@ -1,14 +1,14 @@
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont {
   width: 100px;
   height: 50px;
   border-radius: 9999px;
 }
 
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-input {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-input {
   display: none;
 }
 
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-label {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-label {
   cursor: pointer;
   position: relative;
   display: inline-block;
@@ -21,7 +21,7 @@
   box-shadow: 0px 0px 16px -8px #fefefe;
 }
 
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-label .cont-label-play {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-label .cont-label-play {
   position: relative;
   width: 50px;
   aspect-ratio: 1 / 1;
@@ -30,12 +30,12 @@
   transition: all 0.5s cubic-bezier(1, 0, 0, 1);
 }
 
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-input:checked + .toggle-label .cont-label-play {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-input:checked + .toggle-label .cont-label-play {
   background: #f43f5e;
   transform: translateX(50px);
 }
 
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-label .label-play {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-label .label-play {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -49,7 +49,7 @@
   transition: all 0.5s cubic-bezier(1, 0, 0, 1);
 }
 
-.tgh-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-input:checked + .toggle-label .label-play {
+.puzel-uiverse-switch-muhammadhasann-popular-seahorse-73 .toggle-cont .toggle-input:checked + .toggle-label .label-play {
   width: 20px;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }

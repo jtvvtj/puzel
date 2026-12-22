@@ -8,7 +8,7 @@ export interface CardSatyamchaudharydevItchyChipmunk95Props {
 export function CardSatyamchaudharydevItchyChipmunk95({ text = "Title", className }: CardSatyamchaudharydevItchyChipmunk95Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-satyamchaudharydev-itchy-chipmunk-95 " + className : "tgh-uiverse-card-satyamchaudharydev-itchy-chipmunk-95"}
+      className={className ? "puzel-uiverse-card-satyamchaudharydev-itchy-chipmunk-95 " + className : "puzel-uiverse-card-satyamchaudharydev-itchy-chipmunk-95"}
       style={{ display: "contents" }}
     >
       <div className="card">

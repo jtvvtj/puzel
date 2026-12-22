@@ -8,7 +8,7 @@ export interface CardJoeWatsonSbfWiseQuail35Props {
 export function CardJoeWatsonSbfWiseQuail35({ text = "Read More...", className }: CardJoeWatsonSbfWiseQuail35Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-joe-watson-sbf-wise-quail-35 " + className : "tgh-uiverse-card-joe-watson-sbf-wise-quail-35"}
+      className={className ? "puzel-uiverse-card-joe-watson-sbf-wise-quail-35 " + className : "puzel-uiverse-card-joe-watson-sbf-wise-quail-35"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -8,7 +8,7 @@ export interface CardIlkhoeriSmoothQuail87Props {
 export function CardIlkhoeriSmoothQuail87({ text = "Terminal", className }: CardIlkhoeriSmoothQuail87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-ilkhoeri-smooth-quail-87 " + className : "tgh-uiverse-card-ilkhoeri-smooth-quail-87"}
+      className={className ? "puzel-uiverse-card-ilkhoeri-smooth-quail-87 " + className : "puzel-uiverse-card-ilkhoeri-smooth-quail-87"}
       style={{ display: "contents" }}
     >
       <div className="card">

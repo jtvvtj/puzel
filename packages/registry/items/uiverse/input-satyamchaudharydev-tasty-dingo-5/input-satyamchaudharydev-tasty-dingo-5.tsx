@@ -6,7 +6,7 @@ export interface InputSatyamchaudharydevTastyDingo5Props {
 export function InputSatyamchaudharydevTastyDingo5({ className }: InputSatyamchaudharydevTastyDingo5Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5 " + className : "tgh-uiverse-input-satyamchaudharydev-tasty-dingo-5"}
+      className={className ? "puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5 " + className : "puzel-uiverse-input-satyamchaudharydev-tasty-dingo-5"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

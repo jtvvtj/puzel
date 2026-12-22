@@ -1,11 +1,11 @@
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 .container {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 .container {
   max-width: 300px;
   background-color: #F1F7FE;
   border-radius: 15px;
   overflow: hidden;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form {
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -14,24 +14,24 @@
   text-align: center;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form .head {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form .head {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form .head span {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form .head span {
   font-size: 1.6rem;
   font-weight: bolder;
   color: black;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form .head p {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form .head p {
   font-size: 1.1rem;
   color: #7C6666;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form .inputs {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form .inputs {
   overflow: hidden;
   background-color: #fff;
   width: 100%;
@@ -41,7 +41,7 @@
   outline: 0;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form .inputs input {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form .inputs input {
   border: none;
   outline: none;
   padding: 8px 15px;
@@ -52,7 +52,7 @@
   font-weight: 200;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form button {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form button {
   background-color: #4287ef;
   color: white;
   width: 100%;
@@ -68,23 +68,23 @@
   transition: all 1s ease-in-out;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 form button:hover {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 form button:hover {
   background-color: #005ce6;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 .form-footer {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 .form-footer {
   background-color: #e0ecfb;
   padding: 16px;
   font-size: 1rem;
   text-align: center;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 .form-footer a {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 .form-footer a {
   font-weight: bolder;
   color: #0066ff;
   transition: all 3s ease-in-out;
 }
 
-.tgh-uiverse-form-tasneemhatem97-strange-deer-62 .form-footer a:hover {
+.puzel-uiverse-form-tasneemhatem97-strange-deer-62 .form-footer a:hover {
   color: #005ce6;
 }

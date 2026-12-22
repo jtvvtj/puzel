@@ -8,7 +8,7 @@ export interface FormStefanr1901AncientCobra42Props {
 export function FormStefanr1901AncientCobra42({ text = "Submit", className }: FormStefanr1901AncientCobra42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-stefanr1901-ancient-cobra-42 " + className : "tgh-uiverse-form-stefanr1901-ancient-cobra-42"}
+      className={className ? "puzel-uiverse-form-stefanr1901-ancient-cobra-42 " + className : "puzel-uiverse-form-stefanr1901-ancient-cobra-42"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="colorful-form">

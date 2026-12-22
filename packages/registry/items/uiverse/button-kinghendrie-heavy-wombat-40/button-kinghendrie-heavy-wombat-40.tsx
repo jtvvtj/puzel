@@ -8,7 +8,7 @@ export interface ButtonKinghendrieHeavyWombat40Props {
 export function ButtonKinghendrieHeavyWombat40({ text = "Send Message", className }: ButtonKinghendrieHeavyWombat40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-kinghendrie-heavy-wombat-40 " + className : "tgh-uiverse-button-kinghendrie-heavy-wombat-40"}
+      className={className ? "puzel-uiverse-button-kinghendrie-heavy-wombat-40 " + className : "puzel-uiverse-button-kinghendrie-heavy-wombat-40"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" id="send-checkbox" className="send-checkbox" />

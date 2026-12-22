@@ -8,7 +8,7 @@ export interface CardAmitDasitQuickFrog32Props {
 export function CardAmitDasitQuickFrog32({ text = "Code to Infinity!", className }: CardAmitDasitQuickFrog32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-amit-dasit-quick-frog-32 " + className : "tgh-uiverse-card-amit-dasit-quick-frog-32"}
+      className={className ? "puzel-uiverse-card-amit-dasit-quick-frog-32 " + className : "puzel-uiverse-card-amit-dasit-quick-frog-32"}
       style={{ display: "contents" }}
     >
       <div className="card">

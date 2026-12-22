@@ -1,8 +1,8 @@
-.tgh-uiverse-loader-peary74-foolish-sloth-23 .loader {
+.puzel-uiverse-loader-peary74-foolish-sloth-23 .loader {
   position: absolute;
 }
 
-.tgh-uiverse-loader-peary74-foolish-sloth-23 .cercle {
+.puzel-uiverse-loader-peary74-foolish-sloth-23 .cercle {
   position: absolute;
   background: #3f7ee8;
   border-radius: 50%;
@@ -10,49 +10,49 @@
   height: 60px;
   top: -40px;
   left: -70px;
-  animation: move-up6-tgh-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
+  animation: move-up6-puzel-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
 }
 
-.tgh-uiverse-loader-peary74-foolish-sloth-23 .cercle:nth-child(2) {
+.puzel-uiverse-loader-peary74-foolish-sloth-23 .cercle:nth-child(2) {
   width: 25px;
   height: 25px;
   top: -2px;
   left: -5px;
   background: #de4032;
-  animation: move-down1-tgh-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
+  animation: move-down1-puzel-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
 }
 
-.tgh-uiverse-loader-peary74-foolish-sloth-23 .cercle:nth-child(3) {
+.puzel-uiverse-loader-peary74-foolish-sloth-23 .cercle:nth-child(3) {
   width: 30px;
   height: 30px;
   top: 35px;
   left: -7px;
   background: #eeb205;
-  animation: move-updown1-tgh-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
+  animation: move-updown1-puzel-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
 }
 
-.tgh-uiverse-loader-peary74-foolish-sloth-23 .cercle:nth-child(4) {
+.puzel-uiverse-loader-peary74-foolish-sloth-23 .cercle:nth-child(4) {
   width: 12px;
   height: 12px;
   top: -10px;
   left: 25px;
   background: #31aa52;
-  animation: move-up6-tgh-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
+  animation: move-up6-puzel-uiverse-loader-peary74-foolish-sloth-23 .4s ease-in infinite alternate-reverse;
 }
 
-@keyframes move-up6-tgh-uiverse-loader-peary74-foolish-sloth-23 {
+@keyframes move-up6-puzel-uiverse-loader-peary74-foolish-sloth-23 {
   to {
     transform: translateY(-5px);
   }
 }
 
-@keyframes move-down1-tgh-uiverse-loader-peary74-foolish-sloth-23 {
+@keyframes move-down1-puzel-uiverse-loader-peary74-foolish-sloth-23 {
   to {
     transform: translateY(5px);
   }
 }
 
-@keyframes move-updown1-tgh-uiverse-loader-peary74-foolish-sloth-23 {
+@keyframes move-updown1-puzel-uiverse-loader-peary74-foolish-sloth-23 {
   to {
     transform: translateY(10px);
   }

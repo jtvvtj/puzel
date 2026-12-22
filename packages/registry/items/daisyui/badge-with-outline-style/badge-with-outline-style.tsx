@@ -8,7 +8,7 @@ export interface BadgeWithOutlineStyleProps {
 export function BadgeWithOutlineStyle({ text = "Secondary", className }: BadgeWithOutlineStyleProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="badge badge-outline badge-primary">Primary</div>

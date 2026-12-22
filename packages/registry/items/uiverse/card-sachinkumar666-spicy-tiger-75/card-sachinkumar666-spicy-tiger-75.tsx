@@ -6,7 +6,7 @@ export interface CardSachinkumar666SpicyTiger75Props {
 export function CardSachinkumar666SpicyTiger75({ className }: CardSachinkumar666SpicyTiger75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-sachinkumar666-spicy-tiger-75 " + className : "tgh-uiverse-card-sachinkumar666-spicy-tiger-75"}
+      className={className ? "puzel-uiverse-card-sachinkumar666-spicy-tiger-75 " + className : "puzel-uiverse-card-sachinkumar666-spicy-tiger-75"}
       style={{ display: "contents" }}
     >
       <div className="card" />

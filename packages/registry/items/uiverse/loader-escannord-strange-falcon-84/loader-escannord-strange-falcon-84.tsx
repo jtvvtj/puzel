@@ -6,7 +6,7 @@ export interface LoaderEscannordStrangeFalcon84Props {
 export function LoaderEscannordStrangeFalcon84({ className }: LoaderEscannordStrangeFalcon84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-escannord-strange-falcon-84 " + className : "tgh-uiverse-loader-escannord-strange-falcon-84"}
+      className={className ? "puzel-uiverse-loader-escannord-strange-falcon-84 " + className : "puzel-uiverse-loader-escannord-strange-falcon-84"}
       style={{ display: "contents" }}
     >
       <div className="loader">

@@ -6,7 +6,7 @@ export interface OtpWith6DigitsProps {
 export function OtpWith6Digits({ className }: OtpWith6DigitsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="otp">

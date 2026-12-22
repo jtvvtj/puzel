@@ -8,7 +8,7 @@ export interface CardBastiennnnWickedDog68Props {
 export function CardBastiennnnWickedDog68({ text = "style.css", className }: CardBastiennnnWickedDog68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-bastiennnn-wicked-dog-68 " + className : "tgh-uiverse-card-bastiennnn-wicked-dog-68"}
+      className={className ? "puzel-uiverse-card-bastiennnn-wicked-dog-68 " + className : "puzel-uiverse-card-bastiennnn-wicked-dog-68"}
       style={{ display: "contents" }}
     >
       <div className="card">

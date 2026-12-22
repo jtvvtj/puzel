@@ -6,7 +6,7 @@ export interface InputTemrevilWiseTreefrog32Props {
 export function InputTemrevilWiseTreefrog32({ className }: InputTemrevilWiseTreefrog32Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-temrevil-wise-treefrog-32 " + className : "tgh-uiverse-input-temrevil-wise-treefrog-32"}
+      className={className ? "puzel-uiverse-input-temrevil-wise-treefrog-32 " + className : "puzel-uiverse-input-temrevil-wise-treefrog-32"}
       style={{ display: "contents" }}
     >
       <div className="input-wrapper">

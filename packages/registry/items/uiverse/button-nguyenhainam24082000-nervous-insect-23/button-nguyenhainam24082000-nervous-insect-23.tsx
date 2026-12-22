@@ -8,7 +8,7 @@ export interface ButtonNguyenhainam24082000NervousInsect23Props {
 export function ButtonNguyenhainam24082000NervousInsect23({ text = "EMERGENCY", className }: ButtonNguyenhainam24082000NervousInsect23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23 " + className : "tgh-uiverse-button-nguyenhainam24082000-nervous-insect-23"}
+      className={className ? "puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23 " + className : "puzel-uiverse-button-nguyenhainam24082000-nervous-insect-23"}
       style={{ display: "contents" }}
     >
       <div className="background-button"><button className="button">{text}</button></div>

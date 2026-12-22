@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-andrew-demchenk0-empty-penguin-100 .switch {
+.puzel-uiverse-switch-andrew-demchenk0-empty-penguin-100 .switch {
   --input-focus: #2d8cf0;
   --bg-color: #fff;
   --bg-color-alt: #666;
@@ -15,11 +15,11 @@
   transform: translateX(calc(50% - 10px));
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-empty-penguin-100 .toggle {
+.puzel-uiverse-switch-andrew-demchenk0-empty-penguin-100 .toggle {
   opacity: 0;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-empty-penguin-100 .slider {
+.puzel-uiverse-switch-andrew-demchenk0-empty-penguin-100 .slider {
   box-sizing: border-box;
   border-radius: 100px;
   border: 2px solid var(--main-color);
@@ -34,7 +34,7 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-empty-penguin-100 .slider:before {
+.puzel-uiverse-switch-andrew-demchenk0-empty-penguin-100 .slider:before {
   content: "off";
   box-sizing: border-box;
   height: 30px;
@@ -53,12 +53,12 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-empty-penguin-100 .toggle:checked + .slider {
+.puzel-uiverse-switch-andrew-demchenk0-empty-penguin-100 .toggle:checked + .slider {
   background-color: var(--input-focus);
   transform: translateX(-32px);
 }
 
-.tgh-uiverse-switch-andrew-demchenk0-empty-penguin-100 .toggle:checked + .slider:before {
+.puzel-uiverse-switch-andrew-demchenk0-empty-penguin-100 .toggle:checked + .slider:before {
   content: "on";
   transform: translateX(32px);
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader {
+.puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -19,7 +19,7 @@
   box-shadow: 0 0 20px rgba(0, 0, 0, .15);
 }
 
-.tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader::before {
+.puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader::before {
   content: '';
   position: absolute;
   top: -3px;
@@ -30,10 +30,10 @@
   border-top: 3px solid #0066ff;
   border-right: 3px solid #0066ff;
   border-radius: 50%;
-  animation: animateC-tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 2s linear infinite;
+  animation: animateC-puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 2s linear infinite;
 }
 
-.tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader span {
+.puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader span {
   display: block;
   position: absolute;
   top: calc(50% - 2px);
@@ -42,10 +42,10 @@
   height: 4px;
   background: transparent;
   transform-origin: left;
-  animation: animate-tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 2s linear infinite;
+  animation: animate-puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 2s linear infinite;
 }
 
-.tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader span::before {
+.puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 .loader span::before {
   content: '';
   position: absolute;
   width: 16px;
@@ -57,7 +57,7 @@
   box-shadow: 0 0 20px 5px #0066ff;
 }
 
-@keyframes animateC-tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 {
+@keyframes animateC-puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 {
   0% {
     transform: rotate(0deg);
   }
@@ -67,7 +67,7 @@
   }
 }
 
-@keyframes animate-tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 {
+@keyframes animate-puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 {
   0% {
     transform: rotate(45deg);
   }

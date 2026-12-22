@@ -8,7 +8,7 @@ export interface ButtonOutlineButtonsProps {
 export function ButtonOutlineButtons({ buttonText = "Default", className }: ButtonOutlineButtonsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <button className="btn btn-outline">{buttonText}</button>

@@ -8,7 +8,7 @@ export interface AuraDualProps {
 export function AuraDual({ text = "This card has dual aura", className }: AuraDualProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="aura aura-dual">

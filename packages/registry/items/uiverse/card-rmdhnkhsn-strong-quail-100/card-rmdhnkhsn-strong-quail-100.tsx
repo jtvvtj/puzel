@@ -8,7 +8,7 @@ export interface CardRmdhnkhsnStrongQuail100Props {
 export function CardRmdhnkhsnStrongQuail100({ text = "Every year, we award travelers’ favorite destinations, hotels, restaurants, and things to do around the world.", className }: CardRmdhnkhsnStrongQuail100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-rmdhnkhsn-strong-quail-100 " + className : "tgh-uiverse-card-rmdhnkhsn-strong-quail-100"}
+      className={className ? "puzel-uiverse-card-rmdhnkhsn-strong-quail-100 " + className : "puzel-uiverse-card-rmdhnkhsn-strong-quail-100"}
       style={{ display: "contents" }}
     >
       <a className="card" href="">

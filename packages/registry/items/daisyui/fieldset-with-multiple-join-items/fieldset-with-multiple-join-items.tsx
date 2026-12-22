@@ -8,7 +8,7 @@ export interface FieldsetWithMultipleJoinItemsProps {
 export function FieldsetWithMultipleJoinItems({ buttonText = "save", className }: FieldsetWithMultipleJoinItemsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">

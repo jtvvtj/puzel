@@ -1,4 +1,4 @@
-.tgh-uiverse-card-aadium-mighty-dog-12 .card {
+.puzel-uiverse-card-aadium-mighty-dog-12 .card {
   width: 250px;
   height: 300px;
   background: #15001f;
@@ -8,7 +8,7 @@
   overflow: auto;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .titlebar {
+.puzel-uiverse-card-aadium-mighty-dog-12 .titlebar {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   font-size: 21px;
   font-weight: 450;
@@ -17,7 +17,7 @@
   text-align: right;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .card button {
+.puzel-uiverse-card-aadium-mighty-dog-12 .card button {
   width: 40px;
   height: 35px;
   margin-left: -5px;
@@ -27,28 +27,28 @@
   transition: 0.2s;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 button svg path, .tgh-uiverse-card-aadium-mighty-dog-12 button svg rect, .tgh-uiverse-card-aadium-mighty-dog-12 button svg polygon {
+.puzel-uiverse-card-aadium-mighty-dog-12 button svg path, .puzel-uiverse-card-aadium-mighty-dog-12 button svg rect, .puzel-uiverse-card-aadium-mighty-dog-12 button svg polygon {
   fill: #ffffff;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 button svg {
+.puzel-uiverse-card-aadium-mighty-dog-12 button svg {
   width: 10px;
   height: 10px;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .close:hover {
+.puzel-uiverse-card-aadium-mighty-dog-12 .close:hover {
   background-color: #e81123;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .maximize:hover {
+.puzel-uiverse-card-aadium-mighty-dog-12 .maximize:hover {
   background-color: #c042ff2e;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .minimize:hover {
+.puzel-uiverse-card-aadium-mighty-dog-12 .minimize:hover {
   background-color: #c042ff2e;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 #pre {
+.puzel-uiverse-card-aadium-mighty-dog-12 #pre {
   overflow: auto;
   width: 100%;
   padding: 10px;
@@ -56,42 +56,42 @@
   color: #bafff8;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .curlies {
+.puzel-uiverse-card-aadium-mighty-dog-12 .curlies {
   color: #ff0000;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .sc {
+.puzel-uiverse-card-aadium-mighty-dog-12 .sc {
   color: #e600ff;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .rounds {
+.puzel-uiverse-card-aadium-mighty-dog-12 .rounds {
   color: #ffffff;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .operator {
+.puzel-uiverse-card-aadium-mighty-dog-12 .operator {
   color: #ffff00;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .s1 {
+.puzel-uiverse-card-aadium-mighty-dog-12 .s1 {
   color: #22ff00;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .s2 {
+.puzel-uiverse-card-aadium-mighty-dog-12 .s2 {
   color: #4281ff;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .s3 {
+.puzel-uiverse-card-aadium-mighty-dog-12 .s3 {
   color: #ff4284;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .s4 {
+.puzel-uiverse-card-aadium-mighty-dog-12 .s4 {
   color: #ffae00;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .s5 {
+.puzel-uiverse-card-aadium-mighty-dog-12 .s5 {
   color: #ffffff;
 }
 
-.tgh-uiverse-card-aadium-mighty-dog-12 .s6 {
+.puzel-uiverse-card-aadium-mighty-dog-12 .s6 {
   color: #ffff00;
 }

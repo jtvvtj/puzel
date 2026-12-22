@@ -1,4 +1,4 @@
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 button {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -17,15 +17,15 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .button-text {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .button-text {
   flex: 0 0 120px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .button-text::before {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .button-text::before {
   content: "Delete";
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .animation {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .animation {
   position: relative;
   overflow: hidden;
   display: grid;
@@ -35,7 +35,7 @@
   scale: 1;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .can {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .can {
   overflow: hidden;
   position: relative;
   translate: 0 3px;
@@ -46,7 +46,7 @@
   border: 2px solid #ffffff;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .lid {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .lid {
   position: absolute;
   top: 20px;
   left: 50%;
@@ -56,14 +56,14 @@
   background: #ffffff;
 }
 
-@keyframes move-tgh-uiverse-button-lucaasbre-quiet-bat-17 {
+@keyframes move-puzel-uiverse-button-lucaasbre-quiet-bat-17 {
   75%,
   100% {
     translate: 0 88px;
   }
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .paper-wrapper, .tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded-wrapper {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .paper-wrapper, .puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded-wrapper {
   overflow: hidden;
   position: absolute;
   display: flex;
@@ -74,32 +74,32 @@
   height: 64px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .paper-wrapper {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .paper-wrapper {
   height: 40px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded-wrapper {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded-wrapper {
   top: 24px;
   height: 20px;
   justify-content: center;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .paper, .tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .paper, .puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded {
   display: block;
   background: #ffffff;
   height: 20px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .paper {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .paper {
   width: 10px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded {
   margin-top: -40px;
   width: 2px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded::before, .tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded::after {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded::before, .puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded::after {
   content: "";
   position: absolute;
   z-index: 1;
@@ -109,15 +109,15 @@
   background: inherit;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded::before {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded::before {
   left: -4px;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .shredded::after {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .shredded::after {
   right: -4px;
 }
 
-@keyframes fill-tgh-uiverse-button-lucaasbre-quiet-bat-17 {
+@keyframes fill-puzel-uiverse-button-lucaasbre-quiet-bat-17 {
   0%, 20% {
     translate: 0 0;
   }
@@ -131,7 +131,7 @@
   }
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 .filler {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 .filler {
   position: absolute;
   top: 100%;
   left: 50%;
@@ -141,18 +141,18 @@
   background: #ffffff;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 button:hover {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 button:hover {
   opacity: 0.75;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 button:active .button-text::before {
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 button:active .button-text::before {
   content: "Deleting...";
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 button:active :is(.paper, .shredded) {
-  animation: move-tgh-uiverse-button-lucaasbre-quiet-bat-17 1.25s linear 2 both;
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 button:active :is(.paper, .shredded) {
+  animation: move-puzel-uiverse-button-lucaasbre-quiet-bat-17 1.25s linear 2 both;
 }
 
-.tgh-uiverse-button-lucaasbre-quiet-bat-17 button:active .filler {
-  animation: fill-tgh-uiverse-button-lucaasbre-quiet-bat-17 2.5s both;
+.puzel-uiverse-button-lucaasbre-quiet-bat-17 button:active .filler {
+  animation: fill-puzel-uiverse-button-lucaasbre-quiet-bat-17 2.5s both;
 }

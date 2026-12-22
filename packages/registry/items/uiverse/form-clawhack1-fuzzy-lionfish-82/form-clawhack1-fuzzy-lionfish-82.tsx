@@ -8,7 +8,7 @@ export interface FormClawhack1FuzzyLionfish82Props {
 export function FormClawhack1FuzzyLionfish82({ text = "Submit", className }: FormClawhack1FuzzyLionfish82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-clawhack1-fuzzy-lionfish-82 " + className : "tgh-uiverse-form-clawhack1-fuzzy-lionfish-82"}
+      className={className ? "puzel-uiverse-form-clawhack1-fuzzy-lionfish-82 " + className : "puzel-uiverse-form-clawhack1-fuzzy-lionfish-82"}
       style={{ display: "contents" }}
     >
       <div className="contact-form">

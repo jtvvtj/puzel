@@ -6,7 +6,7 @@ export interface CardMrez321SlipperyOwl0Props {
 export function CardMrez321SlipperyOwl0({ className }: CardMrez321SlipperyOwl0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-mrez321-slippery-owl-0 " + className : "tgh-uiverse-card-mrez321-slippery-owl-0"}
+      className={className ? "puzel-uiverse-card-mrez321-slippery-owl-0 " + className : "puzel-uiverse-card-mrez321-slippery-owl-0"}
       style={{ display: "contents" }}
     >
       <div className="one-div" />

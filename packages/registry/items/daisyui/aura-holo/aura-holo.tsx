@@ -8,7 +8,7 @@ export interface AuraHoloProps {
 export function AuraHolo({ text = "This card has holo aura", className }: AuraHoloProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="aura aura-holo">

@@ -8,7 +8,7 @@ export interface FormAlexruixFatCobra72Props {
 export function FormAlexruixFatCobra72({ text = "Login", className }: FormAlexruixFatCobra72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-alexruix-fat-cobra-72 " + className : "tgh-uiverse-form-alexruix-fat-cobra-72"}
+      className={className ? "puzel-uiverse-form-alexruix-fat-cobra-72 " + className : "puzel-uiverse-form-alexruix-fat-cobra-72"}
       style={{ display: "contents" }}
     >
       <div className="card">

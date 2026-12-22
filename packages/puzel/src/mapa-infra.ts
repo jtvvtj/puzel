@@ -16,7 +16,7 @@ import { inflateRawSync } from 'node:zlib'
 import { parse as parseYaml } from 'yaml'
 import { safeTarget } from './add'
 import { t as tr } from './idioma'
-import { TGH_ROOT } from './paths'
+import { PUZEL_ROOT } from './paths'
 
 export type TipoPieza =
   | 'usuarios' | 'tu' | 'direccion' | 'pagina' | 'entrada' | 'camino' | 'base' | 'fotos' | 'pagos' | 'correos' | 'ia' | 'sms'
@@ -355,7 +355,7 @@ const HOSTS: [string, string, string][] = [['render.yaml', 'render', 'Render'], 
 
 function precio(id: string): string | null {
   try {
-    const raiz = join(TGH_ROOT, 'data', 'infra', 'precios.yml')
+    const raiz = join(PUZEL_ROOT, 'data', 'infra', 'precios.yml')
     const y = parseYaml(readFileSync(raiz, 'utf8')) as { hosting?: Record<string, { precio: number[]; estimado?: boolean }> }
     const p = y.hosting?.[id]?.precio
     if (!p) return null

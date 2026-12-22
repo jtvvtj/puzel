@@ -1,4 +1,4 @@
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card {
   --bg: #f7f7f8;
   --hover-bg: #FFE5F4;
   --hover-text: #E50087;
@@ -18,23 +18,23 @@
   gap: 1em;
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card__body {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card__body {
   color: #464853;
   line-height: 1.5em;
   font-size: 1em;
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card > :not(span) {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card > :not(span) {
   transition: .3s cubic-bezier(.6,.4,0,1);
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card > strong {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card > strong {
   display: block;
   font-size: 1.4rem;
   letter-spacing: -.035em;
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card span {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card span {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -49,15 +49,15 @@
   transition: all .3s cubic-bezier(.6,.4,0,1);
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover span {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover span {
   top: 0;
   font-size: 1.2em;
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover {
   background: var(--hover-bg);
 }
 
-.tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover>div, .tgh-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover>strong {
+.puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover>div, .puzel-uiverse-card-satyamchaudharydev-tender-robin-90 .card:hover>strong {
   opacity: 0;
 }

@@ -8,7 +8,7 @@ export interface FormGharsh11032000NastyInsect66Props {
 export function FormGharsh11032000NastyInsect66({ text = "Sign in with Facebook", className }: FormGharsh11032000NastyInsect66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-gharsh11032000-nasty-insect-66 " + className : "tgh-uiverse-form-gharsh11032000-nasty-insect-66"}
+      className={className ? "puzel-uiverse-form-gharsh11032000-nasty-insect-66 " + className : "puzel-uiverse-form-gharsh11032000-nasty-insect-66"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

@@ -8,7 +8,7 @@ export interface DrawerSidebarThatOpensFromRightProps {
 export function DrawerSidebarThatOpensFromRight({ text = "Sidebar Item 1", className }: DrawerSidebarThatOpensFromRightProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="drawer drawer-end">

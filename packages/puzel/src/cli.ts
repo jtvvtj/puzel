@@ -16,7 +16,7 @@
  *   puzel [open] [claude|opencode|codex] [--dir d] [--model m]   abre tu agente ya conectado a Puzel
  *   puzel fit [--dir d] [--agent a] [--level 0|1|2]               deja compilando las piezas (reglas → modelo barato → fuerte)
  *   puzel crear | doctor | update       la página «Crear» · revisar la instalación · bajar la última versión
- *   puzel studio                        levanta el Studio local de tgh (pnpm dev en la raíz del repo)
+ *   puzel studio                        levanta el Studio local de Puzel (pnpm dev en la raíz del repo)
  *   puzel ide [carpeta]                 abre el IDE Puzel (fork de VS Code, ver apps/ide)
  *   puzel mcp [--http puerto --root carpeta [--allow-host host-del-túnel]]
  *   puzel agents [--out carpeta]       escribe agente/config para Claude Code, OpenCode, AGENTS.md y ChatGPT
@@ -138,10 +138,10 @@ async function main() {
   if (cmd === 'studio' || cmd === 'crear') {
     // el Studio es local: libro, canvas, catálogo y «Descargar librería» corren en tu máquina
     const { spawn } = await import('node:child_process')
-    const { TGH_ROOT } = await import('./paths')
+    const { PUZEL_ROOT } = await import('./paths')
     const pagina = cmd === 'crear' ? '/crear' : '/'
     console.log(tr('cli-1.abrir.studio', { pagina }))
-    const child = spawn('pnpm', ['--filter', '@tgh/studio', 'dev', '--open', pagina], { cwd: TGH_ROOT, stdio: 'inherit', env: { ...process.env, PWD: TGH_ROOT } })
+    const child = spawn('pnpm', ['--filter', '@puzel/studio', 'dev', '--open', pagina], { cwd: PUZEL_ROOT, stdio: 'inherit', env: { ...process.env, PWD: PUZEL_ROOT } })
     return void (await new Promise((res) => child.on('exit', (code) => res((process.exitCode = code ?? 0)))))
   }
   if (cmd === 'ide') {

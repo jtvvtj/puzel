@@ -8,7 +8,7 @@ export interface NotificationYaya12085SmoothSeahorse63Props {
 export function NotificationYaya12085SmoothSeahorse63({ text = "Next", className }: NotificationYaya12085SmoothSeahorse63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-yaya12085-smooth-seahorse-63 " + className : "tgh-uiverse-notification-yaya12085-smooth-seahorse-63"}
+      className={className ? "puzel-uiverse-notification-yaya12085-smooth-seahorse-63 " + className : "puzel-uiverse-notification-yaya12085-smooth-seahorse-63"}
       style={{ display: "contents" }}
     >
       <div className="notification">

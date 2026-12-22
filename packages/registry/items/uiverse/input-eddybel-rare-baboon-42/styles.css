@@ -1,4 +1,4 @@
-.tgh-uiverse-input-eddybel-rare-baboon-42 .input__container {
+.puzel-uiverse-input-eddybel-rare-baboon-42 .input__container {
   position: relative;
   background: rgba(255, 255, 255, 0.664);
   padding: 10px 15px;
@@ -14,7 +14,7 @@
   perspective: 500px;
 }
 
-.tgh-uiverse-input-eddybel-rare-baboon-42 .shadow__input {
+.puzel-uiverse-input-eddybel-rare-baboon-42 .shadow__input {
   content: "";
   position: absolute;
   width: 100%;
@@ -34,7 +34,7 @@
     radial-gradient(at 72% 91%, hsla(213,75%,75%,1) 0px, transparent 50%);
 }
 
-.tgh-uiverse-input-eddybel-rare-baboon-42 .input__button__shadow {
+.puzel-uiverse-input-eddybel-rare-baboon-42 .input__button__shadow {
   cursor: pointer;
   border: none;
   background: none;
@@ -46,11 +46,11 @@
   padding: 5px;
 }
 
-.tgh-uiverse-input-eddybel-rare-baboon-42 .input__button__shadow:hover {
+.puzel-uiverse-input-eddybel-rare-baboon-42 .input__button__shadow:hover {
   background: rgba(255, 255, 255, 0.411);
 }
 
-.tgh-uiverse-input-eddybel-rare-baboon-42 .input__search {
+.puzel-uiverse-input-eddybel-rare-baboon-42 .input__search {
   width: 100%;
   border-radius: 20px;
   outline: none;

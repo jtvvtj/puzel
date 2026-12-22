@@ -6,7 +6,7 @@ export interface CardTiagoadagCuddlyCatfish6Props {
 export function CardTiagoadagCuddlyCatfish6({ className }: CardTiagoadagCuddlyCatfish6Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-tiagoadag-cuddly-catfish-6 " + className : "tgh-uiverse-card-tiagoadag-cuddly-catfish-6"}
+      className={className ? "puzel-uiverse-card-tiagoadag-cuddly-catfish-6 " + className : "puzel-uiverse-card-tiagoadag-cuddly-catfish-6"}
       style={{ display: "contents" }}
     >
       <div className="card"><div className="card2" /></div>

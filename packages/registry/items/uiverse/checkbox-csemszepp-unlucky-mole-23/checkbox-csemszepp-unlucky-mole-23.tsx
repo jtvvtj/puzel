@@ -5,7 +5,7 @@ export interface CheckboxCsemszeppUnluckyMole23Props {
 
 export function CheckboxCsemszeppUnluckyMole23({ className }: CheckboxCsemszeppUnluckyMole23Props) {
   return (
-    <div className={className ? "tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 " + className : "tgh-uiverse-checkbox-csemszepp-unlucky-mole-23"}>
+    <div className={className ? "puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 " + className : "puzel-uiverse-checkbox-csemszepp-unlucky-mole-23"}>
       <label><input value="on" name="dummy" type="checkbox" className="bubble" /></label>
     </div>
   )

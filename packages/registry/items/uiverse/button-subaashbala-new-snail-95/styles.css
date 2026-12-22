@@ -1,4 +1,4 @@
-.tgh-uiverse-button-subaashbala-new-snail-95 .button {
+.puzel-uiverse-button-subaashbala-new-snail-95 .button {
   cursor: pointer;
   font-size: 1.25em;
   padding: 1em 2em;
@@ -13,14 +13,14 @@
     rgb(255, 139, 97) 10px,
     rgb(255, 139, 97) 20px
   );
-  animation: move-tgh-uiverse-button-subaashbala-new-snail-95 500ms infinite linear forwards;
+  animation: move-puzel-uiverse-button-subaashbala-new-snail-95 500ms infinite linear forwards;
   animation-play-state: paused;
   box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.199);
 }
-.tgh-uiverse-button-subaashbala-new-snail-95 .button:hover {
+.puzel-uiverse-button-subaashbala-new-snail-95 .button:hover {
   animation-play-state: running;
 }
-@keyframes move-tgh-uiverse-button-subaashbala-new-snail-95 {
+@keyframes move-puzel-uiverse-button-subaashbala-new-snail-95 {
   from {
     background-position: 0;
   }

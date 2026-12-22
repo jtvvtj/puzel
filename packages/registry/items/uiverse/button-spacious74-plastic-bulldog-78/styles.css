@@ -1,4 +1,4 @@
-.tgh-uiverse-button-spacious74-plastic-bulldog-78 .button {
+.puzel-uiverse-button-spacious74-plastic-bulldog-78 .button {
   cursor: pointer;
   background: linear-gradient(180deg, #cfcfcf, #808080);
   padding: 3px;
@@ -8,12 +8,12 @@
     0 10px 40px -15px #0000006e;
   transition: all 0.3s ease;
 }
-.tgh-uiverse-button-spacious74-plastic-bulldog-78 .inner {
+.puzel-uiverse-button-spacious74-plastic-bulldog-78 .inner {
   background: linear-gradient(180deg, #fff, #e0e0e0);
   padding: 5px;
   border-radius: 12px;
 }
-.tgh-uiverse-button-spacious74-plastic-bulldog-78 .roundInner {
+.puzel-uiverse-button-spacious74-plastic-bulldog-78 .roundInner {
   font-size: 1.2rem;
   display: flex;
   align-items: center;
@@ -26,15 +26,15 @@
   background-color: #f8fafa;
   transition: all 0.4s ease;
 }
-.tgh-uiverse-button-spacious74-plastic-bulldog-78 .roundInner .svg {
+.puzel-uiverse-button-spacious74-plastic-bulldog-78 .roundInner .svg {
   transform: rotate(-45deg);
   margin-bottom: 5px;
   transition: all 0.3s ease;
 }
-.tgh-uiverse-button-spacious74-plastic-bulldog-78 .roundInner:active > .svg {
+.puzel-uiverse-button-spacious74-plastic-bulldog-78 .roundInner:active > .svg {
   transform: translate(3px, -3px) rotate(-45deg);
 }
 
-.tgh-uiverse-button-spacious74-plastic-bulldog-78 .button:active {
+.puzel-uiverse-button-spacious74-plastic-bulldog-78 .button:active {
   box-shadow: none;
 }

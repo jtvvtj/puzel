@@ -12,11 +12,11 @@ import { createInterface } from 'node:readline'
 import type { Plugin } from 'vite'
 
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/
-const RUTA = '/__tgh/taller'
+const RUTA = '/__puzel/taller'
 /** ¿Lo pide una página del propio Studio? (no otro sitio ni otra app de esta máquina) */
 export function desdeElStudio(h: IncomingHttpHeaders): boolean {
   const sitio = h['sec-fetch-site']
-  return LOCAL.test(h.host ?? '') && h['x-tgh-action'] === 'taller' && (h.origin === undefined || h.origin === `http://${h.host}`) && sitio === 'same-origin'
+  return LOCAL.test(h.host ?? '') && h['x-puzel-action'] === 'taller' && (h.origin === undefined || h.origin === `http://${h.host}`) && sitio === 'same-origin'
 }
 
 export function taller(bin: string): Plugin {
@@ -40,7 +40,7 @@ export function taller(bin: string): Plugin {
       })
     }))
   return {
-    name: 'tgh-taller',
+    name: 'puzel-taller',
     apply: 'serve',
     configureServer(server) {
       const cerrar = () => void hijo?.stdin?.end()

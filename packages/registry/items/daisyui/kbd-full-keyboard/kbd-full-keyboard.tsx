@@ -8,7 +8,7 @@ export interface KbdFullKeyboardProps {
 export function KbdFullKeyboard({ text = "q", className }: KbdFullKeyboardProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="my-1 flex w-full justify-center gap-1">

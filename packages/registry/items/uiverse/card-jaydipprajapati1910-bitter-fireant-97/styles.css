@@ -1,4 +1,4 @@
-.tgh-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card {
+.puzel-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card {
   width: 190px;
   height: 254px;
   display: flex;
@@ -17,7 +17,7 @@
   background: linear-gradient(0deg, #000, #272727);
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card:before, .tgh-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card:after {
+.puzel-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card:before, .puzel-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card:after {
   content: '';
   position: absolute;
   left: -2px;
@@ -29,10 +29,10 @@
   width: calc(100% + 4px);
   height: calc(100% + 4px);
   z-index: -1;
-  animation: steam-tgh-uiverse-card-jaydipprajapati1910-bitter-fireant-97 20s linear infinite;
+  animation: steam-puzel-uiverse-card-jaydipprajapati1910-bitter-fireant-97 20s linear infinite;
 }
 
-@keyframes steam-tgh-uiverse-card-jaydipprajapati1910-bitter-fireant-97 {
+@keyframes steam-puzel-uiverse-card-jaydipprajapati1910-bitter-fireant-97 {
   0% {
     background-position: 0 0;
   }
@@ -46,6 +46,6 @@
   }
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card:after {
+.puzel-uiverse-card-jaydipprajapati1910-bitter-fireant-97 .card:after {
   filter: blur(100px);
 }

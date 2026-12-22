@@ -1,4 +1,4 @@
-.tgh-uiverse-form-aboalsim114-selfish-fly-63 .form {
+.puzel-uiverse-form-aboalsim114-selfish-fly-63 .form {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -12,10 +12,10 @@
   transform: rotateX(-10deg);
   transition: all 0.3s ease-in-out;
   box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
-  animation: form-animation-tgh-uiverse-form-aboalsim114-selfish-fly-63 0.5s ease-in-out;
+  animation: form-animation-puzel-uiverse-form-aboalsim114-selfish-fly-63 0.5s ease-in-out;
 }
 
-@keyframes form-animation-tgh-uiverse-form-aboalsim114-selfish-fly-63 {
+@keyframes form-animation-puzel-uiverse-form-aboalsim114-selfish-fly-63 {
   from {
     transform: rotateX(-30deg);
     opacity: 0;
@@ -27,7 +27,7 @@
   }
 }
 
-.tgh-uiverse-form-aboalsim114-selfish-fly-63 .input {
+.puzel-uiverse-form-aboalsim114-selfish-fly-63 .input {
   padding: 10px;
   border-radius: 5px;
   background-color: transparent;
@@ -39,11 +39,11 @@
   box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
 }
 
-.tgh-uiverse-form-aboalsim114-selfish-fly-63 .input::placeholder {
+.puzel-uiverse-form-aboalsim114-selfish-fly-63 .input::placeholder {
   color: #fff;
 }
 
-.tgh-uiverse-form-aboalsim114-selfish-fly-63 .input:hover, .tgh-uiverse-form-aboalsim114-selfish-fly-63 .input:focus {
+.puzel-uiverse-form-aboalsim114-selfish-fly-63 .input:hover, .puzel-uiverse-form-aboalsim114-selfish-fly-63 .input:focus {
   border-color: #3b8df2;
   background-color: rgba(255, 255, 255, 0.2);
   transform: scale(1.05) rotateY(20deg);
@@ -51,7 +51,7 @@
   outline: none;
 }
 
-.tgh-uiverse-form-aboalsim114-selfish-fly-63 button {
+.puzel-uiverse-form-aboalsim114-selfish-fly-63 button {
   padding: 10px 20px;
   border: none;
   border-radius: 5px;
@@ -66,7 +66,7 @@
   box-shadow: rgba(0, 0, 0, 0.4) 0px 2px 4px, rgba(0, 0, 0, 0.3) 0px 7px 13px -3px, rgba(0, 0, 0, 0.2) 0px -3px 0px inset;
 }
 
-.tgh-uiverse-form-aboalsim114-selfish-fly-63 button:hover {
+.puzel-uiverse-form-aboalsim114-selfish-fly-63 button:hover {
   background-color: #0077be;
   font-size: 17px;
   transform: scale(1.05) rotateY(20deg) rotateX(10deg);

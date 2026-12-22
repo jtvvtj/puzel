@@ -1,4 +1,4 @@
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button {
   background-color: #000;
   color: #fff;
   font-size: 44px;
@@ -25,7 +25,7 @@
   transform: perspective(70px) rotateX(5deg) rotateY(0deg);
 }
 
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button::after {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button::after {
   content: '';
   position: absolute;
   top: 0;
@@ -40,7 +40,7 @@
   transition: all .1s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button::before {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button::before {
   content: '';
   position: absolute;
   top: 0;
@@ -57,7 +57,7 @@
   transition: all .1s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button:active {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button:active {
   will-change: transform;
   transform: perspective(80px) rotateX(5deg) rotateY(1deg) translateY(3px) scale(0.96);
   height: 64px;
@@ -69,11 +69,11 @@
   transition: all .1s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button::after:active {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button::after:active {
   background-image: linear-gradient(to bottom,rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.2));
 }
 
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button:active::before {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button:active::before {
   content: "";
   display: block;
   position: absolute;
@@ -82,11 +82,11 @@
   width: 50%;
   height: 80%;
   background-color: rgba(255, 255, 255, 0.1);
-  animation: overlay-tgh-uiverse-button-dylanharriscameron-good-dingo-46 0.1s ease-in-out 0s;
+  animation: overlay-puzel-uiverse-button-dylanharriscameron-good-dingo-46 0.1s ease-in-out 0s;
   pointer-events: none;
 }
 
-@keyframes overlay-tgh-uiverse-button-dylanharriscameron-good-dingo-46 {
+@keyframes overlay-puzel-uiverse-button-dylanharriscameron-good-dingo-46 {
   from {
     opacity: 0;
   }
@@ -96,6 +96,6 @@
   }
 }
 
-.tgh-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button:focus {
+.puzel-uiverse-button-dylanharriscameron-good-dingo-46 .delete-button:focus {
   outline: none;
 }

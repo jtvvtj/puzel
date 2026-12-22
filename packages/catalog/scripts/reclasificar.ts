@@ -1,6 +1,6 @@
 /**
  * RECLASIFICAR — vuelve a decidir las categorías de TODO el catálogo sin IA y sin adivinar por la descripción:
- *   pnpm --filter @tgh/catalog exec tsx scripts/reclasificar.ts [--dry-run] [--sin-red] [--lote 20]
+ *   pnpm --filter @puzel/catalog exec tsx scripts/reclasificar.ts [--dry-run] [--sin-red] [--lote 20]
  *
  *  - Las de siempre (tienda, blog, panel, chat…), por los temas de GitHub y las etiquetas de awesome-selfhosted.
  *  - Las de todo tipo (electrónica, juegos, programación…), por sus listas, proyectos conocidos y temas.

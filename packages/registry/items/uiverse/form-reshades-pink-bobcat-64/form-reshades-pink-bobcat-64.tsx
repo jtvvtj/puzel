@@ -8,7 +8,7 @@ export interface FormReshadesPinkBobcat64Props {
 export function FormReshadesPinkBobcat64({ text = "Verify", className }: FormReshadesPinkBobcat64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-reshades-pink-bobcat-64 " + className : "tgh-uiverse-form-reshades-pink-bobcat-64"}
+      className={className ? "puzel-uiverse-form-reshades-pink-bobcat-64 " + className : "puzel-uiverse-form-reshades-pink-bobcat-64"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

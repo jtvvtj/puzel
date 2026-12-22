@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .hacker-loader {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .hacker-loader {
   position: relative;
   width: 24em;
   height: 6em;
@@ -10,12 +10,12 @@
   box-shadow: 0 0 1em rgba(0, 255, 0, 0.3);
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .loader-text {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .loader-text {
   text-align: center;
   margin-bottom: 1em;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch {
   color: #00ff00;
   font-family: monospace;
   font-size: 1.5em;
@@ -23,7 +23,7 @@
   display: inline-block;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::before, .tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::after {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::before, .puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::after {
   content: attr(data-text);
   position: absolute;
   top: 0;
@@ -34,19 +34,19 @@
   clip: rect(0, 0, 0, 0);
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::before {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::before {
   left: -0.1em;
   text-shadow: 0.1em 0 #ff00ff;
-  animation: glitch-effect-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 3s infinite linear alternate-reverse;
+  animation: glitch-effect-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 3s infinite linear alternate-reverse;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::after {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .text-glitch::after {
   left: 0.1em;
   text-shadow: -0.1em 0 #00ffff;
-  animation: glitch-effect-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite linear alternate-reverse;
+  animation: glitch-effect-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite linear alternate-reverse;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .loader-bar {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .loader-bar {
   width: 100%;
   height: 0.5em;
   background-color: #003300;
@@ -55,17 +55,17 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .bar-fill {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .bar-fill {
   position: absolute;
   top: 0;
   left: 0;
   width: 0;
   height: 100%;
   background-color: #00ff00;
-  animation: bar-fill-animation-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite ease-in-out;
+  animation: bar-fill-animation-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite ease-in-out;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .bar-glitch {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .bar-glitch {
   position: absolute;
   top: 0;
   left: 0;
@@ -78,10 +78,10 @@
     transparent
   );
   background-size: 200% 200%;
-  animation: bar-glitch-animation-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite linear;
+  animation: bar-glitch-animation-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite linear;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particles {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particles {
   position: absolute;
   top: 0;
   left: 0;
@@ -90,47 +90,47 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle {
   position: absolute;
   width: 0.2em;
   height: 0.2em;
   background-color: #00ff00;
   border-radius: 50%;
   opacity: 0;
-  animation: particle-animation-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite linear;
+  animation: particle-animation-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 2s infinite linear;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(1) {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(1) {
   top: 10%;
   left: 10%;
   animation-delay: 0s;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(2) {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(2) {
   top: 30%;
   left: 60%;
   animation-delay: 0.5s;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(3) {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(3) {
   top: 70%;
   left: 30%;
   animation-delay: 1s;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(4) {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(4) {
   top: 90%;
   left: 90%;
   animation-delay: 1.5s;
 }
 
-.tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(5) {
+.puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 .particle:nth-child(5) {
   top: 50%;
   left: 50%;
   animation-delay: 2s;
 }
 
-@keyframes glitch-effect-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 {
+@keyframes glitch-effect-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 {
   0% {
     clip: rect(42px, 9999px, 44px, 0);
   }
@@ -196,7 +196,7 @@
   }
 }
 
-@keyframes bar-fill-animation-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 {
+@keyframes bar-fill-animation-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 {
   0%,
   100% {
     width: 0;
@@ -206,7 +206,7 @@
   }
 }
 
-@keyframes bar-glitch-animation-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 {
+@keyframes bar-glitch-animation-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 {
   0% {
     background-position: 0 0;
   }
@@ -215,7 +215,7 @@
   }
 }
 
-@keyframes particle-animation-tgh-uiverse-loader-jeremyssocial-curvy-walrus-79 {
+@keyframes particle-animation-puzel-uiverse-loader-jeremyssocial-curvy-walrus-79 {
   0% {
     opacity: 0;
     transform: translate(0, 0);

@@ -1,6 +1,6 @@
 /* checkbox settings 👇 */
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox {
   --primary-color: #1677ff;
   --secondary-color: #fff;
   --primary-hover-color: #4096ff;
@@ -14,12 +14,12 @@
   --checkmark-size: 1.2;
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox, .tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox *, .tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox *::before, .tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox *::after {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox, .puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox *, .puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox *::before, .puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox *::after {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -35,7 +35,7 @@
   position: relative;
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox::after {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox::after {
   content: "";
   position: absolute;
   top: 0;
@@ -51,7 +51,7 @@
   transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox::before {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox::before {
   top: 40%;
   left: 50%;
   content: "";
@@ -71,16 +71,16 @@
 
 /* actions */
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:hover {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:hover {
   border-color: var(--primary-color);
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:checked {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:checked {
   background: var(--primary-color);
   border-color: transparent;
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:checked::before {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:checked::before {
   opacity: 1;
   -webkit-transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
   -ms-transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
@@ -90,7 +90,7 @@
   transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
 }
 
-.tgh-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:active:not(:checked)::after {
+.puzel-uiverse-checkbox-galahhad-sweet-ape-100 .ui-checkbox:active:not(:checked)::after {
   -webkit-transition: none;
   -o-transition: none;
   -webkit-box-shadow: none;

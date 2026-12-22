@@ -6,7 +6,7 @@ export interface LoaderTemrevilGreenLion91Props {
 export function LoaderTemrevilGreenLion91({ className }: LoaderTemrevilGreenLion91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-temrevil-green-lion-91 " + className : "tgh-uiverse-loader-temrevil-green-lion-91"}
+      className={className ? "puzel-uiverse-loader-temrevil-green-lion-91 " + className : "puzel-uiverse-loader-temrevil-green-lion-91"}
       style={{ display: "contents" }}
     >
       <div className="loading">

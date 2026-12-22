@@ -6,7 +6,7 @@ export interface PatternKennyotsuShortWarthog33Props {
 export function PatternKennyotsuShortWarthog33({ className }: PatternKennyotsuShortWarthog33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-kennyotsu-short-warthog-33 " + className : "tgh-uiverse-pattern-kennyotsu-short-warthog-33"}
+      className={className ? "puzel-uiverse-pattern-kennyotsu-short-warthog-33 " + className : "puzel-uiverse-pattern-kennyotsu-short-warthog-33"}
       style={{ display: "contents" }}
     >
       <div className="container" />

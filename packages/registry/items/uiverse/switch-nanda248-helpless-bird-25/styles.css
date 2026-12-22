@@ -1,5 +1,5 @@
 /* The switch - the box around the slider */
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .switch {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -8,14 +8,14 @@
 }
 
 /* Hide default HTML checkbox */
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .switch input {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
 /* The slider */
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .slider {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -28,7 +28,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .slider .circle {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .slider .circle {
   position: absolute;
   content: "";
   height: 1.4em;
@@ -41,7 +41,7 @@
   z-index: 5;
 }
 
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .divider {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .divider {
   position: absolute;
   left: 0.65em;
   width: 0.8em;
@@ -52,20 +52,20 @@
   transition: .4s;
 }
 
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .switch input:checked + .slider {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .switch input:checked + .slider {
   background-color: #eed202;
   z-index: 1;
 }
 
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .switch input:focus + .slider {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .switch input:focus + .slider {
   box-shadow: 0 0 4px #191A28;
 }
 
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .switch input:checked + .slider .circle {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .switch input:checked + .slider .circle {
   transform: translateX(2em);
 }
 
-.tgh-uiverse-switch-nanda248-helpless-bird-25 .switch input:checked + .slider .circle .divider {
+.puzel-uiverse-switch-nanda248-helpless-bird-25 .switch input:checked + .slider .circle .divider {
   left: 0;
   width: 0.8em;
   border-radius: 2em 0 0 2em;

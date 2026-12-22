@@ -8,7 +8,7 @@ export interface ButtonPhilibertJfFreshImpala20Props {
 export function ButtonPhilibertJfFreshImpala20({ text = "ENTRY", className }: ButtonPhilibertJfFreshImpala20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-philibert-jf-fresh-impala-20 " + className : "tgh-uiverse-button-philibert-jf-fresh-impala-20"}
+      className={className ? "puzel-uiverse-button-philibert-jf-fresh-impala-20 " + className : "puzel-uiverse-button-philibert-jf-fresh-impala-20"}
       style={{ display: "contents" }}
     >
       <a className="button type--A" href="#">

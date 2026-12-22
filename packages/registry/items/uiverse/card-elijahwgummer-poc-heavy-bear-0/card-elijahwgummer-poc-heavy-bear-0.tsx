@@ -8,7 +8,7 @@ export interface CardElijahwgummerPocHeavyBear0Props {
 export function CardElijahwgummerPocHeavyBear0({ text = "Click Me", className }: CardElijahwgummerPocHeavyBear0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-elijahwgummer-poc-heavy-bear-0 " + className : "tgh-uiverse-card-elijahwgummer-poc-heavy-bear-0"}
+      className={className ? "puzel-uiverse-card-elijahwgummer-poc-heavy-bear-0 " + className : "puzel-uiverse-card-elijahwgummer-poc-heavy-bear-0"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-adamgiebl-thin-lionfish-5 .dots-container {
+.puzel-uiverse-loader-adamgiebl-thin-lionfish-5 .dots-container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6,32 +6,32 @@
   width: 100%;
 }
 
-.tgh-uiverse-loader-adamgiebl-thin-lionfish-5 .dot {
+.puzel-uiverse-loader-adamgiebl-thin-lionfish-5 .dot {
   height: 20px;
   width: 20px;
   margin-right: 10px;
   border-radius: 10px;
   background-color: #b3d4fc;
-  animation: pulse-tgh-uiverse-loader-adamgiebl-thin-lionfish-5 1.5s infinite ease-in-out;
+  animation: pulse-puzel-uiverse-loader-adamgiebl-thin-lionfish-5 1.5s infinite ease-in-out;
 }
 
-.tgh-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:last-child {
+.puzel-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:last-child {
   margin-right: 0;
 }
 
-.tgh-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:nth-child(1) {
+.puzel-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:nth-child(1) {
   animation-delay: -0.3s;
 }
 
-.tgh-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:nth-child(2) {
+.puzel-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:nth-child(2) {
   animation-delay: -0.1s;
 }
 
-.tgh-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:nth-child(3) {
+.puzel-uiverse-loader-adamgiebl-thin-lionfish-5 .dot:nth-child(3) {
   animation-delay: 0.1s;
 }
 
-@keyframes pulse-tgh-uiverse-loader-adamgiebl-thin-lionfish-5 {
+@keyframes pulse-puzel-uiverse-loader-adamgiebl-thin-lionfish-5 {
   0% {
     transform: scale(0.8);
     background-color: #b3d4fc;

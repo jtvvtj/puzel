@@ -6,7 +6,7 @@ export interface RadioAccentColorProps {
 export function RadioAccentColor({ className }: RadioAccentColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input type="radio" name="radio-6" className="radio radio-accent" defaultChecked />

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button {
   padding: 15px 30px 15px 50px;
   background: #181c35;
   border-radius: 30px;
@@ -12,7 +12,7 @@
   box-shadow: #51eafd 0px 0px 50px -15px;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:before {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:before {
   content: "";
   width: 100%;
   height: 100%;
@@ -23,7 +23,7 @@
   background: #a11ee3;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:after {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:after {
   content: "";
   width: 100%;
   height: 100%;
@@ -34,7 +34,7 @@
   background: #51eafd;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button .icon {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button .icon {
   transform: scale(0.07);
   width: 20px;
   height: 20px;
@@ -46,11 +46,11 @@
   rotate: 45deg
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button .icon path {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button .icon path {
   fill: #fff;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button .launch {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button .launch {
   background: fff;
   background: #fff;
   width: 300px;
@@ -64,46 +64,46 @@
   transition: all ease-in-out 1s;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button .text {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button .text {
   z-index: 9;
   transition: all ease-in-out .3s;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:hover .icon {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:hover .icon {
   transform: scale(0.07);
-  animation: shake_341-tgh-uiverse-button-nhfiz-unlucky-pug-80 2s infinite;
+  animation: shake_341-puzel-uiverse-button-nhfiz-unlucky-pug-80 2s infinite;
   top: 5px;
   left: 8px;
   rotate: 0deg;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:active {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:active {
   transform: scale(0.7);
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:hover {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:hover {
   box-shadow: 0px 0px 0px 10px #00000017;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:focus {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:focus {
   color: #464646;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:focus .icon {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:focus .icon {
   transform: scale(0.07);
-  animation: launch_341-tgh-uiverse-button-nhfiz-unlucky-pug-80 2s alternate;
+  animation: launch_341-puzel-uiverse-button-nhfiz-unlucky-pug-80 2s alternate;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:focus .icon path {
-  animation: fill_341-tgh-uiverse-button-nhfiz-unlucky-pug-80 2s linear;
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:focus .icon path {
+  animation: fill_341-puzel-uiverse-button-nhfiz-unlucky-pug-80 2s linear;
   animation-fill-mode: forwards;
 }
 
-.tgh-uiverse-button-nhfiz-unlucky-pug-80 button:focus .launch {
+.puzel-uiverse-button-nhfiz-unlucky-pug-80 button:focus .launch {
   top: -90%;
 }
 
-@keyframes shake_341-tgh-uiverse-button-nhfiz-unlucky-pug-80 {
+@keyframes shake_341-puzel-uiverse-button-nhfiz-unlucky-pug-80 {
   10%, 90% {
     transform: scale(0.07) translate3d(-6px, 0, 0);
   }
@@ -121,7 +121,7 @@
   }
 }
 
-@keyframes launch_341-tgh-uiverse-button-nhfiz-unlucky-pug-80 {
+@keyframes launch_341-puzel-uiverse-button-nhfiz-unlucky-pug-80 {
   0% {
     top: 0px;
     opacity: 1;
@@ -150,7 +150,7 @@
   }
 }
 
-@keyframes fill_341-tgh-uiverse-button-nhfiz-unlucky-pug-80 {
+@keyframes fill_341-puzel-uiverse-button-nhfiz-unlucky-pug-80 {
   0% {
     fill: #fff;
   }

@@ -6,7 +6,7 @@ export interface InputJaareetSeriousLionfish75Props {
 export function InputJaareetSeriousLionfish75({ className }: InputJaareetSeriousLionfish75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-jaareet-serious-lionfish-75 " + className : "tgh-uiverse-input-jaareet-serious-lionfish-75"}
+      className={className ? "puzel-uiverse-input-jaareet-serious-lionfish-75 " + className : "puzel-uiverse-input-jaareet-serious-lionfish-75"}
       style={{ display: "contents" }}
     >
       <input type="text" name="text" className="input" placeholder="Write a message" />

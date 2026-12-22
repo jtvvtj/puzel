@@ -1,4 +1,4 @@
-.tgh-uiverse-card-bocikond-shaggy-pug-39 .one-div {
+.puzel-uiverse-card-bocikond-shaggy-pug-39 .one-div {
   --white: rgb(200,200,200);
   --black: rgb(50,50,50);
   --clr: #7BF1A8;
@@ -10,28 +10,28 @@
   border-radius: 50%;
   position: relative;
   transition: all 300ms;
-  animation: shadow-tgh-uiverse-card-bocikond-shaggy-pug-39 1.5s infinite linear;
+  animation: shadow-puzel-uiverse-card-bocikond-shaggy-pug-39 1.5s infinite linear;
 }
 
-.tgh-uiverse-card-bocikond-shaggy-pug-39 .one-div:hover {
+.puzel-uiverse-card-bocikond-shaggy-pug-39 .one-div:hover {
   background-color: var(--clr);
   box-shadow: 0 0 100px var(--clr);
   border-radius: 1rem;
   border: 10px solid var(--clr1);
 }
 
-.tgh-uiverse-card-bocikond-shaggy-pug-39 .one-div:hover::before {
+.puzel-uiverse-card-bocikond-shaggy-pug-39 .one-div:hover::before {
   border-radius: 1rem;
   color: var(--clr2);
   font-weight: 900;
   clip-path: polygon(0% 0%, 100.1% 0%, 91% 50%, 100.1% 100.3%, 0% 100.3%);
 }
 
-.tgh-uiverse-card-bocikond-shaggy-pug-39 .one-div:hover::after {
+.puzel-uiverse-card-bocikond-shaggy-pug-39 .one-div:hover::after {
   animation-play-state: running;
 }
 
-.tgh-uiverse-card-bocikond-shaggy-pug-39 .one-div::before {
+.puzel-uiverse-card-bocikond-shaggy-pug-39 .one-div::before {
   content: '14:30pm';
   display: flex;
   flex-direction: column;
@@ -52,7 +52,7 @@
   transition: all 300ms;
 }
 
-.tgh-uiverse-card-bocikond-shaggy-pug-39 .one-div::after {
+.puzel-uiverse-card-bocikond-shaggy-pug-39 .one-div::after {
   content: '';
   position: absolute;
   background-image: repeating-linear-gradient(0deg, var(--black), var(--black) 4px, transparent 4px, transparent);
@@ -69,11 +69,11 @@
   border-left: 10px solid var(--clr2);
   border-right: 10px solid var(--clr2);
   transition: all 300ms;
-  animation: height-tgh-uiverse-card-bocikond-shaggy-pug-39 1.5s infinite linear;
+  animation: height-puzel-uiverse-card-bocikond-shaggy-pug-39 1.5s infinite linear;
   animation-play-state: paused;
 }
 
-@keyframes height-tgh-uiverse-card-bocikond-shaggy-pug-39 {
+@keyframes height-puzel-uiverse-card-bocikond-shaggy-pug-39 {
   from {
     height: 450px;
   }
@@ -87,7 +87,7 @@
   }
 }
 
-@keyframes shadow-tgh-uiverse-card-bocikond-shaggy-pug-39 {
+@keyframes shadow-puzel-uiverse-card-bocikond-shaggy-pug-39 {
   from {
     box-shadow: 0 0 100px var(--clr);
   }

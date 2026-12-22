@@ -8,7 +8,7 @@ export interface CardAlexruixBrightGrasshopper50Props {
 export function CardAlexruixBrightGrasshopper50({ text = "Web Dev", className }: CardAlexruixBrightGrasshopper50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-alexruix-bright-grasshopper-50 " + className : "tgh-uiverse-card-alexruix-bright-grasshopper-50"}
+      className={className ? "puzel-uiverse-card-alexruix-bright-grasshopper-50 " + className : "puzel-uiverse-card-alexruix-bright-grasshopper-50"}
       style={{ display: "contents" }}
     >
       <div className="card">

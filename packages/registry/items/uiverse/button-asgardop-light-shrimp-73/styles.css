@@ -1,4 +1,4 @@
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button {
   width: 170px;
   height: 55px;
   border-radius: 10px;
@@ -14,19 +14,19 @@
   background: linear-gradient(140deg, white, rgb(214, 214, 214));
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button:hover {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button:hover {
   box-shadow: none;
   transform: scaleY(0.6);
   border-bottom: 2px solid rgb(77, 77, 77);
   background: linear-gradient(160deg, white, rgb(214, 214, 214));
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button:active {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button:active {
   margin-top: 20px;
   transition: 0.05s;
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button::before {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button::before {
   content: "";
   position: absolute;
   left: -1px;
@@ -43,7 +43,7 @@
   border-bottom-right-radius: 5px;
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button:hover::before {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button:hover::before {
   height: 35px;
   bottom: -27px;
   opacity: 1;
@@ -51,13 +51,13 @@
   transition: height 0.4s, bottom 0.4s;
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button:active::before {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button:active::before {
   height: 18px;
   bottom: -9px;
   transition: height 0.05s, bottom 0.05s, opacity 0s 0s;
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button div {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button div {
   width: 150px;
   height: 40px;
   background: linear-gradient(180deg, rgba(212, 212, 212, 0.925), white);
@@ -68,7 +68,7 @@
   font-weight: 900;
 }
 
-.tgh-uiverse-button-asgardop-light-shrimp-73 .button div svg {
+.puzel-uiverse-button-asgardop-light-shrimp-73 .button div svg {
   width: 20px;
   transform: rotate(40deg);
   margin-right: 5px;

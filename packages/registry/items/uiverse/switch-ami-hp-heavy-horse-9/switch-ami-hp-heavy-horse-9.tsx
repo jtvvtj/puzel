@@ -6,7 +6,7 @@ export interface SwitchAmiHpHeavyHorse9Props {
 export function SwitchAmiHpHeavyHorse9({ className }: SwitchAmiHpHeavyHorse9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-ami-hp-heavy-horse-9 " + className : "tgh-uiverse-switch-ami-hp-heavy-horse-9"}
+      className={className ? "puzel-uiverse-switch-ami-hp-heavy-horse-9 " + className : "puzel-uiverse-switch-ami-hp-heavy-horse-9"}
       style={{ display: "contents" }}
     >
       <div className="my-body">

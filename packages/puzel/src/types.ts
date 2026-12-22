@@ -1,5 +1,5 @@
 /**
- * Tipos del índice de Puzel. Una «pieza» es un componente del registry de tgh resumido en lo justo para que un
+ * Tipos del índice de Puzel. Una «pieza» es un componente del registry de Puzel resumido en lo justo para que un
  * modelo decida si encaja, sin ver su código: el código lo copia `add` directamente al proyecto.
  */
 

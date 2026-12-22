@@ -6,7 +6,7 @@ export interface Checkbox010binaryEmptyFalcon21Props {
 export function Checkbox010binaryEmptyFalcon21({ className }: Checkbox010binaryEmptyFalcon21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-010binary-empty-falcon-21 " + className : "tgh-uiverse-checkbox-010binary-empty-falcon-21"}
+      className={className ? "puzel-uiverse-checkbox-010binary-empty-falcon-21 " + className : "puzel-uiverse-checkbox-010binary-empty-falcon-21"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

@@ -6,7 +6,7 @@ export interface CheckboxAndrewDemchenk0LightLionfish40Props {
 export function CheckboxAndrewDemchenk0LightLionfish40({ className }: CheckboxAndrewDemchenk0LightLionfish40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-andrew-demchenk0-light-lionfish-40 " + className : "tgh-uiverse-checkbox-andrew-demchenk0-light-lionfish-40"}
+      className={className ? "puzel-uiverse-checkbox-andrew-demchenk0-light-lionfish-40 " + className : "puzel-uiverse-checkbox-andrew-demchenk0-light-lionfish-40"}
       style={{ display: "contents" }}
     >
       <label className="container">

@@ -1,7 +1,7 @@
 /**
  * CATEGORÍAS — bases de todo tipo (plan, sección 7): agentes de IA, electrónica, CRM, ERP, ingeniería inversa,
  * juegos, programación, ciencia y seguridad (para protegerte).
- *   pnpm --filter @tgh/catalog categorias [--dry-run] [--no-scorecard] [--solo programas-base,terminal]
+ *   pnpm --filter @puzel/catalog categorias [--dry-run] [--no-scorecard] [--solo programas-base,terminal]
  * --solo: solo esas categorías (sus listas y proyectos conocidos); a las demás filas solo se les SUMAN esas, nada se quita.
  *
  * Junta repos de listas «awesome» del tema, de proyectos conocidos y de etiquetas de awesome-selfhosted, y los pasa por

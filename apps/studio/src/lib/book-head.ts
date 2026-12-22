@@ -11,7 +11,7 @@ import { relevanceCompare } from '../components/book/order'
 type HeadItem = { library: string; name: string; title: string; status: string; categories: string[]; hasDemo?: boolean; hasProps?: boolean; remote?: boolean }
 type HeadIndex = { items: HeadItem[]; libraries: { library: string; title: string }[] }
 
-export const BOOK_HEAD_ID = 'tgh-book-head'
+export const BOOK_HEAD_ID = 'puzel-book-head'
 
 /** Medidas de la grilla real (ComponentCard / VirtualGrid): si cambian allá, cambian aquí. */
 export const HEAD_CARD = { thumbH: 184, metaH: 76, minColumn: 264, gap: 16 }
@@ -70,10 +70,10 @@ export function bookHeadHtml(index: HeadIndex, opts: { base?: string; count?: nu
 export const BOOK_HEAD_GATE = `(function(){try{
 var p=location.pathname.replace(/\\/+$/,'');if(p!=='/book'||location.search)return;
 var g=function(k){return localStorage.getItem(k)};
-var sort=g('tgh-book-sort');if(sort&&JSON.parse(sort)!=='relevance')return;
-var st=g('tgh-book-status');if(st&&JSON.parse(st).length)return;
-var v=sessionStorage.getItem('tgh-book-view');if(v&&JSON.parse(v).kind!=='all')return;
-var h=document.getElementById('tgh-book-head');if(!h)return;
-var sb=g('tgh-book-sidebar');if(sb&&JSON.parse(sb)===false){var s=h.querySelector('[data-head-sidebar]');s&&s.remove()}
+var sort=g('puzel-book-sort');if(sort&&JSON.parse(sort)!=='relevance')return;
+var st=g('puzel-book-status');if(st&&JSON.parse(st).length)return;
+var v=sessionStorage.getItem('puzel-book-view');if(v&&JSON.parse(v).kind!=='all')return;
+var h=document.getElementById('puzel-book-head');if(!h)return;
+var sb=g('puzel-book-sidebar');if(sb&&JSON.parse(sb)===false){var s=h.querySelector('[data-head-sidebar]');s&&s.remove()}
 h.hidden=false;
 }catch(e){}})()`

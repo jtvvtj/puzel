@@ -1,4 +1,4 @@
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .card {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .card {
   width: 400px;
   max-width: 450px;
   height: fit-content;
@@ -17,7 +17,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .card_title {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .card_title {
   display: block;
 
   padding: 12px 15px;
@@ -28,21 +28,21 @@
   text-align: center;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .loader {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .loader {
   height: 3px;
   width: 100%;
 
   position: relative;
 
   background-color: #e2e4e8;
-  animation: retract-tgh-uiverse-card-zanina-yassine-dangerous-pug-69 5s cubic-bezier(0.15, 0.83, 0.66, 1) 2s forwards infinite;
+  animation: retract-puzel-uiverse-card-zanina-yassine-dangerous-pug-69 5s cubic-bezier(0.15, 0.83, 0.66, 1) 2s forwards infinite;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .card:has(.load-more:hover) .loader {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .card:has(.load-more:hover) .loader {
   height: 2px;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .loader::before {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .loader::before {
   content: "";
 
   height: 100%;
@@ -52,10 +52,10 @@
   left: 0;
 
   background: linear-gradient(#4480ff 0%, #115dfc 50%, #0550ed 100%);
-  animation: slide-tgh-uiverse-card-zanina-yassine-dangerous-pug-69 5s cubic-bezier(0.15, 0.83, 0.66, 1) 2s forwards infinite;
+  animation: slide-puzel-uiverse-card-zanina-yassine-dangerous-pug-69 5s cubic-bezier(0.15, 0.83, 0.66, 1) 2s forwards infinite;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .card_content {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .card_content {
   width: 100%;
   height: 150px;
 
@@ -65,7 +65,7 @@
   justify-content: flex-end;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .load-more {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .load-more {
   width: fit-content;
   height: 36px;
 
@@ -92,12 +92,12 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-zanina-yassine-dangerous-pug-69 .load-more:hover {
+.puzel-uiverse-card-zanina-yassine-dangerous-pug-69 .load-more:hover {
   transform: translateY(-1px);
   box-shadow: 0 10px 20px 0#054eed6b;
 }
 
-@keyframes slide-tgh-uiverse-card-zanina-yassine-dangerous-pug-69 {
+@keyframes slide-puzel-uiverse-card-zanina-yassine-dangerous-pug-69 {
   0% {
     width: 0%;
   }
@@ -119,7 +119,7 @@
   }
 }
 
-@keyframes retract-tgh-uiverse-card-zanina-yassine-dangerous-pug-69 {
+@keyframes retract-puzel-uiverse-card-zanina-yassine-dangerous-pug-69 {
   0% {
     height: 3px;
   }

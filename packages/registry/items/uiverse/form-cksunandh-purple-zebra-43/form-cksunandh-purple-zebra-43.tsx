@@ -8,7 +8,7 @@ export interface FormCksunandhPurpleZebra43Props {
 export function FormCksunandhPurpleZebra43({ text = "Drag & Drop your files here or click to upload", className }: FormCksunandhPurpleZebra43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-cksunandh-purple-zebra-43 " + className : "tgh-uiverse-form-cksunandh-purple-zebra-43"}
+      className={className ? "puzel-uiverse-form-cksunandh-purple-zebra-43 " + className : "puzel-uiverse-form-cksunandh-purple-zebra-43"}
       style={{ display: "contents" }}
     >
       <div className="file-upload-container">

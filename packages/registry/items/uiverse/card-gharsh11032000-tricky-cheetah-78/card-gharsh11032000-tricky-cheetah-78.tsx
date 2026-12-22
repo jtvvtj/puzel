@@ -8,7 +8,7 @@ export interface CardGharsh11032000TrickyCheetah78Props {
 export function CardGharsh11032000TrickyCheetah78({ text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.", className }: CardGharsh11032000TrickyCheetah78Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-gharsh11032000-tricky-cheetah-78 " + className : "tgh-uiverse-card-gharsh11032000-tricky-cheetah-78"}
+      className={className ? "puzel-uiverse-card-gharsh11032000-tricky-cheetah-78 " + className : "puzel-uiverse-card-gharsh11032000-tricky-cheetah-78"}
       style={{ display: "contents" }}
     >
       <div className="card">

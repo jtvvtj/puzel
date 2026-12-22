@@ -1,27 +1,27 @@
-.tgh-uiverse-loader-vashong-sour-bat-79 .star {
+.puzel-uiverse-loader-vashong-sour-bat-79 .star {
   margin: auto;
   width: 16em;
   height: 16em;
 }
-.tgh-uiverse-loader-vashong-sour-bat-79 .star__stroke {
+.puzel-uiverse-loader-vashong-sour-bat-79 .star__stroke {
   --dur: 2s;
-  animation: stroke1-tgh-uiverse-loader-vashong-sour-bat-79 var(--dur) linear infinite;
+  animation: stroke1-puzel-uiverse-loader-vashong-sour-bat-79 var(--dur) linear infinite;
 }
-.tgh-uiverse-loader-vashong-sour-bat-79 .star__stroke--2 {
-  animation-name: stroke2-tgh-uiverse-loader-vashong-sour-bat-79;
+.puzel-uiverse-loader-vashong-sour-bat-79 .star__stroke--2 {
+  animation-name: stroke2-puzel-uiverse-loader-vashong-sour-bat-79;
   animation-delay: calc(var(--dur) / -2);
 }
-.tgh-uiverse-loader-vashong-sour-bat-79 .star__stroke--3 {
-  animation-name: stroke3-tgh-uiverse-loader-vashong-sour-bat-79;
+.puzel-uiverse-loader-vashong-sour-bat-79 .star__stroke--3 {
+  animation-name: stroke3-puzel-uiverse-loader-vashong-sour-bat-79;
   animation-direction: reverse;
 }
-.tgh-uiverse-loader-vashong-sour-bat-79 .star__stroke--4 {
-  animation-name: stroke4-tgh-uiverse-loader-vashong-sour-bat-79;
+.puzel-uiverse-loader-vashong-sour-bat-79 .star__stroke--4 {
+  animation-name: stroke4-puzel-uiverse-loader-vashong-sour-bat-79;
   animation-delay: calc(var(--dur) / -2);
   animation-direction: reverse;
 }
 
-@keyframes stroke1-tgh-uiverse-loader-vashong-sour-bat-79 {
+@keyframes stroke1-puzel-uiverse-loader-vashong-sour-bat-79 {
   from {
     stroke-dashoffset: 0;
   }
@@ -29,7 +29,7 @@
     stroke-dashoffset: 124;
   }
 }
-@keyframes stroke2-tgh-uiverse-loader-vashong-sour-bat-79 {
+@keyframes stroke2-puzel-uiverse-loader-vashong-sour-bat-79 {
   from {
     stroke-dashoffset: 0;
   }
@@ -37,7 +37,7 @@
     stroke-dashoffset: 248;
   }
 }
-@keyframes stroke3-tgh-uiverse-loader-vashong-sour-bat-79 {
+@keyframes stroke3-puzel-uiverse-loader-vashong-sour-bat-79 {
   from {
     stroke-dashoffset: 0;
   }
@@ -45,7 +45,7 @@
     stroke-dashoffset: 372;
   }
 }
-@keyframes stroke4-tgh-uiverse-loader-vashong-sour-bat-79 {
+@keyframes stroke4-puzel-uiverse-loader-vashong-sour-bat-79 {
   from {
     stroke-dashoffset: 0;
   }

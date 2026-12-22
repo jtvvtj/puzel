@@ -20,7 +20,7 @@
  * verificable), billingsdk (GPL-3.0), shadcn-studio (licencia NOASSERTION, mezcla Pro),
  * skiper-ui (contenido de pago), neobrutalism.dev (registry caído).
  *
- * No escribe en items/shadcn: si falta una base shadcn, el item se descarta (TGH_NO_SHADCN_WRITE).
+ * No escribe en items/shadcn: si falta una base shadcn, el item se descarta (PUZEL_NO_SHADCN_WRITE).
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -28,7 +28,7 @@ import { fileURLToPath } from 'node:url'
 import { ITEMS_DIR, fetchJson } from './shadcn-registry'
 import { LibImporter, type DirLib } from './shadcn-directory'
 
-process.env.TGH_NO_SHADCN_WRITE = '1'
+process.env.PUZEL_NO_SHADCN_WRITE = '1'
 
 type RIndex = { items: { name: string; type: string; files?: { path: string; content?: string }[] }[] }
 type ExtraLib = DirLib & {
@@ -274,7 +274,7 @@ export const EXTRA_LIBS: ExtraLib[] = [
 ]
 
 async function fetchLicense(repo: string): Promise<string> {
-  const r = await fetch(`https://api.github.com/repos/${repo}/license`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'tgh-importer' } })
+  const r = await fetch(`https://api.github.com/repos/${repo}/license`, { headers: { accept: 'application/vnd.github+json', 'user-agent': 'puzel-importer' } })
   if (!r.ok) throw new Error(`LICENSE de ${repo}: HTTP ${r.status}`)
   const j = (await r.json()) as { content: string; license?: { spdx_id?: string } }
   const text = Buffer.from(j.content, 'base64').toString('utf8')

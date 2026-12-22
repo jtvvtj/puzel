@@ -6,7 +6,7 @@ export interface ValidatorBasicoProps {
 export function ValidatorBasico({ className }: ValidatorBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input className="input validator" type="email" required placeholder="mail@site.com" />

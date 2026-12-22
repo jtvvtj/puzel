@@ -8,7 +8,7 @@ export interface TableWithBorderAndBackgroundProps {
 export function TableWithBorderAndBackground({ text = "Quality Control Specialist", className }: TableWithBorderAndBackgroundProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">

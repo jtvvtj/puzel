@@ -1,37 +1,37 @@
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .card {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .card {
   border-radius: 1em;
   padding: 2em;
   color: white;
   box-shadow: inset 3px 3px 10px black;
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .heading {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .heading {
   font-weight: bold;
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .item {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .item {
   margin-top: 1em;
   text-align: center;
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .item span {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .item span {
   display: block;
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .item--create svg:hover {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .item--create svg:hover {
   filter: drop-shadow(0px 0px 3px #ffffff);
   font-weight: bold;
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .item--post svg:hover {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .item--post svg:hover {
   filter: drop-shadow(0px 0px 3px #ff09f3);
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 .item--inspire svg:hover {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 .item--inspire svg:hover {
   filter: drop-shadow(0px 0px 3px #efff0a);
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 button {
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 button {
   margin: auto;
   display: block;
   margin-top: 2em;
@@ -45,14 +45,14 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-card-lmickk2-wonderful-robin-20 button:hover {
-  animation: bg-change-tgh-uiverse-card-lmickk2-wonderful-robin-20 5s infinite;
+.puzel-uiverse-card-lmickk2-wonderful-robin-20 button:hover {
+  animation: bg-change-puzel-uiverse-card-lmickk2-wonderful-robin-20 5s infinite;
   box-shadow: inset 3px 3px 4px black;
   background: linear-gradient(0deg, rgb(97, 4, 55), rgb(148, 31, 128), rgb(40, 10, 88));
   background-size: 400% 400%;
 }
 
-@keyframes bg-change-tgh-uiverse-card-lmickk2-wonderful-robin-20 {
+@keyframes bg-change-puzel-uiverse-card-lmickk2-wonderful-robin-20 {
   0% {
     background-position: 50% 0%
   }

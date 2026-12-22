@@ -1,4 +1,4 @@
-.tgh-uiverse-form-reshades-tiny-monkey-43 .form {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -12,7 +12,7 @@
   height: 12em;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .content {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .content {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -20,22 +20,22 @@
   margin-bottom: auto;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .form p {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .form p {
   color: #fff;
   font-weight: bolder;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .inp {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .inp {
   margin-left: auto;
   margin-right: auto;
   white-space: 4px;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .input + .input {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .input + .input {
   margin-left: 0.5em
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .input {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .input {
   color: #fff;
   height: 2em;
   width: 2em;
@@ -49,18 +49,18 @@
   font-size: larger;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .input:focus {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .input:focus {
   outline: none;
   border: 1px #fff solid;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .input:not(:placeholder-shown) {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .input:not(:placeholder-shown) {
   background-color: #fff;
   width: 1em;
   height: 1em
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .form button {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .form button {
   margin-left: auto;
   margin-right: auto;
   background-color: #00000000;
@@ -72,7 +72,7 @@
   transition: all 0.5s ease;
 }
 
-.tgh-uiverse-form-reshades-tiny-monkey-43 .form button:hover {
+.puzel-uiverse-form-reshades-tiny-monkey-43 .form button:hover {
   background-color: #fff;
   color: #000
 }

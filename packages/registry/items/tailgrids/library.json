@@ -5,5 +5,5 @@
   "repo": "https://github.com/TailGrids/tailgrids",
   "license": "MIT",
   "licenseKind": "permissive",
-  "notes": "Bloques HTML + Tailwind de la versión libre de TailGrids (rama legacy, MIT), convertidos a React con @tgh/html2jsx. Los tokens del plugin de TailGrids se reescriben a valores arbitrarios y la interactividad Alpine la aporta tailgrids/alpine-scope (intérprete mínimo sin eval). No incluye TailGrids Pro."
+  "notes": "Bloques HTML + Tailwind de la versión libre de TailGrids (rama legacy, MIT), convertidos a React con @puzel/html2jsx. Los tokens del plugin de TailGrids se reescriben a valores arbitrarios y la interactividad Alpine la aporta tailgrids/alpine-scope (intérprete mínimo sin eval). No incluye TailGrids Pro."
 }

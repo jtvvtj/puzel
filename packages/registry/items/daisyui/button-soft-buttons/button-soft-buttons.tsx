@@ -8,7 +8,7 @@ export interface ButtonSoftButtonsProps {
 export function ButtonSoftButtons({ buttonText = "Default", className }: ButtonSoftButtonsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <button className="btn btn-soft">{buttonText}</button>

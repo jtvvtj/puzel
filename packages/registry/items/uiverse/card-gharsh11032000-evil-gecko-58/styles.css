@@ -1,11 +1,11 @@
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card-container {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card-container {
   width: 300px;
   height: 300px;
   position: relative;
   border-radius: 10px;
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card-container::before {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card-container::before {
   content: "";
   z-index: -1;
   position: absolute;
@@ -15,14 +15,14 @@
   filter: blur(20px);
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card {
   width: 100%;
   height: 100%;
   border-radius: inherit;
   overflow: hidden;
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card .img-content {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card .img-content {
   width: 100%;
   height: 100%;
   display: flex;
@@ -32,14 +32,14 @@
   transition: scale 0.6s, rotate 0.6s, filter 1s;
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card .img-content svg {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card .img-content svg {
   width: 50px;
   height: 50px;
   fill: #212121;
   transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card .content {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card .content {
   position: absolute;
   top: 0;
   left: 0;
@@ -59,22 +59,22 @@
   transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card .content .heading {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card .content .heading {
   font-size: 32px;
   font-weight: 700;
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card:hover .content {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card:hover .content {
   opacity: 1;
   transform: translateY(0);
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card:hover .img-content {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card:hover .img-content {
   scale: 2.5;
   rotate: 30deg;
   filter: blur(7px);
 }
 
-.tgh-uiverse-card-gharsh11032000-evil-gecko-58 .card:hover .img-content svg {
+.puzel-uiverse-card-gharsh11032000-evil-gecko-58 .card:hover .img-content svg {
   fill: transparent;
 }

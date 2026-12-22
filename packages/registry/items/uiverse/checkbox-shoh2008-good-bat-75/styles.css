@@ -1,10 +1,10 @@
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 {
   box-sizing: border-box;
   --background-color: #fff;
   --checkbox-height: 25px;
 }
 
-@-moz-keyframes dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 {
+@-moz-keyframes dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 {
   0% {
     height: 0;
   }
@@ -14,7 +14,7 @@
   }
 }
 
-@-webkit-keyframes dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 {
+@-webkit-keyframes dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 {
   0% {
     height: 0;
   }
@@ -24,7 +24,7 @@
   }
 }
 
-@keyframes dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 {
+@keyframes dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 {
   0% {
     height: 0;
   }
@@ -34,7 +34,7 @@
   }
 }
 
-@keyframes dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 {
+@keyframes dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 {
   0% {
     height: 0;
   }
@@ -48,7 +48,7 @@
   }
 }
 
-@-webkit-keyframes dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 {
+@-webkit-keyframes dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 {
   0% {
     height: 0;
   }
@@ -62,7 +62,7 @@
   }
 }
 
-@-moz-keyframes dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 {
+@-moz-keyframes dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 {
   0% {
     height: 0;
   }
@@ -76,11 +76,11 @@
   }
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox] {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox] {
   display: none;
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box {
   height: var(--checkbox-height);
   width: var(--checkbox-height);
   background-color: transparent;
@@ -98,7 +98,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::before, .tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::after {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::before, .puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::after {
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
@@ -119,7 +119,7 @@
   transition: opacity ease 0.5;
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::before {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::before {
   top: calc(var(--checkbox-height) * .72);
   left: calc(var(--checkbox-height) * .41);
   box-shadow: 0 0 0 calc(var(--checkbox-height) * .05) var(--background-color);
@@ -130,7 +130,7 @@
   transform: rotate(-135deg);
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::after {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box::after {
   top: calc(var(--checkbox-height) * .37);
   left: calc(var(--checkbox-height) * .05);
   -moz-transform: rotate(-45deg);
@@ -140,22 +140,22 @@
   transform: rotate(-45deg);
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box, .tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box.checked {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box, .puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box.checked {
   border-color: #34b93d;
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box::after, .tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box.checked::after {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box::after, .puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box.checked::after {
   height: calc(var(--checkbox-height) / 2);
-  -moz-animation: dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
-  -o-animation: dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
-  -webkit-animation: dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
-  animation: dothabottomcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
+  -moz-animation: dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
+  -o-animation: dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
+  -webkit-animation: dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
+  animation: dothabottomcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.2s ease 0s forwards;
 }
 
-.tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box::before, .tgh-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box.checked::before {
+.puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box::before, .puzel-uiverse-checkbox-shoh2008-good-bat-75 .checkbox-wrapper-19 .check-box.checked::before {
   height: calc(var(--checkbox-height) * 1.2);
-  -moz-animation: dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
-  -o-animation: dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
-  -webkit-animation: dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
-  animation: dothatopcheck-19-tgh-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
+  -moz-animation: dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
+  -o-animation: dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
+  -webkit-animation: dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
+  animation: dothatopcheck-19-puzel-uiverse-checkbox-shoh2008-good-bat-75 0.4s ease 0s forwards;
 }

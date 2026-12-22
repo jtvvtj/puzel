@@ -1,4 +1,4 @@
-.tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .input-wrapper {
+.puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .input-wrapper {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -6,7 +6,7 @@
   position: relative;
 }
 
-.tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .input {
+.puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .input {
   border-style: none;
   height: 50px;
   width: 50px;
@@ -20,16 +20,16 @@
   color: #fff;
 }
 
-.tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .input::placeholder, .tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .input {
+.puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .input::placeholder, .puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .input {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
   font-size: 17px;
 }
 
-.tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .input::placeholder {
+.puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .input::placeholder {
   color: #8f8f8f;
 }
 
-.tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .icon {
+.puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -46,7 +46,7 @@
   transition: .2s linear;
 }
 
-.tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .icon:focus ~ .input, .tgh-uiverse-input-boryanakrasteva-perfect-lizard-67 .input:focus {
+.puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .icon:focus ~ .input, .puzel-uiverse-input-boryanakrasteva-perfect-lizard-67 .input:focus {
   box-shadow: none;
   width: 250px;
   border-radius: 0px;

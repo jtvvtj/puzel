@@ -1,4 +1,4 @@
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card {
   padding: 4.4rem 1.4rem;
   display: flex;
   gap: 1.5rem;
@@ -8,7 +8,7 @@
   border-radius: 1rem;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card::before {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card::before {
   content: '';
   width: 5rem;
   height: 5rem;
@@ -18,10 +18,10 @@
   left: 0%;
   background-color: rgb(163, 159, 198);
   filter: blur(50px) saturate(5);
-  animation: top-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 8s infinite ease-in-out;
+  animation: top-puzel-uiverse-card-shrinildhorda-strong-mayfly-18 8s infinite ease-in-out;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card::after {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card::after {
   content: '';
   width: 5rem;
   height: 5rem;
@@ -31,10 +31,10 @@
   left: 85%;
   background-color: rgba(163, 159, 198);
   filter: blur(50px) saturate(5);
-  animation: bottom-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 8s infinite ease-in-out;
+  animation: bottom-puzel-uiverse-card-shrinildhorda-strong-mayfly-18 8s infinite ease-in-out;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .heading {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card .heading {
   display: flex;
   flex-direction: column;
   font-size: 1.3rem;
@@ -43,7 +43,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .heading span {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card .heading span {
   font-size: 3rem;
   text-transform: uppercase;
   letter-spacing: 0.4rem;
@@ -53,11 +53,11 @@
   position: relative;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content {
   display: flex;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content .item {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content .item {
   padding: 0.7rem;
   cursor: pointer;
   display: flex;
@@ -70,7 +70,7 @@
   border-radius: 2rem;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .item::before {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .item::before {
   content: '';
   width: 1.5rem;
   height: 1.5rem;
@@ -81,7 +81,7 @@
   top: 0%;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 button {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 button {
   background-color: transparent;
   font-size: 1.3rem;
   padding: 1rem;
@@ -94,10 +94,10 @@
   box-shadow: 0px 10px 70px 33px rgba(0,0,0,0.1);
   background: linear-gradient(90deg, rgba(221, 218, 222, 0.185) 20%, rgba(16, 9, 9, 0.311) 100%);
   background-size: 400% 400%;
-  animation: gradient-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 13s ease infinite;
+  animation: gradient-puzel-uiverse-card-shrinildhorda-strong-mayfly-18 13s ease infinite;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 button::before {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 button::before {
   content: '';
   width: 10rem;
   height: 2.5rem;
@@ -108,11 +108,11 @@
   top: 10%;
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 button:hover {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 button:hover {
   scale: 102%;
 }
 
-@keyframes gradient-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 {
+@keyframes gradient-puzel-uiverse-card-shrinildhorda-strong-mayfly-18 {
   0% {
     background-position: 0% 50%;
     transform: rotateY(10deg);
@@ -129,7 +129,7 @@
   }
 }
 
-@keyframes top-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 {
+@keyframes top-puzel-uiverse-card-shrinildhorda-strong-mayfly-18 {
   0% {
     top: 0%;
     transform: rotate(0deg);
@@ -146,7 +146,7 @@
   }
 }
 
-@keyframes bottom-tgh-uiverse-card-shrinildhorda-strong-mayfly-18 {
+@keyframes bottom-puzel-uiverse-card-shrinildhorda-strong-mayfly-18 {
   0% {
     bottom: 0%;
     transform: rotate(0deg);
@@ -163,7 +163,7 @@
   }
 }
 
-.tgh-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content .item:hover {
+.puzel-uiverse-card-shrinildhorda-strong-mayfly-18 .card .content .item:hover {
   opacity: 100%;
   transform: translateY(-5px);
 }

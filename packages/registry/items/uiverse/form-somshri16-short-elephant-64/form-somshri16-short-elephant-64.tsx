@@ -8,7 +8,7 @@ export interface FormSomshri16ShortElephant64Props {
 export function FormSomshri16ShortElephant64({ text = "submit", className }: FormSomshri16ShortElephant64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-somshri16-short-elephant-64 " + className : "tgh-uiverse-form-somshri16-short-elephant-64"}
+      className={className ? "puzel-uiverse-form-somshri16-short-elephant-64 " + className : "puzel-uiverse-form-somshri16-short-elephant-64"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

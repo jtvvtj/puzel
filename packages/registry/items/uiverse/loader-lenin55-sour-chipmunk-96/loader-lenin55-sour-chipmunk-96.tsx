@@ -6,7 +6,7 @@ export interface LoaderLenin55SourChipmunk96Props {
 export function LoaderLenin55SourChipmunk96({ className }: LoaderLenin55SourChipmunk96Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-lenin55-sour-chipmunk-96 " + className : "tgh-uiverse-loader-lenin55-sour-chipmunk-96"}
+      className={className ? "puzel-uiverse-loader-lenin55-sour-chipmunk-96 " + className : "puzel-uiverse-loader-lenin55-sour-chipmunk-96"}
       style={{ display: "contents" }}
     >
       <div className="ui-loader loader-blk">

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .card {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .card {
   max-width: fit-content;
   border-radius: 15px;
   display: flex;
@@ -12,12 +12,12 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .card:hover {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .card:hover {
   animation: ease-out 5s;
   background: rgba(173, 173, 173, 0.05);
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .card ul {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .card ul {
   padding: 1rem;
   display: flex;
   list-style: none;
@@ -29,11 +29,11 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .card ul li {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .card ul li {
   cursor: pointer;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .svg {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .svg {
   transition: all 0.3s;
   /* if you find some problems change w - h : 30px*/
   padding: 1rem;
@@ -46,7 +46,7 @@
     inset 0 0 5px rgba(255, 255, 255, 0.5), 0 5px 5px rgba(0, 0, 0, 0.164);
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .text {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .text {
   opacity: 0;
   border-radius: 5px;
   padding: 5px;
@@ -62,24 +62,24 @@
 }
 
 /*isometric prooyection*/
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro {
   transition: 0.5s;
 }
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover a > .svg {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover a > .svg {
   transform: translate(15px, -15px);
   border-radius: 100%;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover .text {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover .text {
   opacity: 1;
   transform: translate(25px, -2px) skew(-5deg);
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover .svg {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover .svg {
   transform: translate(5px, -5px);
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro span {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro span {
   opacity: 0;
   position: absolute;
   color: #1877f2;
@@ -92,20 +92,20 @@
   width: 60px;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span {
   opacity: 1;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span:nth-child(1) {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span:nth-child(1) {
   opacity: 0.2;
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span:nth-child(2) {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span:nth-child(2) {
   opacity: 0.4;
   transform: translate(5px, -5px);
 }
 
-.tgh-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span:nth-child(3) {
+.puzel-uiverse-card-mijailvillegas-kind-gecko-74 .iso-pro:hover span:nth-child(3) {
   opacity: 0.6;
   transform: translate(10px, -10px);
 }

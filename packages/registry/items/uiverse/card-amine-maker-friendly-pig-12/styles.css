@@ -1,4 +1,4 @@
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper {
   width: 250px;
   -webkit-transition: 0.15s all ease-in-out;
   transition: 0.15s all ease-in-out;
@@ -9,7 +9,7 @@
   background-color: white;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper:hover {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper:hover {
   -webkit-box-shadow: 10px 10px 0 #4e84ff, 20px 20px 0 #4444bd;
   box-shadow: 10px 10px 0 #4e84ff, 20px 20px 0 #4444bd;
   border-color: #0578c5;
@@ -18,7 +18,7 @@
   transform: translate(-20px, -20px);
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper:active {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper:active {
   -webkit-box-shadow: none;
   box-shadow: none;
   -webkit-transform: translate(0, 0);
@@ -26,7 +26,7 @@
   transform: translate(0, 0);
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .types {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .types {
   gap: 10px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -34,19 +34,19 @@
   place-content: flex-start;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .rounded-lg {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .rounded-lg {
  /* class tailwind */
   border-radius: 10px;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper:hover .project-hover {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .article-wrapper:hover .project-hover {
   -webkit-transform: rotate(-45deg);
   -ms-transform: rotate(-45deg);
   transform: rotate(-45deg);
   background-color: #a6c2f0;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .project-info {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .project-info {
   padding-top: 20px;
   padding: 10px;
   display: -webkit-box;
@@ -59,7 +59,7 @@
   gap: 20px;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .project-title {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .project-title {
   font-size: 2em;
   margin: 0;
   font-weight: 600;
@@ -70,7 +70,7 @@
   color: black;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .flex-pr {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .flex-pr {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -82,7 +82,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .project-type {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .project-type {
   background: #b2b2fd;
   color: #1a41cd;
   font-weight: bold;
@@ -92,7 +92,7 @@
   letter-spacing: -0.6px
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .project-hover {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .project-hover {
   border-radius: 50%;
   width: 50px;
   height: 50px;
@@ -101,7 +101,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-card-amine-maker-friendly-pig-12 .container-project {
+.puzel-uiverse-card-amine-maker-friendly-pig-12 .container-project {
   width: 100%;
   height: 170px;
   background: gray;

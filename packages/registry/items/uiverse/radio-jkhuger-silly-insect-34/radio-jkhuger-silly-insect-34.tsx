@@ -6,7 +6,7 @@ export interface RadioJkhugerSillyInsect34Props {
 export function RadioJkhugerSillyInsect34({ className }: RadioJkhugerSillyInsect34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-jkhuger-silly-insect-34 " + className : "tgh-uiverse-radio-jkhuger-silly-insect-34"}
+      className={className ? "puzel-uiverse-radio-jkhuger-silly-insect-34 " + className : "puzel-uiverse-radio-jkhuger-silly-insect-34"}
       style={{ display: "contents" }}
     >
       <div className="rating">

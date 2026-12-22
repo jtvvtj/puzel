@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 {
   --hue: 223;
   --bg: hsl(var(--hue),10%,90%);
   --fg: hsl(var(--hue),10%,10%);
@@ -10,12 +10,12 @@
   font-size: calc(40px + (80 - 40) * (100px - 320px) / (2560 - 320));
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .container, .tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .container, .puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input {
   color: var(--fg);
   font: 1em/1.5 sans-serif;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .container {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .container {
   background-color: var(--bg);
   display: flex;
   height: 100%;
@@ -23,21 +23,21 @@
 		color var(--trans-dur);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .container:has(.switch__input:checked) {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .container:has(.switch__input:checked) {
   background-color: var(--fg);
   color: var(--bg);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch {
   margin: auto;
   position: relative;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon, .tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon, .puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input {
   display: block;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon {
   position: absolute;
   top: 0.375em;
   right: 0.375em;
@@ -47,22 +47,22 @@
 		transform calc(var(--trans-dur) / 2);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon polyline {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon polyline {
   transition: stroke-dashoffset calc(var(--trans-dur) / 2);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon--light, .tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon--light polyline {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon--light, .puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon--light polyline {
   transition-delay: calc(var(--trans-dur) / 2);
   transition-timing-function: var(--trans-timing-out);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon--dark {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__icon--dark {
   opacity: 0;
   transform: translateX(-0.75em) rotate(30deg) scale(0.75);
   transition-timing-function: var(--trans-timing-in);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input {
   background-color: hsl(210,90%,70%);
   border-radius: 0.75em;
   box-shadow: 0 0 0 0.125em hsla(var(--hue),90%,50%,0),
@@ -78,18 +78,18 @@
 		box-shadow 0.15s linear;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:focus-visible {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:focus-visible {
   box-shadow: 0 0 0 0.125em hsl(var(--hue),90%,50%),
 		0.125em 0.125em 0.25em hsla(var(--hue),90%,10%,0.2);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:before, .tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:after {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:before, .puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:after {
   content: "";
   display: block;
   position: absolute;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:before {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:before {
   background-color: hsl(50,90%,50%);
   border-radius: inherit;
   mask-image: linear-gradient(120deg,hsl(0,0%,0%) 20%,hsla(0,0%,0%,0) 80%);
@@ -98,7 +98,7 @@
   transition: background-color var(--trans-dur) var(--trans-timing);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:after {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:after {
   background-color: hsl(0,0%,100%);
   border-radius: 50%;
   box-shadow: 0.05em 0.05em 0.05em hsla(var(--hue),90%,10%,0.1);
@@ -111,41 +111,41 @@
   z-index: 1;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked {
   background-color: hsl(290,90%,40%);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked:before {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked:before {
   background-color: hsl(220,90%,40%);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked:after {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked:after {
   background-color: hsl(0,0%,0%);
   transform: translateX(1.5em);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light, .tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light polyline {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light, .puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light polyline {
   transition-delay: 0s;
   transition-timing-function: var(--trans-timing-in);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light {
   opacity: 0;
   transform: translateX(-0.75em) rotate(-30deg) scale(0.75);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light polyline {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--light polyline {
   stroke-dashoffset: 1.5;
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--dark {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__input:checked ~ .switch__icon--dark {
   opacity: 1;
   transform: translateX(-1.5em);
   transition-delay: calc(var(--trans-dur) / 2);
   transition-timing-function: var(--trans-timing-out);
 }
 
-.tgh-uiverse-switch-csemszepp-curly-parrot-90 .switch__sr {
+.puzel-uiverse-switch-csemszepp-curly-parrot-90 .switch__sr {
   overflow: hidden;
   position: absolute;
   width: 1px;

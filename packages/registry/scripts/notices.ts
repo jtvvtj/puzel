@@ -2,8 +2,8 @@
  * Genera THIRD_PARTY_NOTICES.md (raíz del repo) con los avisos de licencia de todo lo vendorizado
  * en packages/registry/items y de las dependencias npm del registry.
  *
- *   pnpm --filter @tgh/registry notices           → escribe THIRD_PARTY_NOTICES.md
- *   pnpm --filter @tgh/registry notices -- --check → exit 1 si el archivo no está al día (para CI)
+ *   pnpm --filter @puzel/registry notices           → escribe THIRD_PARTY_NOTICES.md
+ *   pnpm --filter @puzel/registry notices -- --check → exit 1 si el archivo no está al día (para CI)
  *   ... -- --out <ruta>                           → escribe en otra ruta
  *
  * También regenera la tabla de docs/licencias.md (entre marcadores) y `--check` la verifica.
@@ -180,7 +180,7 @@ const lines: string[] = []
 lines.push('# Avisos de terceros (THIRD_PARTY_NOTICES)')
 lines.push('')
 lines.push('<!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->')
-lines.push('<!-- Regenerar: pnpm --filter @tgh/registry notices -->')
+lines.push('<!-- Regenerar: pnpm --filter @puzel/registry notices -->')
 lines.push('')
 lines.push(
   `Este repositorio incluye código de **${libraries.length} librerías de terceros** (${totalItems.toLocaleString('es-CL')} componentes en \`packages/registry/items\`). ` +
@@ -296,11 +296,11 @@ if (check) {
   const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : ''
   let ok = true
   if (current !== output) {
-    console.error(`✗ ${outPath} no está al día. Corre: pnpm --filter @tgh/registry notices`)
+    console.error(`✗ ${outPath} no está al día. Corre: pnpm --filter @puzel/registry notices`)
     ok = false
   }
   if (docNext !== null && docNext !== docCurrent) {
-    console.error('✗ docs/licencias.md (tabla) no está al día. Corre: pnpm --filter @tgh/registry notices')
+    console.error('✗ docs/licencias.md (tabla) no está al día. Corre: pnpm --filter @puzel/registry notices')
     ok = false
   }
   if (!ok) process.exit(1)

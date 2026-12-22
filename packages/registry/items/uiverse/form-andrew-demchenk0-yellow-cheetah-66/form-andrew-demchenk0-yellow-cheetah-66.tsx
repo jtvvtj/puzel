@@ -8,7 +8,7 @@ export interface FormAndrewDemchenk0YellowCheetah66Props {
 export function FormAndrewDemchenk0YellowCheetah66({ text = "Submit", className }: FormAndrewDemchenk0YellowCheetah66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-andrew-demchenk0-yellow-cheetah-66 " + className : "tgh-uiverse-form-andrew-demchenk0-yellow-cheetah-66"}
+      className={className ? "puzel-uiverse-form-andrew-demchenk0-yellow-cheetah-66 " + className : "puzel-uiverse-form-andrew-demchenk0-yellow-cheetah-66"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="subscribe-form">

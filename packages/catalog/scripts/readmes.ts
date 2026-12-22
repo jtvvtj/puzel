@@ -2,7 +2,7 @@
  * Baja el README de los repos de las categorías que se afinan con él (categorias-readme.ts) y guarda SOLO su resumen
  * (título, primeros párrafos, encabezados) en .cache/readmes.json. Nunca se sube al repo.
  * Usa raw.githubusercontent.com en el SHA revisado: no gasta la cuota de la API de GitHub.
- *   pnpm --filter @tgh/catalog exec tsx scripts/readmes.ts [--a-la-vez 8]
+ *   pnpm --filter @puzel/catalog exec tsx scripts/readmes.ts [--a-la-vez 8]
  */
 import pLimit from 'p-limit'
 import { join } from 'node:path'

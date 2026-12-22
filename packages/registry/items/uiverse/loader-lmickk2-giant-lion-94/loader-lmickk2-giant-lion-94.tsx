@@ -6,7 +6,7 @@ export interface LoaderLmickk2GiantLion94Props {
 export function LoaderLmickk2GiantLion94({ className }: LoaderLmickk2GiantLion94Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-lmickk2-giant-lion-94 " + className : "tgh-uiverse-loader-lmickk2-giant-lion-94"}
+      className={className ? "puzel-uiverse-loader-lmickk2-giant-lion-94 " + className : "puzel-uiverse-loader-lmickk2-giant-lion-94"}
       style={{ display: "contents" }}
     >
       <div className="loader">

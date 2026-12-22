@@ -1,4 +1,4 @@
-.tgh-uiverse-card-mrez321-tame-rat-4 .card {
+.puzel-uiverse-card-mrez321-tame-rat-4 .card {
   position: relative;
   width: 20rem;
   height: 30rem;
@@ -13,7 +13,7 @@
   background-image: linear-gradient(135deg, #222831 0%, #393E46 100%);
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .card:hover::before {
+.puzel-uiverse-card-mrez321-tame-rat-4 .card:hover::before {
   content: '';
   z-index: -1;
   position: absolute;
@@ -22,10 +22,10 @@
   opacity: .3;
   background-image: linear-gradient(to right, #3ab5b0 0%, #3d99be 31%, #56317a 100%);
   background-size: 400% 400%;
-  animation: gradient-tgh-uiverse-card-mrez321-tame-rat-4 5s ease infinite;
+  animation: gradient-puzel-uiverse-card-mrez321-tame-rat-4 5s ease infinite;
 }
 
-@keyframes gradient-tgh-uiverse-card-mrez321-tame-rat-4 {
+@keyframes gradient-puzel-uiverse-card-mrez321-tame-rat-4 {
   0% {
     background-position: 0% 50%;
   }
@@ -39,7 +39,7 @@
   }
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .heading {
+.puzel-uiverse-card-mrez321-tame-rat-4 .heading {
   background-image: linear-gradient(15deg, #13547a 0%, #80d0c7 100%);
   -webkit-background-clip: text;
   -webkit-text-stroke: 4px transparent;
@@ -47,7 +47,7 @@
   font-size: 1.4rem;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .heading span {
+.puzel-uiverse-card-mrez321-tame-rat-4 .heading span {
   display: block;
   text-align: center;
   font-size: 3.5rem;
@@ -55,10 +55,10 @@
   background-image: linear-gradient(to right, #92fe9d 0%, #00c9ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: pulsing-span-tgh-uiverse-card-mrez321-tame-rat-4 1s infinite both linear;
+  animation: pulsing-span-puzel-uiverse-card-mrez321-tame-rat-4 1s infinite both linear;
 }
 
-@keyframes pulsing-span-tgh-uiverse-card-mrez321-tame-rat-4 {
+@keyframes pulsing-span-puzel-uiverse-card-mrez321-tame-rat-4 {
   0% {
     transform: scale(1);
   }
@@ -72,47 +72,47 @@
   }
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .content {
+.puzel-uiverse-card-mrez321-tame-rat-4 .content {
   width: 90%;
   height: 14rem;
   margin: 1rem 0;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item {
   margin: 1.4rem 1rem;
   padding: .3rem;
   font-size: 1.5rem;
   border-bottom: solid;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item span {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item span {
   display: inline-block;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item:hover span {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item:hover span {
   transition: 200ms;
   transform: translate(32px,0);
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item--create {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item--create {
   color: #00abfb;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item--post {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item--post {
   color: #2fbdff;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item--inspire {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item--inspire {
   color: #62cdff;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 .item:hover svg {
+.puzel-uiverse-card-mrez321-tame-rat-4 .item:hover svg {
   transform: scale(1.5);
   transition: transform 300ms;
   filter: drop-shadow(0 2px 5px #D5DEF5);
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 button {
+.puzel-uiverse-card-mrez321-tame-rat-4 button {
   position: relative;
   cursor: pointer;
   width: 12em;
@@ -124,12 +124,12 @@
   transition: 200ms;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 button:hover {
+.puzel-uiverse-card-mrez321-tame-rat-4 button:hover {
   filter: hue-rotate(30deg);
-  animation: pulse-tgh-uiverse-card-mrez321-tame-rat-4 1s infinite;
+  animation: pulse-puzel-uiverse-card-mrez321-tame-rat-4 1s infinite;
 }
 
-@keyframes pulse-tgh-uiverse-card-mrez321-tame-rat-4 {
+@keyframes pulse-puzel-uiverse-card-mrez321-tame-rat-4 {
   0% {
     box-shadow: 0 0 0 0 rgba(110, 190, 251, 0.5);
   }
@@ -139,33 +139,33 @@
   }
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 ::before, .tgh-uiverse-card-mrez321-tame-rat-4 ::after {
+.puzel-uiverse-card-mrez321-tame-rat-4 ::before, .puzel-uiverse-card-mrez321-tame-rat-4 ::after {
   content: '';
   position: absolute;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 button::before, .tgh-uiverse-card-mrez321-tame-rat-4 button::after {
+.puzel-uiverse-card-mrez321-tame-rat-4 button::before, .puzel-uiverse-card-mrez321-tame-rat-4 button::after {
   width: 0%;
   height: 0%;
   opacity: 0;
   transition: width 0.2s 0.15s linear, height 0.15s linear, opacity 0s 0.35s;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 button::before {
+.puzel-uiverse-card-mrez321-tame-rat-4 button::before {
   top: 0;
   right: 0;
   border-top: 4px solid #00abfb;
   border-left: 4px solid #548CFF;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 button::after {
+.puzel-uiverse-card-mrez321-tame-rat-4 button::after {
   bottom: 0;
   left: 0;
   border-bottom: 4px solid #00abfb;
   border-right: 4px solid #548CFF;
 }
 
-.tgh-uiverse-card-mrez321-tame-rat-4 button:hover::before, .tgh-uiverse-card-mrez321-tame-rat-4 button:hover::after {
+.puzel-uiverse-card-mrez321-tame-rat-4 button:hover::before, .puzel-uiverse-card-mrez321-tame-rat-4 button:hover::after {
   width: 98%;
   height: 90%;
   opacity: 1;

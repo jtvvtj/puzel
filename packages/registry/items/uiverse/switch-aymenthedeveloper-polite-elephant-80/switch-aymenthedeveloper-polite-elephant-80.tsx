@@ -6,7 +6,7 @@ export interface SwitchAymenthedeveloperPoliteElephant80Props {
 export function SwitchAymenthedeveloperPoliteElephant80({ className }: SwitchAymenthedeveloperPoliteElephant80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80 " + className : "tgh-uiverse-switch-aymenthedeveloper-polite-elephant-80"}
+      className={className ? "puzel-uiverse-switch-aymenthedeveloper-polite-elephant-80 " + className : "puzel-uiverse-switch-aymenthedeveloper-polite-elephant-80"}
       style={{ display: "contents" }}
     >
       <button className="toggle-btn">

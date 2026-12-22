@@ -6,7 +6,7 @@ export interface CardKhaledmatalkahSlipperyStingray30Props {
 export function CardKhaledmatalkahSlipperyStingray30({ className }: CardKhaledmatalkahSlipperyStingray30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-khaledmatalkah-slippery-stingray-30 " + className : "tgh-uiverse-card-khaledmatalkah-slippery-stingray-30"}
+      className={className ? "puzel-uiverse-card-khaledmatalkah-slippery-stingray-30 " + className : "puzel-uiverse-card-khaledmatalkah-slippery-stingray-30"}
       style={{ display: "contents" }}
     >
       <div className="card" />

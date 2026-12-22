@@ -8,7 +8,7 @@ export interface FormJack0237LightDolphin75Props {
 export function FormJack0237LightDolphin75({ text = "SUBMIT", className }: FormJack0237LightDolphin75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-jack0237-light-dolphin-75 " + className : "tgh-uiverse-form-jack0237-light-dolphin-75"}
+      className={className ? "puzel-uiverse-form-jack0237-light-dolphin-75 " + className : "puzel-uiverse-form-jack0237-light-dolphin-75"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

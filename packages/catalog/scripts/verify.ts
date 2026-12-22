@@ -94,7 +94,7 @@ async function main() {
   })
   if (stoppedForDisk) summary.push('⏹ tanda detenida por disco: libera espacio y vuelve a correrla (retoma por los no verificados)')
   log('\nResumen verify:\n  ' + summary.join('\n  '))
-  log('Recuerda regenerar el índice: pnpm --filter @tgh/catalog build')
+  log('Recuerda regenerar el índice: pnpm --filter @puzel/catalog build')
   if (stoppedForDisk || outcomes.some((o) => o.kind === 'error')) process.exitCode = 1
 }
 

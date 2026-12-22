@@ -10,7 +10,7 @@ export interface CardThomasfadiFastPuma64Props {
 export function CardThomasfadiFastPuma64({ text = "Thomas.F", className }: CardThomasfadiFastPuma64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-thomasfadi-fast-puma-64 " + className : "tgh-uiverse-card-thomasfadi-fast-puma-64"}
+      className={className ? "puzel-uiverse-card-thomasfadi-fast-puma-64 " + className : "puzel-uiverse-card-thomasfadi-fast-puma-64"}
       style={{ display: "contents" }}
     >
       <div className="container">

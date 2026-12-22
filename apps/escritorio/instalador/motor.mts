@@ -31,7 +31,7 @@ mkdirSync(t, { recursive: true })
 const lleva = (f: string, sin?: RegExp) => cpSync(join(raiz, f), join(t, f), { recursive: true, filter: (x) => !/(^|\/)(node_modules|test|\.turbo|bench)(\/|$)/.test(relative(raiz, x)) && !sin?.test(x) })
 for (const f of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'packages/puzel', 'packages/exporter', 'packages/registry', 'packages/catalog/src', 'packages/catalog/package.json', 'data', 'tsconfig.base.json', 'pnpm-workspace.yaml', 'apps/studio/src/styles/theme.css']) if (existsSync(join(raiz, f))) lleva(f)
 // la pantalla se compila siempre aquí: un apps/studio/dist viejo dejó una 0.2.0 con la pantalla de la 0.1.x
-corre('pnpm', ['--filter', '@tgh/studio', 'build'])
+corre('pnpm', ['--filter', '@puzel/studio', 'build'])
 cpSync(join(raiz, 'apps/studio/dist'), join(t, 'studio'), { recursive: true })
 // solo los paquetes que el motor usa, con las versiones y huellas fijadas en instalador/motor/package-lock.json
 const fijos = JSON.parse(readFileSync(join(import.meta.dirname, 'motor/package.json'), 'utf8')) as { dependencies: Record<string, string> }
@@ -43,8 +43,8 @@ for (const [n, v] of Object.entries(fijos.dependencies)) {
 for (const f of ['package.json', 'package-lock.json']) cpSync(join(import.meta.dirname, 'motor', f), join(t, f))
 corre('npm', ['ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund', '--silent', ...(cruzado ? [`--cpu=${arch}`, '--os=linux'] : [])], t)
 if (cruzado && !existsSync(join(t, 'node_modules', '@esbuild', `linux-${arch}`))) throw new Error(`npm no dejó las partes de ${arch}.`)
-mkdirSync(join(t, 'node_modules/@tgh'), { recursive: true })
-for (const p of ['exporter', 'registry', 'puzel', 'catalog']) symlinkSync(`../../packages/${p}`, join(t, 'node_modules/@tgh', p))
+mkdirSync(join(t, 'node_modules/@puzel'), { recursive: true })
+for (const p of ['exporter', 'registry', 'puzel', 'catalog']) symlinkSync(`../../packages/${p}`, join(t, 'node_modules/@puzel', p))
 // el mismo Node con que se armó (o su gemelo oficial de la otra plataforma), con npm: la persona no tiene que instalar nada
 const nodo = cruzado ? await nodeDe(arch) : dirname(dirname(process.execPath))
 // LICENSE, README y CHANGELOG: con ellos el encierro reconoce un Node oficial y se lo presta a la app
@@ -54,7 +54,7 @@ for (const x of ['npm', 'npx']) symlinkSync(`../lib/node_modules/npm/bin/${x}-cl
 // lo que el código pide de su carpeta tiene que estar: si no, se vería recién en el computador de otra persona
 const NO_AQUI = /^(\.git|apps\/studio\/public\/thumbs)$/ // solo los usa la versión instalada con git
 const pide = ['puzel', 'exporter', 'catalog'].flatMap((p) => readdirSync(join(t, 'packages', p, 'src'), { recursive: true }).filter((f) => /\.ts$/.test(String(f))).map((f) => readFileSync(join(t, 'packages', p, 'src', String(f)), 'utf8')))
-const falta = [...new Set(pide.flatMap((c) => [...c.matchAll(/join\(TGH_ROOT,\s*((?:'[^']+'(?:,\s*)?)+)\)/g)].map((m) => m[1]!.match(/[^',\s]+/g)!.join('/'))))].filter((f) => !NO_AQUI.test(f) && !existsSync(join(t, f)))
+const falta = [...new Set(pide.flatMap((c) => [...c.matchAll(/join\(PUZEL_ROOT,\s*((?:'[^']+'(?:,\s*)?)+)\)/g)].map((m) => m[1]!.match(/[^',\s]+/g)!.join('/'))))].filter((f) => !NO_AQUI.test(f) && !existsSync(join(t, f)))
 if (falta.length) throw new Error(`Al motor le falta ${falta.join(', ')}.`)
 // el motor tiene que encerrar algo de verdad, con su propio Node y sin nada de este repositorio
 const prueba = join(sale, 'prueba')

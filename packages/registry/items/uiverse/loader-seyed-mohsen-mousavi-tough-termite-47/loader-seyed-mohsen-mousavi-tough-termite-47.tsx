@@ -8,7 +8,7 @@ export interface LoaderSeyedMohsenMousaviToughTermite47Props {
 export function LoaderSeyedMohsenMousaviToughTermite47({ text = "Loading ...", className }: LoaderSeyedMohsenMousaviToughTermite47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 " + className : "tgh-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47"}
+      className={className ? "puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47 " + className : "puzel-uiverse-loader-seyed-mohsen-mousavi-tough-termite-47"}
       style={{ display: "contents" }}
     >
       <button className="loader__btn"><div className="loader" />{text}</button>

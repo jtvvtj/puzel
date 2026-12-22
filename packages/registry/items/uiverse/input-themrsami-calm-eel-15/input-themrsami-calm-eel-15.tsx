@@ -6,7 +6,7 @@ export interface InputThemrsamiCalmEel15Props {
 export function InputThemrsamiCalmEel15({ className }: InputThemrsamiCalmEel15Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-themrsami-calm-eel-15 " + className : "tgh-uiverse-input-themrsami-calm-eel-15"}
+      className={className ? "puzel-uiverse-input-themrsami-calm-eel-15 " + className : "puzel-uiverse-input-themrsami-calm-eel-15"}
       style={{ display: "contents" }}
     >
       <div className="search-container">

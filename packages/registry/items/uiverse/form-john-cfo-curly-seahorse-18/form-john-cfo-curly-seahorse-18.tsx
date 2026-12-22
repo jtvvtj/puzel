@@ -8,7 +8,7 @@ export interface FormJohnCfoCurlySeahorse18Props {
 export function FormJohnCfoCurlySeahorse18({ text = "Verify", className }: FormJohnCfoCurlySeahorse18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-john-cfo-curly-seahorse-18 " + className : "tgh-uiverse-form-john-cfo-curly-seahorse-18"}
+      className={className ? "puzel-uiverse-form-john-cfo-curly-seahorse-18 " + className : "puzel-uiverse-form-john-cfo-curly-seahorse-18"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

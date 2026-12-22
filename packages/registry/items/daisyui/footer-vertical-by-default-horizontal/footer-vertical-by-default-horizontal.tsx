@@ -8,7 +8,7 @@ export interface FooterVerticalByDefaultHorizontalProps {
 export function FooterVerticalByDefaultHorizontal({ text = "Privacy policy", className }: FooterVerticalByDefaultHorizontalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10">

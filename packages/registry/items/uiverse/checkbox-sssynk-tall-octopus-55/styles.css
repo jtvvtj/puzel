@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .container input {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .container input {
  position: absolute;
  opacity: 0;
  cursor: pointer;
@@ -8,7 +8,7 @@
  border-radius: 5px;
 }
 
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .container {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .container {
  display: block;
  position: relative;
  cursor: pointer;
@@ -19,7 +19,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .checkmark {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .checkmark {
  position: relative;
  top: 0;
  left: 0;
@@ -30,21 +30,21 @@
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .container input:checked ~ .checkmark {
  box-shadow: 3px 3px 0px rgb(183, 183, 183);
  transition: all 0.2s;
  opacity: 1;
  background-image: linear-gradient(45deg, rgb(100, 61, 219) 0%, rgb(217, 21, 239) 100%);
 }
 
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .container input ~ .checkmark {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .container input ~ .checkmark {
  transition: all 0.2s;
  opacity: 1;
  box-shadow: 1px 1px 0px rgb(183, 183, 183);
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .checkmark:after {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .checkmark:after {
  content: "";
  position: absolute;
  opacity: 0;
@@ -52,13 +52,13 @@
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .container input:checked ~ .checkmark:after {
  opacity: 1;
  transition: all 0.2s;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-sssynk-tall-octopus-55 .container .checkmark:after {
+.puzel-uiverse-checkbox-sssynk-tall-octopus-55 .container .checkmark:after {
  left: 0.45em;
  top: 0.25em;
  width: 0.25em;

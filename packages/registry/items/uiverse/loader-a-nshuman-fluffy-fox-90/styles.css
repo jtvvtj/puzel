@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks {
+.puzel-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks {
   border: 2px solid #2b83e2;
   max-width: 158px;
   padding: 4px;
@@ -7,28 +7,28 @@
   display: flex;
   flex-wrap: wrap;
 }
-.tgh-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block {
+.puzel-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block {
   display: flex;
   flex: 1;
   border-radius: 4px;
   background: #2b83e2;
   width: 75px;
   height: 75px;
-  animation: blockLoading-tgh-uiverse-loader-a-nshuman-fluffy-fox-90 1s infinite;
+  animation: blockLoading-puzel-uiverse-loader-a-nshuman-fluffy-fox-90 1s infinite;
 }
-.tgh-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(1) {
+.puzel-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(1) {
   animation-delay: 0ms;
 }
-.tgh-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(2) {
+.puzel-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(2) {
   animation-delay: 200ms;
 }
-.tgh-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(3) {
+.puzel-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(3) {
   animation-delay: 400ms;
 }
-.tgh-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(4) {
+.puzel-uiverse-loader-a-nshuman-fluffy-fox-90 .blocks .block:nth-child(4) {
   animation-delay: 600ms;
 }
-@keyframes blockLoading-tgh-uiverse-loader-a-nshuman-fluffy-fox-90 {
+@keyframes blockLoading-puzel-uiverse-loader-a-nshuman-fluffy-fox-90 {
   0%,
   100% {
     flex: 1;

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-admin12121-shy-gecko-42 .button {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .button {
   appaerance: none;
   font: inherit;
   border: none;
@@ -6,7 +6,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .container {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .container {
   position: absolute;
   top: 0;
   left: 0;
@@ -19,7 +19,7 @@
   padding: 1.5rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .modal {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .modal {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -29,7 +29,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .modal__header {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .modal__header {
   padding: 1rem 1.5rem;
   border-bottom: 1px solid #ddd;
   display: flex;
@@ -37,38 +37,38 @@
   justify-content: space-between;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .modal__body {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .modal__body {
   padding: 1rem 1rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .modal__footer {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .modal__footer {
   padding: 0 1.5rem 1.5rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .modal__title {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .modal__title {
   font-weight: 700;
   font-size: 1.25rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .button {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: 0.15s ease;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .button--icon {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .button--icon {
   width: 2.5rem;
   height: 2.5rem;
   background-color: transparent;
   border-radius: 0.25rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .button--icon:focus, .tgh-uiverse-form-admin12121-shy-gecko-42 .button--icon:hover {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .button--icon:focus, .puzel-uiverse-form-admin12121-shy-gecko-42 .button--icon:hover {
   background-color: #ededed;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .button--primary {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .button--primary {
   background-color: #007dab;
   color: #FFF;
   padding: 0.75rem 1.25rem;
@@ -77,25 +77,25 @@
   font-size: 0.875rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .button--primary:hover {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .button--primary:hover {
   background-color: #006489;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input {
   display: flex;
   flex-direction: column;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input + .input {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input + .input {
   margin-top: 1.75rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input__label {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input__label {
   font-weight: 700;
   font-size: 0.875rem;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input__field {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input__field {
   display: block;
   margin-top: 0.5rem;
   border: 1px solid #DDD;
@@ -104,18 +104,18 @@
   transition: 0.15s ease;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input__field:focus {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input__field:focus {
   outline: none;
   border-color: #007dab;
   box-shadow: 0 0 0 1px #007dab, 0 0 0 4px rgba(0, 125, 171, 0.25);
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input__field--textarea {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input__field--textarea {
   min-height: 100px;
   max-width: 100%;
 }
 
-.tgh-uiverse-form-admin12121-shy-gecko-42 .input__description {
+.puzel-uiverse-form-admin12121-shy-gecko-42 .input__description {
   font-size: 0.875rem;
   margin-top: 0.5rem;
   color: #8d8d8d;

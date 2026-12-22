@@ -8,7 +8,7 @@ export interface ButtonPraashoo7SmoothCrab52Props {
 export function ButtonPraashoo7SmoothCrab52({ text = "SOCIAL", className }: ButtonPraashoo7SmoothCrab52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-praashoo7-smooth-crab-52 " + className : "tgh-uiverse-button-praashoo7-smooth-crab-52"}
+      className={className ? "puzel-uiverse-button-praashoo7-smooth-crab-52 " + className : "puzel-uiverse-button-praashoo7-smooth-crab-52"}
       style={{ display: "contents" }}
     >
       <div className="main">

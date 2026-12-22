@@ -8,7 +8,7 @@ export interface CardAdmin12121PurpleParrot82Props {
 export function CardAdmin12121PurpleParrot82({ text = "Education", className }: CardAdmin12121PurpleParrot82Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-admin12121-purple-parrot-82 " + className : "tgh-uiverse-card-admin12121-purple-parrot-82"}
+      className={className ? "puzel-uiverse-card-admin12121-purple-parrot-82 " + className : "puzel-uiverse-card-admin12121-purple-parrot-82"}
       style={{ display: "contents" }}
     >
       <div className="body">

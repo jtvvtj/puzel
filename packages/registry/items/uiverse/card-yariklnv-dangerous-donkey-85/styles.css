@@ -1,4 +1,4 @@
-@keyframes rotate-tgh-uiverse-card-yariklnv-dangerous-donkey-85 {
+@keyframes rotate-puzel-uiverse-card-yariklnv-dangerous-donkey-85 {
   from {
     transform: rotateZ(0deg);
   }
@@ -8,14 +8,14 @@
   }
 }
 
-.tgh-uiverse-card-yariklnv-dangerous-donkey-85 .border {
+.puzel-uiverse-card-yariklnv-dangerous-donkey-85 .border {
   background-image: linear-gradient(to left, red, blue);
   width: 100px;
   height: 100px;
   border-radius: 20px;
 }
 
-.tgh-uiverse-card-yariklnv-dangerous-donkey-85 .border::before {
+.puzel-uiverse-card-yariklnv-dangerous-donkey-85 .border::before {
   background-image: linear-gradient(to left, red, blue);
   content: "";
   position: absolute;
@@ -24,11 +24,11 @@
   width: 100px;
   scale: 1.1;
   filter: blur(25px);
-  animation: rotate-tgh-uiverse-card-yariklnv-dangerous-donkey-85 4s linear infinite;
+  animation: rotate-puzel-uiverse-card-yariklnv-dangerous-donkey-85 4s linear infinite;
   border-radius: 100px;
 }
 
-.tgh-uiverse-card-yariklnv-dangerous-donkey-85 .content {
+.puzel-uiverse-card-yariklnv-dangerous-donkey-85 .content {
   background-color: #111;
   width: 100px;
   height: 100px;

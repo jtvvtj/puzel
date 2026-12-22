@@ -8,7 +8,7 @@ export interface ButtonAlimurtuzacodesAverageLiger0Props {
 export function ButtonAlimurtuzacodesAverageLiger0({ text = "Generate", className }: ButtonAlimurtuzacodesAverageLiger0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-alimurtuzacodes-average-liger-0 " + className : "tgh-uiverse-button-alimurtuzacodes-average-liger-0"}
+      className={className ? "puzel-uiverse-button-alimurtuzacodes-average-liger-0 " + className : "puzel-uiverse-button-alimurtuzacodes-average-liger-0"}
       style={{ display: "contents" }}
     >
       <button className="btn">

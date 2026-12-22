@@ -8,7 +8,7 @@ export interface RadioKyle1devSmartFox51Props {
 export function RadioKyle1devSmartFox51({ text = "Option 1", className }: RadioKyle1devSmartFox51Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-kyle1dev-smart-fox-51 " + className : "tgh-uiverse-radio-kyle1dev-smart-fox-51"}
+      className={className ? "puzel-uiverse-radio-kyle1dev-smart-fox-51 " + className : "puzel-uiverse-radio-kyle1dev-smart-fox-51"}
       style={{ display: "contents" }}
     >
       <div className="custom-radio-group">

@@ -26,7 +26,7 @@
   "props": {
     "text": {
       "type": "text",
-      "default": "TGH",
+      "default": "PUZEL",
       "label": "Texto"
     },
     "duration": {

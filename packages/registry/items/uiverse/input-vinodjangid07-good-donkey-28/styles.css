@@ -1,4 +1,4 @@
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .messageBox {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .messageBox {
   width: fit-content;
   height: 40px;
   display: flex;
@@ -9,10 +9,10 @@
   border-radius: 10px;
   border: 1px solid rgb(63, 63, 63);
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .messageBox:focus-within {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .messageBox:focus-within {
   border: 1px solid rgb(110, 110, 110);
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper {
   width: fit-content;
   height: 100%;
   display: flex;
@@ -21,10 +21,10 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #file {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #file {
   display: none;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label {
   cursor: pointer;
   width: fit-content;
   height: fit-content;
@@ -33,27 +33,27 @@
   justify-content: center;
   position: relative;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label svg {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label svg {
   height: 18px;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label svg path {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label svg path {
   transition: all 0.3s;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label svg circle {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label svg circle {
   transition: all 0.3s;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label:hover svg path {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label:hover svg path {
   stroke: #fff;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label:hover svg circle {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label:hover svg circle {
   stroke: #fff;
   fill: #3c3c3c;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label:hover .tooltip {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .fileUploadWrapper label:hover .tooltip {
   display: block;
   opacity: 1;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 .tooltip {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 .tooltip {
   position: absolute;
   top: -40px;
   display: none;
@@ -68,7 +68,7 @@
   box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.596);
   transition: all 0.3s;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #messageInput {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #messageInput {
   width: 200px;
   height: 100%;
   background-color: transparent;
@@ -77,12 +77,12 @@
   padding-left: 10px;
   color: white;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #messageInput:focus ~ #sendButton svg path, .tgh-uiverse-input-vinodjangid07-good-donkey-28 #messageInput:valid ~ #sendButton svg path {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #messageInput:focus ~ #sendButton svg path, .puzel-uiverse-input-vinodjangid07-good-donkey-28 #messageInput:valid ~ #sendButton svg path {
   fill: #3c3c3c;
   stroke: white;
 }
 
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #sendButton {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #sendButton {
   width: fit-content;
   height: 100%;
   background-color: transparent;
@@ -94,14 +94,14 @@
   cursor: pointer;
   transition: all 0.3s;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #sendButton svg {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #sendButton svg {
   height: 18px;
   transition: all 0.3s;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #sendButton svg path {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #sendButton svg path {
   transition: all 0.3s;
 }
-.tgh-uiverse-input-vinodjangid07-good-donkey-28 #sendButton:hover svg path {
+.puzel-uiverse-input-vinodjangid07-good-donkey-28 #sendButton:hover svg path {
   fill: #3c3c3c;
   stroke: white;
 }

@@ -8,7 +8,7 @@ export interface ButtonSatwinder04TamePanther46Props {
 export function ButtonSatwinder04TamePanther46({ text = "Click me", className }: ButtonSatwinder04TamePanther46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-satwinder04-tame-panther-46 " + className : "tgh-uiverse-button-satwinder04-tame-panther-46"}
+      className={className ? "puzel-uiverse-button-satwinder04-tame-panther-46 " + className : "puzel-uiverse-button-satwinder04-tame-panther-46"}
       style={{ display: "contents" }}
     >
       <button className="complex-animated-button">{text}</button>

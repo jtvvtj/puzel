@@ -1,4 +1,4 @@
-.tgh-uiverse-card-aadium-fast-pig-0 .card {
+.puzel-uiverse-card-aadium-fast-pig-0 .card {
   background-color: #1e2127;
   border: 3px solid #61dafb;
   display: flex;
@@ -13,12 +13,12 @@
   border-radius: 45px;
 }
 
-.tgh-uiverse-card-aadium-fast-pig-0 .App-logo {
+.puzel-uiverse-card-aadium-fast-pig-0 .App-logo {
   pointer-events: none;
   margin-top: -10px
 }
 
-.tgh-uiverse-card-aadium-fast-pig-0 .App-button {
+.puzel-uiverse-card-aadium-fast-pig-0 .App-button {
   padding: 10px 20px;
   background-color: transparent;
   color: #61dafb;
@@ -30,18 +30,18 @@
   transition: 0.2s;
 }
 
-.tgh-uiverse-card-aadium-fast-pig-0 .App-button:hover {
+.puzel-uiverse-card-aadium-fast-pig-0 .App-button:hover {
   color: #1e2127;
   background-color: #61dafb;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tgh-uiverse-card-aadium-fast-pig-0 .App-logo {
-    animation: App-logo-spin-tgh-uiverse-card-aadium-fast-pig-0 infinite 5s linear;
+  .puzel-uiverse-card-aadium-fast-pig-0 .App-logo {
+    animation: App-logo-spin-puzel-uiverse-card-aadium-fast-pig-0 infinite 5s linear;
   }
 }
 
-@keyframes App-logo-spin-tgh-uiverse-card-aadium-fast-pig-0 {
+@keyframes App-logo-spin-puzel-uiverse-card-aadium-fast-pig-0 {
   from {
     transform: rotate(0deg);
   }

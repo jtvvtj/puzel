@@ -8,7 +8,7 @@ export interface ButtonChanduofflHelplessChipmunk35Props {
 export function ButtonChanduofflHelplessChipmunk35({ text = "Send Message", className }: ButtonChanduofflHelplessChipmunk35Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-chanduoffl-helpless-chipmunk-35 " + className : "tgh-uiverse-button-chanduoffl-helpless-chipmunk-35"}
+      className={className ? "puzel-uiverse-button-chanduoffl-helpless-chipmunk-35 " + className : "puzel-uiverse-button-chanduoffl-helpless-chipmunk-35"}
       style={{ display: "contents" }}
     >
       <button className="button">

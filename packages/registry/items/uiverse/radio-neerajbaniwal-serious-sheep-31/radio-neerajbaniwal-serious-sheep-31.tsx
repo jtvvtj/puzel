@@ -8,7 +8,7 @@ export interface RadioNeerajbaniwalSeriousSheep31Props {
 export function RadioNeerajbaniwalSeriousSheep31({ text = "d) all of the above", className }: RadioNeerajbaniwalSeriousSheep31Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-neerajbaniwal-serious-sheep-31 " + className : "tgh-uiverse-radio-neerajbaniwal-serious-sheep-31"}
+      className={className ? "puzel-uiverse-radio-neerajbaniwal-serious-sheep-31 " + className : "puzel-uiverse-radio-neerajbaniwal-serious-sheep-31"}
       style={{ display: "contents" }}
     >
       <div className="radiogroup">

@@ -1,7 +1,7 @@
 /* SVG loader made by: csozi | Website: www.csozi.hu*/
 
 /*You dont need this "p" style*/
-.tgh-uiverse-loader-csozidev-curly-crab-48 .text {
+.puzel-uiverse-loader-csozidev-curly-crab-48 .text {
   font-weight: bolder;
   font-size: 17px;
   color: black;
@@ -12,7 +12,7 @@
   text-align: center;
 }
 
-.tgh-uiverse-loader-csozidev-curly-crab-48 .loader {
+.puzel-uiverse-loader-csozidev-curly-crab-48 .loader {
   overflow: visible;
   height: fit-content;
   width: fit-content;
@@ -20,15 +20,15 @@
   display: flex;
 }
 
-.tgh-uiverse-loader-csozidev-curly-crab-48 .logo {
+.puzel-uiverse-loader-csozidev-curly-crab-48 .logo {
   fill: none;
   stroke-dasharray: 20px;
   /*<-- Play with this number until it look cool */
   stroke: black;
-  animation: load-tgh-uiverse-loader-csozidev-curly-crab-48 15s infinite linear;
+  animation: load-puzel-uiverse-loader-csozidev-curly-crab-48 15s infinite linear;
 }
 
-@keyframes load-tgh-uiverse-loader-csozidev-curly-crab-48 {
+@keyframes load-puzel-uiverse-loader-csozidev-curly-crab-48 {
   0% {
     stroke-dashoffset: 0px;
   }

@@ -5,7 +5,7 @@ export interface LoaderFanishahTerribleSnake34Props {
 
 export function LoaderFanishahTerribleSnake34({ className }: LoaderFanishahTerribleSnake34Props) {
   return (
-    <div className={className ? "tgh-uiverse-loader-fanishah-terrible-snake-34 " + className : "tgh-uiverse-loader-fanishah-terrible-snake-34"}>
+    <div className={className ? "puzel-uiverse-loader-fanishah-terrible-snake-34 " + className : "puzel-uiverse-loader-fanishah-terrible-snake-34"}>
       <div>
         <svg
           className="loader"

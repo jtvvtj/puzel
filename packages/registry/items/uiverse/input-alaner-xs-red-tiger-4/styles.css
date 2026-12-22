@@ -1,4 +1,4 @@
-.tgh-uiverse-input-alaner-xs-red-tiger-4 .input {
+.puzel-uiverse-input-alaner-xs-red-tiger-4 .input {
  border: 3px solid rgb(127, 170, 170);
  border-radius: 20px;
  background-image: linear-gradient(120deg,#3c3c3c,#585858);
@@ -11,6 +11,6 @@
  max-width: 170px;
 }
 
-.tgh-uiverse-input-alaner-xs-red-tiger-4 .input:focus {
+.puzel-uiverse-input-alaner-xs-red-tiger-4 .input:focus {
  outline-color: rgb(127, 170, 170);
 }

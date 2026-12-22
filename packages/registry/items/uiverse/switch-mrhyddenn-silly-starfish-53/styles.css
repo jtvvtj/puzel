@@ -1,29 +1,29 @@
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input {
   display: none
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .on, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .off {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .on, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .off {
   position: absolute;
   text-align: center;
   text-shadow: inset 1px 1px 1px black;
   width: 100%;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .on {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .on {
   color: #fff;
   top: 10px;
   transition: all 0.1s;
   font-family: sans-serif
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .off {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .off {
   color: #636161;
   bottom: 5px;
   transition: all 0.1s;
   transform: scaleY(0.85);
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .but {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .but {
   background-color: #000;
   border-radius: 400px 400px 400px 400px / 400px 400px 300px 300px;
   border-bottom-width: 0px;
@@ -41,7 +41,7 @@
   width: 40px;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .back {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .back {
   background-color: #000;
   background-image: -webkit-linear-gradient(0deg, transparent 30%, transparent 65%)
     ,-webkit-linear-gradient(0deg, rgba(245, 245, 245, 0) 30%, rgba(150,150,150,.1) 50%, rgba(150,150,150,0) 70%);
@@ -53,23 +53,23 @@
   width: 50px;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .on, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .off {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .on, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .off {
   text-shadow: inset 1px 1px 1px black;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .on {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .on {
   color: rgb(141, 141, 141);
   top: 10px;
   transform: scaleY(0.85);
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .off {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .off {
   color: #fff;
   bottom: 5px;
   transform: scaleY(1);
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .but {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back .but {
   background: #232323;
   background-image: -webkit-radial-gradient(55% 18%,circle closest-corner,rgba(0,0,0,.3) ,rgba(0,0,0,0));
   border-radius: 410px 410px 410px 410px / 310px 310px 410px 410px;
@@ -82,7 +82,7 @@
   margin-top: 20px;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 input:checked + .back {
   background-image: -webkit-linear-gradient(90deg, black 30%, transparent 65%)
     ,-webkit-linear-gradient(180deg, rgba(250,250,250,0) 0%, rgba(250,250,250,.4) 50%, rgba(150,150,150,0) 100%);
   box-shadow: 28px 28px 28px -28px rgba(0,0,0,.1)
@@ -92,11 +92,11 @@
   padding: 2px 4px;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .l, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .r {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .l, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .r {
   margin: 0 auto;
   text-align: center;
 }
 
-.tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .round, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 #onoff, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .back, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .but, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .on, .tgh-uiverse-switch-mrhyddenn-silly-starfish-53 .off {
+.puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .round, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 #onoff, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .back, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .but, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .on, .puzel-uiverse-switch-mrhyddenn-silly-starfish-53 .off {
   user-select: none;
 }

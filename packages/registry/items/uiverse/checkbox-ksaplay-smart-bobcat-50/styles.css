@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 .container input {
+.puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -6,7 +6,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 .container {
+.puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -15,29 +15,29 @@
   transition: 100ms;
 }
 
-.tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 .checkmark {
+.puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 .checkmark {
   top: 0;
   left: 0;
   height: 2em;
   width: 2em;
   transition: 100ms;
-  animation: dislike_effect-tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 400ms ease;
+  animation: dislike_effect-puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 400ms ease;
 }
 
-.tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 .container input:checked ~ .checkmark path {
+.puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 .container input:checked ~ .checkmark path {
   fill: #FF5353;
   stroke-width: 0;
 }
 
-.tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 .container input:checked ~ .checkmark {
-  animation: like_effect-tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 400ms ease;
+.puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 .container input:checked ~ .checkmark {
+  animation: like_effect-puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 400ms ease;
 }
 
-.tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 .container:hover {
+.puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 .container:hover {
   transform: scale(1.1);
 }
 
-@keyframes like_effect-tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 {
+@keyframes like_effect-puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 {
   0% {
     transform: scale(0);
   }
@@ -51,7 +51,7 @@
   }
 }
 
-@keyframes dislike_effect-tgh-uiverse-checkbox-ksaplay-smart-bobcat-50 {
+@keyframes dislike_effect-puzel-uiverse-checkbox-ksaplay-smart-bobcat-50 {
   0% {
     transform: scale(0);
   }

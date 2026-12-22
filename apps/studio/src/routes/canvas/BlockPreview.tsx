@@ -8,7 +8,7 @@ import { memo, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { create } from 'zustand'
 import { GripVertical } from '@/components/icons'
-import type { ManifestIndexEntry } from '@tgh/registry/schema'
+import type { ManifestIndexEntry } from '@puzel/registry/schema'
 import { PreviewFrame } from '@/components/PreviewFrame'
 import { CategoryIcon } from '@/components/book/CategoryIcon'
 import { catLabel, missingThumbs, thumbUrl } from '@/components/book/catalog'
@@ -62,7 +62,7 @@ function Thumb({ item }: { item: Item }) {
   const [blank, setBlank] = useState(blankThumbs.has(url))
   if (failed || blank)
     return (
-      <div className="tgh-dots grid h-full w-full place-items-center text-muted-foreground">
+      <div className="puzel-dots grid h-full w-full place-items-center text-muted-foreground">
         <span className="flex flex-col items-center gap-1.5">
           <span className="grid size-9 place-items-center rounded-lg border bg-card shadow-xs">
             <CategoryIcon category={item.categories[0] ?? 'misc'} className="size-4" />

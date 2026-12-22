@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest'
 const raiz = mkdtempSync(join(tmpdir(), 'puzel-hechas-cat-'))
 const fila = (r: string, x: Record<string, unknown>) => ({ id: r.replace('/', '__'), r, d: `La app ${r}`, h: null, k: 'app', p: ['web'], c: [], s: [], l: 'MIT', st: 100, sc: 60, t: 'T1', pu: '2026-12-01', sha: null, lang: 'Python', ...x })
 let H: typeof import('../src/hechas')
-const antes = process.env.PUZEL_TGH_ROOT
+const antes = process.env.PUZEL_ROOT
 beforeAll(async () => {
   mkdirSync(join(raiz, 'data', 'apps'), { recursive: true })
   writeFileSync(join(raiz, 'data', 'apps', 'index.json'), JSON.stringify({ rows: [
@@ -17,11 +17,11 @@ beforeAll(async () => {
     fila('d/dudosa', { c: ['por-revisar'] }),
   ] }))
   writeFileSync(join(raiz, 'data', 'apps', 'bases.json'), '{}')
-  process.env.PUZEL_TGH_ROOT = raiz
+  process.env.PUZEL_ROOT = raiz
   H = await import('../src/hechas')
 })
 afterAll(() => {
-  process.env.PUZEL_TGH_ROOT = antes
+  process.env.PUZEL_ROOT = antes
   rmSync(raiz, { recursive: true, force: true })
 })
 

@@ -6,7 +6,7 @@ export interface SkeletonBasicoProps {
 export function SkeletonBasico({ className }: SkeletonBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="skeleton h-32 w-32" />

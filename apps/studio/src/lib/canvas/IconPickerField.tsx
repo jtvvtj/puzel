@@ -3,7 +3,7 @@
  * (API pública de Iconify, solo sets con licencia permisiva).
  */
 import { useEffect, useState } from 'react'
-import { PERMISSIVE_ICON_SETS, parseIconName, safeIconName } from '@tgh/exporter'
+import { PERMISSIVE_ICON_SETS, parseIconName, safeIconName } from '@puzel/exporter'
 import { useT } from '@/lib/idioma'
 import { IconifyIcon, searchIcons, SUGGESTED_ICONS } from './iconify'
 

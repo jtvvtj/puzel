@@ -1,4 +1,4 @@
-.tgh-uiverse-form-alexruix-tender-badger-50 .form-box {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form-box {
   max-width: 300px;
   background: #f1f7fe;
   overflow: hidden;
@@ -6,7 +6,7 @@
   color: #010101;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .form {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -16,18 +16,18 @@
 }
 
 /*Form text*/
-.tgh-uiverse-form-alexruix-tender-badger-50 .title {
+.puzel-uiverse-form-alexruix-tender-badger-50 .title {
   font-weight: bold;
   font-size: 1.6rem;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .subtitle {
+.puzel-uiverse-form-alexruix-tender-badger-50 .subtitle {
   font-size: 1rem;
   color: #666;
 }
 
 /*Inputs box*/
-.tgh-uiverse-form-alexruix-tender-badger-50 .form-container {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form-container {
   overflow: hidden;
   border-radius: 8px;
   background-color: #fff;
@@ -35,7 +35,7 @@
   width: 100%;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .input {
+.puzel-uiverse-form-alexruix-tender-badger-50 .input {
   background: none;
   border: 0;
   outline: 0;
@@ -46,26 +46,26 @@
   padding: 8px 15px;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .form-section {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form-section {
   padding: 16px;
   font-size: .85rem;
   background-color: #e0ecfb;
   box-shadow: rgb(0 0 0 / 8%) 0 -1px;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .form-section a {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form-section a {
   font-weight: bold;
   color: #0066ff;
   transition: color .3s ease;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .form-section a:hover {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form-section a:hover {
   color: #005ce6;
   text-decoration: underline;
 }
 
 /*Button*/
-.tgh-uiverse-form-alexruix-tender-badger-50 .form button {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form button {
   background-color: #0066ff;
   color: #fff;
   border: 0;
@@ -77,6 +77,6 @@
   transition: background-color .3s ease;
 }
 
-.tgh-uiverse-form-alexruix-tender-badger-50 .form button:hover {
+.puzel-uiverse-form-alexruix-tender-badger-50 .form button:hover {
   background-color: #005ce6;
 }

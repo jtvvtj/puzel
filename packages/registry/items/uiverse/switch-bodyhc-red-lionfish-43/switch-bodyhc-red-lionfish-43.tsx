@@ -8,7 +8,7 @@ export interface SwitchBodyhcRedLionfish43Props {
 export function SwitchBodyhcRedLionfish43({ text = "Unchecked:", className }: SwitchBodyhcRedLionfish43Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-bodyhc-red-lionfish-43 " + className : "tgh-uiverse-switch-bodyhc-red-lionfish-43"}
+      className={className ? "puzel-uiverse-switch-bodyhc-red-lionfish-43 " + className : "puzel-uiverse-switch-bodyhc-red-lionfish-43"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-35">

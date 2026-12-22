@@ -6,7 +6,7 @@ export interface CheckboxVinodjangid07TerribleStarfish29Props {
 export function CheckboxVinodjangid07TerribleStarfish29({ className }: CheckboxVinodjangid07TerribleStarfish29Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 " + className : "tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29"}
+      className={className ? "puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 " + className : "puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" id="checkboxInput" />

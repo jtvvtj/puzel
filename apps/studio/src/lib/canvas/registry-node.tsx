@@ -7,8 +7,8 @@
  * - contenedor con alto para items "fill" (backgrounds/heros), igual que el exportador.
  */
 import { Component, lazy, Suspense, type ComponentType, type ErrorInfo, type LazyExoticComponent, type ReactNode } from 'react'
-import type { ManifestEntry } from '@tgh/registry/schema'
-import { fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from '@tgh/exporter/registry-node'
+import type { ManifestEntry } from '@puzel/registry/schema'
+import { fillWrapperClass, INTERNAL_PROPS, resolveView, slotKeys } from '@puzel/exporter/registry-node'
 import { loadComponent, loadDemo, loadSource } from '@/lib/registry-detail'
 import { t } from '@/lib/idioma'
 import { useFrameStyle } from './frame-context'

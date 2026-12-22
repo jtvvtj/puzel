@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs {
   position: relative;
   display: flex;
   border-radius: 0.5rem;
@@ -9,11 +9,11 @@
   padding: 1rem 1rem 0 1rem;
 }
 
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input {
   display: none;
 }
 
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio .name {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio .name {
   display: flex;
   cursor: pointer;
   align-items: center;
@@ -27,18 +27,18 @@
   position: relative;
 }
 
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name {
   background-color: #e8e8e8;
   font-weight: 600;
 }
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input + .name:hover {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input + .name:hover {
   color: #fff;
 }
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name:hover {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name:hover {
   color: #1d1d29;
 }
 
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::after, .tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::before {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::after, .puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::before {
   content: "";
   position: absolute;
   width: 10px;
@@ -47,12 +47,12 @@
   bottom: 0;
 }
 
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::after {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::after {
   right: -10px;
   border-bottom-left-radius: 300px;
   box-shadow: -3px 3px 0px 3px #e8e8e8;
 }
-.tgh-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::before {
+.puzel-uiverse-radio-spacious74-lovely-goose-53 .radio-inputs .radio input:checked + .name::before {
   left: -10px;
   border-bottom-right-radius: 300px;
   box-shadow: 3px 3px 0px 3px #e8e8e8;

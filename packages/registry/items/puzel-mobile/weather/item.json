@@ -1,0 +1,78 @@
+{
+  "name": "weather",
+  "title": "Clima",
+  "description": "Clima con cielo degradado, pronóstico por hora y por día, métricas y cambio °C/°F.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "dashboard"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "clima",
+    "tiempo",
+    "pronóstico"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Weather",
+  "files": [
+    "weather.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "city": {
+      "type": "text",
+      "label": "Ciudad",
+      "default": "Santiago"
+    },
+    "temperature": {
+      "type": "number",
+      "label": "Temperatura (°C)",
+      "default": 24,
+      "min": -30,
+      "max": 50,
+      "step": 1
+    },
+    "condition": {
+      "type": "text",
+      "label": "Condición",
+      "default": "Mayormente despejado"
+    },
+    "skyFrom": {
+      "type": "color",
+      "label": "Cielo (arriba)",
+      "default": "#38bdf8"
+    },
+    "skyTo": {
+      "type": "color",
+      "label": "Cielo (abajo)",
+      "default": "#1e40af"
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/weather",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -8,7 +8,7 @@ export interface CardZstarpanda0210WiseMonkey27Props {
 export function CardZstarpanda0210WiseMonkey27({ text = "Track my package", className }: CardZstarpanda0210WiseMonkey27Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-zstarpanda0210-wise-monkey-27 " + className : "tgh-uiverse-card-zstarpanda0210-wise-monkey-27"}
+      className={className ? "puzel-uiverse-card-zstarpanda0210-wise-monkey-27 " + className : "puzel-uiverse-card-zstarpanda0210-wise-monkey-27"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,29 +1,29 @@
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-container {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-container {
   margin: 0 auto;
   max-width: 300px;
   color: white;
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-wrapper {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-wrapper {
   margin-bottom: 20px;
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-button {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-button {
   display: flex;
   align-items: center;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-button:hover {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-button:hover {
   transform: translateY(-2px);
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-button input[type="radio"] {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-button input[type="radio"] {
   display: none;
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-checkmark {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-checkmark {
   display: inline-block;
   position: relative;
   width: 16px;
@@ -33,7 +33,7 @@
   border-radius: 50%;
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-checkmark:before {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-checkmark:before {
   content: "";
   position: absolute;
   top: 50%;
@@ -46,11 +46,11 @@
   transition: all 0.2s ease-in-out;
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-button input[type="radio"]:checked ~ .radio-checkmark:before {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-button input[type="radio"]:checked ~ .radio-checkmark:before {
   transform: translate(-50%, -50%) scale(1);
 }
 
-.tgh-uiverse-radio-jkhuger-dull-lizard-58 .radio-label {
+.puzel-uiverse-radio-jkhuger-dull-lizard-58 .radio-label {
   font-size: 16px;
   font-weight: 600;
 }

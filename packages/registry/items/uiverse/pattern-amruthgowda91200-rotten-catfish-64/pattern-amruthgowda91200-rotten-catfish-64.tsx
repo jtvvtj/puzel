@@ -6,7 +6,7 @@ export interface PatternAmruthgowda91200RottenCatfish64Props {
 export function PatternAmruthgowda91200RottenCatfish64({ className }: PatternAmruthgowda91200RottenCatfish64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-amruthgowda91200-rotten-catfish-64 " + className : "tgh-uiverse-pattern-amruthgowda91200-rotten-catfish-64"}
+      className={className ? "puzel-uiverse-pattern-amruthgowda91200-rotten-catfish-64 " + className : "puzel-uiverse-pattern-amruthgowda91200-rotten-catfish-64"}
       style={{ display: "contents" }}
     >
       <div className="container" />

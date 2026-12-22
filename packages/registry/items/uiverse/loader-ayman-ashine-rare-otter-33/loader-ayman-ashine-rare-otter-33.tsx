@@ -8,7 +8,7 @@ export interface LoaderAymanAshineRareOtter33Props {
 export function LoaderAymanAshineRareOtter33({ text = "loading", className }: LoaderAymanAshineRareOtter33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-ayman-ashine-rare-otter-33 " + className : "tgh-uiverse-loader-ayman-ashine-rare-otter-33"}
+      className={className ? "puzel-uiverse-loader-ayman-ashine-rare-otter-33 " + className : "puzel-uiverse-loader-ayman-ashine-rare-otter-33"}
       style={{ display: "contents" }}
     >
       <div className="loader">

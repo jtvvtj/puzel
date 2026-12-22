@@ -8,7 +8,7 @@ export interface CardKemboiDunSlimyChicken73Props {
 export function CardKemboiDunSlimyChicken73({ text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", className }: CardKemboiDunSlimyChicken73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-kemboi-dun-slimy-chicken-73 " + className : "tgh-uiverse-card-kemboi-dun-slimy-chicken-73"}
+      className={className ? "puzel-uiverse-card-kemboi-dun-slimy-chicken-73 " + className : "puzel-uiverse-card-kemboi-dun-slimy-chicken-73"}
       style={{ display: "contents" }}
     >
       <div className="card">

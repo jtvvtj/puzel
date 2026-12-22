@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-navarog21-little-falcon-37 .loader {
+.puzel-uiverse-loader-navarog21-little-falcon-37 .loader {
   background-color: black;
   position: relative;
   width: 2.5em;
@@ -10,20 +10,20 @@
   inset 5px 5px 12px rgba(44, 0, 114, 0.8),
   inset 8px 8px 1px rgba(160, 120, 255, 0.7),
   0px 0px 1px rgba(160, 120, 255, 0.6);
-  animation: 1.2s linear infinite 0s running first682-tgh-uiverse-loader-navarog21-little-falcon-37;
+  animation: 1.2s linear infinite 0s running first682-puzel-uiverse-loader-navarog21-little-falcon-37;
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 .loader div {
+.puzel-uiverse-loader-navarog21-little-falcon-37 .loader div {
   width: inherit;
   height: inherit;
   position: absolute;
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 #first {
+.puzel-uiverse-loader-navarog21-little-falcon-37 #first {
   transform: rotate(90deg)
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 #first::before {
+.puzel-uiverse-loader-navarog21-little-falcon-37 #first::before {
   --width: 1em;
   --height: 1em;
   content: "";
@@ -36,14 +36,14 @@
   box-shadow: inset 5px 5px 10px rgb(160, 120, 255),
   0px 0px 2px white;
   border-radius: 50px;
-  animation: 0.8s ease-in 0s infinite running jump2-tgh-uiverse-loader-navarog21-little-falcon-37;
+  animation: 0.8s ease-in 0s infinite running jump2-puzel-uiverse-loader-navarog21-little-falcon-37;
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 #second {
+.puzel-uiverse-loader-navarog21-little-falcon-37 #second {
   transform: rotate(90deg);
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 #second::before {
+.puzel-uiverse-loader-navarog21-little-falcon-37 #second::before {
   --width: 1em;
   --height: 1em;
   content: "";
@@ -56,14 +56,14 @@
   box-shadow: inset 5px 5px 10px rgb(160, 120, 255),
   0px 0px 2px white;
   border-radius: 50px;
-  animation: 1.5s ease-in 0s infinite running jump2-tgh-uiverse-loader-navarog21-little-falcon-37;
+  animation: 1.5s ease-in 0s infinite running jump2-puzel-uiverse-loader-navarog21-little-falcon-37;
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 #third {
+.puzel-uiverse-loader-navarog21-little-falcon-37 #third {
   transform: rotate(90deg)
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 #third::before {
+.puzel-uiverse-loader-navarog21-little-falcon-37 #third::before {
   --width: 1em;
   --height: 1em;
   content: "";
@@ -76,10 +76,10 @@
   box-shadow: inset 5px 5px 10px rgb(160, 120, 255),
   0px 0px 2px white;
   border-radius: 50px;
-  animation: 1.6s ease-in 0s infinite running jump2-tgh-uiverse-loader-navarog21-little-falcon-37;
+  animation: 1.6s ease-in 0s infinite running jump2-puzel-uiverse-loader-navarog21-little-falcon-37;
 }
 
-.tgh-uiverse-loader-navarog21-little-falcon-37 .loader::after {
+.puzel-uiverse-loader-navarog21-little-falcon-37 .loader::after {
   --width: 1em;
   --height: 1em;
   content: "";
@@ -92,10 +92,10 @@
   box-shadow: inset 5px 5px 10px rgb(160, 120, 255),
   0px 0px 2px white;
   border-radius: 50px;
-  animation: 1.2s ease-in 1s alternate infinite running jump2-tgh-uiverse-loader-navarog21-little-falcon-37;
+  animation: 1.2s ease-in 1s alternate infinite running jump2-puzel-uiverse-loader-navarog21-little-falcon-37;
 }
 
-@keyframes first682-tgh-uiverse-loader-navarog21-little-falcon-37 {
+@keyframes first682-puzel-uiverse-loader-navarog21-little-falcon-37 {
   0% {
     transform: rotate(0deg);
   }
@@ -121,7 +121,7 @@
   }
 }
 
-@keyframes jump2-tgh-uiverse-loader-navarog21-little-falcon-37 {
+@keyframes jump2-puzel-uiverse-loader-navarog21-little-falcon-37 {
   0% {
     top: 100%;
   }

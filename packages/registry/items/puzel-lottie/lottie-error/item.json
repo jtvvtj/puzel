@@ -1,0 +1,89 @@
+{
+  "name": "lottie-error",
+  "title": "Error Lottie",
+  "description": "Estado de error con X animada que tiembla, mensaje y acciones de reintento.",
+  "library": "puzel-lottie",
+  "categories": [
+    "feedback"
+  ],
+  "tags": [
+    "lottie",
+    "error",
+    "fallo",
+    "reintentar"
+  ],
+  "platforms": [
+    "web"
+  ],
+  "runtime": "react",
+  "exportName": "LottieError",
+  "files": [
+    "lottie-error.tsx",
+    "animation.ts"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "lottie-react"
+  ],
+  "registryDependencies": [
+    "puzel-lottie/lottie-player"
+  ],
+  "props": {
+    "color": {
+      "type": "color",
+      "label": "Color",
+      "default": "#dc2626"
+    },
+    "size": {
+      "type": "number",
+      "label": "Tamaño (px)",
+      "default": 140,
+      "min": 64,
+      "max": 320,
+      "step": 4
+    },
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "No pudimos procesar tu pago"
+    },
+    "message": {
+      "type": "textarea",
+      "label": "Mensaje",
+      "default": "Tu banco rechazó la operación. Revisa los datos de la tarjeta e inténtalo de nuevo."
+    },
+    "retryLabel": {
+      "type": "text",
+      "label": "Botón reintentar",
+      "default": "Reintentar"
+    },
+    "secondaryLabel": {
+      "type": "text",
+      "label": "Acción secundaria",
+      "default": "Usar otro método"
+    },
+    "speed": {
+      "type": "number",
+      "label": "Velocidad",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 440,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-lottie/lottie-error",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-16"
+}

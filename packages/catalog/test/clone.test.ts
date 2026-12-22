@@ -85,9 +85,10 @@ describe('disco efectivo (WSL: C: manda)', () => {
     expect(effectiveFreeBytes('/home/x', null, m)).toBe(700)
     expect(effectiveFreeBytes('/home/x', '/mnt/c', () => null)).toBeNull()
   })
-  it('TGH_HOST_DISK fija o desactiva el disco del anfitrión', () => {
-    expect(hostDiskPath({ TGH_HOST_DISK: '/mnt/d' }, () => false)).toBe('/mnt/d')
-    expect(hostDiskPath({ TGH_HOST_DISK: '' }, () => true)).toBeNull()
+  it('PUZEL_HOST_DISK fija o desactiva el disco del anfitrión', () => {
+    expect(hostDiskPath({ PUZEL_HOST_DISK: '/mnt/d' }, () => false)).toBe('/mnt/d')
+    expect(hostDiskPath({ PUZEL_HOST_DISK: '' }, () => true)).toBeNull()
+    expect(hostDiskPath({ TGH_HOST_DISK: '/mnt/e' }, () => true)).toBe('/mnt/e')
     expect(hostDiskPath({}, (p) => p === '/mnt/c')).toBe('/mnt/c')
     expect(hostDiskPath({}, () => false)).toBeNull()
   })

@@ -8,7 +8,7 @@ export interface FormPraashoo7BitterPig24Props {
 export function FormPraashoo7BitterPig24({ text = "Submit", className }: FormPraashoo7BitterPig24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-praashoo7-bitter-pig-24 " + className : "tgh-uiverse-form-praashoo7-bitter-pig-24"}
+      className={className ? "puzel-uiverse-form-praashoo7-bitter-pig-24 " + className : "puzel-uiverse-form-praashoo7-bitter-pig-24"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

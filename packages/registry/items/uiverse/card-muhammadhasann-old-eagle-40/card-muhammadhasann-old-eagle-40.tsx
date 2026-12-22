@@ -8,7 +8,7 @@ export interface CardMuhammadhasannOldEagle40Props {
 export function CardMuhammadhasannOldEagle40({ text = "Add to cart", className }: CardMuhammadhasannOldEagle40Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-muhammadhasann-old-eagle-40 " + className : "tgh-uiverse-card-muhammadhasann-old-eagle-40"}
+      className={className ? "puzel-uiverse-card-muhammadhasann-old-eagle-40 " + className : "puzel-uiverse-card-muhammadhasann-old-eagle-40"}
       style={{ display: "contents" }}
     >
       <div className="card">

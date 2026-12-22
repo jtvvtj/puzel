@@ -8,7 +8,7 @@ export interface ButtonSalladshooterNeatBear90Props {
 export function ButtonSalladshooterNeatBear90({ text = "Share", className }: ButtonSalladshooterNeatBear90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-salladshooter-neat-bear-90 " + className : "tgh-uiverse-button-salladshooter-neat-bear-90"}
+      className={className ? "puzel-uiverse-button-salladshooter-neat-bear-90 " + className : "puzel-uiverse-button-salladshooter-neat-bear-90"}
       style={{ display: "contents" }}
     >
       <button className="button">

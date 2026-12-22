@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__container {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__container {
   --primary-clr-1: #2bbee7;
   --primary-clr-2: #0e728e;
   --text-clr-1: #8f8f8f;
@@ -12,7 +12,7 @@
   gap: 0.5em;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox {
   --dimension: 1.5em;
   --tick-dimension: 0.15em;
 
@@ -27,15 +27,15 @@
   rotate: 45deg;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked {
-  animation: shrink-tgh-uiverse-checkbox-timbar09-popular-bulldog-40 0.5s ease forwards;
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked {
+  animation: shrink-puzel-uiverse-checkbox-timbar09-popular-bulldog-40 0.5s ease forwards;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:not(:checked) {
-  animation: grow-tgh-uiverse-checkbox-timbar09-popular-bulldog-40 0.5s 0.75s ease forwards;
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:not(:checked) {
+  animation: grow-puzel-uiverse-checkbox-timbar09-popular-bulldog-40 0.5s 0.75s ease forwards;
 }
 
-@keyframes shrink-tgh-uiverse-checkbox-timbar09-popular-bulldog-40 {
+@keyframes shrink-puzel-uiverse-checkbox-timbar09-popular-bulldog-40 {
   0% {
     scale: 1;
     background-color: var(--checkbox-bg-clr);
@@ -58,7 +58,7 @@
   }
 }
 
-@keyframes grow-tgh-uiverse-checkbox-timbar09-popular-bulldog-40 {
+@keyframes grow-puzel-uiverse-checkbox-timbar09-popular-bulldog-40 {
   0% {
     scale: 0;
     background-color: transparent;
@@ -72,7 +72,7 @@
   }
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:before, .tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:after {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:before, .puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:after {
   content: "";
   position: absolute;
   top: calc(50% - var(--tick-dimension) / 2);
@@ -82,18 +82,18 @@
   border-radius: 10rem;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox::before {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox::before {
   background-color: transparent;
   top: calc(var(--dimension) * 0.65);
   left: 0;
   width: var(--tick-dimension);
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:not(:checked)::before {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:not(:checked)::before {
   transition: background-color 0.3s 0.5s ease-in-out, width 0.5s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked::before {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked::before {
   background-color: var(--primary-clr-1);
   top: calc(var(--dimension) * 0.65);
   left: 0;
@@ -102,18 +102,18 @@
     width 0.5s 0.75s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox::after {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox::after {
   background-color: transparent;
   top: 0;
   left: calc((var(--dimension) * 0.5) - var(--tick-dimension));
   height: var(--tick-dimension);
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:not(:checked)::after {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:not(:checked)::after {
   transition: background-color 0.3s 0.5s ease-in-out, height 0.5s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked::after {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked::after {
   background-color: var(--primary-clr-2);
   top: 0;
   left: calc((var(--dimension) * 0.5) - var(--tick-dimension));
@@ -121,7 +121,7 @@
   transition: background-color 0.3s 0.3s ease-in-out, height 0.5s 1s ease-in-out;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label {
   --hover: #cdcdcd;
   --checked: #8f8f8f49;
   --stroke-dimension: 0.05em;
@@ -132,19 +132,19 @@
   transition: color 0.3s;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label:hover {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label:hover {
   color: var(--hover);
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked + .checkbox__label--text {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked + .checkbox__label--text {
   color: var(--checked);
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label--text {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label--text {
   position: relative;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label--text::before {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label--text::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -155,13 +155,13 @@
   border-radius: 1em;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label--text::before {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox__label--text::before {
   background-color: var(--primary-clr-1);
   width: 0;
   transition: width 0.5s, background-color 0.3s 0.5s;
 }
 
-.tgh-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked + .checkbox__label--text::before {
+.puzel-uiverse-checkbox-timbar09-popular-bulldog-40 .checkbox:checked + .checkbox__label--text::before {
   background-color: var(--checked);
   width: calc(100% + var(--stroke-dimension));
   transition: width 1.25s 0.75s, background-color 0.5s 2s;

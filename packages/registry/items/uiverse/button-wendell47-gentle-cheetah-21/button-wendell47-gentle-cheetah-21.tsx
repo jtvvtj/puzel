@@ -8,7 +8,7 @@ export interface ButtonWendell47GentleCheetah21Props {
 export function ButtonWendell47GentleCheetah21({ text = "Get in touch", className }: ButtonWendell47GentleCheetah21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-wendell47-gentle-cheetah-21 " + className : "tgh-uiverse-button-wendell47-gentle-cheetah-21"}
+      className={className ? "puzel-uiverse-button-wendell47-gentle-cheetah-21 " + className : "puzel-uiverse-button-wendell47-gentle-cheetah-21"}
       style={{ display: "contents" }}
     >
       <button className="button">{text}<div className="hoverEffect"><div /></div></button>

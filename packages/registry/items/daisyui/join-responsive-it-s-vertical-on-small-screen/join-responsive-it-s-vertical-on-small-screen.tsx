@@ -8,7 +8,7 @@ export interface JoinResponsiveItSVerticalOnSmallScreenProps {
 export function JoinResponsiveItSVerticalOnSmallScreen({ buttonText = "Button", className }: JoinResponsiveItSVerticalOnSmallScreenProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="join join-vertical lg:join-horizontal">

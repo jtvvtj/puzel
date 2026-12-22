@@ -8,7 +8,7 @@ export interface AuraBasicoProps {
 export function AuraBasico({ text = "This card has aura", className }: AuraBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="aura">

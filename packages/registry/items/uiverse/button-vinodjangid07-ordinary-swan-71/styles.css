@@ -1,4 +1,4 @@
-.tgh-uiverse-button-vinodjangid07-ordinary-swan-71 .button {
+.puzel-uiverse-button-vinodjangid07-ordinary-swan-71 .button {
   width: 140px;
   height: 40px;
   display: flex;
@@ -16,29 +16,29 @@
   box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.116);
 }
 
-.tgh-uiverse-button-vinodjangid07-ordinary-swan-71 .bell {
+.puzel-uiverse-button-vinodjangid07-ordinary-swan-71 .bell {
   width: 13px;
 }
 
-.tgh-uiverse-button-vinodjangid07-ordinary-swan-71 .bell path {
+.puzel-uiverse-button-vinodjangid07-ordinary-swan-71 .bell path {
   fill: rgb(255, 255, 255);
 }
 
-.tgh-uiverse-button-vinodjangid07-ordinary-swan-71 .button:hover {
+.puzel-uiverse-button-vinodjangid07-ordinary-swan-71 .button:hover {
   background: linear-gradient(to left,rgb(154, 131, 255),rgb(135, 91, 255));
 }
 
-.tgh-uiverse-button-vinodjangid07-ordinary-swan-71 .button:active {
+.puzel-uiverse-button-vinodjangid07-ordinary-swan-71 .button:active {
   transform: scale(0.97);
   transition-duration: .2s;
 }
 
-.tgh-uiverse-button-vinodjangid07-ordinary-swan-71 .button:hover .bell {
-  animation: bellRing-tgh-uiverse-button-vinodjangid07-ordinary-swan-71 0.9s both;
+.puzel-uiverse-button-vinodjangid07-ordinary-swan-71 .button:hover .bell {
+  animation: bellRing-puzel-uiverse-button-vinodjangid07-ordinary-swan-71 0.9s both;
 }
 
 /* bell ringing animation keyframes*/
-@keyframes bellRing-tgh-uiverse-button-vinodjangid07-ordinary-swan-71 {
+@keyframes bellRing-puzel-uiverse-button-vinodjangid07-ordinary-swan-71 {
   0%,
   100% {
     transform-origin: top;

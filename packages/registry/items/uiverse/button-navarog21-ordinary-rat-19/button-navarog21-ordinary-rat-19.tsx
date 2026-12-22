@@ -8,7 +8,7 @@ export interface ButtonNavarog21OrdinaryRat19Props {
 export function ButtonNavarog21OrdinaryRat19({ text = "P L A Y", className }: ButtonNavarog21OrdinaryRat19Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-navarog21-ordinary-rat-19 " + className : "tgh-uiverse-button-navarog21-ordinary-rat-19"}
+      className={className ? "puzel-uiverse-button-navarog21-ordinary-rat-19 " + className : "puzel-uiverse-button-navarog21-ordinary-rat-19"}
       style={{ display: "contents" }}
     >
       <button>

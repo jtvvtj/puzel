@@ -1,4 +1,4 @@
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button {
  position: relative;
  text-decoration: none;
  font-size: 15px;
@@ -11,7 +11,7 @@
  -webkit-box-reflect: bottom 1px linear-gradient(transparent, #0004);
 }
 
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button span {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button span {
  position: absolute;
  display: flex;
  justify-content: center;
@@ -26,11 +26,11 @@
  z-index: 1;
 }
 
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button:hover span {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button:hover span {
  color: rgba(255,255,255,1);
 }
 
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button::before {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button::before {
  content: '';
  position: absolute;
  width: 100%;
@@ -41,10 +41,10 @@
  opacity: 0;
  transition: 0.5s;
  background: linear-gradient(45deg,#91155d,#525296,#0f0,#ff0,#fb0094,#00f,#0f0,#ff0);
- animation: animate123-tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 20% linear infinte;
+ animation: animate123-puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 20% linear infinte;
 }
 
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button::after {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button::after {
  content: '';
  position: absolute;
  width: 100%;
@@ -55,14 +55,14 @@
  filter: blur(20px);
  transition: 0.5s;
  background: linear-gradient(45deg,#91155d,#525296,#0f0,#ff0,#fb0094,#00f,#0f0,#ff0);
- animation: animate123-tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 20% linear infinte;
+ animation: animate123-puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 20% linear infinte;
 }
 
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button:hover::before, .tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button:hover::after {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button:hover::before, .puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button:hover::after {
  opacity: 1;
 }
 
-@keyframes animate123-tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 {
+@keyframes animate123-puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 {
  0% {
   background-position: 0 0;
  }
@@ -76,7 +76,7 @@
  }
 }
 
-.tgh-uiverse-button-learnmyhobby-dangerous-sheep-52 button span::before {
+.puzel-uiverse-button-learnmyhobby-dangerous-sheep-52 button span::before {
  content: '';
  position: absolute;
  top: 0;

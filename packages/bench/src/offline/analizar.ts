@@ -6,7 +6,7 @@
  *  - si el tipo del hueco coincide con el del componente original (cuando el original tenía tipo),
  *  - cuántas de las props que le pasan recibe la mejor pieza sugerida.
  *
- *   pnpm --filter @tgh/bench exec tsx src/offline/analizar.ts [--apps 100]
+ *   pnpm --filter @puzel/bench exec tsx src/offline/analizar.ts [--apps 100]
  */
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'

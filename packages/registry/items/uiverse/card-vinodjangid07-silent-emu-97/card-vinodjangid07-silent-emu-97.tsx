@@ -8,7 +8,7 @@ export interface CardVinodjangid07SilentEmu97Props {
 export function CardVinodjangid07SilentEmu97({ text = "Please Rate Your Experience", className }: CardVinodjangid07SilentEmu97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vinodjangid07-silent-emu-97 " + className : "tgh-uiverse-card-vinodjangid07-silent-emu-97"}
+      className={className ? "puzel-uiverse-card-vinodjangid07-silent-emu-97 " + className : "puzel-uiverse-card-vinodjangid07-silent-emu-97"}
       style={{ display: "contents" }}
     >
       <div className="rating-card">

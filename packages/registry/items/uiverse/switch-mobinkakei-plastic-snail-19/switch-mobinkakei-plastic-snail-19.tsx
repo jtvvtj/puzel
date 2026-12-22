@@ -8,7 +8,7 @@ export interface SwitchMobinkakeiPlasticSnail19Props {
 export function SwitchMobinkakeiPlasticSnail19({ text = "Bluetooth", className }: SwitchMobinkakeiPlasticSnail19Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-mobinkakei-plastic-snail-19 " + className : "tgh-uiverse-switch-mobinkakei-plastic-snail-19"}
+      className={className ? "puzel-uiverse-switch-mobinkakei-plastic-snail-19 " + className : "puzel-uiverse-switch-mobinkakei-plastic-snail-19"}
       style={{ display: "contents" }}
     >
       <div className="switch-holder">

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-codebykay101-warm-pig-33 .container {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .container {
   width: 350px;
   height: 400px;
   display: flex;
@@ -11,7 +11,7 @@
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .container form .descr {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .container form .descr {
   font-size: 20px;
   font-weight: 500;
   color: #e8e8e8;
@@ -20,18 +20,18 @@
   text-align: center;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .form {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .form {
   display: flex;
   flex-direction: column;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .input, .tgh-uiverse-form-codebykay101-warm-pig-33 textarea {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .input, .puzel-uiverse-form-codebykay101-warm-pig-33 textarea {
   margin: 1em 0 1em 0;
   width: 300px;
   position: relative;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .input input, .tgh-uiverse-form-codebykay101-warm-pig-33 textarea {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .input input, .puzel-uiverse-form-codebykay101-warm-pig-33 textarea {
   font-size: 100%;
   padding: 0.7em;
   outline: none;
@@ -44,7 +44,7 @@
   resize: none;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .input label {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .input label {
   font-size: 100%;
   position: absolute;
   left: 0;
@@ -56,25 +56,25 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .input :is(input:focus, input:valid)~label {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .input :is(input:focus, input:valid)~label {
   transform: translateY(-50%) scale(.9);
   margin: 0em;
   padding: 0.4em;
   background: transparent;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .input textarea:focus ~ label, .tgh-uiverse-form-codebykay101-warm-pig-33 .input textarea:valid ~ label {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .input textarea:focus ~ label, .puzel-uiverse-form-codebykay101-warm-pig-33 .input textarea:valid ~ label {
   transform: translateY(-50%) scale(.9);
   margin: 0em;
   padding: 0.4em;
   background: transparent;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .inputGroup :is(input:focus, input:valid) {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .inputGroup :is(input:focus, input:valid) {
   border-color: rgb(37, 37, 211);
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .form button {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .form button {
   color: #e8e8e8;
   font-size: 15px;
   align-self: flex-start;
@@ -88,7 +88,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .form button:before {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .form button:before {
   content: "";
   position: absolute;
   bottom: 100%;
@@ -100,11 +100,11 @@
   transition: opacity 0.3s ease-in-out;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .form button:hover:before {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .form button:hover:before {
   opacity: 0.2;
 }
 
-.tgh-uiverse-form-codebykay101-warm-pig-33 .form button:hover {
+.puzel-uiverse-form-codebykay101-warm-pig-33 .form button:hover {
   transform: translateY(-3px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }

@@ -8,7 +8,7 @@ export interface TooltipMrez321NiceStingray21Props {
 export function TooltipMrez321NiceStingray21({ text = "Hey There!", className }: TooltipMrez321NiceStingray21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-mrez321-nice-stingray-21 " + className : "tgh-uiverse-tooltip-mrez321-nice-stingray-21"}
+      className={className ? "puzel-uiverse-tooltip-mrez321-nice-stingray-21 " + className : "puzel-uiverse-tooltip-mrez321-nice-stingray-21"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

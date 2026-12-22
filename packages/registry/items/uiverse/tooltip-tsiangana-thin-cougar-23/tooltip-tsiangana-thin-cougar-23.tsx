@@ -8,7 +8,7 @@ export interface TooltipTsianganaThinCougar23Props {
 export function TooltipTsianganaThinCougar23({ text = "Discover", className }: TooltipTsianganaThinCougar23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-tsiangana-thin-cougar-23 " + className : "tgh-uiverse-tooltip-tsiangana-thin-cougar-23"}
+      className={className ? "puzel-uiverse-tooltip-tsiangana-thin-cougar-23 " + className : "puzel-uiverse-tooltip-tsiangana-thin-cougar-23"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

@@ -8,7 +8,7 @@ export interface LoaderPradeepsaranbishnoiNeatSwan21Props {
 export function LoaderPradeepsaranbishnoiNeatSwan21({ text = "Professional", className }: LoaderPradeepsaranbishnoiNeatSwan21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-pradeepsaranbishnoi-neat-swan-21 " + className : "tgh-uiverse-loader-pradeepsaranbishnoi-neat-swan-21"}
+      className={className ? "puzel-uiverse-loader-pradeepsaranbishnoi-neat-swan-21 " + className : "puzel-uiverse-loader-pradeepsaranbishnoi-neat-swan-21"}
       style={{ display: "contents" }}
     >
       <div className="window">

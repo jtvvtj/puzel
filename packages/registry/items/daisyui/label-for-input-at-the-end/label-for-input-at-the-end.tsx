@@ -8,7 +8,7 @@ export interface LabelForInputAtTheEndProps {
 export function LabelForInputAtTheEnd({ text = ".com", className }: LabelForInputAtTheEndProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <label className="input">

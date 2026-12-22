@@ -7,7 +7,7 @@ export interface SwitchCsemszeppCurlyParrot90Props {
 
 export function SwitchCsemszeppCurlyParrot90({ text = "Dark Mode", className }: SwitchCsemszeppCurlyParrot90Props) {
   return (
-    <div className={className ? "tgh-uiverse-switch-csemszepp-curly-parrot-90 " + className : "tgh-uiverse-switch-csemszepp-curly-parrot-90"}>
+    <div className={className ? "puzel-uiverse-switch-csemszepp-curly-parrot-90 " + className : "puzel-uiverse-switch-csemszepp-curly-parrot-90"}>
       <div className="container">
         <label className="switch">
           <input role="switch" type="checkbox" className="switch__input" />

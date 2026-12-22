@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-group {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-group {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -8,7 +8,7 @@
   padding: 16px;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container {
   position: relative;
   display: flex;
   align-items: center;
@@ -25,16 +25,16 @@
   user-select: none;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container:hover {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container:hover {
   background-color: rgba(255, 255, 255, 0.3);
   transform: scale(1.03);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container input[type="radio"] {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container input[type="radio"] {
   opacity: 0;
   position: absolute;
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-checkmark {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-checkmark {
   position: relative;
   height: 24px;
   width: 24px;
@@ -49,19 +49,19 @@
   vertical-align: middle;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container input[type="radio"]:checked + .custom-radio-checkmark {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container input[type="radio"]:checked + .custom-radio-checkmark {
   background-color: #ffffff;
   border-color: #007bff;
   box-shadow: 0 0 0 8px rgba(0, 123, 255, 0.2);
   transform: scale(1.2);
-  animation: pulse-tgh-uiverse-radio-kyle1dev-smart-fox-51 0.6s forwards;
+  animation: pulse-puzel-uiverse-radio-kyle1dev-smart-fox-51 0.6s forwards;
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-checkmark::after {
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-checkmark::after {
   content: "";
   position: absolute;
   display: none;
 }
-.tgh-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container
+.puzel-uiverse-radio-kyle1dev-smart-fox-51 .custom-radio-container
   input[type="radio"]:checked
   + .custom-radio-checkmark::after {
   display: block;
@@ -73,7 +73,7 @@
   background: #007bff;
   transform: translate(-50%, -50%);
 }
-@keyframes pulse-tgh-uiverse-radio-kyle1dev-smart-fox-51 {
+@keyframes pulse-puzel-uiverse-radio-kyle1dev-smart-fox-51 {
   0% {
     transform: scale(1.2);
   }

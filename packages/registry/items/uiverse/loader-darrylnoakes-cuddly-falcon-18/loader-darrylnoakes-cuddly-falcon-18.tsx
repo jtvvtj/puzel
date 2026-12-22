@@ -6,7 +6,7 @@ export interface LoaderDarrylnoakesCuddlyFalcon18Props {
 export function LoaderDarrylnoakesCuddlyFalcon18({ className }: LoaderDarrylnoakesCuddlyFalcon18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18 " + className : "tgh-uiverse-loader-darrylnoakes-cuddly-falcon-18"}
+      className={className ? "puzel-uiverse-loader-darrylnoakes-cuddly-falcon-18 " + className : "puzel-uiverse-loader-darrylnoakes-cuddly-falcon-18"}
       style={{ display: "contents" }}
     >
       <div className="loader">

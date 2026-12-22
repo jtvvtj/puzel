@@ -8,7 +8,7 @@ export interface FormZaninaYassineWarmBulldog97Props {
 export function FormZaninaYassineWarmBulldog97({ text = "Checkout", className }: FormZaninaYassineWarmBulldog97Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-zanina-yassine-warm-bulldog-97 " + className : "tgh-uiverse-form-zanina-yassine-warm-bulldog-97"}
+      className={className ? "puzel-uiverse-form-zanina-yassine-warm-bulldog-97 " + className : "puzel-uiverse-form-zanina-yassine-warm-bulldog-97"}
       style={{ display: "contents" }}
     >
       <div className="master-container">

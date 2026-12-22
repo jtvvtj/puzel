@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .theme {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .theme {
   --bg-color: rgb(24, 19, 19);
   position: relative;
   display: flex;
@@ -12,7 +12,7 @@
   transition: all .6s ease;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .input {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .input {
   cursor: pointer;
   position: absolute;
   width: 100%;
@@ -21,7 +21,7 @@
   opacity: 0;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .icon {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .icon {
   position: absolute;
   top: calc(50% -13px);
   left: calc(50% -13px);
@@ -29,23 +29,23 @@
   height: 26px;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .wifi-on {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .wifi-on {
   fill: lightgreen;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .wifi-off {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .wifi-off {
   display: none;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .input:checked ~ .wifi-off {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .input:checked ~ .wifi-off {
   display: block;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .input:checked ~ .wifi-on {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .input:checked ~ .wifi-on {
   display: none;
 }
 
-.tgh-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .theme:active {
+.puzel-uiverse-checkbox-jaydipprajapati1910-odd-rat-12 .theme:active {
   border-radius: 100%;
   box-shadow: inset 0px 0px 10px 0px rgb(240, 237, 237);
   transform: translate(3px, 3px);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { generatePageSource } from '@tgh/exporter'
+import { generatePageSource } from '@puzel/exporter'
 import { toPuck } from './convert'
 import { emptyDoc, sanitizeFree, type FreeDoc, type FreeEl } from './model'
 

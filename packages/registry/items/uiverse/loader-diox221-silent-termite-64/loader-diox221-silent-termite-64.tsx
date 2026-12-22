@@ -6,7 +6,7 @@ export interface LoaderDiox221SilentTermite64Props {
 export function LoaderDiox221SilentTermite64({ className }: LoaderDiox221SilentTermite64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-diox221-silent-termite-64 " + className : "tgh-uiverse-loader-diox221-silent-termite-64"}
+      className={className ? "puzel-uiverse-loader-diox221-silent-termite-64 " + className : "puzel-uiverse-loader-diox221-silent-termite-64"}
       style={{ display: "contents" }}
     >
       <div className="loader">

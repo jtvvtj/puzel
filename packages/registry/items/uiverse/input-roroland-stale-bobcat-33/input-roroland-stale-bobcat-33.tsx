@@ -8,7 +8,7 @@ export interface InputRorolandStaleBobcat33Props {
 export function InputRorolandStaleBobcat33({ text = "My nice input", className }: InputRorolandStaleBobcat33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-roroland-stale-bobcat-33 " + className : "tgh-uiverse-input-roroland-stale-bobcat-33"}
+      className={className ? "puzel-uiverse-input-roroland-stale-bobcat-33 " + className : "puzel-uiverse-input-roroland-stale-bobcat-33"}
       style={{ display: "contents" }}
     >
       <label htmlFor="myInput" className="label">

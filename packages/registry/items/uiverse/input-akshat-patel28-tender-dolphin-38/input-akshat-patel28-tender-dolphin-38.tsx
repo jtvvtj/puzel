@@ -6,7 +6,7 @@ export interface InputAkshatPatel28TenderDolphin38Props {
 export function InputAkshatPatel28TenderDolphin38({ className }: InputAkshatPatel28TenderDolphin38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-akshat-patel28-tender-dolphin-38 " + className : "tgh-uiverse-input-akshat-patel28-tender-dolphin-38"}
+      className={className ? "puzel-uiverse-input-akshat-patel28-tender-dolphin-38 " + className : "puzel-uiverse-input-akshat-patel28-tender-dolphin-38"}
       style={{ display: "contents" }}
     >
       <div className="input-div">

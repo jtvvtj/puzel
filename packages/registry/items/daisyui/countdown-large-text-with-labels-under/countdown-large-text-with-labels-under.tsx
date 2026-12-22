@@ -10,7 +10,7 @@ export interface CountdownLargeTextWithLabelsUnderProps {
 export function CountdownLargeTextWithLabelsUnder({ text = "15", className }: CountdownLargeTextWithLabelsUnderProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="grid auto-cols-max grid-flow-col gap-5 text-center">

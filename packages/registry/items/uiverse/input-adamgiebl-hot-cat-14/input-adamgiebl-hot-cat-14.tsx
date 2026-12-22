@@ -6,7 +6,7 @@ export interface InputAdamgieblHotCat14Props {
 export function InputAdamgieblHotCat14({ className }: InputAdamgieblHotCat14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-adamgiebl-hot-cat-14 " + className : "tgh-uiverse-input-adamgiebl-hot-cat-14"}
+      className={className ? "puzel-uiverse-input-adamgiebl-hot-cat-14 " + className : "puzel-uiverse-input-adamgiebl-hot-cat-14"}
       style={{ display: "contents" }}
     >
       <div className="form-control">

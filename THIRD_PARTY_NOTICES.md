@@ -1,7 +1,7 @@
 # Avisos de terceros (THIRD_PARTY_NOTICES)
 
 <!-- Archivo generado por packages/registry/scripts/notices.ts — no editar a mano. -->
-<!-- Regenerar: pnpm --filter @tgh/registry notices -->
+<!-- Regenerar: pnpm --filter @puzel/registry notices -->
 
 Este repositorio incluye código de **68 librerías de terceros** (9.844 componentes en `packages/registry/items`). Cada una conserva su licencia original, reproducida íntegra más abajo. Las licencias permisivas (MIT, Apache-2.0, ISC, BSD) exigen mantener este aviso al redistribuir el código.
 
@@ -59,6 +59,8 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Magic UI](#magic-ui) | 172 | MIT | Permisiva | <https://github.com/magicuidesign/magicui> |
 | [Mamba UI](#mamba-ui) | 141 | MIT | Permisiva | <https://github.com/Microwawe/mamba-ui> |
 | [Motion Primitives](#motion-primitives) | 33 | MIT | Permisiva | <https://github.com/ibelick/motion-primitives> |
+| [Puzel Lottie](#puzel-lottie) | 8 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
+| [Puzel Mobile](#puzel-mobile) | 35 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
 | [React Bits](#react-bits) | 216 | MIT+Commons-Clause | Restringida (uso privado, no redistribuir) | <https://github.com/DavidHDev/react-bits> |
 | [RetroUI](#retroui) | 53 | MIT | Permisiva | <https://github.com/Logging-Studio/RetroUI> |
 | [ReUI](#reui) | 27 | MIT | Permisiva | <https://github.com/keenthemes/reui> |
@@ -72,8 +74,6 @@ Tabla de licencias explicada en español: [`docs/licencias.md`](docs/licencias.m
 | [Tailblocks](#tailblocks) | 126 | MIT | Permisiva | <https://github.com/mertJF/tailblocks> |
 | [TailGrids](#tailgrids) | 102 | MIT | Permisiva | <https://github.com/TailGrids/tailgrids> |
 | [Tamagui](#tamagui) | 17 | MIT | Permisiva | <https://github.com/tamagui/tamagui> |
-| [tgh Lottie](#tgh-lottie) | 8 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
-| [tgh Mobile](#tgh-mobile) | 35 | MIT | Permisiva | <https://github.com/jtvvtj/puzel> |
 | [Tremor](#tremor) | 37 | Apache-2.0 | Permisiva | <https://github.com/tremorlabs/tremor> |
 | [UI Layouts](#ui-layouts) | 267 | MIT | Permisiva | <https://github.com/ui-layouts/uilayouts> |
 | [Uiable](#uiable) | 127 | MIT | Permisiva | <https://github.com/codedthemes/uiable> |
@@ -2083,7 +2083,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - **Sitio:** <https://daisyui.com>
 - **Repositorio:** <https://github.com/saadeghi/daisyui>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Ejemplos HTML de la documentación de daisyUI 5 convertidos a JSX con @tgh/html2jsx. Cada item lleva en styles.css el CSS de daisyUI que usa (compilado con el plugin de daisyUI y aislado bajo .tgh-daisyui, temas light/dark incluidos). Se omiten los ejemplos que dependen de JavaScript propio, el theme-controller y calendar (cally).
+- **Notas:** Ejemplos HTML de la documentación de daisyUI 5 convertidos a JSX con @puzel/html2jsx. Cada item lleva en styles.css el CSS de daisyUI que usa (compilado con el plugin de daisyUI y aislado bajo .puzel-daisyui, temas light/dark incluidos). Se omiten los ejemplos que dependen de JavaScript propio, el theme-controller y calendar (cally).
 - **Autores:** Pouya Saadeghi
 
 <details>
@@ -2308,7 +2308,7 @@ SOFTWARE.
 - **Sitio:** <https://flowbite.com>
 - **Repositorio:** <https://github.com/themesberg/flowbite>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Ejemplos HTML + Tailwind de la documentación libre de Flowbite (v3.1.2, MIT), convertidos a React con @tgh/html2jsx. Los comportamientos JS (dropdown, modal, drawer, tabs, accordion, carousel, tooltip…) los aporta flowbite/flowbite-scope sin depender del paquete flowbite. No incluye Flowbite Pro.
+- **Notas:** Ejemplos HTML + Tailwind de la documentación libre de Flowbite (v3.1.2, MIT), convertidos a React con @puzel/html2jsx. Los comportamientos JS (dropdown, modal, drawer, tabs, accordion, carousel, tooltip…) los aporta flowbite/flowbite-scope sin depender del paquete flowbite. No incluye Flowbite Pro.
 - **Autores:** Themesberg (Bergside Inc.)
 - **Atribución:** Basado en la API data-* de Flowbite (MIT)
 
@@ -2423,7 +2423,7 @@ SOFTWARE.
 - **Sitio:** <https://www.hyperui.dev>
 - **Repositorio:** <https://github.com/markmead/hyperui>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Componentes HTML + Tailwind CSS v4 de HyperUI (aplicación, marketing, neobrutalismo y plantillas), convertidos a JSX con @tgh/html2jsx. Se omiten los ejemplos que dependen de JavaScript propio (gráficos con Chart.js).
+- **Notas:** Componentes HTML + Tailwind CSS v4 de HyperUI (aplicación, marketing, neobrutalismo y plantillas), convertidos a JSX con @puzel/html2jsx. Se omiten los ejemplos que dependen de JavaScript propio (gráficos con Chart.js).
 - **Autores:** Mark Mead
 
 <details>
@@ -2597,7 +2597,7 @@ SOFTWARE.
 - **Sitio:** <https://mambaui.com>
 - **Repositorio:** <https://github.com/Microwawe/mamba-ui>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Componentes y plantillas de Mamba UI (Angular + Tailwind v3) aplanados a HTML estático y convertidos a JSX con @tgh/html2jsx. Tema claro/oscuro con la paleta original (primario violeta) vía clases dark:, clases portadas a Tailwind v4.
+- **Notas:** Componentes y plantillas de Mamba UI (Angular + Tailwind v3) aplanados a HTML estático y convertidos a JSX con @puzel/html2jsx. Tema claro/oscuro con la paleta original (primario violeta) vía clases dark:, clases portadas a Tailwind v4.
 - **Autores:** Mamba UI
 
 <details>
@@ -2664,6 +2664,82 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 app/page.tsx
+```
+
+</details>
+
+### Puzel Lottie
+
+- **Carpeta:** `packages/registry/items/puzel-lottie/` (8 componentes)
+- **Sitio:** <https://github.com/jtvvtj/puzel>
+- **Repositorio:** <https://github.com/jtvvtj/puzel>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Componentes originales de Puzel sobre lottie-react: player, loader, éxito, error, estado vacío, celebración, me gusta y carga de archivos. Todas las animaciones Lottie están escritas a mano en código (lottie-player/lottie-kit.ts), sin JSON de terceros, y aceptan colores por props.
+- **Autores:** Puzel
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 Puzel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
+
+### Puzel Mobile
+
+- **Carpeta:** `packages/registry/items/puzel-mobile/` (35 componentes)
+- **Sitio:** <https://github.com/jtvvtj/puzel>
+- **Repositorio:** <https://github.com/jtvvtj/puzel>
+- **Licencia:** MIT — Permisiva
+- **Notas:** Pantallas móviles originales de Puzel (React Native vía react-native-web): onboarding, auth, feed, chat, e-commerce, finanzas, mapas, música, fitness, reservas y más. Comparten el kit `puzel-mobile/kit` y usan algunos componentes de gluestack y rn-reusables.
+- **Autores:** Puzel
+
+<details>
+<summary>Texto de la licencia (MIT)</summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 Puzel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ```
 
 </details>
@@ -3230,7 +3306,7 @@ SOFTWARE.
 - **Sitio:** <https://tailblocks.cc>
 - **Repositorio:** <https://github.com/mertJF/tailblocks>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Bloques de página de Tailblocks (versiones clara y oscura) portados de Tailwind v1 a v4 y convertidos con @tgh/html2jsx. Color de acento fijo: indigo.
+- **Notas:** Bloques de página de Tailblocks (versiones clara y oscura) portados de Tailwind v1 a v4 y convertidos con @puzel/html2jsx. Color de acento fijo: indigo.
 - **Autores:** Mert Cukuren
 
 <details>
@@ -3268,7 +3344,7 @@ THE SOFTWARE.
 - **Sitio:** <https://tailgrids.com>
 - **Repositorio:** <https://github.com/TailGrids/tailgrids>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Bloques HTML + Tailwind de la versión libre de TailGrids (rama legacy, MIT), convertidos a React con @tgh/html2jsx. Los tokens del plugin de TailGrids se reescriben a valores arbitrarios y la interactividad Alpine la aporta tailgrids/alpine-scope (intérprete mínimo sin eval). No incluye TailGrids Pro.
+- **Notas:** Bloques HTML + Tailwind de la versión libre de TailGrids (rama legacy, MIT), convertidos a React con @puzel/html2jsx. Los tokens del plugin de TailGrids se reescriben a valores arbitrarios y la interactividad Alpine la aporta tailgrids/alpine-scope (intérprete mínimo sin eval). No incluye TailGrids Pro.
 - **Autores:** TailGrids
 - **Atribución:** Subconjunto de la sintaxis de Alpine.js usada por TailGrids (MIT)
 
@@ -3336,82 +3412,6 @@ MIT License
   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
-```
-
-</details>
-
-### tgh Lottie
-
-- **Carpeta:** `packages/registry/items/tgh-lottie/` (8 componentes)
-- **Sitio:** <https://github.com/jtvvtj/puzel>
-- **Repositorio:** <https://github.com/jtvvtj/puzel>
-- **Licencia:** MIT — Permisiva
-- **Notas:** Componentes originales de tgh sobre lottie-react: player, loader, éxito, error, estado vacío, celebración, me gusta y carga de archivos. Todas las animaciones Lottie están escritas a mano en código (lottie-player/lottie-kit.ts), sin JSON de terceros, y aceptan colores por props.
-- **Autores:** tgh
-
-<details>
-<summary>Texto de la licencia (MIT)</summary>
-
-```text
-MIT License
-
-Copyright (c) 2026 tgh
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-</details>
-
-### tgh Mobile
-
-- **Carpeta:** `packages/registry/items/tgh-mobile/` (35 componentes)
-- **Sitio:** <https://github.com/jtvvtj/puzel>
-- **Repositorio:** <https://github.com/jtvvtj/puzel>
-- **Licencia:** MIT — Permisiva
-- **Notas:** Pantallas móviles originales de tgh (React Native vía react-native-web): onboarding, auth, feed, chat, e-commerce, finanzas, mapas, música, fitness, reservas y más. Comparten el kit `tgh-mobile/kit` y usan algunos componentes de gluestack y rn-reusables.
-- **Autores:** tgh
-
-<details>
-<summary>Texto de la licencia (MIT)</summary>
-
-```text
-MIT License
-
-Copyright (c) 2026 tgh
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
 ```
 
 </details>
@@ -3779,7 +3779,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - **Sitio:** <https://uiverse.io>
 - **Repositorio:** <https://github.com/uiverse-io/galaxy>
 - **Licencia:** MIT — Permisiva
-- **Notas:** Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @tgh/html2jsx. Cada item acredita a su autor original.
+- **Notas:** Elementos HTML/CSS de la comunidad de Uiverse.io (repo galaxy, MIT), convertidos a JSX con @puzel/html2jsx. Cada item acredita a su autor original.
 - **Autores:** 010binary, 0x3ther, 0xnihilism, 1osm, 3bdel3ziz-T, A-nshuman, AHMED-MIT, AIVIIID, AKAspidey01, ARUSH221617, Admin12121, Adrwaan y 497 más
 - **Atribución:** From Uiverse.io by 010binary
 - **Atribución:** From Uiverse.io by 0x3ther
@@ -3824,7 +3824,7 @@ SOFTWARE.
 - **Licencia:** MIT — Permisiva
 - **Notas:** Fondos animados 3D/WebGL de Vanta.js (three.js) envueltos en componentes React. topology y trunk quedan fuera: dependen de p5, que no está instalado.
 - **Autores:** Teng Bao
-- **Atribución:** Wrapper React propio de tgh sobre Vanta.js
+- **Atribución:** Wrapper React propio de Puzel sobre Vanta.js
 
 <details>
 <summary>Texto de la licencia (MIT)</summary>

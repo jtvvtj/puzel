@@ -6,7 +6,7 @@ export interface SwitchElijahwgummerPocGiantPanda93Props {
 export function SwitchElijahwgummerPocGiantPanda93({ className }: SwitchElijahwgummerPocGiantPanda93Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 " + className : "tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93"}
+      className={className ? "puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 " + className : "puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93"}
       style={{ display: "contents" }}
     >
       <label className="switch">

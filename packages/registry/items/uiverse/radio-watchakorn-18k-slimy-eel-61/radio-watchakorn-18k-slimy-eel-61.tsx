@@ -6,7 +6,7 @@ export interface RadioWatchakorn18kSlimyEel61Props {
 export function RadioWatchakorn18kSlimyEel61({ className }: RadioWatchakorn18kSlimyEel61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-watchakorn-18k-slimy-eel-61 " + className : "tgh-uiverse-radio-watchakorn-18k-slimy-eel-61"}
+      className={className ? "puzel-uiverse-radio-watchakorn-18k-slimy-eel-61 " + className : "puzel-uiverse-radio-watchakorn-18k-slimy-eel-61"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

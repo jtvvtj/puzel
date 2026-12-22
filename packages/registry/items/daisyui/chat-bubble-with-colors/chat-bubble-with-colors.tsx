@@ -8,7 +8,7 @@ export interface ChatBubbleWithColorsProps {
 export function ChatBubbleWithColors({ text = "That's never been done in the history of the Jedi.", className }: ChatBubbleWithColorsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="chat chat-start">

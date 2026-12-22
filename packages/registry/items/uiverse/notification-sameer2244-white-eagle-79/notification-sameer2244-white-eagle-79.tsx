@@ -8,7 +8,7 @@ export interface NotificationSameer2244WhiteEagle79Props {
 export function NotificationSameer2244WhiteEagle79({ text = "Congratulations!", className }: NotificationSameer2244WhiteEagle79Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-sameer2244-white-eagle-79 " + className : "tgh-uiverse-notification-sameer2244-white-eagle-79"}
+      className={className ? "puzel-uiverse-notification-sameer2244-white-eagle-79 " + className : "puzel-uiverse-notification-sameer2244-white-eagle-79"}
       style={{ display: "contents" }}
     >
       <div className="notification">

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-steeveeg-neat-fly-82 .font {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .font {
   font-family:
     JetBrains Sans,
     Inter,
@@ -15,15 +15,15 @@
     Arial,
     sans-serif;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 form {
+.puzel-uiverse-form-steeveeg-neat-fly-82 form {
   padding: 1.5em 1em;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInForms {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInForms {
   background-color: rgb(245, 245, 245);
   width: 22.375em;
   height: 20.313em;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .header {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .header {
   color: rgb(75, 75, 75);
   font-size: 0.938em;
   font-weight: 640;
@@ -31,13 +31,13 @@
   display: block;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .Buttons {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .Buttons {
   padding: 0 0 1em;
   border-bottom: solid #d2d0d0 0.063em;
   margin-bottom: 1.188em;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInUp {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInUp {
   cursor: pointer;
   color: #ffffff;
   background-color: #00a6fd;
@@ -51,7 +51,7 @@
   margin: 0 0.625em 0 0;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .ForgotPassword {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .ForgotPassword {
   cursor: pointer;
   color: #4c9dd0;
   padding: 0.5em 0;
@@ -60,11 +60,11 @@
   background-color: transparent;
   font-size: 0.875em;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .ForgotPassword:hover {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .ForgotPassword:hover {
   text-decoration: underline;
   background-color: transparent;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .Input {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .Input {
   padding: 0.25em;
   vertical-align: middle;
   width: 100%;
@@ -73,38 +73,38 @@
   height: 2.5em;
   border: 1px solid #d9d9d9;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .Input:focus {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .Input:focus {
   outline: none;
   border-color: #00a6fd;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInForms:focus-within, .tgh-uiverse-form-steeveeg-neat-fly-82 .NoAcc:focus-within {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInForms:focus-within, .puzel-uiverse-form-steeveeg-neat-fly-82 .NoAcc:focus-within {
   -webkit-box-shadow: 0 0 6px 3px #caedff;
   box-shadow: 0 0 6px 3px #caedff;
   outline: 1px solid #97dbff;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInUp:hover {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInUp:hover {
   background-color: #008bd4;
   border: #00a6fd;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .OtherSignInLabel {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .OtherSignInLabel {
   margin-bottom: 0.688em;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInWith {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInWith {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .GoogleLogo {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .GoogleLogo {
   height: 1.25em;
   width: 1.25em;
   margin: 0 0.875em;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInWithGoogle {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInWithGoogle {
   min-width: 8.5em;
   height: 3em;
   text-decoration: none;
@@ -122,23 +122,23 @@
   font-size: 0.813em;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInWithLogo {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInWithLogo {
   display: block;
   margin-right: 1.75em;
   position: relative;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .SignInWithLogo:hover .Bar {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .SignInWithLogo:hover .Bar {
   transition: ease-in-out 0.5s;
   opacity: 1;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .h3 {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .h3 {
   display: block;
   font-size: 1.17em;
   font-weight: 600;
   margin-bottom: 1em;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .Bar {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .Bar {
   background-color: #b7b6b6;
   bottom: -0.238em;
   left: -0.25em;
@@ -150,7 +150,7 @@
   border-radius: 6.25em;
 }
 
-.tgh-uiverse-form-steeveeg-neat-fly-82 .NoAcc {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .NoAcc {
   top: 1em;
   width: 22.375em;
   height: 12.7em;
@@ -158,10 +158,10 @@
   background-color: rgb(245, 245, 245);
   position: relative;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .NoAccForms {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .NoAccForms {
   padding: 0;
 }
-.tgh-uiverse-form-steeveeg-neat-fly-82 .container {
+.puzel-uiverse-form-steeveeg-neat-fly-82 .container {
   display: flex;
 
   flex-direction: column;

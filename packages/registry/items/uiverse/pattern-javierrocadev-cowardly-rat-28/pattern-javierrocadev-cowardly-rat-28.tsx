@@ -6,7 +6,7 @@ export interface PatternJavierrocadevCowardlyRat28Props {
 export function PatternJavierrocadevCowardlyRat28({ className }: PatternJavierrocadevCowardlyRat28Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-javierrocadev-cowardly-rat-28 " + className : "tgh-uiverse-pattern-javierrocadev-cowardly-rat-28"}
+      className={className ? "puzel-uiverse-pattern-javierrocadev-cowardly-rat-28 " + className : "puzel-uiverse-pattern-javierrocadev-cowardly-rat-28"}
       style={{ display: "contents" }}
     >
       <div className="container" />

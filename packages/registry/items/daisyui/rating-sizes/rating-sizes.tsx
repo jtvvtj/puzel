@@ -6,7 +6,7 @@ export interface RatingSizesProps {
 export function RatingSizes({ className }: RatingSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* xs */}

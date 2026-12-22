@@ -1,4 +1,4 @@
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card {
   width: 320px;
   background: #fff480;
   color: black;
@@ -8,7 +8,7 @@
   transition: transform 0.4s ease;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-content {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-content {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -17,28 +17,28 @@
   transition: transform 0.4s ease;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-top, .tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-top, .puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom {
   display: flex;
   justify-content: space-between;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-top p, .tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-top .card-title, .tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom p, .tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom .card-title {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-top p, .puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-top .card-title, .puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom p, .puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom .card-title {
   margin: 0;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-title {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-title {
   font-weight: bold;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-top p, .tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom p {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-top p, .puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom p {
   font-weight: 600;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-bottom {
   align-items: flex-end;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-image {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-image {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -49,25 +49,25 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card .card-image svg {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card .card-image svg {
   width: 4em;
   height: 4em;
   transition: transform 0.4s ease;
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card:hover {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card:hover {
   cursor: pointer;
   transform: scale(0.97);
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card:hover .card-content {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card:hover .card-content {
   transform: scale(0.96);
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card:hover .card-image svg {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card:hover .card-image svg {
   transform: scale(1.05);
 }
 
-.tgh-uiverse-card-samalander0-sweet-eel-98 .card:active {
+.puzel-uiverse-card-samalander0-sweet-eel-98 .card:active {
   transform: scale(0.9);
 }

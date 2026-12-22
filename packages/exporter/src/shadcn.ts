@@ -3,7 +3,7 @@
  * puede traer cada componente desde el registry shadcn original de su librería.
  *
  * Las URLs salen de los importers (packages/registry/scripts/importers/*): son los mismos
- * endpoints `/r/<nombre>.json` de donde se importó cada item. El nombre del item en tgh es el
+ * endpoints `/r/<nombre>.json` de donde se importó cada item. El nombre del item en Puzel es el
  * nombre del registry original en casi todos los casos; si alguno no existe upstream, el CLI
  * de shadcn lo avisa y se usa la copia vendorizada del ZIP.
  */

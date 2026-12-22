@@ -6,7 +6,7 @@ export interface LoaderMobineshaghiHappyDuck88Props {
 export function LoaderMobineshaghiHappyDuck88({ className }: LoaderMobineshaghiHappyDuck88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-mobineshaghi-happy-duck-88 " + className : "tgh-uiverse-loader-mobineshaghi-happy-duck-88"}
+      className={className ? "puzel-uiverse-loader-mobineshaghi-happy-duck-88 " + className : "puzel-uiverse-loader-mobineshaghi-happy-duck-88"}
       style={{ display: "contents" }}
     >
       <div className="loader">

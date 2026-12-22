@@ -220,7 +220,7 @@ export function Selector({
         createPortal(
           <div
             ref={caja}
-            className={cn('tgh-pop fixed z-[1000] flex flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl', classNameMenu)}
+            className={cn('puzel-pop fixed z-[1000] flex flex-col overflow-hidden rounded-xl border bg-popover text-popover-foreground shadow-xl', classNameMenu)}
             style={{ left: lugar.left, top: lugar.top, bottom: lugar.bottom, minWidth: lugar.minWidth, maxWidth: lugar.maxWidth, maxHeight: lugar.alto }}
           >
             {conBuscador && (

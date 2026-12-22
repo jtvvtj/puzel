@@ -1,4 +1,4 @@
-.tgh-uiverse-pattern-elijahgummer-hungry-bullfrog-10 .container {
+.puzel-uiverse-pattern-elijahgummer-hungry-bullfrog-10 .container {
   width: 100%;
   height: 100%;
   background: linear-gradient(
@@ -12,7 +12,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-pattern-elijahgummer-hungry-bullfrog-10 .container::before {
+.puzel-uiverse-pattern-elijahgummer-hungry-bullfrog-10 .container::before {
   content: "";
   position: absolute;
   width: 100%;

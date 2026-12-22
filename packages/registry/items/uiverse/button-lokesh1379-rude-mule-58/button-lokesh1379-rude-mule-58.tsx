@@ -6,7 +6,7 @@ export interface ButtonLokesh1379RudeMule58Props {
 export function ButtonLokesh1379RudeMule58({ className }: ButtonLokesh1379RudeMule58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-lokesh1379-rude-mule-58 " + className : "tgh-uiverse-button-lokesh1379-rude-mule-58"}
+      className={className ? "puzel-uiverse-button-lokesh1379-rude-mule-58 " + className : "puzel-uiverse-button-lokesh1379-rude-mule-58"}
       style={{ display: "contents" }}
     >
       <div className="parent">

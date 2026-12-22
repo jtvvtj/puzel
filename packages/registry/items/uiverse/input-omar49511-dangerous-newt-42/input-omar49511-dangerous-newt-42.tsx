@@ -8,7 +8,7 @@ export interface InputOmar49511DangerousNewt42Props {
 export function InputOmar49511DangerousNewt42({ text = "Upload File", className }: InputOmar49511DangerousNewt42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-omar49511-dangerous-newt-42 " + className : "tgh-uiverse-input-omar49511-dangerous-newt-42"}
+      className={className ? "puzel-uiverse-input-omar49511-dangerous-newt-42 " + className : "puzel-uiverse-input-omar49511-dangerous-newt-42"}
       style={{ display: "contents" }}
     >
       <button className="container-btn-file">

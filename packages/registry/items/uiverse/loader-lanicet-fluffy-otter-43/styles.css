@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-lanicet-fluffy-otter-43 #myProgress {
+.puzel-uiverse-loader-lanicet-fluffy-otter-43 #myProgress {
   width: 100px;
   max-width: 200px;
   background: #F4F4F4;
@@ -7,7 +7,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-lanicet-fluffy-otter-43 #myBar {
+.puzel-uiverse-loader-lanicet-fluffy-otter-43 #myBar {
   width: 10%;
   height: 30px;
   background: rgba(0, 209, 0, 0.35);
@@ -16,10 +16,10 @@
   line-height: 30px;
   color: white;
   transition: 0.5s;
-  animation: loading82341-tgh-uiverse-loader-lanicet-fluffy-otter-43 10s ease infinite;
+  animation: loading82341-puzel-uiverse-loader-lanicet-fluffy-otter-43 10s ease infinite;
 }
 
-@keyframes loading82341-tgh-uiverse-loader-lanicet-fluffy-otter-43 {
+@keyframes loading82341-puzel-uiverse-loader-lanicet-fluffy-otter-43 {
   0% {
     width: 0%;
   }

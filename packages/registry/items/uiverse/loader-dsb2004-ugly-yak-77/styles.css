@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-dsb2004-ugly-yak-77 #Loading {
+.puzel-uiverse-loader-dsb2004-ugly-yak-77 #Loading {
   height: 100%;
   width: 100%;
   display: flex;
@@ -6,13 +6,13 @@
   align-items: center;
   position: relative;
 }
-.tgh-uiverse-loader-dsb2004-ugly-yak-77 #loading_div {
+.puzel-uiverse-loader-dsb2004-ugly-yak-77 #loading_div {
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
 }
-@keyframes bounce-tgh-uiverse-loader-dsb2004-ugly-yak-77 {
+@keyframes bounce-puzel-uiverse-loader-dsb2004-ugly-yak-77 {
   0% {
     transform: translateY(0px);
   }
@@ -23,7 +23,7 @@
     transform: translateY(0px);
   }
 }
-@keyframes shadow-tgh-uiverse-loader-dsb2004-ugly-yak-77 {
+@keyframes shadow-puzel-uiverse-loader-dsb2004-ugly-yak-77 {
   0% {
     height: 50px;
     width: 50px;
@@ -37,7 +37,7 @@
     width: 50px;
   }
 }
-.tgh-uiverse-loader-dsb2004-ugly-yak-77 #loading_bouncer {
+.puzel-uiverse-loader-dsb2004-ugly-yak-77 #loading_bouncer {
   height: 50px;
   width: 50px;
   border-radius: 100%;
@@ -47,9 +47,9 @@
     rgb(0, 110, 255),
     rgb(25, 0, 255)
   );
-  animation: bounce-tgh-uiverse-loader-dsb2004-ugly-yak-77 500ms ease-in-out infinite;
+  animation: bounce-puzel-uiverse-loader-dsb2004-ugly-yak-77 500ms ease-in-out infinite;
 }
-.tgh-uiverse-loader-dsb2004-ugly-yak-77 #shadow {
+.puzel-uiverse-loader-dsb2004-ugly-yak-77 #shadow {
   position: absolute;
   height: 50px;
   width: 50px;
@@ -57,5 +57,5 @@
   background: black;
   top: 30px;
   transform: rotateX(80deg);
-  animation: shadow-tgh-uiverse-loader-dsb2004-ugly-yak-77 500ms ease-in-out infinite;
+  animation: shadow-puzel-uiverse-loader-dsb2004-ugly-yak-77 500ms ease-in-out infinite;
 }

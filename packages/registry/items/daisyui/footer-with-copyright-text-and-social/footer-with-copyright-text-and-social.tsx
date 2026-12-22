@@ -8,7 +8,7 @@ export interface FooterWithCopyrightTextAndSocialProps {
 export function FooterWithCopyrightTextAndSocial({ description = "Copyright © {new Date().getFullYear()} - All right reserved", className }: FooterWithCopyrightTextAndSocialProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content items-center p-4">

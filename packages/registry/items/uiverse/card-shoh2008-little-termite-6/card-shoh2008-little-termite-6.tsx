@@ -8,7 +8,7 @@ export interface CardShoh2008LittleTermite6Props {
 export function CardShoh2008LittleTermite6({ text = "Apply Now", className }: CardShoh2008LittleTermite6Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-shoh2008-little-termite-6 " + className : "tgh-uiverse-card-shoh2008-little-termite-6"}
+      className={className ? "puzel-uiverse-card-shoh2008-little-termite-6 " + className : "puzel-uiverse-card-shoh2008-little-termite-6"}
       style={{ display: "contents" }}
     >
       <div className="card card-5">

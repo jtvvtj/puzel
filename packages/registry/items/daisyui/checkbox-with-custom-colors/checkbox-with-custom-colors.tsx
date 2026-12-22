@@ -6,7 +6,7 @@ export interface CheckboxWithCustomColorsProps {
 export function CheckboxWithCustomColors({ className }: CheckboxWithCustomColorsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <input

@@ -1,10 +1,10 @@
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card {
   position: relative;
   height: 300px;
   width: 230px;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .boxshadow {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .boxshadow {
   position: absolute;
   height: 100%;
   width: 100%;
@@ -14,7 +14,7 @@
   transition: all 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -29,7 +29,7 @@
   transition: all 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .top {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .top {
   position: absolute;
   top: 0px;
   left: 0;
@@ -42,7 +42,7 @@
   transition: all 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .side {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .side {
   position: absolute;
   width: 100%;
   top: 0;
@@ -54,16 +54,16 @@
   transition: all 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86) 1s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .left {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .left {
   left: 0;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .right {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .right {
   right: 0;
   transform: translateX(50%) scale(-1, 1);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .title {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .title {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
@@ -75,14 +75,14 @@
   transition: all 0.2s ease-out 0s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container {
   position: absolute;
   bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button {
   position: absolute;
   transform: translateX(-50%);
   padding: 5px 10px;
@@ -96,68 +96,68 @@
   transition: all 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button .svg {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button .svg {
   width: 15px;
   transition: all 0.2s cubic-bezier(0.785, 0.135, 0.15, 0.86);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:nth-child(1) {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:nth-child(1) {
   bottom: 300px;
   transition-delay: 0.4s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:nth-child(2) {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:nth-child(2) {
   bottom: 300px;
   transition-delay: 0.6s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:nth-child(3) {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:nth-child(3) {
   bottom: 300px;
   transition-delay: 0.8s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:hover .svg {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:hover .svg {
   transform: scale(1.2);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:active .svg {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card .main .button-container .button:active .svg {
   transform: scale(0.7);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main {
   transform: scale(1.1);
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .top {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .top {
   top: -50px;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .left {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .left {
   left: -50px;
   transition: all 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86) 0.1s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .right {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .right {
   right: -50px;
   transition: all 0.5s cubic-bezier(0.785, 0.135, 0.15, 0.86) 0.1s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .title {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .title {
   opacity: 1;
   transition: all 0.2s ease-out 1.3s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .button-container .button:nth-child(1) {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .button-container .button:nth-child(1) {
   bottom: 80px;
   transition-delay: 0.8s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .button-container .button:nth-child(2) {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .button-container .button:nth-child(2) {
   bottom: 40px;
   transition-delay: 0.6s;
 }
 
-.tgh-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .button-container .button:nth-child(3) {
+.puzel-uiverse-card-smit-prajapati-curly-goose-86 .card:hover .main .button-container .button:nth-child(3) {
   bottom: 0;
   transition-delay: 0.4s;
 }

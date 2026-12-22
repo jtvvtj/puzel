@@ -1,14 +1,14 @@
-.tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-loader {
+.puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-loader {
   position: relative;
 /* u can choose any size */
   width: 75px;
   height: 75px;
   transform-style: preserve-3d;
   transform: rotateX(-30deg);
-  animation: animate-tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 4s linear infinite;
+  animation: animate-puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 4s linear infinite;
 }
 
-@keyframes animate-tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 {
+@keyframes animate-puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 {
   0% {
     transform: rotateX(-30deg) rotateY(0);
   }
@@ -18,7 +18,7 @@
   }
 }
 
-.tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-loader .cube-wrapper {
+.puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-loader .cube-wrapper {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -27,7 +27,7 @@
   transform-style: preserve-3d;
 }
 
-.tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-loader .cube-wrapper .cube-span {
+.puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-loader .cube-wrapper .cube-span {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -56,7 +56,7 @@
   );
 }
 
-.tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-top {
+.puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-top {
   position: absolute;
   width: 75px;
   height: 75px;
@@ -66,7 +66,7 @@
   transform-style: preserve-3d;
 }
 
-.tgh-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-top::before {
+.puzel-uiverse-loader-andrew-demchenk0-new-kangaroo-60 .cube-top::before {
   content: '';
   position: absolute;
 /* u can choose any size */

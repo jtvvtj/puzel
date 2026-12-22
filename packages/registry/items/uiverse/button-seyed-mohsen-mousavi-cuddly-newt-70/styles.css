@@ -1,4 +1,4 @@
-.tgh-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 .button {
+.puzel-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 .button {
   cursor: pointer;
   padding: 10px;
   border: outset;
@@ -7,7 +7,7 @@
   transition: ease-in-out 0.3s;
 }
 
-.tgh-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 .button:hover {
+.puzel-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 .button:hover {
   padding: 10px;
   width: 105px;
   height: 45px;
@@ -15,11 +15,11 @@
   font-size: 13px;
   font-weight: bold;
   color: white;
-  -webkit-animation: shadow-pop-tr-tgh-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 0.3s cubic-bezier(0.47, 0, 0.745, 0.715) both;
-  animation: shadow-pop-tr-tgh-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 0.3s cubic-bezier(0.47, 0, 0.745, 0.715) both;
+  -webkit-animation: shadow-pop-tr-puzel-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 0.3s cubic-bezier(0.47, 0, 0.745, 0.715) both;
+  animation: shadow-pop-tr-puzel-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 0.3s cubic-bezier(0.47, 0, 0.745, 0.715) both;
 }
 
-@-webkit-keyframes shadow-pop-tr-tgh-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 {
+@-webkit-keyframes shadow-pop-tr-puzel-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 {
   0% {
     -webkit-box-shadow: 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e,
       0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e;
@@ -39,7 +39,7 @@
     transform: translateX(-8px) translateY(8px);
   }
 }
-@keyframes shadow-pop-tr-tgh-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 {
+@keyframes shadow-pop-tr-puzel-uiverse-button-seyed-mohsen-mousavi-cuddly-newt-70 {
   0% {
     -webkit-box-shadow: 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e,
       0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e, 0 0 #3e3e3e;

@@ -8,7 +8,7 @@ export interface AlertSoftStyleProps {
 export function AlertSoftStyle({ text = "Your purchase has been confirmed!", className }: AlertSoftStyleProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="alert" className="alert alert-info alert-soft">

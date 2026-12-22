@@ -1,4 +1,4 @@
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button {
   background-color: #fff;
   position: relative;
   list-style: none;
@@ -14,16 +14,16 @@
   border: none;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button:active {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button:active {
   scale: 1.2;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button:hover {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button:hover {
   width: 180px;
   box-shadow: 0px 10px 25px rgba(0, 0, 0, 0);
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button::before {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -33,11 +33,11 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button:hover::before {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button:hover::before {
   opacity: 1;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button::after {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button::after {
   content: '';
   position: absolute;
   top: 10px;
@@ -51,11 +51,11 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button:hover::after {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button:hover::after {
   opacity: 0.5;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button svg {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button svg {
   color: #777;
   width: auto;
   height: 30px;
@@ -63,17 +63,17 @@
   transition-delay: 0.25s;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button:hover svg {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button:hover svg {
   transform: scale(0);
   color: #fff;
   transition-delay: 0s;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button span {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button span {
   position: absolute;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button .title {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button .title {
   color: #fff;
   font-size: 1.3em;
   text-transform: uppercase;
@@ -84,7 +84,7 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-button-htwarriors108-tender-cobra-44 button:hover .title {
+.puzel-uiverse-button-htwarriors108-tender-cobra-44 button:hover .title {
   transform: scale(1);
   transition-delay: 0.25s;
 }

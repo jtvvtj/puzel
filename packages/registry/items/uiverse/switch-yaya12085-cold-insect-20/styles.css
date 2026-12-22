@@ -1,8 +1,8 @@
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .switch input {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .switch input {
   display: none;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .button {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .button {
   position: relative;
   background-image: linear-gradient(#ffffff 33%,#414751 58%,#837b52,#c5baa1,#c3adaa);
   border-radius: 50px;
@@ -23,7 +23,7 @@
   transition: .3s ease-in-out;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .button::before {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .button::before {
   position: absolute;
   content: "";
   width: 4.1rem;
@@ -34,40 +34,40 @@
   transition: background-image .3s ease-in-out;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .button .icon {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .button .icon {
   width: 4rem;
   height: 4rem;
   display: inline-block;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .button .icon svg {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .button .icon svg {
   height: 100%;
   width: 100%;
   fill: #000000;
   transition: fill;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .switch input:checked + .button::before {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .switch input:checked + .button::before {
   background-image: rgb(77, 124, 255);
-  animation: anime1-tgh-uiverse-switch-yaya12085-cold-insect-20 .3s linear alternate-reverse infinite;
+  animation: anime1-puzel-uiverse-switch-yaya12085-cold-insect-20 .3s linear alternate-reverse infinite;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .switch input:checked + .button {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .switch input:checked + .button {
   box-shadow: none;
 }
 
-.tgh-uiverse-switch-yaya12085-cold-insect-20 .switch input:checked + .button .icon svg {
+.puzel-uiverse-switch-yaya12085-cold-insect-20 .switch input:checked + .button .icon svg {
   fill: rgb(77, 124, 255);
-  animation: anime2-tgh-uiverse-switch-yaya12085-cold-insect-20 .3s linear alternate-reverse infinite;
+  animation: anime2-puzel-uiverse-switch-yaya12085-cold-insect-20 .3s linear alternate-reverse infinite;
 }
 
-@keyframes anime1-tgh-uiverse-switch-yaya12085-cold-insect-20 {
+@keyframes anime1-puzel-uiverse-switch-yaya12085-cold-insect-20 {
   to {
     background-color: rgb(77, 124, 255);
   }
 }
 
-@keyframes anime2-tgh-uiverse-switch-yaya12085-cold-insect-20 {
+@keyframes anime2-puzel-uiverse-switch-yaya12085-cold-insect-20 {
   to {
     fill: rgba(77, 124, 255, 0.642);
   }

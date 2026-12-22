@@ -48,7 +48,7 @@ const short = (s: string, n = 90) => (s.length > n ? s.slice(0, n - 1) + '…' :
 /** Resumen legible de una llamada a herramienta. */
 export function describeTool(name: string, input: Record<string, unknown>): string {
   const str = (k: string) => (typeof input[k] === 'string' ? (input[k] as string) : '')
-  const file = str('file_path').replace(/^.*?\/tgh-bench-[^/]+\//, '')
+  const file = str('file_path').replace(/^.*?\/(?:puzel|tgh)-bench-[^/]+\//, '')
   if (name === 'Bash') return `Bash: ${short(str('command'))}`
   if (name === 'Write') return `Write ${file} (~${Math.round(str('content').length / 4)} tok)`
   if (name === 'Edit') return `Edit ${file}`
@@ -118,7 +118,7 @@ export function parseClaudeStream(out: string): AgentStats {
 /** Resumen legible de una herramienta de OpenCode (bash, write, edit, read, y las MCP como «puzel_puzel_plan»). */
 export function describeOpencodeTool(name: string, input: Record<string, unknown>): string {
   const str = (k: string) => (typeof input[k] === 'string' ? (input[k] as string) : '')
-  const file = str('filePath').replace(/^.*?\/tgh-bench-[^/]+\//, '')
+  const file = str('filePath').replace(/^.*?\/(?:puzel|tgh)-bench-[^/]+\//, '')
   if (name === 'bash') return `Bash: ${short(str('command'))}`
   if (name === 'write') return `Write ${file} (~${Math.round(str('content').length / 4)} tok)`
   if (name === 'edit' || name === 'read' || name === 'multiedit') return `${name[0]!.toUpperCase()}${name.slice(1)} ${file}`
@@ -254,10 +254,11 @@ export function countLoc(dir: string, baseline = 0): { total: number; installed:
 }
 
 /**
- * ¿El agente salió de la carpeta del proyecto? (leyó la copia de tgh, el código de Puzel, la config aislada o las
+ * ¿El agente salió de la carpeta del proyecto? (leyó la copia del repo, el código de Puzel, la config aislada o las
  * tareas del benchmark). Esas corridas no son comparables: se listan aparte y no entran en las tablas.
+ * (tgh-… es el nombre de antes: las corridas viejas guardadas en results/ lo traen; /home/<usuario>/tgh es la carpeta del repo)
  */
-export const FUERA_DE_CARPETA = /tgh-etapas-|\/home\/[^/\s]+\/tgh(\/|\b)|tgh-bench-cfg-|\/packages\/(bench|puzel)\//
+export const FUERA_DE_CARPETA = /(?:puzel|tgh)-etapas-|\/home\/[^/\s]+\/tgh(\/|\b)|(?:puzel|tgh)-bench-cfg-|\/packages\/(bench|puzel)\//
 export function salioDeCarpeta(steps: Pick<Step, 'actions'>[] | undefined): boolean {
   return (steps ?? []).some((s) => s.actions.some((a) => FUERA_DE_CARPETA.test(a)))
 }

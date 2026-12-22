@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -8,7 +8,7 @@
   font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
   font-weight: 900;
 }
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader {
   width: 280px;
   height: 280px;
   background-color: #000;
@@ -19,7 +19,7 @@
   box-sizing: border-box;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eye {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eye {
   width: 160px;
   height: 60px;
   background-color: #fff;
@@ -28,12 +28,12 @@
   top: 30%;
   left: 50%;
   transform: translate(-50%, -60%);
-  animation: pulse-tgh-uiverse-loader-0xnihilism-brown-puma-30 2s infinite;
+  animation: pulse-puzel-uiverse-loader-0xnihilism-brown-puma-30 2s infinite;
   overflow: hidden;
   z-index: 10;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .pupil {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .pupil {
   width: 50px;
   height: 50px;
   background-color: #000;
@@ -42,10 +42,10 @@
   top: 33%;
   left: 50%;
   transform: translate(-50%, -50%);
-  animation: look-diagonal-tgh-uiverse-loader-0xnihilism-brown-puma-30 4s infinite ease-in-out;
+  animation: look-diagonal-puzel-uiverse-loader-0xnihilism-brown-puma-30 4s infinite ease-in-out;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .pupil::after {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .pupil::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -58,15 +58,15 @@
   opacity: 0.7;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eyelid {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eyelid {
   position: absolute;
   width: 100%;
   height: 100%;
   background-color: #000;
-  animation: blink-tgh-uiverse-loader-0xnihilism-brown-puma-30 4s infinite;
+  animation: blink-puzel-uiverse-loader-0xnihilism-brown-puma-30 4s infinite;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .spotlight {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .spotlight {
   position: absolute;
   top: 30%;
   left: 50%;
@@ -75,10 +75,10 @@
   background: linear-gradient(to bottom, rgba(255, 0, 0, 0.8), transparent);
   filter: blur(8px);
   transform-origin: top;
-  animation: spotlight-sweep-diagonal-tgh-uiverse-loader-0xnihilism-brown-puma-30 4s infinite ease-in-out;
+  animation: spotlight-sweep-diagonal-puzel-uiverse-loader-0xnihilism-brown-puma-30 4s infinite ease-in-out;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
   position: absolute;
   bottom: 20px;
   left: 10px;
@@ -89,11 +89,11 @@
   color: #f8d17c;
   text-transform: uppercase;
   letter-spacing: 1px;
-  animation: glitch-tgh-uiverse-loader-0xnihilism-brown-puma-30 1s infinite;
+  animation: glitch-puzel-uiverse-loader-0xnihilism-brown-puma-30 1s infinite;
   z-index: 20;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .scan-lines {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .scan-lines {
   position: absolute;
   top: 0;
   left: 0;
@@ -105,13 +105,13 @@
     rgba(0, 0, 0, 0.3) 50%
   );
   background-size: 100% 4px;
-  animation: scan-tgh-uiverse-loader-0xnihilism-brown-puma-30 10s linear infinite;
+  animation: scan-puzel-uiverse-loader-0xnihilism-brown-puma-30 10s linear infinite;
   z-index: 30;
   opacity: 0.3;
   pointer-events: none;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .tv-effect {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .tv-effect {
   position: absolute;
   top: 0;
   left: 0;
@@ -125,13 +125,13 @@
       rgba(0, 0, 255, 0.06)
     );
   background-size: 100% 2px, 3px 100%;
-  animation: tv-flicker-tgh-uiverse-loader-0xnihilism-brown-puma-30 0.15s infinite;
+  animation: tv-flicker-puzel-uiverse-loader-0xnihilism-brown-puma-30 0.15s infinite;
   z-index: 35;
   pointer-events: none;
   opacity: 0.5;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader::after {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader::after {
   content: "";
   position: absolute;
   top: 0;
@@ -149,7 +149,7 @@
   z-index: 40;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader::before {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader::before {
   content: "";
   position: absolute;
   top: 0;
@@ -165,7 +165,7 @@
   pointer-events: none;
 }
 
-@keyframes look-diagonal-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes look-diagonal-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0%,
   100% {
     transform: translateX(-50%) rotate(0deg);
@@ -178,7 +178,7 @@
   }
 }
 
-@keyframes spotlight-sweep-diagonal-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes spotlight-sweep-diagonal-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0%,
   100% {
     transform: translateX(-50%) rotate(0deg);
@@ -191,7 +191,7 @@
   }
 }
 
-@keyframes pulse-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes pulse-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0%,
   100% {
     transform: translate(-50%, -60%) scale(1);
@@ -201,7 +201,7 @@
   }
 }
 
-@keyframes glitch-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes glitch-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0%,
   100% {
     transform: translate(0, 0);
@@ -221,7 +221,7 @@
   }
 }
 
-@keyframes blink-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes blink-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0%,
   90%,
   100% {
@@ -232,7 +232,7 @@
   }
 }
 
-@keyframes scan-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes scan-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0% {
     background-position: 0 0;
   }
@@ -241,7 +241,7 @@
   }
 }
 
-@keyframes tv-flicker-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes tv-flicker-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0% {
     opacity: 0.27049;
   }
@@ -308,7 +308,7 @@
 }
 
 /* Additional styles to ensure full coverage */
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container {
   position: relative;
   width: 100%;
   height: 100%;
@@ -317,47 +317,47 @@
 
 /* Responsive adjustments */
 @media (max-width: 480px) {
-  .tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader {
+  .puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader {
     width: 240px;
     height: 240px;
   }
 
-  .tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eye {
+  .puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eye {
     width: 140px;
     height: 50px;
   }
 
-  .tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .pupil {
+  .puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .pupil {
     width: 40px;
     height: 40px;
   }
 
-  .tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .spotlight {
+  .puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .spotlight {
     width: 40px;
     height: 160px;
   }
 
-  .tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
+  .puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
     font-size: 16px;
   }
 }
 
 /* Accessibility improvements */
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
   user-select: none; /* Prevents text selection */
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader:focus {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader:focus {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .orwellian-loader {
   animation: subtle-rotate 6s infinite ease-in-out;
 }
 
 /* Enhance TV effect */
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .tv-effect::before {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .tv-effect::before {
   content: "";
   position: absolute;
   top: 0;
@@ -381,13 +381,13 @@
 }
 
 /* Improve text readability */
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .text {
   text-shadow: 0 0 5px rgba(255, 255, 255, 0.5),
     0 0 10px rgba(255, 255, 255, 0.3), 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
 /* Enhance spotlight effect */
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .spotlight::after {
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .spotlight::after {
   content: "";
   position: absolute;
   top: 0;
@@ -403,7 +403,7 @@
 }
 
 /* Add a pulsating glow to the eye */
-@keyframes eye-glow-tgh-uiverse-loader-0xnihilism-brown-puma-30 {
+@keyframes eye-glow-puzel-uiverse-loader-0xnihilism-brown-puma-30 {
   0%,
   100% {
     box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
@@ -413,6 +413,6 @@
   }
 }
 
-.tgh-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eye {
-  animation: pulse-tgh-uiverse-loader-0xnihilism-brown-puma-30 2s infinite, eye-glow-tgh-uiverse-loader-0xnihilism-brown-puma-30 4s infinite;
+.puzel-uiverse-loader-0xnihilism-brown-puma-30 .orwellian-container .eye {
+  animation: pulse-puzel-uiverse-loader-0xnihilism-brown-puma-30 2s infinite, eye-glow-puzel-uiverse-loader-0xnihilism-brown-puma-30 4s infinite;
 }

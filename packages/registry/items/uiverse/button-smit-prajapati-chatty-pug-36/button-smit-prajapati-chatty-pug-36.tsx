@@ -6,7 +6,7 @@ export interface ButtonSmitPrajapatiChattyPug36Props {
 export function ButtonSmitPrajapatiChattyPug36({ className }: ButtonSmitPrajapatiChattyPug36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-smit-prajapati-chatty-pug-36 " + className : "tgh-uiverse-button-smit-prajapati-chatty-pug-36"}
+      className={className ? "puzel-uiverse-button-smit-prajapati-chatty-pug-36 " + className : "puzel-uiverse-button-smit-prajapati-chatty-pug-36"}
       style={{ display: "contents" }}
     >
       <button className="button">

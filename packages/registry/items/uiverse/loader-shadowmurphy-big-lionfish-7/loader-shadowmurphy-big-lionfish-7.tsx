@@ -6,7 +6,7 @@ export interface LoaderShadowmurphyBigLionfish7Props {
 export function LoaderShadowmurphyBigLionfish7({ className }: LoaderShadowmurphyBigLionfish7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-shadowmurphy-big-lionfish-7 " + className : "tgh-uiverse-loader-shadowmurphy-big-lionfish-7"}
+      className={className ? "puzel-uiverse-loader-shadowmurphy-big-lionfish-7 " + className : "puzel-uiverse-loader-shadowmurphy-big-lionfish-7"}
       style={{ display: "contents" }}
     >
       <main>

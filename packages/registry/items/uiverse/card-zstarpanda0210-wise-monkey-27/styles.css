@@ -1,4 +1,4 @@
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .card {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .card {
   overflow: hidden;
   position: relative;
   text-align: left;
@@ -8,7 +8,7 @@
   background-color: #fff;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .dismiss {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .dismiss {
   position: absolute;
   right: 10px;
   top: 10px;
@@ -27,17 +27,17 @@
   transition: .3s ease;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .dismiss:hover {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .dismiss:hover {
   background-color: #ee0d0d;
   border: 2px solid #ee0d0d;
   color: #fff;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .header {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .header {
   padding: 1.25rem 1rem 1rem 1rem;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .image {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .image {
   display: flex;
   margin-left: auto;
   margin-right: auto;
@@ -48,40 +48,40 @@
   width: 3rem;
   height: 3rem;
   border-radius: 9999px;
-  animation: animate-tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .6s linear alternate-reverse infinite;
+  animation: animate-puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .6s linear alternate-reverse infinite;
   transition: .6s ease;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .image svg {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .image svg {
   color: #0afa2a;
   width: 2rem;
   height: 2rem;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .content {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .content {
   margin-top: 0.75rem;
   text-align: center;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .title {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .title {
   color: #066e29;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5rem;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .message {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .message {
   margin-top: 0.5rem;
   color: #595b5f;
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .actions {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .actions {
   margin: 0.75rem 1rem;
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .history {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .history {
   display: inline-flex;
   padding: 0.5rem 1rem;
   background-color: #1aa06d;
@@ -96,7 +96,7 @@
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
-.tgh-uiverse-card-zstarpanda0210-wise-monkey-27 .track {
+.puzel-uiverse-card-zstarpanda0210-wise-monkey-27 .track {
   display: inline-flex;
   margin-top: 0.75rem;
   padding: 0.5rem 1rem;
@@ -112,7 +112,7 @@
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
-@keyframes animate-tgh-uiverse-card-zstarpanda0210-wise-monkey-27 {
+@keyframes animate-puzel-uiverse-card-zstarpanda0210-wise-monkey-27 {
   from {
     transform: scale(1);
   }

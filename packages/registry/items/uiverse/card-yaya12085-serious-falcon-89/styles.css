@@ -1,4 +1,4 @@
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .page {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .page {
   position: relative;
   box-sizing: border-box;
   max-width: 300px;
@@ -12,7 +12,7 @@
   padding: 1.4rem 0.5rem 0.3rem 4.5rem;
 }
 
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .page::before, .tgh-uiverse-card-yaya12085-serious-falcon-89 .page::after {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .page::before, .puzel-uiverse-card-yaya12085-serious-falcon-89 .page::after {
   position: absolute;
   content: "";
   bottom: 10px;
@@ -23,21 +23,21 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .page::before {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .page::before {
   left: 15px;
   transform: skew(-5deg) rotate(-5deg);
 }
 
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .page::after {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .page::after {
   right: 15px;
   transform: skew(5deg) rotate(5deg);
 }
 
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .page:hover::before, .tgh-uiverse-card-yaya12085-serious-falcon-89 .page:hover::after {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .page:hover::before, .puzel-uiverse-card-yaya12085-serious-falcon-89 .page:hover::after {
   box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
 }
 
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .margin {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .margin {
   position: absolute;
   border-left: 1px solid #d88;
   height: 100%;
@@ -45,7 +45,7 @@
   top: 0;
 }
 
-.tgh-uiverse-card-yaya12085-serious-falcon-89 .page p {
+.puzel-uiverse-card-yaya12085-serious-falcon-89 .page p {
   margin: 0;
   text-indent: 1rem;
   padding-bottom: 1.2rem;

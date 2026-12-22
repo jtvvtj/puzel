@@ -6,7 +6,7 @@ export interface CheckboxAdamgieblProudDonkey24Props {
 export function CheckboxAdamgieblProudDonkey24({ className }: CheckboxAdamgieblProudDonkey24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-adamgiebl-proud-donkey-24 " + className : "tgh-uiverse-checkbox-adamgiebl-proud-donkey-24"}
+      className={className ? "puzel-uiverse-checkbox-adamgiebl-proud-donkey-24 " + className : "puzel-uiverse-checkbox-adamgiebl-proud-donkey-24"}
       style={{ display: "contents" }}
     >
       <label className="container">

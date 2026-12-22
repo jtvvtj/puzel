@@ -1,9 +1,9 @@
-.tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-1 {
+.puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-1 {
   fill: #f15a24;
-  animation: cls1-tgh-uiverse-loader-blackisplay-pretty-sloth-9 4s ease infinite both;
+  animation: cls1-puzel-uiverse-loader-blackisplay-pretty-sloth-9 4s ease infinite both;
 }
 
-@keyframes cls1-tgh-uiverse-loader-blackisplay-pretty-sloth-9 {
+@keyframes cls1-puzel-uiverse-loader-blackisplay-pretty-sloth-9 {
   0% {
     fill: #f15a24;
   }
@@ -21,16 +21,16 @@
   }
 }
 
-.tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-1, .tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-2, .tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-3 {
+.puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-1, .puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-2, .puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-3 {
   stroke-width: 0px;
 }
 
-.tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-2 {
+.puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-2 {
   fill: #f7931e;
-  animation: cls2-tgh-uiverse-loader-blackisplay-pretty-sloth-9 4s ease infinite both;
+  animation: cls2-puzel-uiverse-loader-blackisplay-pretty-sloth-9 4s ease infinite both;
 }
 
-@keyframes cls2-tgh-uiverse-loader-blackisplay-pretty-sloth-9 {
+@keyframes cls2-puzel-uiverse-loader-blackisplay-pretty-sloth-9 {
   0% {
     fill: #f7931e;
   }
@@ -48,12 +48,12 @@
   }
 }
 
-.tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-3 {
+.puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-3 {
   fill: #ed1c24;
-  animation: cls3-tgh-uiverse-loader-blackisplay-pretty-sloth-9 4s ease infinite both;
+  animation: cls3-puzel-uiverse-loader-blackisplay-pretty-sloth-9 4s ease infinite both;
 }
 
-@keyframes cls3-tgh-uiverse-loader-blackisplay-pretty-sloth-9 {
+@keyframes cls3-puzel-uiverse-loader-blackisplay-pretty-sloth-9 {
   0% {
     fill: #ed1c24;
   }
@@ -71,18 +71,18 @@
   }
 }
 
-.tgh-uiverse-loader-blackisplay-pretty-sloth-9 .cls-4 {
+.puzel-uiverse-loader-blackisplay-pretty-sloth-9 .cls-4 {
   display: none;
 }
 
-.tgh-uiverse-loader-blackisplay-pretty-sloth-9 #triangle {
+.puzel-uiverse-loader-blackisplay-pretty-sloth-9 #triangle {
   height: 400px;
   width: 400px;
   padding-top: 30px;
-  animation: triangle-tgh-uiverse-loader-blackisplay-pretty-sloth-9 4s both infinite;
+  animation: triangle-puzel-uiverse-loader-blackisplay-pretty-sloth-9 4s both infinite;
 }
 
-@keyframes triangle-tgh-uiverse-loader-blackisplay-pretty-sloth-9 {
+@keyframes triangle-puzel-uiverse-loader-blackisplay-pretty-sloth-9 {
   0% {
     transform: translateY(0px);
   }

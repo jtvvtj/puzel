@@ -6,7 +6,7 @@ export interface SwitchAndrewDemchenk0HonestStingray90Props {
 export function SwitchAndrewDemchenk0HonestStingray90({ className }: SwitchAndrewDemchenk0HonestStingray90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90 " + className : "tgh-uiverse-switch-andrew-demchenk0-honest-stingray-90"}
+      className={className ? "puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90 " + className : "puzel-uiverse-switch-andrew-demchenk0-honest-stingray-90"}
       style={{ display: "contents" }}
     >
       <label className="switch">

@@ -6,7 +6,7 @@ export interface LoaderLesimpleliottPurpleDragon56Props {
 export function LoaderLesimpleliottPurpleDragon56({ className }: LoaderLesimpleliottPurpleDragon56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-lesimpleliott-purple-dragon-56 " + className : "tgh-uiverse-loader-lesimpleliott-purple-dragon-56"}
+      className={className ? "puzel-uiverse-loader-lesimpleliott-purple-dragon-56 " + className : "puzel-uiverse-loader-lesimpleliott-purple-dragon-56"}
       style={{ display: "contents" }}
     >
       <div className="loader">

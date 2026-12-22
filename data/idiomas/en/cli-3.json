@@ -72,7 +72,7 @@
   "cli-3.formato.nada_encajar": "Nothing to fit.",
   "cli-3.formato.ninguna_pieza": " (no piece takes {campos})",
   "cli-3.formato.no_reconozco": "I didn't recognize any pieces in «{request}». Name the parts (for example, «landing with pricing and FAQ», «dashboard with table and chart») or use puzel_find.",
-  "cli-3.formato.piezas_instaladas": "tgh pieces already installed:",
+  "cli-3.formato.piezas_instaladas": "Puzel pieces already installed:",
   "cli-3.formato.piezas_para": "Pieces for «{query}» (one per group of near-duplicates; install with puzel_add):",
   "cli-3.formato.props": "Props:",
   "cli-3.formato.proyecto": "Project: {dir}",

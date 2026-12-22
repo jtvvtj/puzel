@@ -8,7 +8,7 @@ export interface RadioSaiyedTanvirStaleParrot18Props {
 export function RadioSaiyedTanvirStaleParrot18({ text = "Yes", className }: RadioSaiyedTanvirStaleParrot18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-saiyed-tanvir-stale-parrot-18 " + className : "tgh-uiverse-radio-saiyed-tanvir-stale-parrot-18"}
+      className={className ? "puzel-uiverse-radio-saiyed-tanvir-stale-parrot-18 " + className : "puzel-uiverse-radio-saiyed-tanvir-stale-parrot-18"}
       style={{ display: "contents" }}
     >
       <div className="container">

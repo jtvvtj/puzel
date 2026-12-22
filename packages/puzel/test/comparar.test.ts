@@ -34,8 +34,8 @@ it('hay referencias para cada tipo de app', async () => {
 it('OWASP: los 70 requisitos apuntan a reglas que existen, y uno falla si falla una de sus reglas', async () => {
   const { tablaOwasp, reglas } = await import('../src/reglas')
   const { readFileSync } = await import('node:fs')
-  const { TGH_ROOT } = await import('../src/paths')
-  const o = JSON.parse(readFileSync(join(TGH_ROOT, 'data', 'reglas', 'owasp.json'), 'utf8')) as { requisitos: { reglas: number[]; nota?: string }[] }
+  const { PUZEL_ROOT } = await import('../src/paths')
+  const o = JSON.parse(readFileSync(join(PUZEL_ROOT, 'data', 'reglas', 'owasp.json'), 'utf8')) as { requisitos: { reglas: number[]; nota?: string }[] }
   const hay = new Set(reglas().map((r) => r.n))
   expect(o.requisitos).toHaveLength(70)
   expect(o.requisitos.every((r) => r.reglas.every((n) => hay.has(n)) && (r.reglas.length || r.nota))).toBe(true)

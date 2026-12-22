@@ -6,7 +6,7 @@ export interface SwitchBarisdogansutcuTenderDingo64Props {
 export function SwitchBarisdogansutcuTenderDingo64({ className }: SwitchBarisdogansutcuTenderDingo64Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-barisdogansutcu-tender-dingo-64 " + className : "tgh-uiverse-switch-barisdogansutcu-tender-dingo-64"}
+      className={className ? "puzel-uiverse-switch-barisdogansutcu-tender-dingo-64 " + className : "puzel-uiverse-switch-barisdogansutcu-tender-dingo-64"}
       style={{ display: "contents" }}
     >
       <div className="love">

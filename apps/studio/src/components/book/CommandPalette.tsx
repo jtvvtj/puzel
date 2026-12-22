@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { ArrowRight, Boxes, CornerDownLeft, FolderOpen, Heart, History, Library, Moon, Search, Sun } from '@/components/icons'
-import type { ManifestIndexEntry as ManifestEntry } from '@tgh/registry/schema'
+import type { ManifestIndexEntry as ManifestEntry } from '@puzel/registry/schema'
 import { indexById as itemsById } from '@/lib/registry-index'
 import { useCollections } from '@/lib/collections'
 import { GRUPOS } from '@/lib/secciones'
@@ -123,13 +123,13 @@ export function CommandPalette() {
   }
 
   let lastGroup = ''
-  const idBase = 'tgh-cmd'
+  const idBase = 'puzel-cmd'
   return (
-    <Dialog open={open} onClose={close} title={t('piezas.comun.buscar')} hideTitle side="top" initialFocus="#tgh-cmd-input" className="max-h-[min(70vh,560px)]">
+    <Dialog open={open} onClose={close} title={t('piezas.comun.buscar')} hideTitle side="top" initialFocus="#puzel-cmd-input" className="max-h-[min(70vh,560px)]">
       <div className="flex items-center gap-2 border-b px-4">
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <input
-          id="tgh-cmd-input"
+          id="puzel-cmd-input"
           role="combobox"
           aria-expanded="true"
           aria-controls={`${idBase}-list`}

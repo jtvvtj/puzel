@@ -1,4 +1,4 @@
-.tgh-uiverse-button-salahkarrar-thin-wombat-41 .wave-button {
+.puzel-uiverse-button-salahkarrar-thin-wombat-41 .wave-button {
   background-color: #eaf2f8;
   border: 2px solid #ddd;
   color: #000;
@@ -11,7 +11,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-button-salahkarrar-thin-wombat-41 .wave-button:before {
+.puzel-uiverse-button-salahkarrar-thin-wombat-41 .wave-button:before {
   content: "";
   position: absolute;
   right: 0;
@@ -23,24 +23,24 @@
   transition: all 0.5s ease;
 }
 
-.tgh-uiverse-button-salahkarrar-thin-wombat-41 .wave-button:hover {
+.puzel-uiverse-button-salahkarrar-thin-wombat-41 .wave-button:hover {
   background-color: #ddd;
   border-color: rebeccapurple;
 }
 
-.tgh-uiverse-button-salahkarrar-thin-wombat-41 .wave-button:hover:before {
+.puzel-uiverse-button-salahkarrar-thin-wombat-41 .wave-button:hover:before {
   height: 5%;
   width: 100%;
-  animation: wave-animation-tgh-uiverse-button-salahkarrar-thin-wombat-41 0.5s linear forwards;
+  animation: wave-animation-puzel-uiverse-button-salahkarrar-thin-wombat-41 0.5s linear forwards;
 }
 
-@keyframes wave-animation-tgh-uiverse-button-salahkarrar-thin-wombat-41 {
+@keyframes wave-animation-puzel-uiverse-button-salahkarrar-thin-wombat-41 {
   to {
     right: 100%;
   }
 }
 
-.tgh-uiverse-button-salahkarrar-thin-wombat-41 .wave-button span {
+.puzel-uiverse-button-salahkarrar-thin-wombat-41 .wave-button span {
   position: relative;
   z-index: 1;
 }

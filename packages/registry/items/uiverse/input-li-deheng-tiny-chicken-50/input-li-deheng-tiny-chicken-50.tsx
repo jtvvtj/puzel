@@ -8,7 +8,7 @@ export interface InputLiDehengTinyChicken50Props {
 export function InputLiDehengTinyChicken50({ text = "RGBA", className }: InputLiDehengTinyChicken50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-li-deheng-tiny-chicken-50 " + className : "tgh-uiverse-input-li-deheng-tiny-chicken-50"}
+      className={className ? "puzel-uiverse-input-li-deheng-tiny-chicken-50 " + className : "puzel-uiverse-input-li-deheng-tiny-chicken-50"}
       style={{ display: "contents" }}
     >
       <div className="info-panels">

@@ -1,15 +1,15 @@
-.tgh-uiverse-input-escannord-hot-yak-44 .input {
+.puzel-uiverse-input-escannord-hot-yak-44 .input {
   max-width: 190px;
 }
 
-.tgh-uiverse-input-escannord-hot-yak-44 .custom_input {
+.puzel-uiverse-input-escannord-hot-yak-44 .custom_input {
   display: flex;
   align-items: center;
   position: relative;
   max-width: 100%;
 }
 
-.tgh-uiverse-input-escannord-hot-yak-44 .input {
+.puzel-uiverse-input-escannord-hot-yak-44 .input {
   font-size: 18px;
   padding: 5px 10px;
   width: 100%;
@@ -23,17 +23,17 @@
   transition: 0.3s ease;
 }
 
-.tgh-uiverse-input-escannord-hot-yak-44 .input:focus {
+.puzel-uiverse-input-escannord-hot-yak-44 .input:focus {
   background: #f2f2f2;
   border: 1px solid #5a7ec7;
   border-radius: 10px;
 }
 
-.tgh-uiverse-input-escannord-hot-yak-44 .input::placeholder {
+.puzel-uiverse-input-escannord-hot-yak-44 .input::placeholder {
   color: #dddddd;
 }
 
-.tgh-uiverse-input-escannord-hot-yak-44 .svg_icon {
+.puzel-uiverse-input-escannord-hot-yak-44 .svg_icon {
   position: absolute;
   left: 10px;
   fill: #4660dc;

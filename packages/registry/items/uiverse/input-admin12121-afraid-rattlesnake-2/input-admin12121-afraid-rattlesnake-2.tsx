@@ -6,7 +6,7 @@ export interface InputAdmin12121AfraidRattlesnake2Props {
 export function InputAdmin12121AfraidRattlesnake2({ className }: InputAdmin12121AfraidRattlesnake2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-admin12121-afraid-rattlesnake-2 " + className : "tgh-uiverse-input-admin12121-afraid-rattlesnake-2"}
+      className={className ? "puzel-uiverse-input-admin12121-afraid-rattlesnake-2 " + className : "puzel-uiverse-input-admin12121-afraid-rattlesnake-2"}
       style={{ display: "contents" }}
     >
       <div className="div">

@@ -6,7 +6,7 @@ export interface CheckboxPriyanshugupta28SpicyStarfish71Props {
 export function CheckboxPriyanshugupta28SpicyStarfish71({ className }: CheckboxPriyanshugupta28SpicyStarfish71Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 " + className : "tgh-uiverse-checkbox-priyanshugupta28-spicy-starfish-71"}
+      className={className ? "puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71 " + className : "puzel-uiverse-checkbox-priyanshugupta28-spicy-starfish-71"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper">

@@ -8,7 +8,7 @@ export interface FormZaninaYassineYellowJellyfish91Props {
 export function FormZaninaYassineYellowJellyfish91({ text = "Submit", className }: FormZaninaYassineYellowJellyfish91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-zanina-yassine-yellow-jellyfish-91 " + className : "tgh-uiverse-form-zanina-yassine-yellow-jellyfish-91"}
+      className={className ? "puzel-uiverse-form-zanina-yassine-yellow-jellyfish-91 " + className : "puzel-uiverse-form-zanina-yassine-yellow-jellyfish-91"}
       style={{ display: "contents" }}
     >
       <div className="popup">

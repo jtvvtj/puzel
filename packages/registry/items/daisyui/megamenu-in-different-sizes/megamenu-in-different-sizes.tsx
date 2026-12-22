@@ -8,7 +8,7 @@ export interface MegamenuInDifferentSizesProps {
 export function MegamenuInDifferentSizes({ buttonText = "One", className }: MegamenuInDifferentSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="megamenu megamenu-xs p-2 border border-base-300">

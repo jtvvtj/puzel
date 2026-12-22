@@ -8,7 +8,7 @@ export interface TimelineWithoutIconsProps {
 export function TimelineWithoutIcons({ text = "First Macintosh computer", className }: TimelineWithoutIconsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="timeline">

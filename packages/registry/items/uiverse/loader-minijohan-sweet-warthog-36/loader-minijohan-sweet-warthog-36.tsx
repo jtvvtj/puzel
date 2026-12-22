@@ -6,7 +6,7 @@ export interface LoaderMinijohanSweetWarthog36Props {
 export function LoaderMinijohanSweetWarthog36({ className }: LoaderMinijohanSweetWarthog36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-minijohan-sweet-warthog-36 " + className : "tgh-uiverse-loader-minijohan-sweet-warthog-36"}
+      className={className ? "puzel-uiverse-loader-minijohan-sweet-warthog-36 " + className : "puzel-uiverse-loader-minijohan-sweet-warthog-36"}
       style={{ display: "contents" }}
     >
       <div className="coin"><span className="engraving">$</span></div>

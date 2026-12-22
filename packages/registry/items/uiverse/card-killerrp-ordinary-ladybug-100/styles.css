@@ -1,4 +1,4 @@
-.tgh-uiverse-card-killerrp-ordinary-ladybug-100 .one-div {
+.puzel-uiverse-card-killerrp-ordinary-ladybug-100 .one-div {
   --box-width: 100px;
   width: var(--box-width);
   height: var(--box-width);
@@ -12,12 +12,12 @@
   box-shadow: 2px 2px 10px white;
 }
 
-.tgh-uiverse-card-killerrp-ordinary-ladybug-100 .one-div:hover {
+.puzel-uiverse-card-killerrp-ordinary-ladybug-100 .one-div:hover {
   transform: scale(1.5);
   box-shadow: 2px 2px 50px yellow;
 }
 
-.tgh-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::before, .tgh-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::after {
+.puzel-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::before, .puzel-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::after {
   content: "";
   width: 2px;
   display: block;
@@ -29,16 +29,16 @@
   transform-origin: translate(-100%, -100%);
 }
 
-.tgh-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::after {
+.puzel-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::after {
   height: 100%;
-  animation: secondsMotion-tgh-uiverse-card-killerrp-ordinary-ladybug-100 120s  infinite linear;
+  animation: secondsMotion-puzel-uiverse-card-killerrp-ordinary-ladybug-100 120s  infinite linear;
 }
 
-.tgh-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::before {
-  animation: secondsMotion-tgh-uiverse-card-killerrp-ordinary-ladybug-100 6s infinite linear;
+.puzel-uiverse-card-killerrp-ordinary-ladybug-100 .one-div::before {
+  animation: secondsMotion-puzel-uiverse-card-killerrp-ordinary-ladybug-100 6s infinite linear;
 }
 
-@keyframes secondsMotion-tgh-uiverse-card-killerrp-ordinary-ladybug-100 {
+@keyframes secondsMotion-puzel-uiverse-card-killerrp-ordinary-ladybug-100 {
   0% {
     transform: rotate(0deg);
   }

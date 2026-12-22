@@ -6,7 +6,7 @@ export interface RadioAguerquinUnluckyYak48Props {
 export function RadioAguerquinUnluckyYak48({ className }: RadioAguerquinUnluckyYak48Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-aguerquin-unlucky-yak-48 " + className : "tgh-uiverse-radio-aguerquin-unlucky-yak-48"}
+      className={className ? "puzel-uiverse-radio-aguerquin-unlucky-yak-48 " + className : "puzel-uiverse-radio-aguerquin-unlucky-yak-48"}
       style={{ display: "contents" }}
     >
       <div className="rating">

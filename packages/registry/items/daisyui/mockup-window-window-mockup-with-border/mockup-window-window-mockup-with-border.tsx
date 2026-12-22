@@ -8,7 +8,7 @@ export interface MockupWindowWindowMockupWithBorderProps {
 export function MockupWindowWindowMockupWithBorder({ text = "Hello!", className }: MockupWindowWindowMockupWithBorderProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-window border border-base-300 w-full">

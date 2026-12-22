@@ -1,4 +1,4 @@
-.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner {
+.puzel-uiverse-button-codecite-evil-ape-86 .icon-conatiner {
   position: relative;
   width: 150px;
   height: 150px;
@@ -11,24 +11,24 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner svg {
+.puzel-uiverse-button-codecite-evil-ape-86 .icon-conatiner svg {
   width: 50px;
   height: auto;
 }
 
-.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner svg:last-child {
+.puzel-uiverse-button-codecite-evil-ape-86 .icon-conatiner svg:last-child {
   position: absolute;
 }
 
-.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner:active {
-  animation: press-tgh-uiverse-button-codecite-evil-ape-86 0.2s 1 linear;
+.puzel-uiverse-button-codecite-evil-ape-86 .icon-conatiner:active {
+  animation: press-puzel-uiverse-button-codecite-evil-ape-86 0.2s 1 linear;
 }
 
-.tgh-uiverse-button-codecite-evil-ape-86 .icon-conatiner:active svg:last-child {
-  animation: bounce-tgh-uiverse-button-codecite-evil-ape-86 0.2s 1 linear;
+.puzel-uiverse-button-codecite-evil-ape-86 .icon-conatiner:active svg:last-child {
+  animation: bounce-puzel-uiverse-button-codecite-evil-ape-86 0.2s 1 linear;
 }
 
-.tgh-uiverse-button-codecite-evil-ape-86 .text {
+.puzel-uiverse-button-codecite-evil-ape-86 .text {
   color: #666;
   font-family: sans-serif;
   font-size: 16px;
@@ -37,7 +37,7 @@
   user-select: none;
 }
 
-@keyframes press-tgh-uiverse-button-codecite-evil-ape-86 {
+@keyframes press-puzel-uiverse-button-codecite-evil-ape-86 {
   0% {
     transform: scale(1);
   }
@@ -51,7 +51,7 @@
   }
 }
 
-@keyframes bounce-tgh-uiverse-button-codecite-evil-ape-86 {
+@keyframes bounce-puzel-uiverse-button-codecite-evil-ape-86 {
   50% {
     transform: rotate(5deg) translate(20px, -50px);
   }

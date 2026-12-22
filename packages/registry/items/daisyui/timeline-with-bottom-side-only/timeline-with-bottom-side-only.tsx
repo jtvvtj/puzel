@@ -8,7 +8,7 @@ export interface TimelineWithBottomSideOnlyProps {
 export function TimelineWithBottomSideOnly({ text = "First Macintosh computer", className }: TimelineWithBottomSideOnlyProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="timeline">

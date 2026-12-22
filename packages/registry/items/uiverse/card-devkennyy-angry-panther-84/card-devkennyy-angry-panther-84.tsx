@@ -8,7 +8,7 @@ export interface CardDevkennyyAngryPanther84Props {
 export function CardDevkennyyAngryPanther84({ text = "Code to Infinity!", className }: CardDevkennyyAngryPanther84Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-devkennyy-angry-panther-84 " + className : "tgh-uiverse-card-devkennyy-angry-panther-84"}
+      className={className ? "puzel-uiverse-card-devkennyy-angry-panther-84 " + className : "puzel-uiverse-card-devkennyy-angry-panther-84"}
       style={{ display: "contents" }}
     >
       <div className="card">

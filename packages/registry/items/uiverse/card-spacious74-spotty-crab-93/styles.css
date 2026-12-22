@@ -1,4 +1,4 @@
-.tgh-uiverse-card-spacious74-spotty-crab-93 .card {
+.puzel-uiverse-card-spacious74-spotty-crab-93 .card {
   width: 500px;
   height: 120px;
   background: #353535;
@@ -8,7 +8,7 @@
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
-.tgh-uiverse-card-spacious74-spotty-crab-93 .card::before {
+.puzel-uiverse-card-spacious74-spotty-crab-93 .card::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -24,9 +24,9 @@
     #353535 100%
   );
   background-size: 120px;
-  animation: animateRoad-tgh-uiverse-card-spacious74-spotty-crab-93 0.5s linear infinite;
+  animation: animateRoad-puzel-uiverse-card-spacious74-spotty-crab-93 0.5s linear infinite;
 }
-@keyframes animateRoad-tgh-uiverse-card-spacious74-spotty-crab-93 {
+@keyframes animateRoad-puzel-uiverse-card-spacious74-spotty-crab-93 {
   0% {
     background-position: 0px;
   }
@@ -35,7 +35,7 @@
   }
 }
 
-.tgh-uiverse-card-spacious74-spotty-crab-93 .card::after {
+.puzel-uiverse-card-spacious74-spotty-crab-93 .card::after {
   content: "";
   width: 100%;
   height: 20px;
@@ -48,7 +48,7 @@
   border-bottom-left-radius: 6px;
   border-bottom-right-radius: 6px;
 }
-.tgh-uiverse-card-spacious74-spotty-crab-93 .shadow {
+.puzel-uiverse-card-spacious74-spotty-crab-93 .shadow {
   color: #fff;
   padding: 10px;
   letter-spacing: 1px;

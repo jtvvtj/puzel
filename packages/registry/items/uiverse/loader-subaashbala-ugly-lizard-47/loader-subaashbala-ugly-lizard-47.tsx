@@ -6,7 +6,7 @@ export interface LoaderSubaashbalaUglyLizard47Props {
 export function LoaderSubaashbalaUglyLizard47({ className }: LoaderSubaashbalaUglyLizard47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-subaashbala-ugly-lizard-47 " + className : "tgh-uiverse-loader-subaashbala-ugly-lizard-47"}
+      className={className ? "puzel-uiverse-loader-subaashbala-ugly-lizard-47 " + className : "puzel-uiverse-loader-subaashbala-ugly-lizard-47"}
       style={{ display: "contents" }}
     >
       <div className="loader">

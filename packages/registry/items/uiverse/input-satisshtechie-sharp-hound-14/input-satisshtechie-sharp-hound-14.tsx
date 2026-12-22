@@ -8,7 +8,7 @@ export interface InputSatisshtechieSharpHound14Props {
 export function InputSatisshtechieSharpHound14({ text = "50px", className }: InputSatisshtechieSharpHound14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-satisshtechie-sharp-hound-14 " + className : "tgh-uiverse-input-satisshtechie-sharp-hound-14"}
+      className={className ? "puzel-uiverse-input-satisshtechie-sharp-hound-14 " + className : "puzel-uiverse-input-satisshtechie-sharp-hound-14"}
       style={{ display: "contents" }}
     >
       <div className="PB-range-slider-div">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .container {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .heart {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .heart {
   width: 2.4em;
   height: 4.3em;
   border: none;
@@ -20,7 +20,7 @@
   pointer-events: none;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .heart_left {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .heart_left {
   background-color: rgb(252, 102, 56);
   box-shadow: 0 0 5px rgba(0, 0, 0, .4);
   transform: rotate(-38deg);
@@ -28,18 +28,18 @@
   z-index: 2;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .heart_right {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .heart_right {
   background-color: rgb(199, 81, 45);
   box-shadow: 0 0 5px rgba(0, 0, 0, .3);
   transform: rotate(38deg);
   z-index: 1;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .heart_left {
-  animation: like-tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 450ms ease forwards;
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .heart_left {
+  animation: like-puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 450ms ease forwards;
 }
 
-@keyframes like-tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 {
+@keyframes like-puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 {
   0% {
     margin-right: -16px;
   }
@@ -64,11 +64,11 @@
   }
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .heart_right {
-  animation: loke-tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 450ms ease;
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .heart_right {
+  animation: loke-puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 450ms ease;
 }
 
-@keyframes loke-tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 {
+@keyframes loke-puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 {
   25% {
     transform: rotate(0deg);
     box-shadow: none;
@@ -87,7 +87,7 @@
   }
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .orange_effect, .tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .white_effect {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .orange_effect, .puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .white_effect {
   position: absolute;
   inset: 40.5%;
   border: none;
@@ -98,27 +98,27 @@
   opacity: 1;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .orange_effect {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .orange_effect {
   background: rgba(255, 102, 55, .3);
   transition: scale 250ms linear, opacity 500ms linear 270ms;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .orange_effect {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .orange_effect {
   scale: 6;
   opacity: 0;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .white_effect {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .white_effect {
   background: rgba(255, 134, 42, 0.3);
   transition: scale 280ms linear 200ms, opacity 500ms linear 270ms;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .white_effect {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:hover > .white_effect {
   scale: 6;
   opacity: 0;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .like {
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .like {
   position: absolute;
   display: flex;
   align-items: center;
@@ -136,11 +136,11 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:focus .like {
-  animation: pop-up-tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 400ms ease forwards;
+.puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 .container:focus .like {
+  animation: pop-up-puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 400ms ease forwards;
 }
 
-@keyframes pop-up-tgh-uiverse-button-simontheonlyone-ordinary-starfish-54 {
+@keyframes pop-up-puzel-uiverse-button-simontheonlyone-ordinary-starfish-54 {
   0% {
     top: 0;
   }

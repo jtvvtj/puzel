@@ -6,7 +6,7 @@ export interface LoaderRajan1092HelplessNewt19Props {
 export function LoaderRajan1092HelplessNewt19({ className }: LoaderRajan1092HelplessNewt19Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-rajan1092-helpless-newt-19 " + className : "tgh-uiverse-loader-rajan1092-helpless-newt-19"}
+      className={className ? "puzel-uiverse-loader-rajan1092-helpless-newt-19 " + className : "puzel-uiverse-loader-rajan1092-helpless-newt-19"}
       style={{ display: "contents" }}
     >
       <div className="spinner" />

@@ -10,7 +10,7 @@ export interface CountdownLargeTextWith2DigitsProps {
 export function CountdownLargeTextWith2Digits({ text = "59", className }: CountdownLargeTextWith2DigitsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <span className="countdown font-mono text-6xl">

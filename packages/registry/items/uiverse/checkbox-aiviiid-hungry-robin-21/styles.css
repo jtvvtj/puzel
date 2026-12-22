@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .container input {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -7,7 +7,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .container {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -16,7 +16,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .checkmark {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -29,26 +29,26 @@
 }
 
 /* When the checkbox is checked, add a blue background */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .container input:checked ~ .checkmark {
   background: black;
   box-shadow: -10px -10px var(--spread) 0px #FFD700, 0 -10px var(--spread) 0px #FFD700, 10px -10px var(--spread) 0px #FFD700, 10px 0 var(--spread) 0px #FFD700, 10px 10px var(--spread) 0px #FFD700, 0 10px var(--spread) 0px #FFD700, -10px 10px var(--spread) 0px #FFD700;
 }
 
 /* Create the checkmark/indicator (hidden when not checked) */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .checkmark:after {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .container input:checked ~ .checkmark:after {
   display: block;
-  animation: checkmark-tgh-uiverse-checkbox-aiviiid-hungry-robin-21 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  animation: checkmark-puzel-uiverse-checkbox-aiviiid-hungry-robin-21 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .container .checkmark:after {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .container .checkmark:after {
   left: 0.45em;
   top: 0.25em;
   width: 0.25em;
@@ -59,7 +59,7 @@
 }
 
 /* Add animation for checkmark */
-@keyframes checkmark-tgh-uiverse-checkbox-aiviiid-hungry-robin-21 {
+@keyframes checkmark-puzel-uiverse-checkbox-aiviiid-hungry-robin-21 {
   from {
     transform: rotate(-45deg) scale(0);
   }
@@ -70,7 +70,7 @@
 }
 
 /* Style the label text */
-.tgh-uiverse-checkbox-aiviiid-hungry-robin-21 .container span {
+.puzel-uiverse-checkbox-aiviiid-hungry-robin-21 .container span {
   margin-left: 2em;
   color: black;
   font-weight: bold;

@@ -1,9 +1,9 @@
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .container {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .container {
   width: 230px;
   height: 194px;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_toolbar {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_toolbar {
   display: flex;
   height: 30px;
   align-items: center;
@@ -14,12 +14,12 @@
   background: linear-gradient(#504b45 0%, #3c3b37 100%);
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .butt {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .butt {
   display: flex;
   align-items: center;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .btn {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .btn {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -36,30 +36,30 @@
   box-shadow: 0px 0px 1px 0px #41403A, 0px 1px 1px 0px #474642;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .btn-color {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .btn-color {
   background: #ee411a;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .btn:hover {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .btn:hover {
   cursor: pointer;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .btn:focus {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .btn:focus {
   outline: none;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .butt--exit {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .butt--exit {
   background: linear-gradient(#f37458 0%, #de4c12 100%);
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .user {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .user {
   color: #d5d0ce;
   margin-left: 6px;
   font-size: 14px;
   line-height: 15px;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_body {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_body {
   background: rgba(56, 4, 40, 0.9);
   height: calc(100% - 30px);
   padding-top: 2px;
@@ -69,35 +69,35 @@
   border-bottom-right-radius: 5px;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_promt {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_promt {
   display: flex;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_promt span {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_promt span {
   margin-left: 4px;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_user {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_user {
   color: #7eda28;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_location {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_location {
   color: #4878c0;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_bling {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_bling {
   color: #dddddd;
 }
 
-.tgh-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_cursor {
+.puzel-uiverse-card-mrhyddenn-tame-mouse-76 .terminal_cursor {
   display: block;
   height: 14px;
   width: 5px;
   margin-left: 10px;
-  animation: curbl-tgh-uiverse-card-mrhyddenn-tame-mouse-76 1200ms linear infinite;
+  animation: curbl-puzel-uiverse-card-mrhyddenn-tame-mouse-76 1200ms linear infinite;
 }
 
-@keyframes curbl-tgh-uiverse-card-mrhyddenn-tame-mouse-76 {
+@keyframes curbl-puzel-uiverse-card-mrhyddenn-tame-mouse-76 {
   
   0% {
     background: #ffffff;

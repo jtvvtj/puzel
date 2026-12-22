@@ -8,7 +8,7 @@ export interface DockExtraLargeSizeProps {
 export function DockExtraLargeSize({ text = "Settings", className }: DockExtraLargeSizeProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="dock dock-xl">

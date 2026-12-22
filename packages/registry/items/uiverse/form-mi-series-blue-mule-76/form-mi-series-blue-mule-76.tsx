@@ -8,7 +8,7 @@ export interface FormMiSeriesBlueMule76Props {
 export function FormMiSeriesBlueMule76({ text = "Checkout", className }: FormMiSeriesBlueMule76Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-mi-series-blue-mule-76 " + className : "tgh-uiverse-form-mi-series-blue-mule-76"}
+      className={className ? "puzel-uiverse-form-mi-series-blue-mule-76 " + className : "puzel-uiverse-form-mi-series-blue-mule-76"}
       style={{ display: "contents" }}
     >
       <div className="container">

@@ -8,7 +8,7 @@ export interface CardAadiumFastPig0Props {
 export function CardAadiumFastPig0({ text = "Start learning now", className }: CardAadiumFastPig0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-aadium-fast-pig-0 " + className : "tgh-uiverse-card-aadium-fast-pig-0"}
+      className={className ? "puzel-uiverse-card-aadium-fast-pig-0 " + className : "puzel-uiverse-card-aadium-fast-pig-0"}
       style={{ display: "contents" }}
     >
       <div className="card">

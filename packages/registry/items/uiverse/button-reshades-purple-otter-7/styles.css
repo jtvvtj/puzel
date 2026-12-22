@@ -1,4 +1,4 @@
-.tgh-uiverse-button-reshades-purple-otter-7 .button {
+.puzel-uiverse-button-reshades-purple-otter-7 .button {
   width: 10em;
   height: 3em;
   background-color: #e8e8e810;
@@ -8,24 +8,24 @@
   transition: all 0.5s ease;
 }
 
-.tgh-uiverse-button-reshades-purple-otter-7 .button:hover {
+.puzel-uiverse-button-reshades-purple-otter-7 .button:hover {
   border: 1.2px solid #4073ff;
   background-color: #00000000;
 }
 
-.tgh-uiverse-button-reshades-purple-otter-7 .text {
+.puzel-uiverse-button-reshades-purple-otter-7 .text {
   margin-top: 10px
 }
 
-.tgh-uiverse-button-reshades-purple-otter-7 .svg {
+.puzel-uiverse-button-reshades-purple-otter-7 .svg {
   filter: blur(20px);
   z-index: -1;
   opacity: 70%;
   width: 6em;
-  animation: anim-tgh-uiverse-button-reshades-purple-otter-7 3s infinite;
+  animation: anim-puzel-uiverse-button-reshades-purple-otter-7 3s infinite;
 }
 
-@keyframes anim-tgh-uiverse-button-reshades-purple-otter-7 {
+@keyframes anim-puzel-uiverse-button-reshades-purple-otter-7 {
   0% {
     transform: translateY(-60px);
   }

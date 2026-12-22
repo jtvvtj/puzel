@@ -75,7 +75,7 @@ function Elegir({ alElegir, alCerrar }: { alElegir: (q: Que) => void; alCerrar: 
       {fila({ que: 'seguir', nombre: t('pantalla-chat.terminal.seguir'), dice: t('pantalla-chat.terminal.seguir_detalle'), e: { programa: 'claude', simbolo: '' } }, 'seguir')}
       <div className="my-1.5 h-px bg-[#35393b]" />
       <label className="flex cursor-pointer items-start gap-3 rounded-lg px-3 py-2 hover:bg-white/10">
-        <input type="checkbox" className="tgh-check mt-1" checked={solo} onChange={(e) => poner({ soloApp: e.target.checked })} />
+        <input type="checkbox" className="puzel-check mt-1" checked={solo} onChange={(e) => poner({ soloApp: e.target.checked })} />
         <span><span className="block font-medium text-white">{t('pantalla-chat.terminal.solo_app')}</span><span className="block text-[13px] text-[#9aa0a3]">{t('pantalla-chat.terminal.solo_app_detalle')}</span></span>
       </label>
     </div>

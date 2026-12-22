@@ -8,7 +8,7 @@ export interface CardWittyhydraFluffyNewt18Props {
 export function CardWittyhydraFluffyNewt18({ text = "Code to Infinity!", className }: CardWittyhydraFluffyNewt18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-wittyhydra-fluffy-newt-18 " + className : "tgh-uiverse-card-wittyhydra-fluffy-newt-18"}
+      className={className ? "puzel-uiverse-card-wittyhydra-fluffy-newt-18 " + className : "puzel-uiverse-card-wittyhydra-fluffy-newt-18"}
       style={{ display: "contents" }}
     >
       <div className="card">

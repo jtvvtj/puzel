@@ -8,7 +8,7 @@ export interface CardCsozidevRareQuail42Props {
 export function CardCsozidevRareQuail42({ text = "Soldiers Rage", className }: CardCsozidevRareQuail42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-csozidev-rare-quail-42 " + className : "tgh-uiverse-card-csozidev-rare-quail-42"}
+      className={className ? "puzel-uiverse-card-csozidev-rare-quail-42 " + className : "puzel-uiverse-card-csozidev-rare-quail-42"}
       style={{ display: "contents" }}
     >
       <div className="card">

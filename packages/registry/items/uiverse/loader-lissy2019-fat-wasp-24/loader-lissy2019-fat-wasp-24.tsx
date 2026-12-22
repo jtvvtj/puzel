@@ -8,7 +8,7 @@ export interface LoaderLissy2019FatWasp24Props {
 export function LoaderLissy2019FatWasp24({ className }: LoaderLissy2019FatWasp24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-lissy2019-fat-wasp-24 " + className : "tgh-uiverse-loader-lissy2019-fat-wasp-24"}
+      className={className ? "puzel-uiverse-loader-lissy2019-fat-wasp-24 " + className : "puzel-uiverse-loader-lissy2019-fat-wasp-24"}
       style={{ display: "contents" }}
     >
       <div className="loader">

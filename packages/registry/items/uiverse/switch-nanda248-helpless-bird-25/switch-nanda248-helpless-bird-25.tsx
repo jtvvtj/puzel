@@ -6,7 +6,7 @@ export interface SwitchNanda248HelplessBird25Props {
 export function SwitchNanda248HelplessBird25({ className }: SwitchNanda248HelplessBird25Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-nanda248-helpless-bird-25 " + className : "tgh-uiverse-switch-nanda248-helpless-bird-25"}
+      className={className ? "puzel-uiverse-switch-nanda248-helpless-bird-25 " + className : "puzel-uiverse-switch-nanda248-helpless-bird-25"}
       style={{ display: "contents" }}
     >
       <label className="switch">

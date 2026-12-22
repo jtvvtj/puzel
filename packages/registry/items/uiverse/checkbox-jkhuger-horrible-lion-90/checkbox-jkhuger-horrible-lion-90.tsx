@@ -6,7 +6,7 @@ export interface CheckboxJkhugerHorribleLion90Props {
 export function CheckboxJkhugerHorribleLion90({ className }: CheckboxJkhugerHorribleLion90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-jkhuger-horrible-lion-90 " + className : "tgh-uiverse-checkbox-jkhuger-horrible-lion-90"}
+      className={className ? "puzel-uiverse-checkbox-jkhuger-horrible-lion-90 " + className : "puzel-uiverse-checkbox-jkhuger-horrible-lion-90"}
       style={{ display: "contents" }}
     >
       <input id="toggle-heart" type="checkbox" />

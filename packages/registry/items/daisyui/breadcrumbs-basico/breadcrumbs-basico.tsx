@@ -8,7 +8,7 @@ export interface BreadcrumbsBasicoProps {
 export function BreadcrumbsBasico({ text = "Documents", className }: BreadcrumbsBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="breadcrumbs text-sm">

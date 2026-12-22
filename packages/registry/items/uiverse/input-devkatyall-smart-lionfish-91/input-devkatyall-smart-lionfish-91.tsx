@@ -8,7 +8,7 @@ export interface InputDevkatyallSmartLionfish91Props {
 export function InputDevkatyallSmartLionfish91({ text = "Add", className }: InputDevkatyallSmartLionfish91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-devkatyall-smart-lionfish-91 " + className : "tgh-uiverse-input-devkatyall-smart-lionfish-91"}
+      className={className ? "puzel-uiverse-input-devkatyall-smart-lionfish-91 " + className : "puzel-uiverse-input-devkatyall-smart-lionfish-91"}
       style={{ display: "contents" }}
     >
       <div className="input">

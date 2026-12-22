@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .container {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,7 +9,7 @@
   color: #fff;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch {
   font-size: 0.875rem;
   position: relative;
   display: inline-block;
@@ -17,37 +17,37 @@
   height: 2.6em;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch input {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch input {
   display: none;
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider .ball {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider .ball {
   box-shadow: 10px 10px 100px #7f8996;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider .title {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider .title {
   left: 40%;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider {
   background-color: #8a5cd4;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:focus + .slider {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:focus + .slider {
   box-shadow: 10px 10px 100px #7f8996;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider .ball {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch input:checked + .slider .ball {
   left: 72%;
   transform: rotate(360deg);
   box-shadow: none;
   outline: 6px solid rgba(255, 255, 255, 0.278);
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -59,7 +59,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider .title {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider .title {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -71,7 +71,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider .ball {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider .ball {
   background-color: #fff;
   height: 36px;
   width: 36px;
@@ -81,7 +81,7 @@
   transition: 0.4s;
 }
 
-.tgh-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider .ball .icon {
+.puzel-uiverse-switch-na3ar-17-warm-turtle-37 .switch .slider .ball .icon {
   position: absolute;
   top: 58%;
   left: 53%;

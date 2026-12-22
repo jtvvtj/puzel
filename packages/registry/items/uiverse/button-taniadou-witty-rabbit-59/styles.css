@@ -1,4 +1,4 @@
-.tgh-uiverse-button-taniadou-witty-rabbit-59 .button {
+.puzel-uiverse-button-taniadou-witty-rabbit-59 .button {
   padding: 1rem 2rem;
   border-radius: .5rem;
   border: none;
@@ -10,7 +10,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-taniadou-witty-rabbit-59 .button::before {
+.puzel-uiverse-button-taniadou-witty-rabbit-59 .button::before {
   content: "";
   display: block;
   position: absolute;
@@ -24,7 +24,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-taniadou-witty-rabbit-59 .button::after {
+.puzel-uiverse-button-taniadou-witty-rabbit-59 .button::after {
   content: "";
   display: block;
   position: absolute;
@@ -40,11 +40,11 @@
   transition: all .3s ease-in;
 }
 
-.tgh-uiverse-button-taniadou-witty-rabbit-59 .button:hover::after {
+.puzel-uiverse-button-taniadou-witty-rabbit-59 .button:hover::after {
   opacity: 1;
 }
 
-.tgh-uiverse-button-taniadou-witty-rabbit-59 .button-border {
+.puzel-uiverse-button-taniadou-witty-rabbit-59 .button-border {
   position: absolute;
   top: 0;
   left: 0;
@@ -54,7 +54,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-button-taniadou-witty-rabbit-59 .button-border::before {
+.puzel-uiverse-button-taniadou-witty-rabbit-59 .button-border::before {
   content: "";
   position: absolute;
   border-radius: .5rem;

@@ -8,7 +8,7 @@ export interface LoaderCsemszeppHappyDog58Props {
 export function LoaderCsemszeppHappyDog58({ text = "qpoziomek", className }: LoaderCsemszeppHappyDog58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-csemszepp-happy-dog-58 " + className : "tgh-uiverse-loader-csemszepp-happy-dog-58"}
+      className={className ? "puzel-uiverse-loader-csemszepp-happy-dog-58 " + className : "puzel-uiverse-loader-csemszepp-happy-dog-58"}
       style={{ display: "contents" }}
     >
       <div className="vader">

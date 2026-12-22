@@ -6,7 +6,7 @@ export interface SwitchPradeepsaranbishnoiHonestPenguin58Props {
 export function SwitchPradeepsaranbishnoiHonestPenguin58({ className }: SwitchPradeepsaranbishnoiHonestPenguin58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-pradeepsaranbishnoi-honest-penguin-58 " + className : "tgh-uiverse-switch-pradeepsaranbishnoi-honest-penguin-58"}
+      className={className ? "puzel-uiverse-switch-pradeepsaranbishnoi-honest-penguin-58 " + className : "puzel-uiverse-switch-pradeepsaranbishnoi-honest-penguin-58"}
       style={{ display: "contents" }}
     >
       <input name="switch" id="switch" type="checkbox" />

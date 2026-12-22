@@ -1,4 +1,4 @@
-.tgh-uiverse-button-manish-tamang-wicked-wasp-100 .send-message-btn {
+.puzel-uiverse-button-manish-tamang-wicked-wasp-100 .send-message-btn {
   background-color: #ffffff;
   border: 2px solid #e0e0e0;
   border-radius: 12px;
@@ -10,14 +10,14 @@
   align-items: center;
   justify-content: center;
 }
-.tgh-uiverse-button-manish-tamang-wicked-wasp-100 .send-message-btn:hover {
+.puzel-uiverse-button-manish-tamang-wicked-wasp-100 .send-message-btn:hover {
   box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
 }
-.tgh-uiverse-button-manish-tamang-wicked-wasp-100 .send-message-btn:active {
+.puzel-uiverse-button-manish-tamang-wicked-wasp-100 .send-message-btn:active {
   transform: scale(0.98);
 }
 
-.tgh-uiverse-button-manish-tamang-wicked-wasp-100 .inner-randi {
+.puzel-uiverse-button-manish-tamang-wicked-wasp-100 .inner-randi {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,7 +34,7 @@
   white-space: nowrap;
 }
 
-.tgh-uiverse-button-manish-tamang-wicked-wasp-100 .khatey {
+.puzel-uiverse-button-manish-tamang-wicked-wasp-100 .khatey {
   margin-right: 8px;
   transform: rotate(-30deg);
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 .bg {
+.puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 .bg {
   padding: 20px;
   border-radius: 10px;
   background-color: var(--base-color);
@@ -6,7 +6,7 @@
  /*use your base color*/
 }
 
-.tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 .loader {
+.puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 .loader {
   width: 60px;
   height: 40px;
   position: relative;
@@ -14,7 +14,7 @@
   background-color: var(--base-color);
 }
 
-.tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 .loader::before {
+.puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 .loader::before {
   content: '';
   left: 0;
   top: 0;
@@ -26,10 +26,10 @@
   background-image: radial-gradient(circle 8px at 18px 18px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 18px 0px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 0px 18px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 36px 18px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 18px 36px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 30px 5px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 30px 5px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 30px 30px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 5px 30px, var(--base-color) 100%, transparent 0), radial-gradient(circle 4px at 5px 5px, var(--base-color) 100%, transparent 0);
   background-repeat: no-repeat;
   box-sizing: border-box;
-  animation: rotationBack-tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 3s linear infinite;
+  animation: rotationBack-puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 3s linear infinite;
 }
 
-.tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 .loader::after {
+.puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 .loader::after {
   content: '';
   left: 35px;
   top: 15px;
@@ -41,10 +41,10 @@
   background-image: radial-gradient(circle 5px at 12px 12px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 12px 0px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 0px 12px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 24px 12px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 12px 24px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 20px 3px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 20px 3px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 20px 20px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 3px 20px, var(--base-color) 100%, transparent 0), radial-gradient(circle 2.5px at 3px 3px, var(--base-color) 100%, transparent 0);
   background-repeat: no-repeat;
   box-sizing: border-box;
-  animation: rotationBack-tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 4s linear infinite reverse;
+  animation: rotationBack-puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 4s linear infinite reverse;
 }
 
-@keyframes rotationBack-tgh-uiverse-loader-santhoshsj-dev-big-parrot-60 {
+@keyframes rotationBack-puzel-uiverse-loader-santhoshsj-dev-big-parrot-60 {
   0% {
     transform: rotate(0deg);
   }

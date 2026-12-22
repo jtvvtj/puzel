@@ -8,7 +8,7 @@ export interface ButtonCssbuttonsIoTamePanda59Props {
 export function ButtonCssbuttonsIoTamePanda59({ text = "Ukraine", className }: ButtonCssbuttonsIoTamePanda59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-cssbuttons-io-tame-panda-59 " + className : "tgh-uiverse-button-cssbuttons-io-tame-panda-59"}
+      className={className ? "puzel-uiverse-button-cssbuttons-io-tame-panda-59 " + className : "puzel-uiverse-button-cssbuttons-io-tame-panda-59"}
       style={{ display: "contents" }}
     >
       <button>

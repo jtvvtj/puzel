@@ -1,6 +1,6 @@
-/** Exportación del canvas: page.tsx y proyecto Vite en ZIP (usa @tgh/exporter en el navegador). */
+/** Exportación del canvas: page.tsx y proyecto Vite en ZIP (usa @puzel/exporter en el navegador). */
 import { useCallback, useState } from 'react'
-import { exportProject, generatePage, zipFiles, type ExportResult, type PuckData } from '@tgh/exporter'
+import { exportProject, generatePage, zipFiles, type ExportResult, type PuckData } from '@puzel/exporter'
 import themeCss from '@/styles/theme.css?raw'
 import { loadSource, manifest } from '@/lib/registry-full'
 
@@ -41,7 +41,7 @@ export function downloadBlob(blob: Blob, filename: string) {
 
 /* ── preferencia "Excluir componentes con licencia restringida" (compartida por los export Vite y Expo) ── */
 
-const EXCLUDE_KEY = 'tgh:export:excludeRestricted'
+const EXCLUDE_KEY = 'puzel:export:excludeRestricted'
 
 export function readExcludeRestricted(): boolean {
   try {

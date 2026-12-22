@@ -6,7 +6,7 @@ export interface LoaderVinodjangid07TallTermite75Props {
 export function LoaderVinodjangid07TallTermite75({ className }: LoaderVinodjangid07TallTermite75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-vinodjangid07-tall-termite-75 " + className : "tgh-uiverse-loader-vinodjangid07-tall-termite-75"}
+      className={className ? "puzel-uiverse-loader-vinodjangid07-tall-termite-75 " + className : "puzel-uiverse-loader-vinodjangid07-tall-termite-75"}
       style={{ display: "contents" }}
     >
       <div className="loader">

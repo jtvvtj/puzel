@@ -71,7 +71,7 @@ export async function fetchJson<T>(url: string, tries = 3): Promise<T> {
   let last: unknown
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: { 'user-agent': 'tgh-registry-importer', accept: 'application/json' } })
+      const r = await fetch(url, { headers: { 'user-agent': 'puzel-registry-importer', accept: 'application/json' } })
       if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`)
       return (await r.json()) as T
     } catch (e) {

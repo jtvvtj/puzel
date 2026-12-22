@@ -1,13 +1,13 @@
 /* From uiverse.io by @satyamchaudharydev */
 /* removing default style of button */
 
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form button {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form button {
   border: none;
   background: none;
   color: #8b8ba7;
 }
 /* styling of whole input container */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form {
   --timing: 0.3s;
   --width-of-input: 200px;
   --height-of-input: 40px;
@@ -27,7 +27,7 @@
   background: var(--input-bg,#fff);
 }
 /* styling of Input */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .input {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .input {
   font-size: 0.9rem;
   background-color: transparent;
   width: 100%;
@@ -37,7 +37,7 @@
   border: none;
 }
 /* styling of animated border */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form:before {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form:before {
   content: "";
   position: absolute;
   background: var(--border-color);
@@ -51,32 +51,32 @@
   transition: transform var(--timing) ease;
 }
 /* Hover on Input */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form:focus-within {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form:focus-within {
   border-radius: var(--after-border-radius);
 }
 
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 input:focus {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 input:focus {
   outline: none;
 }
 /* here is code of animated border */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form:focus-within:before {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form:focus-within:before {
   transform: scale(1);
 }
 /* styling of close button */
 /* == you can click the close button to remove text == */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .reset {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .reset {
   border: none;
   background: none;
   opacity: 0;
   visibility: hidden;
 }
 /* close button shown when typing */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 input:not(:placeholder-shown) ~ .reset {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 input:not(:placeholder-shown) ~ .reset {
   opacity: 1;
   visibility: visible;
 }
 /* sizing svg icons */
-.tgh-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form svg {
+.puzel-uiverse-input-satyamchaudharydev-plastic-bobcat-37 .form svg {
   width: 17px;
   margin-top: 3px;
 }

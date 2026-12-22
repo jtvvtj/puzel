@@ -1,4 +1,4 @@
-.tgh-uiverse-button-jaydipprajapati1910-big-horse-30 .button {
+.puzel-uiverse-button-jaydipprajapati1910-big-horse-30 .button {
   width: 160px;
   height: 55px;
   transition: all 0.2s;
@@ -9,7 +9,7 @@
   border: none;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-big-horse-30 .button-inner {
+.puzel-uiverse-button-jaydipprajapati1910-big-horse-30 .button-inner {
   width: inherit;
   height: inherit;
   background: rgba(255,255,255,.05);
@@ -26,37 +26,37 @@
   color: blue;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-big-horse-30 .button:hover {
+.puzel-uiverse-button-jaydipprajapati1910-big-horse-30 .button:hover {
   transform: scale(1.04) rotate(1deg);
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-big-horse-30 .circle {
+.puzel-uiverse-button-jaydipprajapati1910-big-horse-30 .circle {
   width: 20px;
   height: 20px;
   background: radial-gradient(blue,darkblue);
   border-radius: 50%;
   position: absolute;
-  animation: move-up6-tgh-uiverse-button-jaydipprajapati1910-big-horse-30 2s ease-in infinite alternate-reverse;
+  animation: move-up6-puzel-uiverse-button-jaydipprajapati1910-big-horse-30 2s ease-in infinite alternate-reverse;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-big-horse-30 .circle:nth-child(1) {
+.puzel-uiverse-button-jaydipprajapati1910-big-horse-30 .circle:nth-child(1) {
   top: 0px;
   left: 0px;
 }
 
-.tgh-uiverse-button-jaydipprajapati1910-big-horse-30 .circle:nth-child(2) {
+.puzel-uiverse-button-jaydipprajapati1910-big-horse-30 .circle:nth-child(2) {
   bottom: 0px;
   right: 0px;
-  animation-name: move-down1-tgh-uiverse-button-jaydipprajapati1910-big-horse-30;
+  animation-name: move-down1-puzel-uiverse-button-jaydipprajapati1910-big-horse-30;
 }
 
-@keyframes move-up6-tgh-uiverse-button-jaydipprajapati1910-big-horse-30 {
+@keyframes move-up6-puzel-uiverse-button-jaydipprajapati1910-big-horse-30 {
   to {
     transform: translateY(-5px);
   }
 }
 
-@keyframes move-down1-tgh-uiverse-button-jaydipprajapati1910-big-horse-30 {
+@keyframes move-down1-puzel-uiverse-button-jaydipprajapati1910-big-horse-30 {
   to {
     transform: translateY(5px);
   }

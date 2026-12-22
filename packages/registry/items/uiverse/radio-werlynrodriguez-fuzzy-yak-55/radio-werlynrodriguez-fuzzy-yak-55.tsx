@@ -8,7 +8,7 @@ export interface RadioWerlynrodriguezFuzzyYak55Props {
 export function RadioWerlynrodriguezFuzzyYak55({ text = "Cyber Punk", className }: RadioWerlynrodriguezFuzzyYak55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-werlynrodriguez-fuzzy-yak-55 " + className : "tgh-uiverse-radio-werlynrodriguez-fuzzy-yak-55"}
+      className={className ? "puzel-uiverse-radio-werlynrodriguez-fuzzy-yak-55 " + className : "puzel-uiverse-radio-werlynrodriguez-fuzzy-yak-55"}
       style={{ display: "contents" }}
     >
       <div className="radio">

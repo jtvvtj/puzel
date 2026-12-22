@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container input {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container input {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -6,7 +6,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -14,7 +14,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .checkmark {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -25,27 +25,27 @@
   transition: all 0.2s ease;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .checkmark {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .checkmark {
   opacity: 0.4;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container input:checked ~ .checkmark {
   background: linear-gradient(144deg,#af40ff,#5b42f3 50%,#00ddeb);
   opacity: 0.9;
   transition: all 0.2s ease;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .checkmark:after {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container input:checked ~ .checkmark:after {
   display: block;
 }
 
-.tgh-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container .checkmark:after {
+.puzel-uiverse-checkbox-mikeandrewdesigner-jolly-gecko-33 .container .checkmark:after {
   left: 0.61em;
   top: 0.43em;
   width: 0.25em;

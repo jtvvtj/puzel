@@ -8,7 +8,7 @@ export interface CheckboxLeonkohliWisePuma87Props {
 export function CheckboxLeonkohliWisePuma87({ text = "Check me!", className }: CheckboxLeonkohliWisePuma87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-leonkohli-wise-puma-87 " + className : "tgh-uiverse-checkbox-leonkohli-wise-puma-87"}
+      className={className ? "puzel-uiverse-checkbox-leonkohli-wise-puma-87 " + className : "puzel-uiverse-checkbox-leonkohli-wise-puma-87"}
       style={{ display: "contents" }}
     >
       <div className="uv-checkbox-wrapper">

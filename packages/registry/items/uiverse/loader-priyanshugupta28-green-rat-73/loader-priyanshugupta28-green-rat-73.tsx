@@ -6,7 +6,7 @@ export interface LoaderPriyanshugupta28GreenRat73Props {
 export function LoaderPriyanshugupta28GreenRat73({ className }: LoaderPriyanshugupta28GreenRat73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-priyanshugupta28-green-rat-73 " + className : "tgh-uiverse-loader-priyanshugupta28-green-rat-73"}
+      className={className ? "puzel-uiverse-loader-priyanshugupta28-green-rat-73 " + className : "puzel-uiverse-loader-priyanshugupta28-green-rat-73"}
       style={{ display: "contents" }}
     >
       <div className="loader-container">

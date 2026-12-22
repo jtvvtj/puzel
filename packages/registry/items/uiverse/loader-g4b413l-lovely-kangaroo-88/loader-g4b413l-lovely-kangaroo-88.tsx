@@ -6,7 +6,7 @@ export interface LoaderG4b413lLovelyKangaroo88Props {
 export function LoaderG4b413lLovelyKangaroo88({ className }: LoaderG4b413lLovelyKangaroo88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-g4b413l-lovely-kangaroo-88 " + className : "tgh-uiverse-loader-g4b413l-lovely-kangaroo-88"}
+      className={className ? "puzel-uiverse-loader-g4b413l-lovely-kangaroo-88 " + className : "puzel-uiverse-loader-g4b413l-lovely-kangaroo-88"}
       style={{ display: "contents" }}
     >
       <div className="jelly-triangle">

@@ -8,7 +8,7 @@ export interface ButtonMisaraadelDryCow55Props {
 export function ButtonMisaraadelDryCow55({ text = "hover me", className }: ButtonMisaraadelDryCow55Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-misaraadel-dry-cow-55 " + className : "tgh-uiverse-button-misaraadel-dry-cow-55"}
+      className={className ? "puzel-uiverse-button-misaraadel-dry-cow-55 " + className : "puzel-uiverse-button-misaraadel-dry-cow-55"}
       style={{ display: "contents" }}
     >
       <button className="btn-shape"><span className="title">{text}</span></button>

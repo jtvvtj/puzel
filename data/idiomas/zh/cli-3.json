@@ -72,7 +72,7 @@
   "cli-3.formato.nada_encajar": "没有要装入的组件。",
   "cli-3.formato.ninguna_pieza": "（没有组件接收{campos}）",
   "cli-3.formato.no_reconozco": "我没在「{request}」里认出组件。说出各部分（例如「带价格和 FAQ 的落地页」「带表格和图表的仪表盘」），或用 puzel_find。",
-  "cli-3.formato.piezas_instaladas": "已安装的 tgh 组件：",
+  "cli-3.formato.piezas_instaladas": "已安装的 Puzel 组件：",
   "cli-3.formato.piezas_para": "「{query}」的组件（近似项每组一个；用 puzel_add 安装）：",
   "cli-3.formato.props": "Props：",
   "cli-3.formato.proyecto": "项目：{dir}",

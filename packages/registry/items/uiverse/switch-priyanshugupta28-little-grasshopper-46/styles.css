@@ -1,13 +1,13 @@
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper input[type="checkbox"] {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper input[type="checkbox"] {
   display: none;
   visibility: hidden;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper *, .tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper *::before, .tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper *::after {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper *, .puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper *::before, .puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper *::after {
   box-sizing: border-box;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton {
   cursor: pointer;
   display: block;
   transform-origin: 50% 50%;
@@ -15,11 +15,11 @@
   transition: transform 0.14s ease;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton:active {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton:active {
   transform: rotateX(30deg);
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div {
   border: 3px solid rgba(0, 89, 255, 0.288);
   border-radius: 50%;
   position: relative;
@@ -27,7 +27,7 @@
   height: 44px;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div svg {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div svg {
   fill: none;
   stroke-width: 3.6;
   stroke: rgb(0, 0, 0);
@@ -47,7 +47,7 @@
   transition: all 0.4s ease 0s;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:before, .tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:after {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:before, .puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:after {
   content: "";
   width: 3px;
   height: 16px;
@@ -58,41 +58,41 @@
   border-radius: 5px;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:before {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:before {
   opacity: 0;
   transform: scale(0.3) translate(-50%, -50%) rotate(45deg);
-  -webkit-animation: bounceInBefore-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
-  animation: bounceInBefore-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
+  -webkit-animation: bounceInBefore-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
+  animation: bounceInBefore-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:after {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input + div:after {
   opacity: 0;
   transform: scale(0.3) translate(-50%, -50%) rotate(-45deg);
-  -webkit-animation: bounceInAfter-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
-  animation: bounceInAfter-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
+  -webkit-animation: bounceInAfter-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
+  animation: bounceInAfter-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0.3s;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input:checked + div svg {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input:checked + div svg {
   stroke-dashoffset: 162.6;
   stroke-dasharray: 0 162.6 28 134.6;
   transition: all 0.4s ease 0.2s;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input:checked + div:before {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input:checked + div:before {
   opacity: 0;
   transform: scale(0.3) translate(-50%, -50%) rotate(45deg);
-  -webkit-animation: bounceInBeforeDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
-  animation: bounceInBeforeDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
+  -webkit-animation: bounceInBeforeDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
+  animation: bounceInBeforeDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
 }
 
-.tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input:checked + div:after {
+.puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 .checkbox-wrapper .toggleButton input:checked + div:after {
   opacity: 0;
   transform: scale(0.3) translate(-50%, -50%) rotate(-45deg);
-  -webkit-animation: bounceInAfterDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
-  animation: bounceInAfterDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
+  -webkit-animation: bounceInAfterDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
+  animation: bounceInAfterDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 0.3s linear forwards 0s;
 }
 
-@-webkit-keyframes bounceInBefore-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@-webkit-keyframes bounceInBefore-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 0;
     transform: scale(0.3) translate(-50%, -50%) rotate(45deg);
@@ -114,7 +114,7 @@
   }
 }
 
-@keyframes bounceInBefore-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@keyframes bounceInBefore-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 0;
     transform: scale(0.3) translate(-50%, -50%) rotate(45deg);
@@ -136,7 +136,7 @@
   }
 }
 
-@-webkit-keyframes bounceInAfter-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@-webkit-keyframes bounceInAfter-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 0;
     transform: scale(0.3) translate(-50%, -50%) rotate(-45deg);
@@ -158,7 +158,7 @@
   }
 }
 
-@keyframes bounceInAfter-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@keyframes bounceInAfter-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 0;
     transform: scale(0.3) translate(-50%, -50%) rotate(-45deg);
@@ -180,7 +180,7 @@
   }
 }
 
-@-webkit-keyframes bounceInBeforeDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@-webkit-keyframes bounceInBeforeDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 1;
     transform: scale(1) translate(-50%, -50%) rotate(45deg);
@@ -192,7 +192,7 @@
   }
 }
 
-@keyframes bounceInBeforeDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@keyframes bounceInBeforeDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 1;
     transform: scale(1) translate(-50%, -50%) rotate(45deg);
@@ -204,7 +204,7 @@
   }
 }
 
-@-webkit-keyframes bounceInAfterDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@-webkit-keyframes bounceInAfterDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 1;
     transform: scale(1) translate(-50%, -50%) rotate(-45deg);
@@ -216,7 +216,7 @@
   }
 }
 
-@keyframes bounceInAfterDont-44-tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
+@keyframes bounceInAfterDont-44-puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 {
   0% {
     opacity: 1;
     transform: scale(1) translate(-50%, -50%) rotate(-45deg);

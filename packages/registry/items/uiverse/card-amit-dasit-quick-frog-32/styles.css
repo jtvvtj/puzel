@@ -1,4 +1,4 @@
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card {
   width: 310px;
   height: 330px;
   display: flex;
@@ -12,10 +12,10 @@
   transition: 0.4s;
   overflow: hidden;
   position: relative;
-  animation: shadow-tgh-uiverse-card-amit-dasit-quick-frog-32 3s linear infinite;
+  animation: shadow-puzel-uiverse-card-amit-dasit-quick-frog-32 3s linear infinite;
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card::before {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card::before {
   content: "";
   position: absolute;
   top: -27%;
@@ -23,11 +23,11 @@
   height: 550px;
   z-index: -1;
   background-image: conic-gradient(transparent, transparent, transparent, crimson);
-  animation: rotate-tgh-uiverse-card-amit-dasit-quick-frog-32 3s linear infinite;
+  animation: rotate-puzel-uiverse-card-amit-dasit-quick-frog-32 3s linear infinite;
   /* animation-delay: 1.5s; */
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card::after {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card::after {
   content: "";
   position: absolute;
   bottom: -30%;
@@ -36,10 +36,10 @@
   transform: rotate(180deg);
   background-image: conic-gradient(transparent, transparent, transparent, yellow);
   z-index: -1;
-  animation: rotate1-tgh-uiverse-card-amit-dasit-quick-frog-32 3s linear infinite;
+  animation: rotate1-puzel-uiverse-card-amit-dasit-quick-frog-32 3s linear infinite;
 }
 
-@keyframes rotate-tgh-uiverse-card-amit-dasit-quick-frog-32 {
+@keyframes rotate-puzel-uiverse-card-amit-dasit-quick-frog-32 {
   0% {
     transform: rotate(0deg);
   }
@@ -49,7 +49,7 @@
   }
 }
 
-@keyframes rotate1-tgh-uiverse-card-amit-dasit-quick-frog-32 {
+@keyframes rotate1-puzel-uiverse-card-amit-dasit-quick-frog-32 {
   0% {
     transform: rotate(180deg);
   }
@@ -59,7 +59,7 @@
   }
 }
 
-@keyframes shadow-tgh-uiverse-card-amit-dasit-quick-frog-32 {
+@keyframes shadow-puzel-uiverse-card-amit-dasit-quick-frog-32 {
   0% {
     box-shadow: 6px 6px 15px rgba(255, 194, 80, 0.25),
   -6px -6px 20px rgba(255, 0, 0, 0.25);
@@ -76,7 +76,7 @@
   }
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card .heading {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card .heading {
   font-size: 18px;
   font-weight: 800;
   background-size: 300% 300%;
@@ -85,10 +85,10 @@
   -webkit-background-clip: text;
   color: transparent;
   z-index: 1000;
-  animation: AnimateBG-tgh-uiverse-card-amit-dasit-quick-frog-32 4s ease infinite;
+  animation: AnimateBG-puzel-uiverse-card-amit-dasit-quick-frog-32 4s ease infinite;
 }
 
-@keyframes AnimateBG-tgh-uiverse-card-amit-dasit-quick-frog-32 {
+@keyframes AnimateBG-puzel-uiverse-card-amit-dasit-quick-frog-32 {
   0% {
     background-position: 0% 50%;
   }
@@ -102,7 +102,7 @@
   }
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card .content {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card .content {
   display: flex;
   width: 301px;
   height: 322px;
@@ -114,7 +114,7 @@
   gap: 20px;
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card .content .item {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card .content .item {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -126,15 +126,15 @@
   transition: 1s;
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card .content .item:hover svg path {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card .content .item:hover svg path {
   stroke: #26d526
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card .content .item:hover svg {
-  animation: anima-tgh-uiverse-card-amit-dasit-quick-frog-32 2s;
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card .content .item:hover svg {
+  animation: anima-puzel-uiverse-card-amit-dasit-quick-frog-32 2s;
 }
 
-@keyframes anima-tgh-uiverse-card-amit-dasit-quick-frog-32 {
+@keyframes anima-puzel-uiverse-card-amit-dasit-quick-frog-32 {
   0% {
     opacity: 0;
   }
@@ -144,11 +144,11 @@
   }
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card .content .item--post:hover svg {
-  animation: launch-tgh-uiverse-card-amit-dasit-quick-frog-32 2s;
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card .content .item--post:hover svg {
+  animation: launch-puzel-uiverse-card-amit-dasit-quick-frog-32 2s;
 }
 
-@keyframes launch-tgh-uiverse-card-amit-dasit-quick-frog-32 {
+@keyframes launch-puzel-uiverse-card-amit-dasit-quick-frog-32 {
   0% {
     transform: translateX(0px);
   }
@@ -173,7 +173,7 @@
   }
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card button {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card button {
   padding: 10px 30px;
   border-radius: 20px;
   font-size: 15px;
@@ -184,6 +184,6 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-amit-dasit-quick-frog-32 .card button:hover {
+.puzel-uiverse-card-amit-dasit-quick-frog-32 .card button:hover {
   background: linear-gradient(to right, #4bff4b, rgb(255, 255, 86));
 }

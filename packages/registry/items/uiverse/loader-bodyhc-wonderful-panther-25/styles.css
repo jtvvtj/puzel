@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader {
+.puzel-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader {
   width: 50px;
   height: 50px;
   display: grid;
@@ -7,10 +7,10 @@
   background: linear-gradient(0deg ,#766DF480 50%,#766DF4FF 0) center/4px 100%,
     linear-gradient(90deg,#766DF440 50%,#766DF4BF 0) center/100% 4px;
   background-repeat: no-repeat;
-  animation: s3-tgh-uiverse-loader-bodyhc-wonderful-panther-25 1s infinite steps(12);
+  animation: s3-puzel-uiverse-loader-bodyhc-wonderful-panther-25 1s infinite steps(12);
 }
 
-.tgh-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader::before, .tgh-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader::after {
+.puzel-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader::before, .puzel-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader::after {
   content: "";
   grid-area: 1/1;
   border-radius: 50%;
@@ -19,12 +19,12 @@
   transform: rotate(30deg);
 }
 
-.tgh-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader::after {
+.puzel-uiverse-loader-bodyhc-wonderful-panther-25 .custom-loader::after {
   opacity: 0.83;
   transform: rotate(60deg);
 }
 
-@keyframes s3-tgh-uiverse-loader-bodyhc-wonderful-panther-25 {
+@keyframes s3-puzel-uiverse-loader-bodyhc-wonderful-panther-25 {
   100% {
     transform: rotate(1turn)
   }

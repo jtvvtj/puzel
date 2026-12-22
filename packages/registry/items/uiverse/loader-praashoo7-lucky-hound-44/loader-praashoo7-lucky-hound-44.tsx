@@ -6,7 +6,7 @@ export interface LoaderPraashoo7LuckyHound44Props {
 export function LoaderPraashoo7LuckyHound44({ className }: LoaderPraashoo7LuckyHound44Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-praashoo7-lucky-hound-44 " + className : "tgh-uiverse-loader-praashoo7-lucky-hound-44"}
+      className={className ? "puzel-uiverse-loader-praashoo7-lucky-hound-44 " + className : "puzel-uiverse-loader-praashoo7-lucky-hound-44"}
       style={{ display: "contents" }}
     >
       <div className="main">

@@ -6,7 +6,7 @@ export interface LoaderRoninljyAngryJellyfish76Props {
 export function LoaderRoninljyAngryJellyfish76({ className }: LoaderRoninljyAngryJellyfish76Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-roninljy-angry-jellyfish-76 " + className : "tgh-uiverse-loader-roninljy-angry-jellyfish-76"}
+      className={className ? "puzel-uiverse-loader-roninljy-angry-jellyfish-76 " + className : "puzel-uiverse-loader-roninljy-angry-jellyfish-76"}
       style={{ display: "contents" }}
     >
       <div className="loader">

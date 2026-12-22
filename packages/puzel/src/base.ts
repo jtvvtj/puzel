@@ -1,5 +1,5 @@
 /**
- * `base`: para partir de cero, una app o plantilla del catálogo de tgh (11.600 repos con puntaje de calidad y
+ * `base`: para partir de cero, una app o plantilla del catálogo de Puzel (11.600 repos con puntaje de calidad y
  * seguridad) que ya resuelva buena parte del pedido. Prefiere plantillas/boilerplates con licencia permisiva, del
  * stack del proyecto y verificadas (T2).
  */
@@ -31,7 +31,7 @@ export interface BaseHit {
 }
 
 /**
- * Solo licencias permisivas: tgh + Puzel es un proyecto abierto y lo que sugiere termina en apps de otros. Las copyleft
+ * Solo licencias permisivas: Puzel es un proyecto abierto y lo que sugiere termina en apps de otros. Las copyleft
  * (GPL/AGPL) y las de licencia propia o sin licencia siguen en el catálogo (nunca se borran); se decide al final qué
  * hacer con ellas.
  */
@@ -100,7 +100,7 @@ export class AppFinder {
       const why: string[] = []
       let s = (r.score / max) * 45 + a.sc * 0.35
       if (a.k === 'template' || a.k === 'boilerplate') ((s += 8), why.push(a.k === 'template' ? 'plantilla' : 'boilerplate'))
-      if (a.t === 'T2' || a.t === 'T3') ((s += 10), why.push('verificada por tgh (compila y pasa escáneres)'))
+      if (a.t === 'T2' || a.t === 'T3') ((s += 10), why.push('verificada por Puzel (compila y pasa escáneres)'))
       if (wanted.length) {
         const hit = wanted.filter((c) => a.c.includes(c))
         if (hit.length) ((s += 20), why.push(hit.join(', ')))
@@ -118,4 +118,4 @@ export class AppFinder {
   }
 }
 
-export const cloneCommand = (a: AppRow) => `git clone --depth 1 https://github.com/${a.r}${a.sha ? `  # SHA revisado por tgh: ${a.sha}` : ''}`
+export const cloneCommand = (a: AppRow) => `git clone --depth 1 https://github.com/${a.r}${a.sha ? `  # SHA revisado por puzel: ${a.sha}` : ''}`

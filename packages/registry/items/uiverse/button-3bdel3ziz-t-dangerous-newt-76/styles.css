@@ -1,5 +1,5 @@
 /*making bell shape with one div */
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell {
   border: 2.17px solid white;
   border-radius: 10px 10px 0 0;
   width: 15px;
@@ -9,7 +9,7 @@
   position: relative;
   top: -3px;
 }
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::before, .tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::after {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::before, .puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::after {
   content: "";
   background: white;
   display: block;
@@ -18,16 +18,16 @@
   transform: translateX(-50%);
   height: 2.17px;
 }
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::before {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::before {
   top: 100%;
   width: 20px;
 }
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::after {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .bell::after {
   top: calc(100% + 4px);
   width: 7px;
 }
 /*container main styling*/
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification {
   background: transparent;
   border: none;
   padding: 15px 15px;
@@ -40,7 +40,7 @@
   justify-content: center;
 }
 /*notifications number with before*/
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification::before {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification::before {
   content: "1";
   color: white;
   font-size: 10px;
@@ -57,15 +57,15 @@
   z-index: 1000;
 }
 /*container background hover effect*/
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification:hover {
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification:hover {
   background: rgba(170, 170, 170, 0.062);
 }
 /*container animations*/
-.tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification:hover > .bell-container {
-  animation: bell-animation-tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 650ms ease-out 0s 1 normal both;
+.puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 .notification:hover > .bell-container {
+  animation: bell-animation-puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 650ms ease-out 0s 1 normal both;
 }
 /*bell ring and scale animation*/
-@keyframes bell-animation-tgh-uiverse-button-3bdel3ziz-t-dangerous-newt-76 {
+@keyframes bell-animation-puzel-uiverse-button-3bdel3ziz-t-dangerous-newt-76 {
   20% {
     transform: rotate(15deg);
   }

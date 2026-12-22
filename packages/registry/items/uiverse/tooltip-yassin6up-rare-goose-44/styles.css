@@ -1,5 +1,5 @@
 /* This is an example, feel free to delete this code */
-.tgh-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip-container {
+.puzel-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip-container {
   --background: #22d3ee;
   position: relative;
   background: var(--background);
@@ -12,7 +12,7 @@
   box-shadow: 0 0 10px var(--background);
 }
 
-.tgh-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip {
+.puzel-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip {
   position: absolute;
   top: 0;
   left: 50%;
@@ -25,7 +25,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip::before {
+.puzel-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.6em;
@@ -36,15 +36,15 @@
   background: var(--background);
 }
 
-.tgh-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-yassin6up-rare-goose-44 .tooltip-container:hover .tooltip {
   top: -100%;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  animation: 1s animated-tgh-uiverse-tooltip-yassin6up-rare-goose-44 infinite alternate;
+  animation: 1s animated-puzel-uiverse-tooltip-yassin6up-rare-goose-44 infinite alternate;
 }
 
-@keyframes animated-tgh-uiverse-tooltip-yassin6up-rare-goose-44 {
+@keyframes animated-puzel-uiverse-tooltip-yassin6up-rare-goose-44 {
   from {
     transform: translate(0) translateY(10px);
   }

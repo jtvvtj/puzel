@@ -6,7 +6,7 @@ export interface CheckboxShoh2008GoodBat75Props {
 export function CheckboxShoh2008GoodBat75({ className }: CheckboxShoh2008GoodBat75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-shoh2008-good-bat-75 " + className : "tgh-uiverse-checkbox-shoh2008-good-bat-75"}
+      className={className ? "puzel-uiverse-checkbox-shoh2008-good-bat-75 " + className : "puzel-uiverse-checkbox-shoh2008-good-bat-75"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper-19">

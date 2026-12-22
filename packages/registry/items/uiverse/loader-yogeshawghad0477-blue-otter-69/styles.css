@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 #div1 {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 #div1 {
   width: 100%;
   background: transparent;
 
@@ -7,7 +7,7 @@
   justify-content: center;
 }
 
-@keyframes animateHeight-tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 {
+@keyframes animateHeight-puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 {
   0% {
     height: 0px;
   }
@@ -16,7 +16,7 @@
   }
 }
 
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 #l, .tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 #m {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 #l, .puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 #m {
   width: 150px;
   height: 70px;
   position: relative;
@@ -26,14 +26,14 @@
   -moz-border-radius: 0px 200px 0px 200px;
   -webkit-border-radius: 0px 200px 0px 200px;
   border: 1px solid transparent;
-  animation: animateHeight-tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 1s infinite alternate-reverse;
+  animation: animateHeight-puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 1s infinite alternate-reverse;
 }
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 #m {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 #m {
   border-radius: 200px 0px 200px 0px;
   -moz-border-radius: 200px 0px 200px 0px;
   -webkit-border-radius: 200px 0px 200px 0px;
 }
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil, .tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupl2, .tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil3, .tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil4, .tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .p5 {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil, .puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupl2, .puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil3, .puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil4, .puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .p5 {
   overflow: hidden;
   width: 50px;
   height: 50px;
@@ -44,13 +44,13 @@
   transform: translate(-50%, -50%);
   background: rgba(0, 0, 0, 0.158);
 }
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil3, .tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil4 {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil3, .puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil4 {
   width: 18px;
   height: 3.5px;
   overflow: visible;
 }
 
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil {
   width: 60px;
   height: 60px;
   background: linear-gradient(
@@ -60,7 +60,7 @@
     rgb(71, 71, 71)
   );
 }
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupl2 {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupl2 {
   width: 25px;
   height: 25px;
   background: linear-gradient(
@@ -70,7 +70,7 @@
     rgb(0, 0, 0)
   );
 }
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .p5 {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .p5 {
   width: 42px;
   height: 42px;
   background: linear-gradient(
@@ -80,7 +80,7 @@
     rgb(48, 47, 47)
   );
 }
-.tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil3 {
+.puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 .pupil3 {
   width: 5px;
   height: 18px;
 }

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-smookydev-kind-firefox-93 a {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a {
   position: relative;
   width: 160px;
   height: 50px;
@@ -14,7 +14,7 @@
   -webkit-box-reflect: below 1px linear-gradient(transparent, #0004);
 }
 
-.tgh-uiverse-button-smookydev-kind-firefox-93 a span {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a span {
   position: absolute;
   display: block;
   top: 1px;
@@ -27,11 +27,11 @@
   transition: 0.5s;
 }
 
-.tgh-uiverse-button-smookydev-kind-firefox-93 a:hover span {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a:hover span {
   color: rgba(255, 255, 255, 1);
 }
 
-.tgh-uiverse-button-smookydev-kind-firefox-93 a span::before {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a span::before {
   content: "";
   position: absolute;
   top: 0;
@@ -42,7 +42,7 @@
   z-index: 10;
 }
 
-.tgh-uiverse-button-smookydev-kind-firefox-93 a::before {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a::before {
   content: "";
   position: absolute;
   top: 0;
@@ -71,14 +71,14 @@
   background-size: 400%;
   opacity: 0;
   transition: 2.5 s;
-  animation: eff-tgh-uiverse-button-smookydev-kind-firefox-93 20s linear infinite;
+  animation: eff-puzel-uiverse-button-smookydev-kind-firefox-93 20s linear infinite;
 }
 
-.tgh-uiverse-button-smookydev-kind-firefox-93 a:hover::before, .tgh-uiverse-button-smookydev-kind-firefox-93 a:hover::after {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a:hover::before, .puzel-uiverse-button-smookydev-kind-firefox-93 a:hover::after {
   opacity: 1;
 }
 
-.tgh-uiverse-button-smookydev-kind-firefox-93 a::after {
+.puzel-uiverse-button-smookydev-kind-firefox-93 a::after {
   content: "";
   position: absolute;
   top: 0;
@@ -108,10 +108,10 @@
   opacity: 0;
   filter: blur(20px);
   transition: 0.5s;
-  animation: eff-tgh-uiverse-button-smookydev-kind-firefox-93 20s ease infinite;
+  animation: eff-puzel-uiverse-button-smookydev-kind-firefox-93 20s ease infinite;
 }
 
-@keyframes eff-tgh-uiverse-button-smookydev-kind-firefox-93 {
+@keyframes eff-puzel-uiverse-button-smookydev-kind-firefox-93 {
   0% {
     background-position: 0 0;
   }

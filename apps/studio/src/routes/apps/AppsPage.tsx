@@ -1,7 +1,7 @@
 /**
  * Catálogo de apps (/apps): repos de apps, templates y boilerplates con puntaje automático
  * de calidad/seguridad. Lee data/apps/index.json (formato v2, ver packages/catalog/src/index-format.ts;
- * lo genera `pnpm --filter @tgh/catalog refresh`).
+ * lo genera `pnpm --filter @puzel/catalog refresh`).
  *
  * - Filtra y ordena en memoria (miles de filas) y pinta con VirtualGrid: solo existen en el DOM
  *   las filas visibles.
@@ -64,7 +64,7 @@ type LoadState = { status: 'missing' } | { status: 'loading' } | { status: 'erro
 
 // ---------------------------------------------------------------- persistencia de filtros (por pestaña)
 
-const STORE_KEY = 'tgh:apps:filters'
+const STORE_KEY = 'puzel:apps:filters'
 const SET_KEYS = ['kinds', 'tiers', 'stacks', 'cats', 'plats', 'licFamilies', 'licenses'] as const
 function loadSaved(): { filters: Filters; sort: Sort } {
   const fallback = { filters: emptyFilters(), sort: 'score' as Sort }
@@ -166,7 +166,7 @@ export function AppsPage() {
     return (
       <div className="mx-auto max-w-2xl p-8">
         <EmptyState icon={<PackageSearch />} title={t('catalogo-inicio.pagina.sin_indice')}>
-          {t('catalogo-inicio.pagina.genera_con')} <code className="rounded bg-muted px-1">pnpm --filter @tgh/catalog refresh</code> {t('catalogo-inicio.pagina.usa_sesion')} <code>gh</code>{t('catalogo-inicio.pagina.recarga')}
+          {t('catalogo-inicio.pagina.genera_con')} <code className="rounded bg-muted px-1">pnpm --filter @puzel/catalog refresh</code> {t('catalogo-inicio.pagina.usa_sesion')} <code>gh</code>{t('catalogo-inicio.pagina.recarga')}
         </EmptyState>
       </div>
     )
@@ -185,7 +185,7 @@ export function AppsPage() {
         >
           <span className="block">{state.message}.</span>
           <span className="mt-1 block text-xs">
-            {t('catalogo-inicio.pagina.sigue')} <code className="rounded bg-muted px-1">pnpm --filter @tgh/catalog build</code>.
+            {t('catalogo-inicio.pagina.sigue')} <code className="rounded bg-muted px-1">pnpm --filter @puzel/catalog build</code>.
           </span>
         </EmptyState>
       </div>

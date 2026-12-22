@@ -8,7 +8,7 @@ export interface FormKhelversSpicyImpala38Props {
 export function FormKhelversSpicyImpala38({ text = "Submit", className }: FormKhelversSpicyImpala38Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-khelvers-spicy-impala-38 " + className : "tgh-uiverse-form-khelvers-spicy-impala-38"}
+      className={className ? "puzel-uiverse-form-khelvers-spicy-impala-38 " + className : "puzel-uiverse-form-khelvers-spicy-impala-38"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

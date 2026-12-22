@@ -10,7 +10,7 @@ export interface CountdownLargeTextWithLabelsProps {
 export function CountdownLargeTextWithLabels({ text = "15", className }: CountdownLargeTextWithLabelsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="flex gap-5">

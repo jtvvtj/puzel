@@ -6,7 +6,7 @@ export interface LoaderFarenyBadSnail59Props {
 export function LoaderFarenyBadSnail59({ className }: LoaderFarenyBadSnail59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-fareny-bad-snail-59 " + className : "tgh-uiverse-loader-fareny-bad-snail-59"}
+      className={className ? "puzel-uiverse-loader-fareny-bad-snail-59 " + className : "puzel-uiverse-loader-fareny-bad-snail-59"}
       style={{ display: "contents" }}
     >
       <div className="loader">

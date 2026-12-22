@@ -6,7 +6,7 @@ export interface SwitchSahilxkhadkaFastInsect8Props {
 export function SwitchSahilxkhadkaFastInsect8({ className }: SwitchSahilxkhadkaFastInsect8Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-sahilxkhadka-fast-insect-8 " + className : "tgh-uiverse-switch-sahilxkhadka-fast-insect-8"}
+      className={className ? "puzel-uiverse-switch-sahilxkhadka-fast-insect-8 " + className : "puzel-uiverse-switch-sahilxkhadka-fast-insect-8"}
       style={{ display: "contents" }}
     >
       <input type="checkbox" id="checkbox" />

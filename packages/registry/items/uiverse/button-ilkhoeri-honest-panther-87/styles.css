@@ -1,4 +1,4 @@
-.tgh-uiverse-button-ilkhoeri-honest-panther-87 .action_has {
+.puzel-uiverse-button-ilkhoeri-honest-panther-87 .action_has {
   --color: 0 0% 60%;
   --color-has: 211deg 100% 48%;
   --sz: 1rem;
@@ -13,7 +13,7 @@
   border: 0.0625rem solid hsl(var(--color));
 }
 
-.tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_liked svg, .tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_saved svg {
+.puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_liked svg, .puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_saved svg {
   overflow: visible;
   height: calc(var(--sz) * 1.75);
   width: calc(var(--sz) * 1.75);
@@ -24,24 +24,24 @@
   --duration: 1s;
 }
 
-.tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover {
+.puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover {
   transition: border-color var(--duration) var(--ease);
   border-color: hsl(var(--color-has));
 }
 
-.tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover svg, .tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_saved:hover svg {
+.puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover svg, .puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_saved:hover svg {
   fill: hsl(var(--color-has) / 0.5);
   color: hsl(var(--color-has));
 }
 
-.tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover [data-d="thumb"] {
-  animation: has-liked-thumb-tgh-uiverse-button-ilkhoeri-honest-panther-87 var(--duration) var(--ease) forwards;
+.puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover [data-d="thumb"] {
+  animation: has-liked-thumb-puzel-uiverse-button-ilkhoeri-honest-panther-87 var(--duration) var(--ease) forwards;
 }
-.tgh-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover [data-d="sleeves"] {
-  animation: has-liked-sleeves-tgh-uiverse-button-ilkhoeri-honest-panther-87 var(--duration) var(--ease) forwards;
+.puzel-uiverse-button-ilkhoeri-honest-panther-87 .has_liked:hover [data-d="sleeves"] {
+  animation: has-liked-sleeves-puzel-uiverse-button-ilkhoeri-honest-panther-87 var(--duration) var(--ease) forwards;
 }
 
-@keyframes has-liked-thumb-tgh-uiverse-button-ilkhoeri-honest-panther-87 {
+@keyframes has-liked-thumb-puzel-uiverse-button-ilkhoeri-honest-panther-87 {
   33.333% {
     transform: rotate(-20deg) translate(1px, 2px) scale(var(--zoom-from));
   }
@@ -56,7 +56,7 @@
   }
 }
 
-@keyframes has-liked-sleeves-tgh-uiverse-button-ilkhoeri-honest-panther-87 {
+@keyframes has-liked-sleeves-puzel-uiverse-button-ilkhoeri-honest-panther-87 {
   33.333% {
     transform: rotate(10deg) translate(6px, -2px) scale(var(--zoom-from));
   }

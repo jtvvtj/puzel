@@ -6,7 +6,7 @@ export interface LoaderLmickk2LovelyFireant30Props {
 export function LoaderLmickk2LovelyFireant30({ className }: LoaderLmickk2LovelyFireant30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-lmickk2-lovely-fireant-30 " + className : "tgh-uiverse-loader-lmickk2-lovely-fireant-30"}
+      className={className ? "puzel-uiverse-loader-lmickk2-lovely-fireant-30 " + className : "puzel-uiverse-loader-lmickk2-lovely-fireant-30"}
       style={{ display: "contents" }}
     >
       <div className="loader">

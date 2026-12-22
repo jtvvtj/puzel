@@ -8,7 +8,7 @@ export interface DividerHorizontalProps {
 export function DividerHorizontal({ text = "content", className }: DividerHorizontalProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="flex w-full">

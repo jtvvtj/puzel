@@ -5,7 +5,7 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import type { Data } from '@puckeditor/core'
 import { ChevronDown, Code2, Download, FileJson, FilePlus2, FolderOpen, LayoutDashboard, LayoutTemplate, LogIn, Smartphone, Trash2, Upload } from '@/components/icons'
-import { slugify } from '@tgh/exporter'
+import { slugify } from '@puzel/exporter'
 import { Button, MenuItem, Popover } from '@/components/ui'
 import { CanvasHelpButton } from './CanvasHelpButton'
 import { ExportExpoButton } from './ExportExpoButton'

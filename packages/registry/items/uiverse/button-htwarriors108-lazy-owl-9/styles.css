@@ -1,39 +1,39 @@
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button {
   height: 50px;
   width: 180px;
   background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
   border-radius: 25px;
-  animation: animate-tgh-uiverse-button-htwarriors108-lazy-owl-9 1.5s linear infinite;
+  animation: animate-puzel-uiverse-button-htwarriors108-lazy-owl-9 1.5s linear infinite;
   border: none;
   cursor: pointer;
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button, .tgh-uiverse-button-htwarriors108-lazy-owl-9 .display, .tgh-uiverse-button-htwarriors108-lazy-owl-9 #msg {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button, .puzel-uiverse-button-htwarriors108-lazy-owl-9 .display, .puzel-uiverse-button-htwarriors108-lazy-owl-9 #msg {
   transition: 0.3s;
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button:active .display {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button:active .display {
   background: rgba(255, 255, 255, 0.5);
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button:active .display #msg {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button:active .display #msg {
   -webkit-text-fill-color: #1b1b1b;
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button:hover {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button:hover {
   scale: 1.15;
-  animation: animate-tgh-uiverse-button-htwarriors108-lazy-owl-9 0.7s linear infinite;
+  animation: animate-puzel-uiverse-button-htwarriors108-lazy-owl-9 0.7s linear infinite;
   transform: translateY(-15px);
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button .display, .tgh-uiverse-button-htwarriors108-lazy-owl-9 .button span {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button .display, .puzel-uiverse-button-htwarriors108-lazy-owl-9 .button span {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button .display {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button .display {
   z-index: 1;
   background-color: #1b1b1b;
   height: 42.5px;
@@ -42,7 +42,7 @@
   text-align: center;
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button .display #msg {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button .display #msg {
   line-height: 42.5px;
   font-size: 25px;
   font-weight: 800;
@@ -52,29 +52,29 @@
   -webkit-text-fill-color: transparent;
 }
 
-@keyframes animate-tgh-uiverse-button-htwarriors108-lazy-owl-9 {
+@keyframes animate-puzel-uiverse-button-htwarriors108-lazy-owl-9 {
   100% {
     filter: hue-rotate(360deg);
   }
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button span {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button span {
   height: 100%;
   width: 100%;
   background: inherit;
   border-radius: 25px;
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button span:first-child {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button span:first-child {
   filter: blur(15px);
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button span:last-child {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button span:last-child {
   filter: blur(15px);
   transition: 0.3s;
 }
 
-.tgh-uiverse-button-htwarriors108-lazy-owl-9 .button:hover span:last-child {
+.puzel-uiverse-button-htwarriors108-lazy-owl-9 .button:hover span:last-child {
   width: 110%;
   height: 120%;
 }

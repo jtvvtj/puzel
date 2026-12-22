@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-angelo2004-mateus-neat-owl-38 .loader {
+.puzel-uiverse-loader-angelo2004-mateus-neat-owl-38 .loader {
   width: 10rem;
   height: 10rem;
   display: flex;
@@ -9,7 +9,7 @@
   box-shadow: -5px -5px 9px rgba(255,255,255,0.45), 5px 5px 9px rgba(94, 104, 121, 0.137);
 }
 
-.tgh-uiverse-loader-angelo2004-mateus-neat-owl-38 .loader:before {
+.puzel-uiverse-loader-angelo2004-mateus-neat-owl-38 .loader:before {
   height: 4rem;
   width: 4rem;
   content: "";
@@ -24,15 +24,15 @@
   box-shadow: inset -5px -5px 9px rgba(255,255,255,0.45), 5px 5px 9px rgba(94,104,121,0.3);
 }
 
-.tgh-uiverse-loader-angelo2004-mateus-neat-owl-38 .loader span {
+.puzel-uiverse-loader-angelo2004-mateus-neat-owl-38 .loader span {
   width: 80%;
   height: 80%;
   border-radius: 50%;
   background: linear-gradient(to bottom, rgb(89, 92, 252), rgb(226, 57, 241));
-  animation: rotate-tgh-uiverse-loader-angelo2004-mateus-neat-owl-38 1s infinite linear;
+  animation: rotate-puzel-uiverse-loader-angelo2004-mateus-neat-owl-38 1s infinite linear;
 }
 
-@keyframes rotate-tgh-uiverse-loader-angelo2004-mateus-neat-owl-38 {
+@keyframes rotate-puzel-uiverse-loader-angelo2004-mateus-neat-owl-38 {
 
   100% {
     transform: rotate(360deg);

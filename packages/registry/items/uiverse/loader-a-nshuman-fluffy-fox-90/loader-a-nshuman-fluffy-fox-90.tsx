@@ -6,7 +6,7 @@ export interface LoaderANshumanFluffyFox90Props {
 export function LoaderANshumanFluffyFox90({ className }: LoaderANshumanFluffyFox90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-a-nshuman-fluffy-fox-90 " + className : "tgh-uiverse-loader-a-nshuman-fluffy-fox-90"}
+      className={className ? "puzel-uiverse-loader-a-nshuman-fluffy-fox-90 " + className : "puzel-uiverse-loader-a-nshuman-fluffy-fox-90"}
       style={{ display: "contents" }}
     >
       <div className="blocks">

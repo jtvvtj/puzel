@@ -13,7 +13,7 @@ describe('tareas', () => {
     expect(new Set(TASKS.map((t) => t.kind))).toEqual(new Set(['nueva-app', 'funcionalidad', 'micro', 'control', 'herramienta']))
     for (const t of TASKS) expect(t.checks.some((c) => c.kind !== 'build')).toBe(true)
   })
-  it('los pedidos no mencionan tgh ni Puzel (el agente base no debe saber de ellos)', () => {
+  it('los pedidos no mencionan Puzel (el agente base no debe saber de ellos)', () => {
     for (const t of TASKS) expect(t.prompt).not.toMatch(/tgh|puzel/i)
   })
 })
@@ -37,7 +37,7 @@ describe('métricas', () => {
       JSON.stringify({ type: 'assistant', message: { id: 'm1', usage, content: [{ type: 'tool_use', id: 't1', name: 'mcp__puzel__puzel_plan', input: { request: 'landing', dir: '/x', add: true } }] } }),
       JSON.stringify({ type: 'assistant', message: { id: 'm1', usage, content: [{ type: 'tool_use', id: 't2', name: 'Bash', input: { command: 'npm install' } }] } }),
       JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 't1', content: 'x'.repeat(400) }] } }),
-      JSON.stringify({ type: 'assistant', message: { id: 'm2', usage: { ...usage, output_tokens: 900 }, content: [{ type: 'tool_use', id: 't3', name: 'Write', input: { file_path: '/dev/shm/tgh-bench-saas-puzel-abc/src/App.tsx', content: 'y'.repeat(800) } }] } }),
+      JSON.stringify({ type: 'assistant', message: { id: 'm2', usage: { ...usage, output_tokens: 900 }, content: [{ type: 'tool_use', id: 't3', name: 'Write', input: { file_path: '/dev/shm/puzel-bench-saas-puzel-abc/src/App.tsx', content: 'y'.repeat(800) } }] } }),
     ].join('\n')
     const steps = parseClaudeStream(out).steps!
     expect(steps).toHaveLength(2)
@@ -170,24 +170,24 @@ describe('medición (etapa 3 → 4)', () => {
   it('piezas usadas: cuenta el código fuera de src/ (Expo: app/) y no el de las piezas copiadas', async () => {
     const { piecesUsed } = await import('../src/run')
     const d = mkdtempSync(join(tmpdir(), 'bench-piezas-'))
-    writeFileSync(join(d, 'puzel.json'), JSON.stringify({ pieces: ['tgh-mobile/profile', 'tgh-mobile/settings'] }))
+    writeFileSync(join(d, 'puzel.json'), JSON.stringify({ pieces: ['puzel-mobile/profile', 'puzel-mobile/settings'] }))
     mkdirSync(join(d, 'app'), { recursive: true })
-    writeFileSync(join(d, 'app', 'perfil.tsx'), `import { Profile } from '../components/tgh-mobile/profile/profile'\nexport default () => <Profile name="Ana" />\n`)
+    writeFileSync(join(d, 'app', 'perfil.tsx'), `import { Profile } from '../components/puzel-mobile/profile/profile'\nexport default () => <Profile name="Ana" />\n`)
     // una dependencia arrastrada (con cabecera Origen:) que importa otra pieza no cuenta como uso del agente
-    mkdirSync(join(d, 'components', 'tgh-mobile', 'kit'), { recursive: true })
-    writeFileSync(join(d, 'components', 'tgh-mobile', 'kit', 'kit.tsx'), `/*\n * Origen: tgh Mobile — Kit · tgh\n */\nimport '../settings/settings'\nexport const x = 'components/tgh-mobile/settings/'\n`)
+    mkdirSync(join(d, 'components', 'puzel-mobile', 'kit'), { recursive: true })
+    writeFileSync(join(d, 'components', 'puzel-mobile', 'kit', 'kit.tsx'), `/*\n * Origen: Puzel Mobile — Kit · Puzel\n */\nimport '../settings/settings'\nexport const x = 'components/puzel-mobile/settings/'\n`)
     mkdirSync(join(d, 'node_modules', 'x'), { recursive: true })
-    writeFileSync(join(d, 'node_modules', 'x', 'i.js'), `require('components/tgh-mobile/settings/settings')`)
-    expect(piecesUsed(d)).toEqual({ encajadas: ['tgh-mobile/profile', 'tgh-mobile/settings'], usadas: ['tgh-mobile/profile'] })
+    writeFileSync(join(d, 'node_modules', 'x', 'i.js'), `require('components/puzel-mobile/settings/settings')`)
+    expect(piecesUsed(d)).toEqual({ encajadas: ['puzel-mobile/profile', 'puzel-mobile/settings'], usadas: ['puzel-mobile/profile'] })
     rmSync(d, { recursive: true, force: true })
   })
 
   it('marca las corridas que salieron de la carpeta del proyecto', async () => {
     const { salioDeCarpeta } = await import('../src/metrics')
     expect(salioDeCarpeta([{ actions: ['Bash: ls -la', 'Read src/App.tsx', 'puzel_plan {"request":"x"}'] }])).toBe(false)
-    expect(salioDeCarpeta([{ actions: ['Read /dev/shm/tgh-etapas-1000/etapa-3/packages/puzel/src/plan.ts'] }])).toBe(true)
+    expect(salioDeCarpeta([{ actions: ['Read /dev/shm/puzel-etapas-1000/etapa-3/packages/puzel/src/plan.ts'] }])).toBe(true)
     expect(salioDeCarpeta([{ actions: ['Bash: grep -n enlaces /home/ana/tgh/packages/bench/src/tasks.ts'] }])).toBe(true)
-    expect(salioDeCarpeta([{ actions: ['Bash: cat /dev/shm/bench-tmp/tgh-bench-cfg-epHLJD/config/opencode/opencode.json'] }])).toBe(true)
+    expect(salioDeCarpeta([{ actions: ['Bash: cat /dev/shm/bench-tmp/puzel-bench-cfg-epHLJD/config/opencode/opencode.json'] }])).toBe(true)
     expect(salioDeCarpeta(undefined)).toBe(false)
   })
 

@@ -6,7 +6,7 @@ export interface LoaderBekUzTimeOldDodo74Props {
 export function LoaderBekUzTimeOldDodo74({ className }: LoaderBekUzTimeOldDodo74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-bek-uz-time-old-dodo-74 " + className : "tgh-uiverse-loader-bek-uz-time-old-dodo-74"}
+      className={className ? "puzel-uiverse-loader-bek-uz-time-old-dodo-74 " + className : "puzel-uiverse-loader-bek-uz-time-old-dodo-74"}
       style={{ display: "contents" }}
     >
       <div className="loader"><span /></div>

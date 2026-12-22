@@ -1,4 +1,4 @@
-.tgh-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button {
+.puzel-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button {
   border: 0.1px;
   padding-bottom: 6px;
   box-shadow: 1px 5px 7px #494a4b;
@@ -13,7 +13,7 @@
   transition: transform 0.3s ease, background-color 0.3s ease;
 }
 
-.tgh-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button::before {
+.puzel-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -27,10 +27,10 @@
     rgba(196, 196, 196, 0) 10px,
     rgba(196, 196, 196, 0.8) 2px
   );
-  animation: shimmer-tgh-uiverse-button-vashong-rotten-frog-52 5.5s infinite linear;
+  animation: shimmer-puzel-uiverse-button-vashong-rotten-frog-52 5.5s infinite linear;
 }
 
-.tgh-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button span::before {
+.puzel-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button span::before {
   content: "";
   position: absolute;
   top: 0;
@@ -44,10 +44,10 @@
     rgba(255, 255, 255, 0) 10px,
     rgba(255, 255, 255, 1) 2px
   );
-  animation: shimmer-tgh-uiverse-button-vashong-rotten-frog-52 5.5s infinite linear;
+  animation: shimmer-puzel-uiverse-button-vashong-rotten-frog-52 5.5s infinite linear;
 }
 
-@keyframes shimmer-tgh-uiverse-button-vashong-rotten-frog-52 {
+@keyframes shimmer-puzel-uiverse-button-vashong-rotten-frog-52 {
   0% {
     transform: translateX(-1950%);
   }
@@ -56,7 +56,7 @@
   }
 }
 
-.tgh-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button span {
+.puzel-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button span {
   background: #ffeb34;
   padding: 1rem 2.5rem;
   position: relative;
@@ -66,14 +66,14 @@
   border: 1px solid #494a4b;
 }
 
-.tgh-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button:focus {
+.puzel-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button:focus {
   outline: none;
 }
 
-.tgh-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button:focus-visible {
+.puzel-uiverse-button-vashong-rotten-frog-52 .neo-pop-tilted-button:focus-visible {
   box-shadow: 0 0 0 3px rgba(255, 235, 52, 0.5);
 }
 
-.tgh-uiverse-button-vashong-rotten-frog-52 button:active {
+.puzel-uiverse-button-vashong-rotten-frog-52 button:active {
   transform: perspective(170px) rotateX(36deg) translateY(5px);
 }

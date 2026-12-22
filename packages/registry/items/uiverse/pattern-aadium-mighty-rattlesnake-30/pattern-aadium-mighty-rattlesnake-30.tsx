@@ -6,7 +6,7 @@ export interface PatternAadiumMightyRattlesnake30Props {
 export function PatternAadiumMightyRattlesnake30({ className }: PatternAadiumMightyRattlesnake30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-aadium-mighty-rattlesnake-30 " + className : "tgh-uiverse-pattern-aadium-mighty-rattlesnake-30"}
+      className={className ? "puzel-uiverse-pattern-aadium-mighty-rattlesnake-30 " + className : "puzel-uiverse-pattern-aadium-mighty-rattlesnake-30"}
       style={{ display: "contents" }}
     >
       <div className="container" />

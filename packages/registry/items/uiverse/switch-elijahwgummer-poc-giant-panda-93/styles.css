@@ -1,17 +1,17 @@
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch {
   display: inline-block;
   position: relative;
   width: 60px;
   height: 34px;
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .slider {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .slider {
   position: absolute;
   top: 0;
   left: 0;
@@ -23,7 +23,7 @@
   transition: background-color 0.3s ease;
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .slider:before {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .slider:before {
   position: absolute;
   content: "";
   height: 26px;
@@ -35,19 +35,19 @@
   transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input:checked + .slider {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input:checked + .slider {
   background-color: #66bb6a;
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input:checked + .slider:before {
   transform: translateX(26px);
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .slider:before {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .slider:before {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .knob {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .knob {
   position: absolute;
   top: 50%;
   left: 4px;
@@ -59,6 +59,6 @@
   transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-.tgh-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input:checked ~ .knob {
+.puzel-uiverse-switch-elijahwgummer-poc-giant-panda-93 .switch input:checked ~ .knob {
   transform: translateX(27px) translateY(-50%);
 }

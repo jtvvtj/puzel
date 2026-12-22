@@ -1,26 +1,26 @@
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 {
   --bubbleTiming: cubic-bezier(0.5,0.15,0.25,1.75);
   font-size: calc(40px + (60 - 40) * (100% - 320px) / (1280 - 320));
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 label, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 label, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble {
   display: block;
   -webkit-tap-highlight-color: transparent;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 label {
-  animation: float-tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 4s ease-in-out infinite;
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 label {
+  animation: float-puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 4s ease-in-out infinite;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
   transition-duration: 0.2s;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
   border-radius: 50%;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble {
   background-image: radial-gradient(8% 8% at 22% 28%,hsl(0,0%,100%) 45%,hsla(0,0%,100%,0) 50%),
 		radial-gradient(8% 8% at 23% 27%,hsl(0,0%,100%) 45%,hsla(0,0%,100%,0) 50%),
 		radial-gradient(8% 8% at 24% 26%,hsl(0,0%,100%) 45%,hsla(0,0%,100%,0) 50%),
@@ -47,14 +47,14 @@
   z-index: 0;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
   content: "";
   display: block;
   position: absolute;
   transition-timing-function: var(--bubbleTiming);
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before {
   border-radius: 0.75em;
   box-shadow: 0 0 0 0.5em hsl(0,0%,100%) inset;
   filter: drop-shadow(0.6em 0.6em 4px hsla(0,0%,0%,0.2));
@@ -66,7 +66,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
   background: radial-gradient(100% 100% at center,hsla(0,0%,0%,0) 35%,hsla(0,0%,0%,0.2) 48%,hsla(0,0%,0%,0) 50%);
   filter: blur(4px);
   top: 0.6em;
@@ -77,25 +77,25 @@
   z-index: -2;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover {
   transform: scale(1.1);
   outline: none;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:active, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:active {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:active, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:active {
   width: 3.6em;
   height: 2.4em;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:before, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:before {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:before, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:before {
   filter: drop-shadow(0.75em 0.75em 4px hsla(0,0%,0%,0.2));
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:after, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:after {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:after, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:after {
   transform: translate3d(0.15em,0.15em,-1px);
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:checked {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:checked {
   box-shadow: 0 -0.06em 0.1em hsl(120,90%,100%) inset,
 		0 -0.15em 0.4em hsl(120,90%,45%) inset,
 		0 0.05em 0.05em hsl(120,90%,45%) inset,
@@ -104,39 +104,39 @@
 		0 0.1em 0.4em hsl(120,90%,60%) inset;
 }
 
-.tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:checked:before {
+.puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:checked:before {
   border-radius: 0.25em;
   width: 0.5em;
 }
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 label {
+  .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 label {
     animation: none;
   }
 
-  .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
+  .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:before, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:after {
     transition-duration: 0s;
   }
 
-  .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover {
+  .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover {
     transform: scale(1);
   }
 
-  .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:active, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:active {
+  .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:active, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:active {
     width: 3em;
     height: 3em;
   }
 
-  .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:before, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:before {
+  .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:before, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:before {
     filter: drop-shadow(0.6em 0.6em 4px hsla(0,0%,0%,0.2));
   }
 
-  .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:after, .tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:after {
+  .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:focus:after, .puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 .bubble:hover:after {
     transform: translate3d(0,0,-1px);
   }
 }
 /* Animations */
-@keyframes float-tgh-uiverse-checkbox-csemszepp-unlucky-mole-23 {
+@keyframes float-puzel-uiverse-checkbox-csemszepp-unlucky-mole-23 {
   from, to {
     transform: translate(0,3%);
   }

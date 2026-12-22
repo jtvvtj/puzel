@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input {
   --base: rgb(119, 119, 119);
   --ring: rgb(187, 176, 19);
   --center: rgb(192, 165, 14);
@@ -13,7 +13,7 @@
   height: 50%;
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input > div {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input > div {
   display: flex;
   flex-flow: row nowrap;
   gap: 2rem;
@@ -23,7 +23,7 @@
   grid-row: 1/-1;
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input input[type="radio"] {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input input[type="radio"] {
   appearance: none;
   outline: 2px solid var(--base);
   box-shadow: 0 0 1.5em white;
@@ -37,28 +37,28 @@
   z-index: 10;
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input input[type="radio"]:hover {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input input[type="radio"]:hover {
   scale: 1.25;
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input input[type="radio"]:checked {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input input[type="radio"]:checked {
   scale: 2;
   outline: 2px solid var(--ring);
   box-shadow: 0 0 1.5em white,  inset 0 0 .75em var(--center);
   filter: blur(2px);
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input div {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input div {
   position: relative;
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input .circ-container > * {
-  animation: spin-tgh-uiverse-radio-roroland-unlucky-goose-22 2.5s linear infinite;
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input .circ-container > * {
+  animation: spin-puzel-uiverse-radio-roroland-unlucky-goose-22 2.5s linear infinite;
   background-color: rgb(255, 255, 255);
   transition: all .3s ease-out;
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input:has(input[type="radio"]:checked) div .circle {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input:has(input[type="radio"]:checked) div .circle {
   --size: .3rem;
   --offset: 6rem;
   --toCheck: '';
@@ -78,51 +78,51 @@
   );
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(1) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(1) {
   --angle: calc(1 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(2) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(2) {
   --angle: calc(2 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(3) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(3) {
   --angle: calc(3 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(4) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(4) {
   --angle: calc(4 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(5) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(5) {
   --angle: calc(5 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(6) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(6) {
   --angle: calc(6 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(7) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(7) {
   --angle: calc(7 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(8) {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .circle:nth-of-type(8) {
   --angle: calc(8 * (360deg / var(--items)));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input div:has(label:nth-of-type(1) input[type="radio"]:checked) ~ div .circle {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input div:has(label:nth-of-type(1) input[type="radio"]:checked) ~ div .circle {
   --toCheck: calc(var(--circWidth) * -1.525 + var(--size));
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input  div:has(label:nth-of-type(2) input[type="radio"]:checked) ~ div .circle {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input  div:has(label:nth-of-type(2) input[type="radio"]:checked) ~ div .circle {
   --toCheck: calc(var(--size) * -.5);
 }
 
-.tgh-uiverse-radio-roroland-unlucky-goose-22 .radio-input div:has(label:nth-of-type(3) input[type="radio"]:checked) ~ div .circle {
+.puzel-uiverse-radio-roroland-unlucky-goose-22 .radio-input div:has(label:nth-of-type(3) input[type="radio"]:checked) ~ div .circle {
   --toCheck: calc(var(--circWidth) * 1.5 - var(--size) * 2);
 }
 
-@keyframes spin-tgh-uiverse-radio-roroland-unlucky-goose-22 {
+@keyframes spin-puzel-uiverse-radio-roroland-unlucky-goose-22 {
   0% {
     rotate: 360deg;
     scale: .5;

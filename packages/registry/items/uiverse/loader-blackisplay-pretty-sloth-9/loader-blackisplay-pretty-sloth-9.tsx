@@ -6,7 +6,7 @@ export interface LoaderBlackisplayPrettySloth9Props {
 export function LoaderBlackisplayPrettySloth9({ className }: LoaderBlackisplayPrettySloth9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-blackisplay-pretty-sloth-9 " + className : "tgh-uiverse-loader-blackisplay-pretty-sloth-9"}
+      className={className ? "puzel-uiverse-loader-blackisplay-pretty-sloth-9 " + className : "puzel-uiverse-loader-blackisplay-pretty-sloth-9"}
       style={{ display: "contents" }}
     >
       <div id="triangle">

@@ -1,6 +1,6 @@
 # Arquitectura
 
-tgh es un monorepo **pnpm + Turborepo** en TypeScript estricto (Node ≥ 24, pnpm 10). Todo corre en local: no hay backend propio.
+Puzel es un monorepo **pnpm + Turborepo** en TypeScript estricto (Node ≥ 24, pnpm 10). Todo corre en local: no hay backend propio.
 
 ```
 apps/studio            App Vite 8 + React 19 + Tailwind v4 + TanStack Router
@@ -47,7 +47,7 @@ paquetes npm instalados en `packages/registry/package.json`) y genera:
 - `dist/loaders/<library>.ts` — `import.meta.glob` de los módulos y fuentes `?raw` de esa librería.
 - `dist/registry.css` — concatena los `theme.css` para que Tailwind los compile.
 
-`pnpm --filter @tgh/registry validate` corre el mismo script en modo `--check` (no escribe; falla con errores).
+`pnpm --filter @puzel/registry validate` corre el mismo script en modo `--check` (no escribe; falla con errores).
 
 Los imports entre items usan el alias `@reg/*` (`@reg/lib/utils` para `cn`, `@reg/<lib>/<name>/<archivo>` para otro
 item). El Studio y el exporter resuelven ese alias; en el proyecto exportado se reescribe a `@/components/...`.
@@ -71,8 +71,8 @@ Cada preview es un `<iframe src="preview.html?id=…&mode=demo|component|playgro
 (`apps/studio/preview.html` + `src/preview/main.tsx`). Así el CSS global de una librería no contamina a otra.
 El padre y el iframe hablan por `postMessage` con el protocolo de `src/preview/protocol.ts`:
 
-- padre → iframe: `tgh:props`, `tgh:theme`, `tgh:remount`, `tgh:code` (playground con código transpilado);
-- iframe → padre: `tgh:ready`, `tgh:rendered`, `tgh:error`, `tgh:size`.
+- padre → iframe: `puzel:props`, `puzel:theme`, `puzel:remount`, `puzel:code` (playground con código transpilado);
+- iframe → padre: `puzel:ready`, `puzel:rendered`, `puzel:error`, `puzel:size`.
 
 Los componentes `react-native` se renderizan con `react-native-web`.
 

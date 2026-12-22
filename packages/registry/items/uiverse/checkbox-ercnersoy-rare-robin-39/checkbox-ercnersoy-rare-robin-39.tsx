@@ -6,7 +6,7 @@ export interface CheckboxErcnersoyRareRobin39Props {
 export function CheckboxErcnersoyRareRobin39({ className }: CheckboxErcnersoyRareRobin39Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-ercnersoy-rare-robin-39 " + className : "tgh-uiverse-checkbox-ercnersoy-rare-robin-39"}
+      className={className ? "puzel-uiverse-checkbox-ercnersoy-rare-robin-39 " + className : "puzel-uiverse-checkbox-ercnersoy-rare-robin-39"}
       style={{ display: "contents" }}
     >
       <label className="container">

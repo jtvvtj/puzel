@@ -8,7 +8,7 @@ export interface RadioPradeepsaranbishnoiTinyTiger4Props {
 export function RadioPradeepsaranbishnoiTinyTiger4({ text = "Bubble 1", className }: RadioPradeepsaranbishnoiTinyTiger4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-pradeepsaranbishnoi-tiny-tiger-4 " + className : "tgh-uiverse-radio-pradeepsaranbishnoi-tiny-tiger-4"}
+      className={className ? "puzel-uiverse-radio-pradeepsaranbishnoi-tiny-tiger-4 " + className : "puzel-uiverse-radio-pradeepsaranbishnoi-tiny-tiger-4"}
       style={{ display: "contents" }}
     >
       <div>

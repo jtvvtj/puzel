@@ -8,7 +8,7 @@ export interface CardSelfmadesystemSmoothVampirebat98Props {
 export function CardSelfmadesystemSmoothVampirebat98({ text = "Code to Infinity!", className }: CardSelfmadesystemSmoothVampirebat98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-selfmadesystem-smooth-vampirebat-98 " + className : "tgh-uiverse-card-selfmadesystem-smooth-vampirebat-98"}
+      className={className ? "puzel-uiverse-card-selfmadesystem-smooth-vampirebat-98 " + className : "puzel-uiverse-card-selfmadesystem-smooth-vampirebat-98"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -6,7 +6,7 @@ export interface Switch3bdel3zizTHonestDeer30Props {
 export function Switch3bdel3zizTHonestDeer30({ className }: Switch3bdel3zizTHonestDeer30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30 " + className : "tgh-uiverse-switch-3bdel3ziz-t-honest-deer-30"}
+      className={className ? "puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30 " + className : "puzel-uiverse-switch-3bdel3ziz-t-honest-deer-30"}
       style={{ display: "contents" }}
     >
       <div>

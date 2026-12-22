@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .switch {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .switch {
   font-size: 17px;
   position: relative;
   display: inline-block;
@@ -6,13 +6,13 @@
   height: 2em;
 }
 
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .switch input {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .slider {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .slider {
   position: absolute;
   cursor: pointer;
   top: 0;
@@ -24,7 +24,7 @@
   border-radius: 30px;
 }
 
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .slider:before {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .slider:before {
   position: absolute;
   content: "";
   height: 1.4em;
@@ -36,14 +36,14 @@
   transition: .4s;
 }
 
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .switch input:checked + .slider {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .switch input:checked + .slider {
   background-color: #59c76b;
 }
 
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .switch input:focus + .slider {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .switch input:focus + .slider {
   box-shadow: inset 3px 2px 4px rgba(22, 22, 22, 0.253);
 }
 
-.tgh-uiverse-switch-lmickk2-selfish-cougar-98 .switch input:checked + .slider:before {
+.puzel-uiverse-switch-lmickk2-selfish-cougar-98 .switch input:checked + .slider:before {
   transform: translateX(2.5em);
 }

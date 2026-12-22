@@ -1,8 +1,8 @@
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .group {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .group {
   position: relative;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .form {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .form {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -27,7 +27,7 @@
   position: relative;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .form p {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .form p {
   padding-bottom: 20px;
   font-size: 24px;
   font-weight: bold;
@@ -35,11 +35,11 @@
   color: white;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .container-1 {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .container-1 {
   padding-top: 30px;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .main-input {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .main-input {
   font-size: 16px;
   padding: 10px 10px 10px 5px;
   display: block;
@@ -50,12 +50,12 @@
   color: #ffffff;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .main-input:focus {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .main-input:focus {
   outline: none;
   border-bottom-color: #42ff1c;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .lebal-email {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .lebal-email {
   color: #999999;
   font-size: 18px;
   font-weight: normal;
@@ -68,13 +68,13 @@
   -webkit-transition: 0.2s ease all;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .main-input:focus ~ .lebal-email, .tgh-uiverse-form-zombie223-soft-rabbit-58 .main-input:valid ~ .lebal-email {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .main-input:focus ~ .lebal-email, .puzel-uiverse-form-zombie223-soft-rabbit-58 .main-input:valid ~ .lebal-email {
   top: -20px;
   font-size: 14px;
   color: #42ff1c;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .highlight-span {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .highlight-span {
   position: absolute;
   height: 60%;
   width: 0px;
@@ -84,12 +84,12 @@
   opacity: 0.5;
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .main-input:focus ~ .highlight-span {
-  -webkit-animation: input-focus-tgh-uiverse-form-zombie223-soft-rabbit-58 0.3s ease;
-  animation: input-focus-tgh-uiverse-form-zombie223-soft-rabbit-58 0.3s ease;
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .main-input:focus ~ .highlight-span {
+  -webkit-animation: input-focus-puzel-uiverse-form-zombie223-soft-rabbit-58 0.3s ease;
+  animation: input-focus-puzel-uiverse-form-zombie223-soft-rabbit-58 0.3s ease;
 }
 
-@keyframes input-focus-tgh-uiverse-form-zombie223-soft-rabbit-58 {
+@keyframes input-focus-puzel-uiverse-form-zombie223-soft-rabbit-58 {
   from {
     background: #42ff1c;
   }
@@ -99,7 +99,7 @@
   }
 }
 
-.tgh-uiverse-form-zombie223-soft-rabbit-58 .submit {
+.puzel-uiverse-form-zombie223-soft-rabbit-58 .submit {
   margin-top: 1.2rem;
   padding: 10px 20px;
   border-radius: 10px;

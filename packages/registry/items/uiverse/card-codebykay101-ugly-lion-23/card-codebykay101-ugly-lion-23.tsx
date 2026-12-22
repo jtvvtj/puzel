@@ -8,7 +8,7 @@ export interface CardCodebykay101UglyLion23Props {
 export function CardCodebykay101UglyLion23({ className }: CardCodebykay101UglyLion23Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-codebykay101-ugly-lion-23 " + className : "tgh-uiverse-card-codebykay101-ugly-lion-23"}
+      className={className ? "puzel-uiverse-card-codebykay101-ugly-lion-23 " + className : "puzel-uiverse-card-codebykay101-ugly-lion-23"}
       style={{ display: "contents" }}
     >
       <div className="container">

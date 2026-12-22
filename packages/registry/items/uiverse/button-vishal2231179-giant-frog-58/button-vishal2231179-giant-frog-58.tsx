@@ -8,7 +8,7 @@ export interface ButtonVishal2231179GiantFrog58Props {
 export function ButtonVishal2231179GiantFrog58({ text = "Hover Me", className }: ButtonVishal2231179GiantFrog58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vishal2231179-giant-frog-58 " + className : "tgh-uiverse-button-vishal2231179-giant-frog-58"}
+      className={className ? "puzel-uiverse-button-vishal2231179-giant-frog-58 " + className : "puzel-uiverse-button-vishal2231179-giant-frog-58"}
       style={{ display: "contents" }}
     >
       <button className="button" type="submit">

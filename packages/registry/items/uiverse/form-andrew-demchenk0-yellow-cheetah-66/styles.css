@@ -1,4 +1,4 @@
-.tgh-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-form {
+.puzel-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-form {
   --main-focus: #2d8cf0;
   --font-color: #323232;
   --font-color-sub: #666;
@@ -13,7 +13,7 @@
   box-shadow: 4px 4px var(--main-color);
 }
 
-.tgh-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-input {
+.puzel-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-input {
   width: 100%;
   height: 100%;
   padding: 5px 10px;
@@ -26,7 +26,7 @@
   background: var(--bg-color);
 }
 
-.tgh-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-btn {
+.puzel-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-btn {
   width: 100px;
   height: 100%;
   border: 2px solid var(--main-focus);
@@ -39,7 +39,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-input:focus {
+.puzel-uiverse-form-andrew-demchenk0-yellow-cheetah-66 .subscribe-input:focus {
   outline: none;
   border: 2px solid var(--main-focus);
   border-right: 0;

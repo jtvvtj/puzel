@@ -8,7 +8,7 @@ export interface ButtonArturcodecraftAfraidFish22Props {
 export function ButtonArturcodecraftAfraidFish22({ text = "Scroll", className }: ButtonArturcodecraftAfraidFish22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-arturcodecraft-afraid-fish-22 " + className : "tgh-uiverse-button-arturcodecraft-afraid-fish-22"}
+      className={className ? "puzel-uiverse-button-arturcodecraft-afraid-fish-22 " + className : "puzel-uiverse-button-arturcodecraft-afraid-fish-22"}
       style={{ display: "contents" }}
     >
       <div className="main__action">

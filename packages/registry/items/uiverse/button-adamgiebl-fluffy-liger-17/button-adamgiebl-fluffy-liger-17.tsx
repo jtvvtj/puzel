@@ -8,7 +8,7 @@ export interface ButtonAdamgieblFluffyLiger17Props {
 export function ButtonAdamgieblFluffyLiger17({ text = "Button", className }: ButtonAdamgieblFluffyLiger17Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-adamgiebl-fluffy-liger-17 " + className : "tgh-uiverse-button-adamgiebl-fluffy-liger-17"}
+      className={className ? "puzel-uiverse-button-adamgiebl-fluffy-liger-17 " + className : "puzel-uiverse-button-adamgiebl-fluffy-liger-17"}
       style={{ display: "contents" }}
     >
       <button>{text}</button>

@@ -6,7 +6,7 @@ export interface PatternRatinaxWeakYak80Props {
 export function PatternRatinaxWeakYak80({ className }: PatternRatinaxWeakYak80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-ratinax-weak-yak-80 " + className : "tgh-uiverse-pattern-ratinax-weak-yak-80"}
+      className={className ? "puzel-uiverse-pattern-ratinax-weak-yak-80 " + className : "puzel-uiverse-pattern-ratinax-weak-yak-80"}
       style={{ display: "contents" }}
     >
       <div className="container" />

@@ -1,4 +1,4 @@
-.tgh-uiverse-form-khelvers-honest-lionfish-67 #Container {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 #Container {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6,14 +6,14 @@
   height: 100%;
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 #rays {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 #rays {
   z-index: 2;
   position: relative;
   bottom: -1.5em;
-  animation: rays-tgh-uiverse-form-khelvers-honest-lionfish-67 2s ease-in-out infinite;
+  animation: rays-puzel-uiverse-form-khelvers-honest-lionfish-67 2s ease-in-out infinite;
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 .form {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 .form {
   position: relative;
   top: 5em;
   padding: 4%;
@@ -26,10 +26,10 @@
   box-shadow: 0px 0px 64px 0px #82e1ff inset, 0px 0px 16px #a8fffaa6;
   backdrop-filter: blur(3.5px);
   gap: 1em;
-  animation: float-tgh-uiverse-form-khelvers-honest-lionfish-67 2s ease-in-out infinite;
+  animation: float-puzel-uiverse-form-khelvers-honest-lionfish-67 2s ease-in-out infinite;
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 #login-lable {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 #login-lable {
   text-align: center;
   color: white;
   font-size: 2rem;
@@ -38,7 +38,7 @@
   text-shadow: 0px 0px 16px rgb(243, 243, 243);
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 .form-content {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 .form-content {
   height: 3em;
   padding: 1px 8px;
   color: white;
@@ -52,25 +52,25 @@
   text-shadow: 0px 1px 4px rgb(243, 243, 243);
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 .form-content:focus-visible {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 .form-content:focus-visible {
   outline: none;
   text-decoration: none;
   background: rgba(139, 189, 255, 0.59);
   box-shadow: 0px 0px 1px 4px #9ee5e3;
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 .form-content:hover {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 .form-content:hover {
   background: rgba(139, 189, 255, 0.59);
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 ::placeholder {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 ::placeholder {
   font-weight: 300;
   color: white;
   letter-spacing: 0.1rem;
   text-shadow: 0px 1px 5px rgb(66, 66, 66);
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 .form button {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 .form button {
   cursor: pointer;
   height: 3.5rem;
   padding: 0%;
@@ -81,14 +81,14 @@
   background: linear-gradient(144deg, #9c11ffce, #2000eeb6 50%, #15efffbb);
 }
 
-.tgh-uiverse-form-khelvers-honest-lionfish-67 .form button:hover {
+.puzel-uiverse-form-khelvers-honest-lionfish-67 .form button:hover {
   position: relative;
   bottom: 4px;
   background: linear-gradient(144deg, #9c11ff, #2000ee 50%, #15fff3);
   box-shadow: 0px 0px 2px 2px #ffffff;
 }
 
-@keyframes float-tgh-uiverse-form-khelvers-honest-lionfish-67 {
+@keyframes float-puzel-uiverse-form-khelvers-honest-lionfish-67 {
   0% {
     position: relative;
   }
@@ -102,7 +102,7 @@
   }
 }
 
-@keyframes rays-tgh-uiverse-form-khelvers-honest-lionfish-67 {
+@keyframes rays-puzel-uiverse-form-khelvers-honest-lionfish-67 {
   0% {
     opacity: 0.6;
   }

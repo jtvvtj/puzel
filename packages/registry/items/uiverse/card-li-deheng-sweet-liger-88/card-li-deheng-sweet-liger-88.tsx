@@ -8,7 +8,7 @@ export interface CardLiDehengSweetLiger88Props {
 export function CardLiDehengSweetLiger88({ text = "123", className }: CardLiDehengSweetLiger88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-li-deheng-sweet-liger-88 " + className : "tgh-uiverse-card-li-deheng-sweet-liger-88"}
+      className={className ? "puzel-uiverse-card-li-deheng-sweet-liger-88 " + className : "puzel-uiverse-card-li-deheng-sweet-liger-88"}
       style={{ display: "contents" }}
     >
       <div className="like-dislike-container">

@@ -16,12 +16,12 @@ describe('primeras tarjetas estáticas de /book', () => {
   })
   it('escapa texto, usa la base y la miniatura solo de los ok', () => {
     const idx = { libraries: [{ library: 'l', title: 'L<i>b' }], items: [mk('A "<b>"', 'ok'), mk('Sin', 'untested')] }
-    const html = bookHeadHtml(idx, { base: '/tgh/' })
+    const html = bookHeadHtml(idx, { base: '/puzel/' })
     expect(html).toContain('A &quot;&lt;b&gt;&quot;')
     expect(html).toContain('L&lt;i&gt;b · Botones')
-    expect(html).toContain('src="/tgh/thumbs/l/a &quot;&lt;b&gt;&quot;.webp"')
+    expect(html).toContain('src="/puzel/thumbs/l/a &quot;&lt;b&gt;&quot;.webp"')
     expect(html.match(/thumbs\//g)).toHaveLength(1)
-    expect(html).toContain('id="tgh-book-head"')
+    expect(html).toContain('id="puzel-book-head"')
     expect(html).toContain(' hidden>')
     expect(html).toContain('fixed inset-0 z-50')
     expect(html.match(/<div/g)?.length).toBe(html.match(/<\/div>/g)?.length)

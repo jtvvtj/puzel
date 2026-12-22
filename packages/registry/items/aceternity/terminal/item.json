@@ -24,7 +24,7 @@
   "props": {
     "username": {
       "type": "text",
-      "default": "tgh-studio",
+      "default": "puzel-studio",
       "label": "Usuario"
     },
     "typingSpeed": {
@@ -50,7 +50,7 @@
   },
   "defaultProps": {
     "commands": [
-      "pnpm create tgh@latest",
+      "pnpm create Puzel@latest",
       "pnpm add motion",
       "pnpm dev"
     ],

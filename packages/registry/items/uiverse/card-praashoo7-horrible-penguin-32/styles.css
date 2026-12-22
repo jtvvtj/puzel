@@ -1,4 +1,4 @@
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card {
   width: 17em;
   height: 22.5em;
   background: #171717;
@@ -10,7 +10,7 @@
   flex-direction: column;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card span {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card span {
   font-weight: bold;
   color: white;
   text-align: center;
@@ -18,7 +18,7 @@
   font-size: 1em;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card .info {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card .info {
   font-weight: 400;
   color: white;
   display: block;
@@ -27,7 +27,7 @@
   margin: 1em;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card .img {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card .img {
   width: 4.8em;
   height: 4.8em;
   background: white;
@@ -35,23 +35,23 @@
   margin: auto;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card .share {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card .share {
   margin-top: 1em;
   display: flex;
   justify-content: center;
   gap: 1em;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card a {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card a {
   color: white;
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card a:hover {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card a:hover {
   color: red;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card button {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card button {
   padding: 0.8em 1.7em;
   display: block;
   margin: auto;
@@ -63,7 +63,7 @@
   transition: .4s ease-in-out;
 }
 
-.tgh-uiverse-card-praashoo7-horrible-penguin-32 .card button:hover {
+.puzel-uiverse-card-praashoo7-horrible-penguin-32 .card button:hover {
   background: red;
   color: white;
   cursor: pointer;

@@ -10,7 +10,7 @@ export interface Navbars01Props {
 export function Navbars01({ text = "Features", className }: Navbars01Props) {
   return (
     <div
-      className={className ? "tgh-tailgrids-navbars-01 " + className : "tgh-tailgrids-navbars-01"}
+      className={className ? "puzel-tailgrids-navbars-01 " + className : "puzel-tailgrids-navbars-01"}
       style={{ display: "contents" }}
     >
       <AlpineScope className="contents">

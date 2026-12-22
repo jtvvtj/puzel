@@ -1,4 +1,4 @@
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-Form {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-Form {
   width: 230px;
   height: 300px;
   background-color: rgb(255, 255, 255);
@@ -13,20 +13,20 @@
   border-radius: 15px;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .mainHeading {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .mainHeading {
   font-size: 1.1em;
   color: rgb(15, 15, 15);
   font-weight: 700;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .otpSubheading {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .otpSubheading {
   font-size: 0.7em;
   color: black;
   line-height: 17px;
   text-align: center;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .inputContainer {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .inputContainer {
   width: 100%;
   display: flex;
   flex-direction: row;
@@ -35,7 +35,7 @@
   justify-content: center;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-input {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-input {
   background-color: rgb(228, 228, 228);
   width: 30px;
   height: 30px;
@@ -48,12 +48,12 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-input:focus, .tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-input:valid {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-input:focus, .puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .otp-input:valid {
   background-color: rgba(127, 129, 255, 0.199);
   transition-duration: .3s;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .verifyButton {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .verifyButton {
   width: 100%;
   height: 30px;
   border: none;
@@ -65,12 +65,12 @@
   transition-duration: .2s;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .verifyButton:hover {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .verifyButton:hover {
   background-color: rgb(144, 145, 255);
   transition-duration: .2s;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .exitBtn {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .exitBtn {
   position: absolute;
   top: 5px;
   right: 5px;
@@ -85,7 +85,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .resendNote {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .resendNote {
   font-size: 0.7em;
   color: black;
   width: 100%;
@@ -96,7 +96,7 @@
   gap: 5px;
 }
 
-.tgh-uiverse-form-vinodjangid07-ordinary-stingray-51 .resendBtn {
+.puzel-uiverse-form-vinodjangid07-ordinary-stingray-51 .resendBtn {
   background-color: transparent;
   border: none;
   color: rgb(127, 129, 255);

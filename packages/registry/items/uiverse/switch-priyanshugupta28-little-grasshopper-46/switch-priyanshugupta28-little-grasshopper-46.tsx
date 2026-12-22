@@ -6,7 +6,7 @@ export interface SwitchPriyanshugupta28LittleGrasshopper46Props {
 export function SwitchPriyanshugupta28LittleGrasshopper46({ className }: SwitchPriyanshugupta28LittleGrasshopper46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46 " + className : "tgh-uiverse-switch-priyanshugupta28-little-grasshopper-46"}
+      className={className ? "puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46 " + className : "puzel-uiverse-switch-priyanshugupta28-little-grasshopper-46"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper">

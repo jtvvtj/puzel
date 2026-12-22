@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip-container {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip-container {
   --background: #7579e7;
   background: var(--background);
   position: relative;
@@ -13,7 +13,7 @@
   align-items: center;
 }
 
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip {
   position: absolute;
   top: 0;
   left: 30%;
@@ -28,7 +28,7 @@
   text-align: center;
 }
 
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip::before {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.6em;
@@ -39,15 +39,15 @@
   background: var(--background);
 }
 
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip-container:hover .tooltip {
   top: -100%;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  animation: shake-tgh-uiverse-tooltip-mrez321-nice-stingray-21 500ms ease-in-out forwards;
+  animation: shake-puzel-uiverse-tooltip-mrez321-nice-stingray-21 500ms ease-in-out forwards;
 }
 
-@keyframes shake-tgh-uiverse-tooltip-mrez321-nice-stingray-21 {
+@keyframes shake-puzel-uiverse-tooltip-mrez321-nice-stingray-21 {
   0% {
     transform: rotate(2deg);
   }
@@ -63,13 +63,13 @@
   }
 }
 
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .text {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .text {
   position: relative;
   padding: 0.7em 1.8em;
   overflow: hidden;
 }
 
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .text::before {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .text::before {
   content: "(^_^)/";
   position: absolute;
   top: 100%;
@@ -80,6 +80,6 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip-container:hover .text::before {
+.puzel-uiverse-tooltip-mrez321-nice-stingray-21 .tooltip-container:hover .text::before {
   top: 0;
 }

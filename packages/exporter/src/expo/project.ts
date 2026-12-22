@@ -362,7 +362,7 @@ function noticesMd(libraries: ExpoExportResult['libraries'], texts: Map<string, 
       '',
     )
   }
-  if (!libraries.length) out.push('_La app solo usa primitivas propias del Canvas de tgh (sin código de terceros)._', '')
+  if (!libraries.length) out.push('_La app solo usa primitivas propias del Canvas de Puzel (sin código de terceros)._', '')
   for (const l of libraries) {
     out.push(`## ${l.title}`, '', `- Sitio: ${l.url}`)
     if (l.repo) out.push(`- Repositorio: ${l.repo}`)
@@ -393,7 +393,7 @@ function readmeMd(o: {
   return [
     `# ${o.title}`,
     '',
-    `App generada con el **Canvas de tgh**: Expo SDK ${EXPO_SDK} + React Native + TypeScript (estilos con \`StyleSheet\`, sin NativeWind).`,
+    `App generada con el **Canvas de Puzel**: Expo SDK ${EXPO_SDK} + React Native + TypeScript (estilos con \`StyleSheet\`, sin NativeWind).`,
     '',
     '## Empezar',
     '',

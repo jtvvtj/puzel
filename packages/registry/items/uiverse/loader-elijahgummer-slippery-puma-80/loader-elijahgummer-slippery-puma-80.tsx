@@ -6,7 +6,7 @@ export interface LoaderElijahgummerSlipperyPuma80Props {
 export function LoaderElijahgummerSlipperyPuma80({ className }: LoaderElijahgummerSlipperyPuma80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-elijahgummer-slippery-puma-80 " + className : "tgh-uiverse-loader-elijahgummer-slippery-puma-80"}
+      className={className ? "puzel-uiverse-loader-elijahgummer-slippery-puma-80 " + className : "puzel-uiverse-loader-elijahgummer-slippery-puma-80"}
       style={{ display: "contents" }}
     >
       <div className="analyze">

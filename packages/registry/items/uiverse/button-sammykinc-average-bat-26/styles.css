@@ -1,6 +1,6 @@
 /* works only on a dark background with these paremeters*/
 
-.tgh-uiverse-button-sammykinc-average-bat-26 .button {
+.puzel-uiverse-button-sammykinc-average-bat-26 .button {
   border-radius: 50%;
   border: none;
   display: flex;
@@ -9,7 +9,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-sammykinc-average-bat-26 .button > svg {
+.puzel-uiverse-button-sammykinc-average-bat-26 .button > svg {
   border-radius: inherit;
   padding: 0.5rem;
   fill: #fff;
@@ -20,15 +20,15 @@
  /* default height 32px */
 }
 
-.tgh-uiverse-button-sammykinc-average-bat-26 .button > svg:active {
+.puzel-uiverse-button-sammykinc-average-bat-26 .button > svg:active {
   background-color: rgba(65, 65, 65, 0.5);
 }
 
-.tgh-uiverse-button-sammykinc-average-bat-26 .button > svg:not(:active) {
-  animation: fadeOut-tgh-uiverse-button-sammykinc-average-bat-26 0.9s;
+.puzel-uiverse-button-sammykinc-average-bat-26 .button > svg:not(:active) {
+  animation: fadeOut-puzel-uiverse-button-sammykinc-average-bat-26 0.9s;
 }
 
-@keyframes fadeOut-tgh-uiverse-button-sammykinc-average-bat-26 {
+@keyframes fadeOut-puzel-uiverse-button-sammykinc-average-bat-26 {
   0% {
     outline: 1px solid rgba(90, 90, 90, 0.5);
  /* If you use border it will take space inside and slightly move the SVG */

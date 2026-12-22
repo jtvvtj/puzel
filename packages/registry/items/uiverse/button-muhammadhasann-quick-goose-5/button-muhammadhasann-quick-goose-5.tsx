@@ -6,7 +6,7 @@ export interface ButtonMuhammadhasannQuickGoose5Props {
 export function ButtonMuhammadhasannQuickGoose5({ className }: ButtonMuhammadhasannQuickGoose5Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-muhammadhasann-quick-goose-5 " + className : "tgh-uiverse-button-muhammadhasann-quick-goose-5"}
+      className={className ? "puzel-uiverse-button-muhammadhasann-quick-goose-5 " + className : "puzel-uiverse-button-muhammadhasann-quick-goose-5"}
       style={{ display: "contents" }}
     >
       <div className="container-button">

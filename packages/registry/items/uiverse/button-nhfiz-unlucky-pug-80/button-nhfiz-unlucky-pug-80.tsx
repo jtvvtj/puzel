@@ -8,7 +8,7 @@ export interface ButtonNhfizUnluckyPug80Props {
 export function ButtonNhfizUnluckyPug80({ text = "Launch", className }: ButtonNhfizUnluckyPug80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-nhfiz-unlucky-pug-80 " + className : "tgh-uiverse-button-nhfiz-unlucky-pug-80"}
+      className={className ? "puzel-uiverse-button-nhfiz-unlucky-pug-80 " + className : "puzel-uiverse-button-nhfiz-unlucky-pug-80"}
       style={{ display: "contents" }}
     >
       <button>

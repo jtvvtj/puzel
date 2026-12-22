@@ -1,8 +1,8 @@
-.tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button * {
+.puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button * {
   cursor: pointer;
 }
 
-.tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button {
+.puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button {
   position: relative;
   width: 160px;
   height: 50px;
@@ -21,7 +21,7 @@
   transition: all 0.4s;
 }
 
-.tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button::before {
+.puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button::before {
   content: '';
   position: absolute;
   width: 200%;
@@ -29,11 +29,11 @@
   background-image: linear-gradient(to right, #AF40FF, #5B42F3, #006eeb, #42a0f3, #AF40FF);
   background-size: 200% 100%;
   background-position: 100% 0;
-  animation: moveGradient-tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 3s linear infinite;
+  animation: moveGradient-puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 3s linear infinite;
   z-index: -1;
 }
 
-.tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .inner-circle {
+.puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .inner-circle {
   position: absolute;
   width: 94%;
   height: 84%;
@@ -43,13 +43,13 @@
   transition: opacity 0.2s;
 }
 
-.tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .text {
+.puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .text {
   z-index: 3;
   color: white;
   cursor: pointer;
 }
 
-@keyframes moveGradient-tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 {
+@keyframes moveGradient-puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 {
   0% {
     background-position: 100% 0;
   }
@@ -59,6 +59,6 @@
   }
 }
 
-.tgh-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button:active {
+.puzel-uiverse-button-shadowmurphy-fluffy-dragonfly-11 .button:active {
   transform: scale(0.9);
 }

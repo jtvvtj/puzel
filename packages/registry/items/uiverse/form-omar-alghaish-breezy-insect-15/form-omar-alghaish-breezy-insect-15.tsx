@@ -8,7 +8,7 @@ export interface FormOmarAlghaishBreezyInsect15Props {
 export function FormOmarAlghaishBreezyInsect15({ text = "forget password?", className }: FormOmarAlghaishBreezyInsect15Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-omar-alghaish-breezy-insect-15 " + className : "tgh-uiverse-form-omar-alghaish-breezy-insect-15"}
+      className={className ? "puzel-uiverse-form-omar-alghaish-breezy-insect-15 " + className : "puzel-uiverse-form-omar-alghaish-breezy-insect-15"}
       style={{ display: "contents" }}
     >
       <form onSubmit={(e) => e.preventDefault()} className="form">

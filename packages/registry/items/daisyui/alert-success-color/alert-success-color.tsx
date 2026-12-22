@@ -8,7 +8,7 @@ export interface AlertSuccessColorProps {
 export function AlertSuccessColor({ text = "Your purchase has been confirmed!", className }: AlertSuccessColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div role="alert" className="alert alert-success">

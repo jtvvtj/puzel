@@ -1,4 +1,4 @@
-.tgh-uiverse-card-sssynk-proud-emu-10 .card {
+.puzel-uiverse-card-sssynk-proud-emu-10 .card {
  width: 190px;
  height: 254px;
  background: rgb(45, 45, 45);
@@ -6,7 +6,7 @@
  transition-duration: 0.5s;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .title {
+.puzel-uiverse-card-sssynk-proud-emu-10 .title {
  text-align: center;
  margin-top: 0.5em;
  font-weight: bold;
@@ -14,14 +14,14 @@
  color: rgb(200,200,200);
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .pricecontainer {
+.puzel-uiverse-card-sssynk-proud-emu-10 .pricecontainer {
  width: 100%;
  margin-top: 0.7em;
  background-color: rgb(30,30,30);
  box-shadow: inset 0px 0px 2em rgba(0, 0, 0, 0.3);
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .price {
+.puzel-uiverse-card-sssynk-proud-emu-10 .price {
  text-align: center;
  color: rgb(180,180,180);
  font-size: x-large;
@@ -29,14 +29,14 @@
  padding: 0.75em 0 0 0;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .pricedescriptor {
+.puzel-uiverse-card-sssynk-proud-emu-10 .pricedescriptor {
  text-align: center;
  color: rgb(118, 118, 118);
  font-size: medium;
  padding: 0 0 1em 0;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .includes {
+.puzel-uiverse-card-sssynk-proud-emu-10 .includes {
  text-align: center;
  color: rgb(110, 110, 110);
  margin-top: 0.6em;
@@ -44,21 +44,21 @@
  font-weight: bold;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .benefitlist li {
+.puzel-uiverse-card-sssynk-proud-emu-10 .benefitlist li {
  color: rgb(150,150,150);
  font-size: small;
  text-align: center;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .benefitlist li:nth-child(1) {
+.puzel-uiverse-card-sssynk-proud-emu-10 .benefitlist li:nth-child(1) {
  margin-top: 0.4em;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .btncontainer {
+.puzel-uiverse-card-sssynk-proud-emu-10 .btncontainer {
  text-align: center;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .btncontainer button {
+.puzel-uiverse-card-sssynk-proud-emu-10 .btncontainer button {
  margin-top: 1em;
  padding: 0.5em 0.8em 0.5em 0.8em;
  border-style: none;
@@ -69,7 +69,7 @@
  transition: box-shadow 0.15s ease-in-out;
 }
 
-.tgh-uiverse-card-sssynk-proud-emu-10 .btncontainer button:hover {
+.puzel-uiverse-card-sssynk-proud-emu-10 .btncontainer button:hover {
  box-shadow: inset 0px 0px 5px rgb(0,0,0);
  transition: box-shadow 0.15s ease-in-out;
 }

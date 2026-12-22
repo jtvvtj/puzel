@@ -8,7 +8,7 @@ export interface ButtonJoeHerbertQuickJellyfish81Props {
 export function ButtonJoeHerbertQuickJellyfish81({ text = "Send Message", className }: ButtonJoeHerbertQuickJellyfish81Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-joe-herbert-quick-jellyfish-81 " + className : "tgh-uiverse-button-joe-herbert-quick-jellyfish-81"}
+      className={className ? "puzel-uiverse-button-joe-herbert-quick-jellyfish-81 " + className : "puzel-uiverse-button-joe-herbert-quick-jellyfish-81"}
       style={{ display: "contents" }}
     >
       <button className="button">

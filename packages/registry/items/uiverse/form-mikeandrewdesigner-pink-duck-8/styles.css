@@ -1,4 +1,4 @@
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login {
   width: 340px;
   height: 400px;
   background: #2c2c2c;
@@ -11,7 +11,7 @@
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type="text"], .tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type="password"] {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type="text"], .puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type="password"] {
   opacity: 1;
   display: block;
   border: none;
@@ -25,12 +25,12 @@
   color: #fff;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input:focus {
-  animation: bounce-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 1s;
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input:focus {
+  animation: bounce-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 1s;
   -webkit-appearance: none;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=submit], .tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=button], .tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .h1 {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=submit], .puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=button], .puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .h1 {
   border: 0;
   outline: 0;
   width: 100%;
@@ -38,10 +38,10 @@
   margin: 40px 0 0 0;
   border-radius: 500px;
   font-weight: 600;
-  animation: bounce2-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 1.6s;
+  animation: bounce2-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 1.6s;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .h1 {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .h1 {
   padding: 0;
   position: relative;
   top: -35px;
@@ -50,13 +50,13 @@
   font-size: 1.3em;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .btn {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .btn {
   background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
   color: #fff;
   padding: 16px !important;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .btn:hover {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .btn:hover {
   background: linear-gradient(144deg, #1e1e1e , 20%,#1e1e1e 50%,#1e1e1e );
   color: rgb(255, 255, 255);
   padding: 16px !important;
@@ -64,16 +64,16 @@
   transition: all 0.4s ease;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=text] {
-  animation: bounce-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 1s;
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=text] {
+  animation: bounce-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 1s;
   -webkit-appearance: none;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=password] {
-  animation: bounce1-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 1.3s;
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login input[type=password] {
+  animation: bounce1-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 1.3s;
 }
 
-.tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .ui {
+.puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .ui {
   font-weight: bolder;
   background: -webkit-linear-gradient(#B563FF, #535EFC, #0EC8EE);
   -webkit-background-clip: text;
@@ -85,20 +85,20 @@
 }
 
 @media only screen and (max-width: 600px) {
-  .tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 .login {
+  .puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 .login {
     width: 70%;
     padding: 3em;
   }
 }
 
-@keyframes bounce-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 {
+@keyframes bounce-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 {
   0% {
     transform: translateY(-250px);
     opacity: 0;
   }
 }
 
-@keyframes bounce1-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 {
+@keyframes bounce1-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 {
   0% {
     opacity: 0;
   }
@@ -109,7 +109,7 @@
   }
 }
 
-@keyframes bounce2-tgh-uiverse-form-mikeandrewdesigner-pink-duck-8 {
+@keyframes bounce2-puzel-uiverse-form-mikeandrewdesigner-pink-duck-8 {
   0% {
     opacity: 0;
   }

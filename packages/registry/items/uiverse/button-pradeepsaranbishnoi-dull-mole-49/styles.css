@@ -1,8 +1,8 @@
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button {
   position: relative;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button {
   color: white;
   background: #0D1127;
   padding: 1rem 3rem 1rem 3rem;
@@ -14,16 +14,16 @@
   transition: background 0.3s;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button:hover {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button:hover {
   cursor: pointer;
   background: #0F1C53;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button:hover + svg, .tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button:hover + svg + .dots {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button:hover + svg, .puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button button:hover + svg + .dots {
   opacity: 1;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg {
   display: block;
   position: absolute;
   top: -0.75em;
@@ -36,30 +36,30 @@
   transition-delay: 0.1s;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg path {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg path {
   stroke-dasharray: 100;
   filter: url("#glow");
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg path.line-1 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg path.line-1 {
   stroke: #f6de8d;
   stroke-dashoffset: 0;
-  animation: spark-1-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: spark-1-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg path.line-2 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button svg path.line-2 {
   stroke: #6bfeff;
   stroke-dashoffset: 500;
-  animation: spark-2-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: spark-2-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots {
   opacity: 0;
   transition: opacity 0.3s;
   transition-delay: 0.4s;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot {
   width: 1rem;
   height: 1rem;
   background: white;
@@ -68,53 +68,53 @@
   opacity: 0;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-1 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-1 {
   top: 0;
   left: 20%;
-  animation: fly-up-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: fly-up-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-2 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-2 {
   top: 0;
   left: 55%;
-  animation: fly-up-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: fly-up-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
   animation-delay: 0.5s;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-3 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-3 {
   top: 0;
   left: 80%;
-  animation: fly-up-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: fly-up-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
   animation-delay: 1s;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-4 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-4 {
   bottom: 0;
   left: 30%;
-  animation: fly-down-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: fly-down-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
   animation-delay: 2.5s;
 }
 
-.tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-5 {
+.puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 .voltage-button .dots .dot-5 {
   bottom: 0;
   left: 65%;
-  animation: fly-down-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
+  animation: fly-down-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 3s linear infinite;
   animation-delay: 1.5s;
 }
 
-@keyframes spark-1-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
+@keyframes spark-1-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
   to {
     stroke-dashoffset: -1000;
   }
 }
 
-@keyframes spark-2-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
+@keyframes spark-2-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
   to {
     stroke-dashoffset: -500;
   }
 }
 
-@keyframes fly-up-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
+@keyframes fly-up-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
   0% {
     opacity: 0;
     transform: translateY(0) scale(0.2);
@@ -131,7 +131,7 @@
   }
 }
 
-@keyframes fly-down-tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
+@keyframes fly-down-puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 {
   0% {
     opacity: 0;
     transform: translateY(0) scale(0.2);

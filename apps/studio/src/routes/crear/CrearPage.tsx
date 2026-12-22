@@ -157,7 +157,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
               <div className="grid gap-x-6 gap-y-1 px-5 py-3.5 sm:grid-cols-2">
                 {t.funciones.map((f) => (
                   <label key={f} className="flex min-h-9 cursor-pointer items-center gap-3">
-                    <input type="checkbox" className="tgh-check !size-5" checked={d.funciones.includes(f)} onChange={(e) => setD({ ...d, funciones: e.target.checked ? [...d.funciones, f] : d.funciones.filter((x) => x !== f) })} />
+                    <input type="checkbox" className="puzel-check !size-5" checked={d.funciones.includes(f)} onChange={(e) => setD({ ...d, funciones: e.target.checked ? [...d.funciones, f] : d.funciones.filter((x) => x !== f) })} />
                     {f}
                   </label>
                 ))}

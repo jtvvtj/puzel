@@ -59,7 +59,7 @@ export function useConversacion(app: string, conv: string | null) {
     const conectar = async () => {
       while (vivo) {
         try {
-          const r = await fetch(`/__tgh/taller/apps/${app}/chat/${conv}/eventos`, { headers: { 'x-tgh-action': 'taller' }, signal: corta.signal })
+          const r = await fetch(`/__puzel/taller/apps/${app}/chat/${conv}/eventos`, { headers: { 'x-puzel-action': 'taller' }, signal: corta.signal })
           if (!r.ok || !r.body) {
             const j = await r.json().catch(() => null)
             throw new Error(j?.error ?? 'No pude abrir la conversación.')

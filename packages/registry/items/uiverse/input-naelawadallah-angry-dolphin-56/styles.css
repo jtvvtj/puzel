@@ -1,11 +1,11 @@
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   text-align: center;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input {
   font-family: inherit;
   font-size: 16px;
   background-color: #0a0a0a;
@@ -21,35 +21,35 @@
   text-align: center;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:hover, .tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:focus {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:hover, .puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:focus {
   box-shadow: 0 0 1em #00000013;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:focus {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:focus {
   outline: none;
   background-color: #0a0a0aad;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input::-webkit-input-placeholder {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input::-webkit-input-placeholder {
   font-weight: 100;
   color: #3a3a3a;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:focus + .search-header__button {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__input:focus + .search-header__button {
   background-color: transparent;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__button {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__button {
   border: none;
   background-color: transparent;
   margin-top: 0.1em;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__button:hover {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__button:hover {
   cursor: pointer;
 }
 
-.tgh-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__icon {
+.puzel-uiverse-input-naelawadallah-angry-dolphin-56 .search-header__icon {
   height: 1.3em;
   width: 1.3em;
   fill: #3a3a3a;

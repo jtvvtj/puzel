@@ -1,8 +1,8 @@
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .card {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .card {
   position: relative;
   box-sizing: border-box;
   background: linear-gradient(-45deg,#6bc5f8, #cf59e6,#6bc5f8, #cf59e6);
-  animation: gradient-tgh-uiverse-card-vinodjangid07-fast-squid-10 5s ease infinite;
+  animation: gradient-puzel-uiverse-card-vinodjangid07-fast-squid-10 5s ease infinite;
   background-size: 500% 500%;
   width: 230px;
   height: 280px;
@@ -14,7 +14,7 @@
   border-radius: 20px;
 }
 
-@keyframes gradient-tgh-uiverse-card-vinodjangid07-fast-squid-10 {
+@keyframes gradient-puzel-uiverse-card-vinodjangid07-fast-squid-10 {
   0% {
     background-position: 0 50%;
     box-shadow: 0px 0px 2px #ffffff,
@@ -40,7 +40,7 @@
   }
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .heading {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .heading {
   color: white;
   font-weight: 500;
   font-size: 0.8em;
@@ -51,14 +51,14 @@
   gap: 5px;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .heading span {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .heading span {
   font-size: 2em;
   font-weight: 800;
   filter: drop-shadow(0px 0px 10px rgb(255, 255, 255));
-  animation: flickering-tgh-uiverse-card-vinodjangid07-fast-squid-10 2s linear infinite both;
+  animation: flickering-puzel-uiverse-card-vinodjangid07-fast-squid-10 2s linear infinite both;
 }
 
-@keyframes flickering-tgh-uiverse-card-vinodjangid07-fast-squid-10 {
+@keyframes flickering-puzel-uiverse-card-vinodjangid07-fast-squid-10 {
   0%,
   100% {
     opacity: 1;
@@ -97,7 +97,7 @@
   }
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .content {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .content {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -106,7 +106,7 @@
   gap: 10px;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .item {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .item {
   color: white;
   font-weight: 600;
   display: flex;
@@ -116,16 +116,16 @@
   cursor: default;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .item svg {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .item svg {
   transition-duration: .3s;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .item:hover svg {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .item:hover svg {
   filter: drop-shadow(0px 0px 10px white);
   transition-duration: .3s;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 button {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 button {
   width: 100%;
   height: 30px;
   background-color: transparent;
@@ -141,12 +141,12 @@
   transition-duration: .3s;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 button:hover {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 button:hover {
   letter-spacing: 1.5px;
   transition-duration: .3s;
 }
 
-.tgh-uiverse-card-vinodjangid07-fast-squid-10 .card:before {
+.puzel-uiverse-card-vinodjangid07-fast-squid-10 .card:before {
   content: "∞";
   position: absolute;
   font-size: 4em;

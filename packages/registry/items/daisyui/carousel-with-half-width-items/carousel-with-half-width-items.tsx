@@ -6,7 +6,7 @@ export interface CarouselWithHalfWidthItemsProps {
 export function CarouselWithHalfWidthItems({ className }: CarouselWithHalfWidthItemsProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="carousel rounded-box w-96">

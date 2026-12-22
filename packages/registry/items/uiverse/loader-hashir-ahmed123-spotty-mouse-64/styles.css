@@ -1,4 +1,4 @@
-@keyframes drop-tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 {
+@keyframes drop-puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 {
   0% {
     transform: translateY(0px);
   }
@@ -10,7 +10,7 @@
   }
 }
 
-.tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .lava-lamp {
+.puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .lava-lamp {
   position: relative;
   width: 50px;
   height: 100px;
@@ -19,7 +19,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble {
+.puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble {
   position: absolute;
   top: 0;
   width: 20px;
@@ -27,9 +27,9 @@
   background: linear-gradient(to bottom, #e64980, #ff8787);
   border-radius: 50%;
   left: 15px;
-  animation: drop-tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 5s ease-in-out infinite;
+  animation: drop-puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 5s ease-in-out infinite;
 }
-.tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble1 {
+.puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble1 {
   position: absolute;
   top: 0;
   width: 20px;
@@ -37,9 +37,9 @@
   background: linear-gradient(to bottom, #82c91e, #3bc9db);
   border-radius: 50%;
   left: 1px;
-  animation: drop-tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 3s ease-in-out infinite;
+  animation: drop-puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 3s ease-in-out infinite;
 }
-.tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble2 {
+.puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble2 {
   position: absolute;
   top: 0;
   width: 20px;
@@ -47,9 +47,9 @@
   background: linear-gradient(to bottom, #7950f2, #f783ac);
   border-radius: 50%;
   left: 30px;
-  animation: drop-tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 4s ease-in-out infinite;
+  animation: drop-puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 4s ease-in-out infinite;
 }
-.tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble3 {
+.puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 .bubble3 {
   position: absolute;
   top: 0;
   width: 20px;
@@ -57,5 +57,5 @@
   background: linear-gradient(to bottom, #4481eb, #04befe);
   border-radius: 50%;
   left: 20px;
-  animation: drop-tgh-uiverse-loader-hashir-ahmed123-spotty-mouse-64 6s ease-in-out infinite;
+  animation: drop-puzel-uiverse-loader-hashir-ahmed123-spotty-mouse-64 6s ease-in-out infinite;
 }

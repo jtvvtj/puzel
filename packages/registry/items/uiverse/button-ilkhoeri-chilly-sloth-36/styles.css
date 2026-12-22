@@ -1,4 +1,4 @@
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .action_has {
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .action_has {
   --color: 0 0% 60%;
   --color-has: 211deg 100% 48%;
   --sz: 1rem;
@@ -13,14 +13,14 @@
   border: 0.0625rem solid hsl(var(--color));
 }
 
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover {
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover {
   border-color: hsl(var(--color-has));
 }
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_liked:hover svg, .tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover svg {
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_liked:hover svg, .puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover svg {
   color: hsl(var(--color-has));
 }
 
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_liked svg, .tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved svg {
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_liked svg, .puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved svg {
   overflow: visible;
   height: calc(var(--sz) * 1.75);
   width: calc(var(--sz) * 1.75);
@@ -31,21 +31,21 @@
   --duration: 1s;
 }
 
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover path[data-path="box"] {
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover path[data-path="box"] {
   transition: all 0.3s var(--ease);
-  animation: has-saved-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 var(--duration) var(--ease) forwards;
+  animation: has-saved-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 var(--duration) var(--ease) forwards;
   fill: hsl(var(--color-has) / 0.35);
 }
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover path[data-path="line-top"] {
-  animation: has-saved-line-top-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 var(--duration) var(--ease) forwards;
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover path[data-path="line-top"] {
+  animation: has-saved-line-top-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 var(--duration) var(--ease) forwards;
 }
-.tgh-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover path[data-path="line-bottom"] {
-  animation: has-saved-line-bottom-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 var(--duration) var(--ease) forwards,
-    has-saved-line-bottom-2-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 calc(var(--duration) * 1) var(--ease)
+.puzel-uiverse-button-ilkhoeri-chilly-sloth-36 .has_saved:hover path[data-path="line-bottom"] {
+  animation: has-saved-line-bottom-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 var(--duration) var(--ease) forwards,
+    has-saved-line-bottom-2-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 calc(var(--duration) * 1) var(--ease)
       calc(var(--duration) * 0.75);
 }
 
-@keyframes has-saved-line-top-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 {
+@keyframes has-saved-line-top-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 {
   33.333% {
     transform: rotate(0deg) translate(1px, 2px) scale(var(--zoom-from));
     d: path("M 3 5 L 3 8 L 3 8");
@@ -57,7 +57,7 @@
     transform: rotate(0deg) translate(0px, 0px) scale(var(--zoom-to));
   }
 }
-@keyframes has-saved-line-bottom-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 {
+@keyframes has-saved-line-bottom-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 {
   33.333% {
     transform: rotate(0deg) translate(1px, 2px) scale(var(--zoom-from));
     d: path("M 17 20 L 17 13 L 7 13 L 7 20");
@@ -70,7 +70,7 @@
     d: path("M 17 21 L 17 21 L 7 21 L 7 21");
   }
 }
-@keyframes has-saved-line-bottom-2-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 {
+@keyframes has-saved-line-bottom-2-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 {
   from {
     d: path("M 17 21 L 17 21 L 7 21 L 7 21");
   }
@@ -80,7 +80,7 @@
     fill: white;
   }
 }
-@keyframes has-saved-tgh-uiverse-button-ilkhoeri-chilly-sloth-36 {
+@keyframes has-saved-puzel-uiverse-button-ilkhoeri-chilly-sloth-36 {
   33.333% {
     transform: rotate(0deg) translate(1px, 2px) scale(var(--zoom-from));
   }

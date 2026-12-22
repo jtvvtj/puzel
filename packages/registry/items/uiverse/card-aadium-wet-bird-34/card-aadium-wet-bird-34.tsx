@@ -8,7 +8,7 @@ export interface CardAadiumWetBird34Props {
 export function CardAadiumWetBird34({ text = "Create Account", className }: CardAadiumWetBird34Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-aadium-wet-bird-34 " + className : "tgh-uiverse-card-aadium-wet-bird-34"}
+      className={className ? "puzel-uiverse-card-aadium-wet-bird-34 " + className : "puzel-uiverse-card-aadium-wet-bird-34"}
       style={{ display: "contents" }}
     >
       <div className="login-card">

@@ -1,4 +1,4 @@
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-container {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-container {
   --background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb);
   position: relative;
   color: aliceblue;
@@ -10,7 +10,7 @@
   border-radius: 16px;
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip {
   position: absolute;
   display: flex;
   flex-direction: column;
@@ -34,7 +34,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-item {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-item {
   z-index: 5;
   background-color: #171717;
   border-radius: 4px;
@@ -43,7 +43,7 @@
   font-size: 6px;
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip::before {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.5em;
@@ -53,10 +53,10 @@
   border-radius: 2px;
   transform: rotate(45deg);
   background: var(--background);
-  animation: tooltipBeforeAnimation-tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 4s infinite alternate;
+  animation: tooltipBeforeAnimation-puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 4s infinite alternate;
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip::after {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip::after {
   position: absolute;
   content: "";
   height: 3.6em;
@@ -66,10 +66,10 @@
   filter: blur(8px);
   right: -5%;
   background: var(--background);
-  animation: tooltipAnimation-tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 5s infinite alternate;
+  animation: tooltipAnimation-puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 5s infinite alternate;
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .btn {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .btn {
   background: var(--background);
   border: none;
   color: aliceblue;
@@ -81,12 +81,12 @@
   border-radius: 16px;
   font-weight: 700;
 }
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .btn:hover {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .btn:hover {
   background-size: 150%;
   background-position-x: right;
 }
 
-@keyframes tooltipAnimation-tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 {
+@keyframes tooltipAnimation-puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 {
   0% {
     transform: scale(1);
   }
@@ -94,7 +94,7 @@
     transform: scale(1.8);
   }
 }
-@keyframes tooltipBeforeAnimation-tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 {
+@keyframes tooltipBeforeAnimation-puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 {
   0% {
     transform: rotate(0deg);
   }
@@ -103,11 +103,11 @@
   }
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-container:hover .tooltip {
   transform: scale(2);
 }
 
-.tgh-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-javierrocadev-rude-seahorse-6 .tooltip-container:hover .tooltip {
   top: -210%;
   left: 43%;
   opacity: 1;

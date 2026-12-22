@@ -8,7 +8,7 @@ export interface StatWithIconsOrImageProps {
 export function StatWithIconsOrImage({ text = "21% more than last month", className }: StatWithIconsOrImageProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stats shadow">

@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch {
   font-size: 20px;
   position: relative;
   display: inline-block;
@@ -6,13 +6,13 @@
   height: 3em;
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch .cb {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch .cb {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .toggle {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .toggle {
   position: absolute;
   cursor: pointer;
   width: 100%;
@@ -25,7 +25,7 @@
   box-shadow: -.3em 0 0 0 #3d3d3d,-.3em .3em 0 0 #3d3d3d,.3em 0 0 0 #3d3d3d,.3em .3em 0 0 #3d3d3d,0 .3em 0 0 #3d3d3d;
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .toggle > .left {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .toggle > .left {
   position: absolute;
   display: flex;
   width: 50%;
@@ -42,7 +42,7 @@
   transition: all 150ms;
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .left::before {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .left::before {
   position: absolute;
   content: "";
   width: 100%;
@@ -52,7 +52,7 @@
   transform: rotateY(90deg);
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .left::after {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .left::after {
   position: absolute;
   content: "";
   width: 100%;
@@ -62,7 +62,7 @@
   transform: rotateX(90deg);
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .toggle > .right {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .toggle > .right {
   position: absolute;
   display: flex;
   width: 50%;
@@ -79,7 +79,7 @@
   transition: all 150ms;
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .right::before {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .right::before {
   position: absolute;
   content: "";
   width: 100%;
@@ -89,7 +89,7 @@
   transform: rotateY(-90deg);
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .right::after {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .right::after {
   position: absolute;
   content: "";
   width: 100%;
@@ -99,12 +99,12 @@
   transform: rotateX(90deg);
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch input:checked + .toggle > .left {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch input:checked + .toggle > .left {
   transform: rotateX(10deg) rotateY(30deg);
   color: rgb(206, 206, 206);
 }
 
-.tgh-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch input:checked + .toggle > .right {
+.puzel-uiverse-switch-bernardocuevas-old-grasshopper-54 .switch input:checked + .toggle > .right {
   transform: rotateX(10deg) rotateY(0deg);
   color: #33b833;
 }

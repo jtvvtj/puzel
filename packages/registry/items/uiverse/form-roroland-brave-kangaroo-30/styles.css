@@ -1,5 +1,5 @@
 /* Initial form state */
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form {
   --col1: #fff;
   --col2: #252325;
   --col3: rgba(232, 213, 196, 0.9);
@@ -21,7 +21,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form::before {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form::before {
   content: 'Ready to purchase?';
   color: var(--col2);
   font-size: 1.2em;
@@ -34,7 +34,7 @@
   z-index: 99999;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form::after {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form::after {
   content: '';
   backdrop-filter: blur(6px) grayscale(100%);
   background: linear-gradient(-180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.5) 70%, rgba(255, 255, 255, 0.3) 90%);
@@ -47,42 +47,42 @@
   z-index: 999;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form::after, .tgh-uiverse-form-roroland-brave-kangaroo-30 .form::before {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form::after, .puzel-uiverse-form-roroland-brave-kangaroo-30 .form::before {
   border-radius: 0 0 var(--radBig) var(--radBig);
   pointer-events: none;
   transition: all .5s ease-out;
 }
 
 /* Form hover and focus */
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover, .tgh-uiverse-form-roroland-brave-kangaroo-30 .form:focus-within {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover, .puzel-uiverse-form-roroland-brave-kangaroo-30 .form:focus-within {
   max-width: 100%;
   max-height: 380px;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:focus-within {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:focus-within {
   overflow: initial;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover::before, .tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover::after {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover::before, .puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover::after {
   opacity: 0;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover::after {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover::after {
   backdrop-filter: blur(0) grayscale(0%);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form header {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form header {
   color: var(--col1);
   font-size: 1.25rem;
   font-weight: 600;
 }
 /* Labels and inputs UI */
-.tgh-uiverse-form-roroland-brave-kangaroo-30 :is(.form) label span, .tgh-uiverse-form-roroland-brave-kangaroo-30 label input {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 :is(.form) label span, .puzel-uiverse-form-roroland-brave-kangaroo-30 label input {
   flex: 1 100%;
   transition: all .3s ease-out;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 :is(.form) input, .tgh-uiverse-form-roroland-brave-kangaroo-30 select, .tgh-uiverse-form-roroland-brave-kangaroo-30 button {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 :is(.form) input, .puzel-uiverse-form-roroland-brave-kangaroo-30 select, .puzel-uiverse-form-roroland-brave-kangaroo-30 button {
   appearance: none;
   border: 0;
   padding: .75em;
@@ -90,18 +90,18 @@
   transition: all .3s ease-out;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form label {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form label {
   display: flex;
   flex-flow: row wrap;
   color: var(--col4);
   gap: .5em;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form input {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form input {
   box-shadow: inset 3px 3px 1px var(--sh);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form fieldset {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form fieldset {
   display: flex;
   backdrop-filter: blur(10px);
   flex-flow: row nowrap;
@@ -114,32 +114,32 @@
   border-radius: var(--rad);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form fieldset label {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form fieldset label {
   flex: 1;
   display: flex;
   flex-flow: row wrap;
   font-size: .75em;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .sm {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .sm {
   justify-content: space-around;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .sm span {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .sm span {
   text-align: center;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form select {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form select {
   box-shadow: inset 3px 3px 1px var(--sh);
   padding: .75em 1.75em .75em 0.5em;
   position: relative;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .custom-select {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .custom-select {
   position: relative;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .custom-select::after {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .custom-select::after {
   position: absolute;
   content: "";
   top: 45%;
@@ -150,15 +150,15 @@
   border-color: var(--col5) transparent transparent transparent;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form fieldset span {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form fieldset span {
   flex: 1 100%;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form fieldset input {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form fieldset input {
   flex: 0 1 40px;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form button {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form button {
   background-color: var(--col1);
   color: var(--col4);
   border: 2px solid var(--col4);
@@ -170,23 +170,23 @@
 }
 
 /* Form and UI valid and invalid states */
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form input:focus, .tgh-uiverse-form-roroland-brave-kangaroo-30 .form select:focus {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form input:focus, .puzel-uiverse-form-roroland-brave-kangaroo-30 .form select:focus {
   outline: 3px solid var(--col3);
   outline-offset: 1px;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form input:invalid:not(:focus), .tgh-uiverse-form-roroland-brave-kangaroo-30 .form select:invalid:not(:focus) {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form input:invalid:not(:focus), .puzel-uiverse-form-roroland-brave-kangaroo-30 .form select:invalid:not(:focus) {
   background-color: var(--col3);
   outline: 3px solid var(--col4);
   outline-offset: 1px;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form input:valid:not(:focus), .tgh-uiverse-form-roroland-brave-kangaroo-30 .form select:valid:not(:focus) {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form input:valid:not(:focus), .puzel-uiverse-form-roroland-brave-kangaroo-30 .form select:valid:not(:focus) {
   outline: 3px solid var(--col1);
   outline-offset: 1px;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form .message {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form .message {
   display: block;
   opacity: 0;
   font-size: .75em;
@@ -195,55 +195,55 @@
   margin: -1rem 0 0;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:has(:invalid) .message {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:has(:invalid) .message {
   opacity: 1;
   margin: .25rem 0 0 0;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 label:has(input:invalid), .tgh-uiverse-form-roroland-brave-kangaroo-30 label:has(select:invalid) {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 label:has(input:invalid), .puzel-uiverse-form-roroland-brave-kangaroo-30 label:has(select:invalid) {
   color: var(--col3);
   opacity: .8;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 label:has(input:valid), .tgh-uiverse-form-roroland-brave-kangaroo-30 label:has(select:valid) {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 label:has(input:valid), .puzel-uiverse-form-roroland-brave-kangaroo-30 label:has(select:valid) {
   opacity: 1;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:has(:focus, :active):valid .submitCard {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:has(:focus, :active):valid .submitCard {
   max-height: 180px;
   opacity: 1;
   transition: opacity 1s ease-out .5s, translate 1.3s ease-out;
   translate: 0 100%;
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:invalid {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:invalid {
   transition: all .3s ease-out;
   background-color: var(--col5);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid {
   transition: all .3s ease-out;
   background-color: var(--col1);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid * {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid * {
   color: var(--col2);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid input, .tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid select {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid input, .puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid select {
   outline: 3px solid var(--col2);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:invalid fieldset {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:invalid fieldset {
   border: 1px dashed var(--col3);
 }
 
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid fieldset {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form:hover:valid fieldset {
   border: 1px dashed var(--col2);
 }
 
 /* Submit block */
-.tgh-uiverse-form-roroland-brave-kangaroo-30 .form .submitCard {
+.puzel-uiverse-form-roroland-brave-kangaroo-30 .form .submitCard {
   display: flex;
   justify-content: center;
   background-color: var(--col2);

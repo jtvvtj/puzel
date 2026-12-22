@@ -1,4 +1,4 @@
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .share-wrapper {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .share-wrapper {
   --gap: 0.5em;
   --radius: 0.35em;
   display: flex;
@@ -29,11 +29,11 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .check[type="checkbox"] {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .check[type="checkbox"] {
   display: none;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .container {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .container {
   display: flex;
   align-items: center;
   cursor: pointer;
@@ -41,7 +41,7 @@
   margin-bottom: -0.25em;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .icon {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .icon {
   width: 1.5em;
   height: 1.5em;
   margin-left: 0.5em;
@@ -49,21 +49,21 @@
   transition: opacity 0.3s ease-in-out;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .icon.active {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .icon.active {
   display: none;
   fill: #2196f3;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .check[type="checkbox"]:checked + .container .icon.active {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .check[type="checkbox"]:checked + .container .icon.active {
   display: inline-block;
-  animation: pop-tgh-uiverse-button-aryansagar2405-bitter-baboon-4 0.5s ease-in-out;
+  animation: pop-puzel-uiverse-button-aryansagar2405-bitter-baboon-4 0.5s ease-in-out;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .check[type="checkbox"]:checked + .container .icon.inactive {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .check[type="checkbox"]:checked + .container .icon.inactive {
   display: none;
 }
 
-.tgh-uiverse-button-aryansagar2405-bitter-baboon-4 .share-text {
+.puzel-uiverse-button-aryansagar2405-bitter-baboon-4 .share-text {
   margin-left: 0.5em;
   padding: 0.5em;
   color: white;
@@ -71,7 +71,7 @@
   font-weight: bolder;
 }
 
-@keyframes pop-tgh-uiverse-button-aryansagar2405-bitter-baboon-4 {
+@keyframes pop-puzel-uiverse-button-aryansagar2405-bitter-baboon-4 {
   0% {
     transform: scale(1);
   }

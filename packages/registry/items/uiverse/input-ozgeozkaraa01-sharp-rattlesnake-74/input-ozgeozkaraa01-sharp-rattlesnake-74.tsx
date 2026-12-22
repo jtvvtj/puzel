@@ -6,7 +6,7 @@ export interface InputOzgeozkaraa01SharpRattlesnake74Props {
 export function InputOzgeozkaraa01SharpRattlesnake74({ className }: InputOzgeozkaraa01SharpRattlesnake74Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-ozgeozkaraa01-sharp-rattlesnake-74 " + className : "tgh-uiverse-input-ozgeozkaraa01-sharp-rattlesnake-74"}
+      className={className ? "puzel-uiverse-input-ozgeozkaraa01-sharp-rattlesnake-74 " + className : "puzel-uiverse-input-ozgeozkaraa01-sharp-rattlesnake-74"}
       style={{ display: "contents" }}
     >
       <div className="group">

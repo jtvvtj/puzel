@@ -8,7 +8,7 @@ export interface FormGharsh11032000FunnyBadger91Props {
 export function FormGharsh11032000FunnyBadger91({ text = "Send Email", className }: FormGharsh11032000FunnyBadger91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-gharsh11032000-funny-badger-91 " + className : "tgh-uiverse-form-gharsh11032000-funny-badger-91"}
+      className={className ? "puzel-uiverse-form-gharsh11032000-funny-badger-91 " + className : "puzel-uiverse-form-gharsh11032000-funny-badger-91"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

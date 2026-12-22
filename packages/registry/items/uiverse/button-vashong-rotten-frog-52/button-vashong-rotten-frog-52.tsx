@@ -8,7 +8,7 @@ export interface ButtonVashongRottenFrog52Props {
 export function ButtonVashongRottenFrog52({ text = "Play Now", className }: ButtonVashongRottenFrog52Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-vashong-rotten-frog-52 " + className : "tgh-uiverse-button-vashong-rotten-frog-52"}
+      className={className ? "puzel-uiverse-button-vashong-rotten-frog-52 " + className : "puzel-uiverse-button-vashong-rotten-frog-52"}
       style={{ display: "contents" }}
     >
       <button className="neo-pop-tilted-button"><span>{text}</span></button>

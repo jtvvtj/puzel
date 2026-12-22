@@ -8,7 +8,7 @@ export interface AccordionUsingAccordionAndJoinTogetherProps {
 export function AccordionUsingAccordionAndJoinTogether({ text = "Click on \"Forgot Password\" on the login page and follow the instructions sent to your email.", className }: AccordionUsingAccordionAndJoinTogetherProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="join join-vertical bg-base-100">

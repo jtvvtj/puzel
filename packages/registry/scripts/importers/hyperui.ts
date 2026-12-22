@@ -7,11 +7,11 @@
  * del libro). Los títulos salen del frontmatter de `src/content/collection/**.mdx`.
  *
  * Se descartan los ejemplos con `<script>` propio (charts con Chart.js, etc.). Cada snippet
- * pasa por `@tgh/html2jsx` (`buildHtmlItem`) y el TSX se typechequea en memoria.
+ * pasa por `@puzel/html2jsx` (`buildHtmlItem`) y el TSX se typechequea en memoria.
  *
  * Uso: tsx scripts/importers/hyperui.ts [--dry] [--force] [--only application/accordions,…]
  */
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
 import {
   assertDisk,
   fetchText,
@@ -177,7 +177,7 @@ async function main() {
       license: 'MIT',
       licenseKind: 'permissive',
       notes:
-        'Componentes HTML + Tailwind CSS v4 de HyperUI (aplicación, marketing, neobrutalismo y plantillas), convertidos a JSX con @tgh/html2jsx. Se omiten los ejemplos que dependen de JavaScript propio (gráficos con Chart.js).',
+        'Componentes HTML + Tailwind CSS v4 de HyperUI (aplicación, marketing, neobrutalismo y plantillas), convertidos a JSX con @puzel/html2jsx. Se omiten los ejemplos que dependen de JavaScript propio (gráficos con Chart.js).',
     },
     RAW + 'LICENSE',
     /MIT License[\s\S]*Mark Mead/,
@@ -261,7 +261,7 @@ async function main() {
         builds.push(spanishDemo(fixAriaNumbers(build)))
       } catch (e) {
         bump('conversión')
-        if (process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
+        if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
       }
     })
   })

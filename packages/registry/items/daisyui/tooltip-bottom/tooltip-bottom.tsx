@@ -8,7 +8,7 @@ export interface TooltipBottomProps {
 export function TooltipBottom({ buttonText = "Bottom start", className }: TooltipBottomProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="tooltip tooltip-open tooltip-bottom tooltip-start" data-tip="hello">

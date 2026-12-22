@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .bookmark {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .bookmark {
   position: relative;
   cursor: pointer;
   display: flex;
@@ -6,19 +6,19 @@
   justify-content: center;
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput {
   display: none;
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .svgIcon {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .svgIcon {
   height: 30px;
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .svgIcon path {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .svgIcon path {
   fill: rgb(153, 153, 153);
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .bookmark::before {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .bookmark::before {
   content: "\002B";
   position: absolute;
   color: rgb(255, 255, 255);
@@ -26,21 +26,21 @@
   top: 1px;
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:checked + .bookmark::before {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:checked + .bookmark::before {
   content: "\2713";
   font-size: 0.70em;
   top: 5px;
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:checked + .bookmark .svgIcon path {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:checked + .bookmark .svgIcon path {
   fill: rgb(121, 199, 3);
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:active + .bookmark .svgIcon path {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:active + .bookmark .svgIcon path {
   fill: rgb(204, 204, 204);
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .bookmark::after {
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .bookmark::after {
   content: "";
   background-color: rgba(56, 105, 0, 0.342);
   position: absolute;
@@ -50,11 +50,11 @@
   z-index: -1;
 }
 
-.tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:checked + .bookmark::after {
-  animation: puff-out-center-tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .5s cubic-bezier(0.165, 0.840, 0.440, 1.000) both;
+.puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 #checkboxInput:checked + .bookmark::after {
+  animation: puff-out-center-puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 .5s cubic-bezier(0.165, 0.840, 0.440, 1.000) both;
 }
 
-@keyframes puff-out-center-tgh-uiverse-checkbox-vinodjangid07-terrible-starfish-29 {
+@keyframes puff-out-center-puzel-uiverse-checkbox-vinodjangid07-terrible-starfish-29 {
   0% {
     transform: scale(1);
     filter: blur(0px);

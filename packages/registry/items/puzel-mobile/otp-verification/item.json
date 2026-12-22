@@ -1,0 +1,80 @@
+{
+  "name": "otp-verification",
+  "title": "Verificación OTP",
+  "description": "Ingreso de código SMS con casillas, teclado numérico propio y reenvío.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "auth",
+    "input"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "otp",
+    "sms",
+    "verificación",
+    "pin"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "OtpVerification",
+  "files": [
+    "otp-verification.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Verifica tu número"
+    },
+    "phone": {
+      "type": "text",
+      "label": "Teléfono",
+      "default": "+56 9 8765 4321"
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#7c3aed"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "length": {
+      "type": "number",
+      "label": "Dígitos",
+      "default": 4,
+      "min": 4,
+      "max": 6,
+      "step": 1
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/otp-verification",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

@@ -1,8 +1,8 @@
-.tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container {
+.puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container {
   position: relative;
   width: 250px;
 }
-.tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container .inp {
+.puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container .inp {
   width: 100%;
   padding: 10px;
   border: 1.5px solid rgba(0, 167, 161, 0.272);
@@ -13,7 +13,7 @@
   background: rgba(41, 41, 41);
   font-size: 1em;
 }
-.tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container .content {
+.puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container .content {
   position: absolute;
   left: 0;
   margin-top: 20px;
@@ -24,7 +24,7 @@
   color: rgba(0, 167, 161, 0.272);
   transition: 0.5s;
 }
-.tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container input:valid ~ span, .tgh-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container input:focus ~ span {
+.puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container input:valid ~ span, .puzel-uiverse-input-jamaldine-hub-cowardly-jellyfish-52 .container input:focus ~ span {
   color: rgb(10, 164, 159);
   transform: translateX(10px) translateY(-7px);
   font-size: 0.9em;

@@ -1,8 +1,8 @@
-.tgh-uiverse-loader-k2-dev21-nervous-otter-12 .spinner {
+.puzel-uiverse-loader-k2-dev21-nervous-otter-12 .spinner {
   background-image: linear-gradient(#acb6e5 35%, #86fde8);
   width: 100px;
   height: 100px;
-  animation: spinning21-tgh-uiverse-loader-k2-dev21-nervous-otter-12 1.7s linear infinite;
+  animation: spinning21-puzel-uiverse-loader-k2-dev21-nervous-otter-12 1.7s linear infinite;
   text-align: center;
   border-radius: 50px;
   filter: blur(1px);
@@ -10,7 +10,7 @@
         0px 5px 20px 0px rgb(0, 225, 255);
 }
 
-.tgh-uiverse-loader-k2-dev21-nervous-otter-12 .Spinner {
+.puzel-uiverse-loader-k2-dev21-nervous-otter-12 .Spinner {
   background-color: rgb(36, 36, 36);
   width: 100px;
   height: 100px;
@@ -18,7 +18,7 @@
   filter: blur(10px);
 }
 
-@keyframes spinning21-tgh-uiverse-loader-k2-dev21-nervous-otter-12 {
+@keyframes spinning21-puzel-uiverse-loader-k2-dev21-nervous-otter-12 {
   to {
     transform: rotate(360deg);
   }

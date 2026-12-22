@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-shadowmurphy-wicked-fish-61 .loader {
+.puzel-uiverse-loader-shadowmurphy-wicked-fish-61 .loader {
   display: flex;
   justify-content: flex-start;
   align-items: center;
@@ -11,17 +11,17 @@
   margin-top: 15px;
 }
 
-.tgh-uiverse-loader-shadowmurphy-wicked-fish-61 .shape {
+.puzel-uiverse-loader-shadowmurphy-wicked-fish-61 .shape {
   width: 50px;
   height: 15px;
   background-image: linear-gradient(144deg, #AF40FF, #5B42F3 50%, #00DDEB);
   border-radius: 25px;
   position: absolute;
-  animation: slide-tgh-uiverse-loader-shadowmurphy-wicked-fish-61 1.9s linear infinite;
+  animation: slide-puzel-uiverse-loader-shadowmurphy-wicked-fish-61 1.9s linear infinite;
   background-size: 200%;
 }
 
-@keyframes slide-tgh-uiverse-loader-shadowmurphy-wicked-fish-61 {
+@keyframes slide-puzel-uiverse-loader-shadowmurphy-wicked-fish-61 {
   0% {
     left: 0;
   }
@@ -35,7 +35,7 @@
   }
 }
 
-@keyframes gradientChange-tgh-uiverse-loader-shadowmurphy-wicked-fish-61 {
+@keyframes gradientChange-puzel-uiverse-loader-shadowmurphy-wicked-fish-61 {
   0%, 100% {
     background-image: linear-gradient(144deg, #AF40FF, #5B42F3 50%, #00DDEB);
   }

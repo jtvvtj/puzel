@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { TGH_ROOT } from '../paths'
+import { PUZEL_ROOT } from '../paths'
 
 export type Capa = 'principio' | 'medida' | 'lenguaje'
 export interface Fuente { nombre: string; url: string }
@@ -23,7 +23,7 @@ export interface ReglaLimpia {
   fuentes: Fuente[]
 }
 
-export const REGLAS_LIMPIO_PATH = join(TGH_ROOT, 'data', 'limpio', 'reglas.json')
+export const REGLAS_LIMPIO_PATH = join(PUZEL_ROOT, 'data', 'limpio', 'reglas.json')
 
 /** Revisa la forma del archivo: si alguien lo edita mal, mejor fallar con un mensaje claro. */
 export function validarReglas(x: unknown): ReglaLimpia[] {

@@ -257,21 +257,21 @@ async function sirve(q: Request): Promise<Response> {
     return net.fetch(m.studio.url + u.pathname + u.search, { headers: { 'x-puzel-llave': m.studio.llave } })
   }
   if (u.host !== 'app') return no(404, texto(idioma, 'error.no_existe'))
-  if (u.pathname.startsWith('/__tgh/taller/')) {
-    if (q.headers.get('x-tgh-action') !== 'taller') return no(403, texto(idioma, 'error.solo_puzel'))
+  if (u.pathname.startsWith('/__puzel/taller/')) {
+    if (q.headers.get('x-puzel-action') !== 'taller') return no(403, texto(idioma, 'error.solo_puzel'))
     const cuerpo = q.method === 'POST' ? await q.arrayBuffer() : undefined
-    const r = await net.fetch(m.taller.url + u.pathname.slice('/__tgh/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json', ...cabeceraIdioma(q.headers.get('x-puzel-idioma')) }, ...(cuerpo ? { body: cuerpo } : {}) })
+    const r = await net.fetch(m.taller.url + u.pathname.slice('/__puzel/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json', ...cabeceraIdioma(q.headers.get('x-puzel-idioma')) }, ...(cuerpo ? { body: cuerpo } : {}) })
     if (!r.headers.get('content-type')?.startsWith('application/json')) return r
     // qué apps encendió el motor: solo a esas se les permite verse dentro de Puzel (lo que escribe la app va entre comillas escapadas)
     const t = await r.text()
     for (const x of t.matchAll(/"vista":\{"url":"(http:\/\/127\.0\.0\.1:\d{2,5})"/g)) abiertas.add(x[1]!)
     return new Response(t, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   }
-  if (u.pathname.startsWith('/__tgh/')) return no(404, texto(idioma, 'error.no_existe'))
+  if (u.pathname.startsWith('/__puzel/')) return no(404, texto(idioma, 'error.no_existe'))
   const r = await net.fetch(m.studio.url + u.pathname + u.search, { headers: { 'x-puzel-llave': m.studio.llave } })
   if (!r.headers.get('content-type')?.startsWith('text/html')) return r
   // las primeras tarjetas de «Piezas» van pintadas para el navegador; aquí se verían un instante al abrir cualquier página
-  const t = (await r.text()).replace(/<div id="tgh-book-head"[\s\S]*?(?=<noscript>)/, '').replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div id="root"><div class="grid h-full place-items-center bg-fondo text-muted-foreground" role="status"><div class="text-center"><img src="/favicon.svg" alt="" class="mx-auto mb-4 size-16">${texto(idioma, 'cargando')}</div></div></div>`)
+  const t = (await r.text()).replace(/<div id="puzel-book-head"[\s\S]*?(?=<noscript>)/, '').replace(/<div id="root">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, `<div id="root"><div class="grid h-full place-items-center bg-fondo text-muted-foreground" role="status"><div class="text-center"><img src="/favicon.svg" alt="" class="mx-auto mb-4 size-16">${texto(idioma, 'cargando')}</div></div></div>`)
   // sin aislamiento, un aviso fijo en cada página, con la guía para activarlo
   return new Response(SIN ? t.replace(/<\/body>/, `${avisoFijo(idioma)}</body>`) : t, { status: r.status, headers: { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': politica(t), 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } })
 }

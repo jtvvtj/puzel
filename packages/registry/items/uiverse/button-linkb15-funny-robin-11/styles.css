@@ -1,4 +1,4 @@
-.tgh-uiverse-button-linkb15-funny-robin-11 button {
+.puzel-uiverse-button-linkb15-funny-robin-11 button {
   --min-width: 180px;
   --min-height: 42px;
   --ring-min-size: 20px;
@@ -30,7 +30,7 @@
   padding: 10px;
 }
 
-.tgh-uiverse-button-linkb15-funny-robin-11 button::before {
+.puzel-uiverse-button-linkb15-funny-robin-11 button::before {
   content: '';
   border-radius: 999px;
   min-width: calc(var(--min-width) + 12px);
@@ -45,26 +45,26 @@
   transition: all .3s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-linkb15-funny-robin-11 button:hover, .tgh-uiverse-button-linkb15-funny-robin-11 .button:focus {
+.puzel-uiverse-button-linkb15-funny-robin-11 button:hover, .puzel-uiverse-button-linkb15-funny-robin-11 .button:focus {
   color: var(--hover-fg-color);
   transform: translateY(-6px);
 }
 
-.tgh-uiverse-button-linkb15-funny-robin-11 button:active {
+.puzel-uiverse-button-linkb15-funny-robin-11 button:active {
   color: var(--main-fg-color);
   transform: scale(0.95);
 }
 
-.tgh-uiverse-button-linkb15-funny-robin-11 button:active::before {
+.puzel-uiverse-button-linkb15-funny-robin-11 button:active::before {
   border: 0px solid var(--ring-color);
 }
 
-.tgh-uiverse-button-linkb15-funny-robin-11 button:hover::before, .tgh-uiverse-button-linkb15-funny-robin-11 button:focus::before {
+.puzel-uiverse-button-linkb15-funny-robin-11 button:hover::before, .puzel-uiverse-button-linkb15-funny-robin-11 button:focus::before {
   opacity: 1;
 }
 
 /* ring */
-.tgh-uiverse-button-linkb15-funny-robin-11 button::after {
+.puzel-uiverse-button-linkb15-funny-robin-11 button::after {
   content: '';
   width: var(--ring-min-size);
   height: var(--ring-min-size);
@@ -75,15 +75,15 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  animation: ring-tgh-uiverse-button-linkb15-funny-robin-11 1.5s infinite;
+  animation: ring-puzel-uiverse-button-linkb15-funny-robin-11 1.5s infinite;
 }
 
-.tgh-uiverse-button-linkb15-funny-robin-11 button:hover::after, .tgh-uiverse-button-linkb15-funny-robin-11 button:focus::after {
+.puzel-uiverse-button-linkb15-funny-robin-11 button:hover::after, .puzel-uiverse-button-linkb15-funny-robin-11 button:focus::after {
   animation: none;
   display: none;
 }
 
-@keyframes ring-tgh-uiverse-button-linkb15-funny-robin-11 {
+@keyframes ring-puzel-uiverse-button-linkb15-funny-robin-11 {
   0% {
     width: var(--ring-min-size);
     height: var(--ring-min-size);

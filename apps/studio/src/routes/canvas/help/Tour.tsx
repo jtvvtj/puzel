@@ -128,16 +128,16 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
   const spring = { type: 'spring', stiffness: 260, damping: 32 } as const
 
   return createPortal(
-    <div className="fixed inset-0 z-[95]" role="dialog" aria-modal="true" aria-labelledby="tgh-tour-title">
+    <div className="fixed inset-0 z-[95]" role="dialog" aria-modal="true" aria-labelledby="puzel-tour-title">
       {/* oscurecido con el foco recortado */}
       <svg className="absolute inset-0 h-full w-full" onClick={() => (last ? onClose() : setK((x) => x + 1))}>
         <defs>
-          <mask id="tgh-tour-mask">
+          <mask id="puzel-tour-mask">
             <rect width="100%" height="100%" fill="white" />
             <motion.rect rx={14} fill="black" initial={false} animate={{ x: hole.x, y: hole.y, width: hole.w, height: hole.h }} transition={spring} />
           </mask>
         </defs>
-        <rect width="100%" height="100%" fill="rgb(9 9 11 / 0.72)" mask="url(#tgh-tour-mask)" />
+        <rect width="100%" height="100%" fill="rgb(9 9 11 / 0.72)" mask="url(#puzel-tour-mask)" />
       </svg>
       {rect && (
         <motion.div
@@ -168,7 +168,7 @@ export default function Tour({ onClose, onVideo }: { onClose: () => void; onVide
         </div>
         <AnimatePresence mode="wait">
           <motion.div key={k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.18 }}>
-            <h2 id="tgh-tour-title" className="mt-3 text-[17px] font-semibold tracking-tight">
+            <h2 id="puzel-tour-title" className="mt-3 text-[17px] font-semibold tracking-tight">
               {step.title}
             </h2>
             <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{step.text}</p>

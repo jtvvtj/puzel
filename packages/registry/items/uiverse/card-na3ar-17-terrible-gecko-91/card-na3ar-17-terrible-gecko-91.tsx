@@ -8,7 +8,7 @@ export interface CardNa3ar17TerribleGecko91Props {
 export function CardNa3ar17TerribleGecko91({ text = "Team Access", className }: CardNa3ar17TerribleGecko91Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-na3ar-17-terrible-gecko-91 " + className : "tgh-uiverse-card-na3ar-17-terrible-gecko-91"}
+      className={className ? "puzel-uiverse-card-na3ar-17-terrible-gecko-91 " + className : "puzel-uiverse-card-na3ar-17-terrible-gecko-91"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -127,7 +127,7 @@ function LetrasDe({ app }: { app: Resumen }) {
         )}
       </aside>
       <section aria-label={tr('pantalla-mapas.comun.como_queda')} className="flex min-w-0 flex-1 flex-col">
-        <div className="tgh-dots min-h-0 flex-1 overflow-auto bg-fondo p-6">
+        <div className="puzel-dots min-h-0 flex-1 overflow-auto bg-fondo p-6">
           {mal && <div className="mb-4"><Dicho>{mal}</Dicho></div>}
           {error ? <Dicho der={<Button onClick={abrir}>{tr('pantalla-mapas.comun.intentar_de_nuevo')}</Button>}>{error}</Dicho> : !url ? <Espera>{tr('pantalla-mapas.comun.encendiendo_app')}</Espera> : <div className="flex gap-6"><Pagina url={url} ancho={1180} alto={1000} elegida titulo={que === 'letras' && l ? tr('pantalla-mapas.letras.vista_letra', { letra: l.nombre }) : i ? tr('pantalla-mapas.letras.vista_icono', { icono: i.nombre.toLowerCase() }) : tr('pantalla-mapas.letras.vista_actual')} alCargar={() => setVez((n) => n + 1)} /></div>}
         </div>
@@ -227,7 +227,7 @@ function Comparar({ app, p, error, ocupado, alUsar, alDejar }: { app: Resumen; p
         <Pestanas etiqueta={tr('pantalla-mapas.comun.que_mirar')} valor={vista} alCambiar={setVista} opciones={[['queda', <><L.Eye /> {tr('pantalla-mapas.comun.como_queda')}</>], ['ambas', <><L.PanelRight /> {tr('pantalla-mapas.comparar.antes_despues')}</>]]} />
         <Pestanas etiqueta={tr('pantalla-mapas.comparar.en_pantalla')} valor={en} alCambiar={setEn} opciones={[['todo', tr('pantalla-mapas.comparar.todo')], ['computador', <><L.Monitor /> {tr('pantalla-mapas.comparar.computador')}</>], ['tablet', <><L.Tablet /> {tr('pantalla-mapas.comparar.tablet')}</>], ['celular', <><L.Smartphone /> {tr('pantalla-mapas.comparar.celular')}</>]]} />
       </div>
-      <div className="tgh-dots min-h-0 flex-1 space-y-5 overflow-auto bg-fondo p-6">
+      <div className="puzel-dots min-h-0 flex-1 space-y-5 overflow-auto bg-fondo p-6">
         {mal && <Dicho>{mal}</Dicho>}
         {p.detalles.length > 0 && <Dicho tono="aviso" titulo={tr('pantalla-mapas.comparar.encontre')}>{p.detalles.slice(0, 3).map((d) => `${d.donde}: ${d.que}`).join(' · ')}</Dicho>}
         <div className="mx-auto flex max-w-[1800px] items-start justify-center gap-6">

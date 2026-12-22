@@ -1,11 +1,11 @@
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .wallet {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .wallet {
   --bg-color: #ceb2fc;
   --bg-color-light: #f0e7ff;
   --text-color-hover: #fff;
   --box-shadow-color: rgba(206, 178, 252, 0.48);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card {
   width: 220px;
   height: 321px;
   background: #fff;
@@ -21,30 +21,30 @@
   text-decoration: none;
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover {
   transform: translateY(-5px) scale(1.005) translateZ(0);
   box-shadow: 0 24px 36px rgba(0, 0, 0, 0.11),
     0 24px 46px var(--box-shadow-color);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover .overlay {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover .overlay {
   transform: scale(4) translateZ(0);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover .circle {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover .circle {
   border-color: var(--bg-color-light);
   background: var(--bg-color);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover .circle:after {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover .circle:after {
   background: var(--bg-color-light);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover p {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card:hover p {
   color: var(--text-color-hover);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card p {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .card p {
   font-size: 17px;
   color: #4c5656;
   margin-top: 30px;
@@ -52,7 +52,7 @@
   transition: color 0.3s ease-out;
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .circle {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .circle {
   width: 131px;
   height: 131px;
   border-radius: 50%;
@@ -66,7 +66,7 @@
   transition: all 0.3s ease-out;
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .circle:after {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .circle:after {
   content: "";
   width: 118px;
   height: 118px;
@@ -79,12 +79,12 @@
   transition: opacity 0.3s ease-out;
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .circle svg {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .circle svg {
   z-index: 10000;
   transform: translateZ(0);
 }
 
-.tgh-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .overlay {
+.puzel-uiverse-card-pradeepsaranbishnoi-quick-horse-75 .overlay {
   width: 118px;
   position: absolute;
   height: 118px;

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -29,7 +29,7 @@
   transform: perspective(70px) rotateX(5deg) rotateY(0deg);
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button::after {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button::after {
   content: '';
   position: absolute;
   top: 0;
@@ -44,7 +44,7 @@
   transition: all .1s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button::before {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button::before {
   content: '';
   position: absolute;
   top: 0;
@@ -61,7 +61,7 @@
   transition: all .1s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button:active {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button:active {
   will-change: transform;
   transform: perspective(80px) rotateX(5deg) rotateY(1deg) translateY(3px) scale(0.96);
   height: 64px;
@@ -73,11 +73,11 @@
   transition: all .1s ease-in-out 0s;
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button::after:active {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button::after:active {
   background-image: linear-gradient(to bottom,rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.2));
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button:active::before {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button:active::before {
   content: "";
   display: block;
   position: absolute;
@@ -86,16 +86,16 @@
   width: 50%;
   height: 80%;
   background-color: rgba(255, 255, 255, 0.1);
-  animation: overlay-tgh-uiverse-button-yaya12085-quick-husky-74 0.1s ease-in-out 0s;
+  animation: overlay-puzel-uiverse-button-yaya12085-quick-husky-74 0.1s ease-in-out 0s;
   pointer-events: none;
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button svg {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button svg {
   width: 15px;
   height: 15px;
 }
 
-@keyframes overlay-tgh-uiverse-button-yaya12085-quick-husky-74 {
+@keyframes overlay-puzel-uiverse-button-yaya12085-quick-husky-74 {
   from {
     opacity: 0;
   }
@@ -105,6 +105,6 @@
   }
 }
 
-.tgh-uiverse-button-yaya12085-quick-husky-74 .button:focus {
+.puzel-uiverse-button-yaya12085-quick-husky-74 .button:focus {
   outline: none;
 }

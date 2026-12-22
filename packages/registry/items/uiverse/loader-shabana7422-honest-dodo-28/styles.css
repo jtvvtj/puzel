@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-shabana7422-honest-dodo-28 .container {
+.puzel-uiverse-loader-shabana7422-honest-dodo-28 .container {
   --uib-size: 45px;
   --uib-color: black;
   --uib-speed: 1.75s;
@@ -9,10 +9,10 @@
   height: var(--uib-size);
   width: var(--uib-size);
   transform: rotate(45deg);
-  animation: rotate-tgh-uiverse-loader-shabana7422-honest-dodo-28 calc(var(--uib-speed) * 2) ease-in-out infinite;
+  animation: rotate-puzel-uiverse-loader-shabana7422-honest-dodo-28 calc(var(--uib-speed) * 2) ease-in-out infinite;
 }
 
-.tgh-uiverse-loader-shabana7422-honest-dodo-28 .half {
+.puzel-uiverse-loader-shabana7422-honest-dodo-28 .half {
   --uib-half-size: calc(var(--uib-size) * 0.435);
   position: absolute;
   display: flex;
@@ -64,12 +64,12 @@
     width: 100%;
     transform-origin: bottom right;
     border-radius: 0 0 calc(var(--uib-size) / 20) 0;
-    animation: flow-tgh-uiverse-loader-shabana7422-honest-dodo-28 calc(var(--uib-speed) * 2) linear infinite both;
+    animation: flow-puzel-uiverse-loader-shabana7422-honest-dodo-28 calc(var(--uib-speed) * 2) linear infinite both;
     transition: background-color 0.3s ease;
   }
 }
 
-@keyframes flow-tgh-uiverse-loader-shabana7422-honest-dodo-28 {
+@keyframes flow-puzel-uiverse-loader-shabana7422-honest-dodo-28 {
   0% {
     transform: rotate(45deg) translate(-3%, 50%) scaleX(1.2);
   }
@@ -88,7 +88,7 @@
   }
 }
 
-@keyframes rotate-tgh-uiverse-loader-shabana7422-honest-dodo-28 {
+@keyframes rotate-puzel-uiverse-loader-shabana7422-honest-dodo-28 {
   0%,
   30% {
     transform: rotate(45deg);

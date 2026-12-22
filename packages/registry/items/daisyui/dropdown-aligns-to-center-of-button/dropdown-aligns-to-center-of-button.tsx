@@ -8,7 +8,7 @@ export interface DropdownAlignsToCenterOfButtonProps {
 export function DropdownAlignsToCenterOfButton({ text = "Item 1", className }: DropdownAlignsToCenterOfButtonProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="dropdown dropdown-center">

@@ -8,7 +8,7 @@ export interface ButtonBasicoProps {
 export function ButtonBasico({ buttonText = "Default", className }: ButtonBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <button className="btn">{buttonText}</button>

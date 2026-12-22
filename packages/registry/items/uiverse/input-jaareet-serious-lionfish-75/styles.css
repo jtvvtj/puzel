@@ -1,4 +1,4 @@
-.tgh-uiverse-input-jaareet-serious-lionfish-75 .input {
+.puzel-uiverse-input-jaareet-serious-lionfish-75 .input {
   font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Roboto","Oxygen","Ubuntu","Cantarell","Fira Sans","Droid Sans","Helvetica Neue",sans-serif;
   font-weight: 500;
   font-size: .8vw;
@@ -13,10 +13,10 @@
   transition: .4s;
 }
 
-.tgh-uiverse-input-jaareet-serious-lionfish-75 .input:hover {
+.puzel-uiverse-input-jaareet-serious-lionfish-75 .input:hover {
   box-shadow: 0 0 0 .15vw rgba(135, 207, 235, 0.186);
 }
 
-.tgh-uiverse-input-jaareet-serious-lionfish-75 .input:focus {
+.puzel-uiverse-input-jaareet-serious-lionfish-75 .input:focus {
   box-shadow: 0 0 0 .15vw skyblue;
 }

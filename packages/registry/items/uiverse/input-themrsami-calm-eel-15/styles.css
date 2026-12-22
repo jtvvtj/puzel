@@ -1,9 +1,9 @@
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-container {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-container {
   position: relative;
   width: 290px;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-bar {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-bar {
   position: relative;
   display: flex;
   align-items: center;
@@ -14,7 +14,7 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-input {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-input {
   width: 100%;
   border: none;
   background: none;
@@ -24,11 +24,11 @@
   outline: none;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-input::placeholder {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-input::placeholder {
   color: #aaa;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-icon {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -40,23 +40,23 @@
   transition: background-color 0.3s ease;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-icon svg {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-icon svg {
   fill: #fff;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-icon:hover {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-icon:hover {
   background-color: #555;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-bar:hover {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-bar:hover {
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-bar:focus-within {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-bar:focus-within {
   box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .glow {
+.puzel-uiverse-input-themrsami-calm-eel-15 .glow {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -69,11 +69,11 @@
   z-index: -1;
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-bar:hover + .glow {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-bar:hover + .glow {
   transform: translate(-50%, -50%) scale(1);
 }
 
-.tgh-uiverse-input-themrsami-calm-eel-15 .search-bar:focus-within + .glow {
+.puzel-uiverse-input-themrsami-calm-eel-15 .search-bar:focus-within + .glow {
   transform: translate(-50%, -50%) scale(1.2);
   background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent);
 }

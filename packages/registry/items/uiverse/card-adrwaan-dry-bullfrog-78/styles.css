@@ -1,4 +1,4 @@
-.tgh-uiverse-card-adrwaan-dry-bullfrog-78 .card {
+.puzel-uiverse-card-adrwaan-dry-bullfrog-78 .card {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,7 +9,7 @@
   border-radius: 10px;
 }
 
-.tgh-uiverse-card-adrwaan-dry-bullfrog-78 .card::before {
+.puzel-uiverse-card-adrwaan-dry-bullfrog-78 .card::before {
   content: "";
   position: absolute;
   width: 190px;
@@ -18,25 +18,25 @@
   border-radius: 10px;
   z-index: -1;
   transition: all 0.4s;
-  animation: animate-tgh-uiverse-card-adrwaan-dry-bullfrog-78 5s linear infinite;
+  animation: animate-puzel-uiverse-card-adrwaan-dry-bullfrog-78 5s linear infinite;
 }
 
-.tgh-uiverse-card-adrwaan-dry-bullfrog-78 .card:hover::before {
+.puzel-uiverse-card-adrwaan-dry-bullfrog-78 .card:hover::before {
   width: 197px;
   height: 259px;
 }
 
-.tgh-uiverse-card-adrwaan-dry-bullfrog-78 .card:hover .paperplane {
+.puzel-uiverse-card-adrwaan-dry-bullfrog-78 .card:hover .paperplane {
   transform: scale(1.07) translateY(-10%) rotate(18deg);
 }
 
-.tgh-uiverse-card-adrwaan-dry-bullfrog-78 .paperplane {
+.puzel-uiverse-card-adrwaan-dry-bullfrog-78 .paperplane {
   fill: #888;
   width: 70px;
   transition: 0.4s all;
 }
 
-@keyframes animate-tgh-uiverse-card-adrwaan-dry-bullfrog-78 {
+@keyframes animate-puzel-uiverse-card-adrwaan-dry-bullfrog-78 {
   50% {
     filter: hue-rotate(350deg);
   }

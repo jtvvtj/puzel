@@ -8,7 +8,7 @@ export interface ChatWithImageProps {
 export function ChatWithImage({ text = "It was said that you would, destroy the Sith, not join them.", className }: ChatWithImageProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="chat chat-start">

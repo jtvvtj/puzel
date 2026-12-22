@@ -82,7 +82,7 @@ export type FetchFn = (url: string, init?: RequestInit) => Promise<Response>
 async function postJson<T>(fetchFn: FetchFn, url: string, body: unknown): Promise<T | null> {
   for (let attempt = 0; attempt < 4; attempt++) {
     try {
-      const res = await fetchFn(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'tgh-catalog/0.1' }, body: JSON.stringify(body) })
+      const res = await fetchFn(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'User-Agent': 'puzel-catalog/0.1' }, body: JSON.stringify(body) })
       if (res.ok) return (await res.json()) as T
       if (res.status < 500 && res.status !== 429) return null
     } catch {
@@ -119,7 +119,7 @@ export async function resolveSeverities(ids: string[], cache: Record<string, Vul
       const id = todo[k++]!
       for (let attempt = 0; attempt < 3; attempt++) {
         try {
-          const res = await fetchFn(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`, { headers: { 'User-Agent': 'tgh-catalog/0.1' } })
+          const res = await fetchFn(`https://api.osv.dev/v1/vulns/${encodeURIComponent(id)}`, { headers: { 'User-Agent': 'puzel-catalog/0.1' } })
           if (res.ok) {
             const v = (await res.json()) as OsvVuln
             cache[id] = { s: severityOf(v), fix: hasFix(v) }

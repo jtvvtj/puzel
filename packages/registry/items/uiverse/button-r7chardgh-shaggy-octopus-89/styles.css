@@ -1,4 +1,4 @@
-.tgh-uiverse-button-r7chardgh-shaggy-octopus-89 .button {
+.puzel-uiverse-button-r7chardgh-shaggy-octopus-89 .button {
   position: relative;
   border: 0;
   padding: 1em 2em;
@@ -11,11 +11,11 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-button-r7chardgh-shaggy-octopus-89 .button:hover {
-  animation: shake-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 500ms infinite,glitch-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 400ms infinite steps(4);
+.puzel-uiverse-button-r7chardgh-shaggy-octopus-89 .button:hover {
+  animation: shake-puzel-uiverse-button-r7chardgh-shaggy-octopus-89 500ms infinite,glitch-puzel-uiverse-button-r7chardgh-shaggy-octopus-89 400ms infinite steps(4);
 }
 
-@keyframes shake-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 {
+@keyframes shake-puzel-uiverse-button-r7chardgh-shaggy-octopus-89 {
   0% {
   }
 
@@ -35,7 +35,7 @@
   }
 }
 
-@keyframes glitch-tgh-uiverse-button-r7chardgh-shaggy-octopus-89 {
+@keyframes glitch-puzel-uiverse-button-r7chardgh-shaggy-octopus-89 {
   from {
     box-shadow: .8em .8em  rgba(240, 84, 219),
   -.8em -.8em rgba(84, 240, 232);

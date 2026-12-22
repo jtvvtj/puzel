@@ -8,7 +8,7 @@ export interface CardDeepanshukantMoodyFireant5Props {
 export function CardDeepanshukantMoodyFireant5({ text = "Code to Infinity!", className }: CardDeepanshukantMoodyFireant5Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-deepanshukant-moody-fireant-5 " + className : "tgh-uiverse-card-deepanshukant-moody-fireant-5"}
+      className={className ? "puzel-uiverse-card-deepanshukant-moody-fireant-5 " + className : "puzel-uiverse-card-deepanshukant-moody-fireant-5"}
       style={{ display: "contents" }}
     >
       <div className="card">

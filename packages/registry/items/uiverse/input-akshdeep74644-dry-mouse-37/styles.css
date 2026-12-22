@@ -1,8 +1,8 @@
-.tgh-uiverse-input-akshdeep74644-dry-mouse-37 .input-group {
+.puzel-uiverse-input-akshdeep74644-dry-mouse-37 .input-group {
   position: relative;
 }
 
-.tgh-uiverse-input-akshdeep74644-dry-mouse-37 .input {
+.puzel-uiverse-input-akshdeep74644-dry-mouse-37 .input {
   border: 3px solid #000;
   background: none;
   padding: 1rem;
@@ -10,7 +10,7 @@
   color: black;
 }
 
-.tgh-uiverse-input-akshdeep74644-dry-mouse-37 .user-label {
+.puzel-uiverse-input-akshdeep74644-dry-mouse-37 .user-label {
   position: absolute;
   left: 15px;
   color: #000;
@@ -19,15 +19,15 @@
   transition: 350ms;
 }
 
-.tgh-uiverse-input-akshdeep74644-dry-mouse-37 .input:focus, .tgh-uiverse-input-akshdeep74644-dry-mouse-37 input:valid {
+.puzel-uiverse-input-akshdeep74644-dry-mouse-37 .input:focus, .puzel-uiverse-input-akshdeep74644-dry-mouse-37 input:valid {
   outline: none;
   --angle: 0deg;
   border-bottom: 3px solid;
   border-image: conic-gradient(from var(--angle), red, yellow, lime, aqua, blue, magenta, red) 1;
-  animation: 3s rotate9234-tgh-uiverse-input-akshdeep74644-dry-mouse-37 linear infinite;
+  animation: 3s rotate9234-puzel-uiverse-input-akshdeep74644-dry-mouse-37 linear infinite;
 }
 
-@keyframes rotate9234-tgh-uiverse-input-akshdeep74644-dry-mouse-37 {
+@keyframes rotate9234-puzel-uiverse-input-akshdeep74644-dry-mouse-37 {
   to {
     --angle: 360deg;
   }
@@ -39,7 +39,7 @@
   inherits: false;
 }
 
-.tgh-uiverse-input-akshdeep74644-dry-mouse-37 .input:focus~label, .tgh-uiverse-input-akshdeep74644-dry-mouse-37 input:valid~label {
+.puzel-uiverse-input-akshdeep74644-dry-mouse-37 .input:focus~label, .puzel-uiverse-input-akshdeep74644-dry-mouse-37 input:valid~label {
   transform: translateY(235%) scale(1);
   background-color: #e8e8e8;
   padding: 0 .2em;

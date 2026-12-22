@@ -1,16 +1,16 @@
-.tgh-uiverse-card-rozheennm-tough-impala-7 .one-div {
+.puzel-uiverse-card-rozheennm-tough-impala-7 .one-div {
   width: 200px;
   height: 200px;
   position: relative;
   overflow: hidden;
   border-radius: 10mm;
-  animation: flip-and-rotate-tgh-uiverse-card-rozheennm-tough-impala-7 8s ease-in-out infinite;
+  animation: flip-and-rotate-puzel-uiverse-card-rozheennm-tough-impala-7 8s ease-in-out infinite;
   transform-origin: center;
   background: linear-gradient(135deg, #f7af6c, #fa8b8b, #f75bea);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
-.tgh-uiverse-card-rozheennm-tough-impala-7 .one-div::before, .tgh-uiverse-card-rozheennm-tough-impala-7 .one-div::after {
+.puzel-uiverse-card-rozheennm-tough-impala-7 .one-div::before, .puzel-uiverse-card-rozheennm-tough-impala-7 .one-div::after {
   content: "";
   position: absolute;
   width: 100px;
@@ -22,21 +22,21 @@
   transform: translate(-50%, -80%) rotate(90deg);
 }
 
-.tgh-uiverse-card-rozheennm-tough-impala-7 .one-div::before {
+.puzel-uiverse-card-rozheennm-tough-impala-7 .one-div::before {
   top: 50%;
   left: 50%;
 }
 
-.tgh-uiverse-card-rozheennm-tough-impala-7 .one-div::after {
+.puzel-uiverse-card-rozheennm-tough-impala-7 .one-div::after {
   bottom: 50%;
   right: 50%;
 }
 
-.tgh-uiverse-card-rozheennm-tough-impala-7 .one-div::before, .tgh-uiverse-card-rozheennm-tough-impala-7 .one-div::after {
-  animation: move-tgh-uiverse-card-rozheennm-tough-impala-7 1.2s infinite cubic-bezier(0.68, -0.55, 0.265, 1.88);
+.puzel-uiverse-card-rozheennm-tough-impala-7 .one-div::before, .puzel-uiverse-card-rozheennm-tough-impala-7 .one-div::after {
+  animation: move-puzel-uiverse-card-rozheennm-tough-impala-7 1.2s infinite cubic-bezier(0.68, -0.55, 0.265, 1.88);
 }
 
-@keyframes move-tgh-uiverse-card-rozheennm-tough-impala-7 {
+@keyframes move-puzel-uiverse-card-rozheennm-tough-impala-7 {
   0% {
     transform: translate(50%, 50%) rotate(45deg) scale(0.8);
   }
@@ -50,7 +50,7 @@
   }
 }
 
-@keyframes flip-and-rotate-tgh-uiverse-card-rozheennm-tough-impala-7 {
+@keyframes flip-and-rotate-puzel-uiverse-card-rozheennm-tough-impala-7 {
   0% {
     transform: scale(1) rotate(0deg);
     background: linear-gradient(135deg, #f7af6c, #fa8b8b, #f75bea);

@@ -8,7 +8,7 @@ export interface ButtonTsianganaCurlyRat7Props {
 export function ButtonTsianganaCurlyRat7({ text = "Download", className }: ButtonTsianganaCurlyRat7Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-tsiangana-curly-rat-7 " + className : "tgh-uiverse-button-tsiangana-curly-rat-7"}
+      className={className ? "puzel-uiverse-button-tsiangana-curly-rat-7 " + className : "puzel-uiverse-button-tsiangana-curly-rat-7"}
       style={{ display: "contents" }}
     >
       <button className="botao">

@@ -6,7 +6,7 @@ export interface ButtonPeary74UglyApe46Props {
 export function ButtonPeary74UglyApe46({ className }: ButtonPeary74UglyApe46Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-peary74-ugly-ape-46 " + className : "tgh-uiverse-button-peary74-ugly-ape-46"}
+      className={className ? "puzel-uiverse-button-peary74-ugly-ape-46 " + className : "puzel-uiverse-button-peary74-ugly-ape-46"}
       style={{ display: "contents" }}
     >
       <button className="btn">

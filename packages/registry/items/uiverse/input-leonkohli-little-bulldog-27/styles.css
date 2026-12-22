@@ -1,9 +1,9 @@
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input-container {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input-container {
   position: relative;
   width: 300px;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input {
   width: 100%;
   padding: 10px 10px 10px 40px;
   font-size: 1em;
@@ -14,11 +14,11 @@
   transition: border-color 0.3s;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus {
   border-color: #6c63ff;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input-underline {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input-underline {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -29,11 +29,11 @@
   transition: transform 0.3s;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus + .ui-input-underline {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus + .ui-input-underline {
   transform: scaleX(1);
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input-highlight {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input-highlight {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -43,11 +43,11 @@
   transition: width 0.3s;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus ~ .ui-input-highlight {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus ~ .ui-input-highlight {
   width: 100%;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input-icon {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input-icon {
   position: absolute;
   left: 10px;
   top: 50%;
@@ -56,11 +56,11 @@
   transition: color 0.3s;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus ~ .ui-input-icon {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input:focus ~ .ui-input-icon {
   color: #6c63ff;
 }
 
-.tgh-uiverse-input-leonkohli-little-bulldog-27 .ui-input-icon svg {
+.puzel-uiverse-input-leonkohli-little-bulldog-27 .ui-input-icon svg {
   width: 20px;
   height: 20px;
 }

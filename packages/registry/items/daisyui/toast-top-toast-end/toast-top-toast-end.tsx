@@ -8,7 +8,7 @@ export interface ToastTopToastEndProps {
 export function ToastTopToastEnd({ text = "Message sent successfully.", className }: ToastTopToastEndProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="toast toast-top toast-end">

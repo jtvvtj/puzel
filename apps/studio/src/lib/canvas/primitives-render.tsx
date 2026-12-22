@@ -6,8 +6,8 @@
  * se pone en el elemento raíz, así el DOM del canvas es idéntico al del page.tsx exportado.
  */
 import { createElement, Fragment, type ReactNode, type Ref } from 'react'
-import { isVoidTag } from '@tgh/exporter/jsx'
-import type { ElementSpec, SpecChild } from '@tgh/exporter/primitives'
+import { isVoidTag } from '@puzel/exporter/jsx'
+import type { ElementSpec, SpecChild } from '@puzel/exporter/primitives'
 import { IconifyIcon } from './iconify'
 
 type SlotComponent = (props: Record<string, unknown>) => ReactNode

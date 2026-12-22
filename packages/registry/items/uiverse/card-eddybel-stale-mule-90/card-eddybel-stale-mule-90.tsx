@@ -8,7 +8,7 @@ export interface CardEddybelStaleMule90Props {
 export function CardEddybelStaleMule90({ text = "The Backwards Brain Bicycle - Smarter Every Day 133\" by Destin Sandlin", className }: CardEddybelStaleMule90Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-eddybel-stale-mule-90 " + className : "tgh-uiverse-card-eddybel-stale-mule-90"}
+      className={className ? "puzel-uiverse-card-eddybel-stale-mule-90 " + className : "puzel-uiverse-card-eddybel-stale-mule-90"}
       style={{ display: "contents" }}
     >
       <div className="card">

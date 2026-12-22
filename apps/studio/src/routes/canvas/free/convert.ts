@@ -1,10 +1,10 @@
 /**
- * «Convertir en página»: del canvas libre al árbol de Puck. La estructura la deduce `@tgh/layout-infer` (capas,
+ * «Convertir en página»: del canvas libre al árbol de Puck. La estructura la deduce `@puzel/layout-infer` (capas,
  * filas y columnas con su separación y alineación) y cada elemento pasa a una primitiva libre con sus medidas, así
  * la página exportada se ve como la dejó la persona, pero ordenada y adaptable (las filas se apilan en móvil).
  */
-import { infer, type Box, type LNode } from '@tgh/layout-infer'
-import type { PuckData, PuckNode } from '@tgh/exporter'
+import { infer, type Box, type LNode } from '@puzel/layout-infer'
+import type { PuckData, PuckNode } from '@puzel/exporter'
 import { DEVICES, fuenteCss, type FreeDoc, type FreeEl } from './model'
 
 const FRAME = '__mesa__'

@@ -6,7 +6,7 @@ export interface RadioAndretellaoNastyHorse50Props {
 export function RadioAndretellaoNastyHorse50({ className }: RadioAndretellaoNastyHorse50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-andretellao-nasty-horse-50 " + className : "tgh-uiverse-radio-andretellao-nasty-horse-50"}
+      className={className ? "puzel-uiverse-radio-andretellao-nasty-horse-50 " + className : "puzel-uiverse-radio-andretellao-nasty-horse-50"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

@@ -10,7 +10,7 @@ export interface RadialProgressWithBackgroundColorAndBorderProps {
 export function RadialProgressWithBackgroundColorAndBorder({ text = "70%", className }: RadialProgressWithBackgroundColorAndBorderProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div

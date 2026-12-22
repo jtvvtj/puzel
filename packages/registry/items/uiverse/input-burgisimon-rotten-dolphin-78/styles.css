@@ -1,4 +1,4 @@
-.tgh-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input {
+.puzel-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input {
   max-width: 190px;
   background-color: #121212;
   border: 0px solid;
@@ -13,20 +13,20 @@
   transition: background-color 0.3s ease;
 }
 
-.tgh-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input:focus {
+.puzel-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input:focus {
   background-color: #222;
   border: 1.5px solid rgb(189, 189, 189);
 }
 
-.tgh-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input:hover {
+.puzel-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input:hover {
   box-shadow: 1px 1px 1px 1px rgb(149, 151, 147),
     -1px -1px 1px 1px rgb(124, 124, 124);
 }
 
-.tgh-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input:hover::placeholder {
+.puzel-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input:hover::placeholder {
   color: #999999;
 }
 
-.tgh-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input::placeholder {
+.puzel-uiverse-input-burgisimon-rotten-dolphin-78 .custom-input::placeholder {
   color: #727272;
 }

@@ -14,7 +14,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Rea
 import { createUsePuck, Drawer, Puck, type Data, type Overrides } from '@puckeditor/core'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Monitor, Search, Shapes, Smartphone, Tablet } from '@/components/icons'
-import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@tgh/exporter'
+import { PRIMITIVES, PRIMITIVE_CATEGORY_LABELS, slugify, type ExportResult, type PuckData } from '@puzel/exporter'
 import frameCss from '@/lib/canvas/frame.css?inline'
 // Tailwind en el navegador (solo dentro del iframe del canvas): genera las clases escritas a mano que no están en el CSS compilado
 import tailwindBrowserUrl from '@tailwindcss/browser?url'
@@ -81,17 +81,17 @@ function FrameOverride({ children, document: doc }: { children: ReactNode; docum
   const data = usePuckSel((s) => s.appState.data)
   const needTailwind = useMemo(() => needsRuntimeTailwind(data), [data])
   useEffect(() => {
-    if (!doc || doc.head.querySelector('style[data-tgh-frame]')) return
+    if (!doc || doc.head.querySelector('style[data-puzel-frame]')) return
     const el = doc.createElement('style')
-    el.dataset.tghFrame = ''
+    el.dataset.puzelFrame = ''
     el.textContent = frameCss
     doc.head.appendChild(el)
   }, [doc])
   // una vez cargado se queda: observa el DOM del iframe y agrega las utilidades que falten
   useEffect(() => {
-    if (!doc || !needTailwind || doc.head.querySelector('script[data-tgh-tailwind]')) return
+    if (!doc || !needTailwind || doc.head.querySelector('script[data-puzel-tailwind]')) return
     const el = doc.createElement('script')
-    el.dataset.tghTailwind = ''
+    el.dataset.puzelTailwind = ''
     el.src = tailwindBrowserUrl
     doc.head.appendChild(el)
   }, [doc, needTailwind])
@@ -456,7 +456,7 @@ export function CanvasPage() {
   const vp = viewportFor(session.viewport)
 
   return (
-    <div ref={canvasRef} className="tgh-canvas h-full" data-device={device} data-mode={session.mode}>
+    <div ref={canvasRef} className="puzel-canvas h-full" data-device={device} data-mode={session.mode}>
       <ActionsContext.Provider value={actions}>
         {session.mode === 'free' && session.free ? (
           <FreeEditor key={session.key} initial={session.free} projectName={session.name} onChange={onFreeChange} onConvert={(d) => void onConvert(d)} avisoLetras={session.panel === 'letras'} />

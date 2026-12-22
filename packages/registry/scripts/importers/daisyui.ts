@@ -6,7 +6,7 @@
  * marcadas con `$$`, que se quitan). Se toman las primeras MAX variantes válidas de cada componente
  * (la doc las ordena de la más básica a la más avanzada) y se descartan las que necesitan JS propio
  * (`onclick`, `showModal()`, `<script>`), el theme-controller (cambia el tema de la página) y
- * calendar (necesita el web component `cally`). Cada snippet pasa por `@tgh/html2jsx`
+ * calendar (necesita el web component `cally`). Cada snippet pasa por `@puzel/html2jsx`
  * (`buildHtmlItem`) y el TSX se typechequea en memoria.
  *
  * ── CSS: por qué `styles.css` (campo `css`) y no `theme.css` ──────────────────────────────────
@@ -25,8 +25,8 @@
  *      responsive. También los `@property --tw-*` y la capa `properties`.
  *   3. Se excluyen las bases de daisyUI que tocan la página (`reset`, `rootcolor`, `rootscrolllock`,
  *      `rootscrollgutter`, `scrollbar`, `svg`); el Studio ya trae preflight.
- *   4. `buildHtmlItem` aísla todo bajo `.tgh-daisyui` (envoltorio `display: contents`), y se añaden
- *      los temas `light`/`dark` de daisyUI como variables en `.tgh-daisyui` y `.dark .tgh-daisyui`
+ *   4. `buildHtmlItem` aísla todo bajo `.puzel-daisyui` (envoltorio `display: contents`), y se añaden
+ *      los temas `light`/`dark` de daisyUI como variables en `.puzel-daisyui` y `.dark .puzel-daisyui`
  *      (el preview pone `.dark` en <html>), más `color: var(--color-base-content)`.
  *   Resultado: los estilos de daisyUI solo existen dentro de los items de daisyui; en el canvas no
  *   alteran los tokens ni la base de los demás componentes.
@@ -37,7 +37,7 @@ import { createRequire } from 'node:module'
 import { readFileSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { buildHtmlItem, type HtmlItemBuild } from '@tgh/html2jsx'
+import { buildHtmlItem, type HtmlItemBuild } from '@puzel/html2jsx'
 import type * as PostcssNs from 'postcss'
 import {
   REG_ROOT,
@@ -60,7 +60,7 @@ const REPO = 'saadeghi/daisyui'
 const BRANCH = 'master'
 const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/`
 const DOCS = 'packages/docs/src/routes/(routes)/components/'
-const SCOPE = 'tgh-daisyui'
+const SCOPE = 'puzel-daisyui'
 const STUDIO = join(REG_ROOT, '..', '..', 'apps', 'studio')
 
 const args = process.argv.slice(2)
@@ -268,7 +268,7 @@ async function main() {
       license: 'MIT',
       licenseKind: 'permissive',
       notes:
-        'Ejemplos HTML de la documentación de daisyUI 5 convertidos a JSX con @tgh/html2jsx. Cada item lleva en styles.css el CSS de daisyUI que usa (compilado con el plugin de daisyUI y aislado bajo .tgh-daisyui, temas light/dark incluidos). Se omiten los ejemplos que dependen de JavaScript propio, el theme-controller y calendar (cally).',
+        'Ejemplos HTML de la documentación de daisyUI 5 convertidos a JSX con @puzel/html2jsx. Cada item lleva en styles.css el CSS de daisyUI que usa (compilado con el plugin de daisyUI y aislado bajo .puzel-daisyui, temas light/dark incluidos). Se omiten los ejemplos que dependen de JavaScript propio, el theme-controller y calendar (cally).',
     },
     RAW + 'LICENSE',
     /MIT License[\s\S]*Pouya Saadeghi/,
@@ -320,7 +320,7 @@ async function main() {
         css = await daisyCss(classesOf(html))
       } catch (e) {
         bump('css')
-        if (process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
+        if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
         continue
       }
       try {
@@ -360,7 +360,7 @@ async function main() {
         taken++
       } catch (e) {
         bump('conversión')
-        if (process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
+        if (process.env.PUZEL_DEBUG || process.env.TGH_DEBUG) console.warn(name, (e as Error).message)
       }
     }
   })

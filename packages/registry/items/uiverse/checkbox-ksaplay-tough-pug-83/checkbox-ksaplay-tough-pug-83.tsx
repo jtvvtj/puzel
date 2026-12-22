@@ -6,7 +6,7 @@ export interface CheckboxKsaplayToughPug83Props {
 export function CheckboxKsaplayToughPug83({ className }: CheckboxKsaplayToughPug83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-ksaplay-tough-pug-83 " + className : "tgh-uiverse-checkbox-ksaplay-tough-pug-83"}
+      className={className ? "puzel-uiverse-checkbox-ksaplay-tough-pug-83 " + className : "puzel-uiverse-checkbox-ksaplay-tough-pug-83"}
       style={{ display: "contents" }}
     >
       <label className="container">

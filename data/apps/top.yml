@@ -1,5 +1,5 @@
 # Top curado del catálogo: apps de producción y plantillas de referencia.
-# SHA fijado al HEAD al momento de `pnpm --filter @tgh/catalog pin`. `reviewed` (T3) solo a mano.
+# SHA fijado al HEAD al momento de `pnpm --filter @puzel/catalog pin`. `reviewed` (T3) solo a mano.
 pinnedAt: 2026-11-13T21:45:13.255Z
 apps:
   - id: supabase__supabase

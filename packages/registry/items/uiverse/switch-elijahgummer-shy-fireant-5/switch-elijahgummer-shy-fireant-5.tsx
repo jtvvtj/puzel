@@ -6,7 +6,7 @@ export interface SwitchElijahgummerShyFireant5Props {
 export function SwitchElijahgummerShyFireant5({ className }: SwitchElijahgummerShyFireant5Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-elijahgummer-shy-fireant-5 " + className : "tgh-uiverse-switch-elijahgummer-shy-fireant-5"}
+      className={className ? "puzel-uiverse-switch-elijahgummer-shy-fireant-5 " + className : "puzel-uiverse-switch-elijahgummer-shy-fireant-5"}
       style={{ display: "contents" }}
     >
       <a href="#" className="square"><div className="burgerwrap"><span /> <span /> <span /></div></a>

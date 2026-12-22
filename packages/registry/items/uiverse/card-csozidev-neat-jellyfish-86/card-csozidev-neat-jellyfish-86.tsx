@@ -8,7 +8,7 @@ export interface CardCsozidevNeatJellyfish86Props {
 export function CardCsozidevNeatJellyfish86({ text = "Code to Infinity!", className }: CardCsozidevNeatJellyfish86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-csozidev-neat-jellyfish-86 " + className : "tgh-uiverse-card-csozidev-neat-jellyfish-86"}
+      className={className ? "puzel-uiverse-card-csozidev-neat-jellyfish-86 " + className : "puzel-uiverse-card-csozidev-neat-jellyfish-86"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -6,7 +6,7 @@ export interface LoaderRodrypaladinLazyStarfish57Props {
 export function LoaderRodrypaladinLazyStarfish57({ className }: LoaderRodrypaladinLazyStarfish57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-rodrypaladin-lazy-starfish-57 " + className : "tgh-uiverse-loader-rodrypaladin-lazy-starfish-57"}
+      className={className ? "puzel-uiverse-loader-rodrypaladin-lazy-starfish-57 " + className : "puzel-uiverse-loader-rodrypaladin-lazy-starfish-57"}
       style={{ display: "contents" }}
     >
       <div className="loader">

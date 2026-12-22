@@ -8,7 +8,7 @@ export interface DropdownUsingPopoverApiAndAnchorProps {
 export function DropdownUsingPopoverApiAndAnchor({ buttonText = "Button", className }: DropdownUsingPopoverApiAndAnchorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       {/* change popover-1 and --anchor-1 names. Use unique names for each dropdown */}

@@ -1,13 +1,13 @@
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card {
   padding: 2em 1em;
   width: 260px;
   background: #fff;
   border-radius: 12px;
-  animation: shadow-tgh-uiverse-card-sahilxkhadka-hot-octopus-44 1.8s infinite ease-in-out;
+  animation: shadow-puzel-uiverse-card-sahilxkhadka-hot-octopus-44 1.8s infinite ease-in-out;
   transition: box-shadow 200ms cubic-bezier(0.895, 0.03, 0.685, 0.22);
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .heading {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .heading {
   color: royalblue;
   font-size: 1em;
   font-weight: 600;
@@ -15,13 +15,13 @@
   margin-bottom: 1.5em;
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .heading span {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .heading span {
   display: inline-block;
   font-size: 0.8em;
   font-weight: 500;
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .icons {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .icons {
   display: inline-flex;
   width: 48px;
   height: 48px;
@@ -33,7 +33,7 @@
   border-radius: 1em;
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .icons-container {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .icons-container {
   width: fit-content;
   margin: 0 auto;
   display: flex;
@@ -42,24 +42,24 @@
   gap: 1em;
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .icons svg {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .icons svg {
   fill: royalblue;
   height: 24px;
   width: 24px;
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .code {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .code {
   width: fit-content;
   margin: 1.5em auto;
 }
 
-.tgh-uiverse-card-sahilxkhadka-hot-octopus-44 .card .code svg {
+.puzel-uiverse-card-sahilxkhadka-hot-octopus-44 .card .code svg {
   fill: royalblue;
   width: 180px;
   aspect-ratio: 16/9;
 }
 
-@keyframes shadow-tgh-uiverse-card-sahilxkhadka-hot-octopus-44 {
+@keyframes shadow-puzel-uiverse-card-sahilxkhadka-hot-octopus-44 {
   0% {
     box-shadow: 5px 5px 20px rgba(9, 148, 255, 0.15),
   -5px -5px 10px rgba(9, 148, 255, 0.1),

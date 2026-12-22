@@ -1,4 +1,4 @@
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card {
   position: relative;
   display: flex;
   width: 200px;
@@ -10,27 +10,27 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .border {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .border {
   position: absolute;
   inset: 0;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .border line {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .border line {
   stroke-width: 4px;
   stroke: #C6C6D0;
   fill: none;
   transition: .6s ease-in-out;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .border line.top, .tgh-uiverse-card-xopc333-soft-shrimp-30 .border line.bottom {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .border line.top, .puzel-uiverse-card-xopc333-soft-shrimp-30 .border line.bottom {
   stroke-dasharray: 200;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .border line.left, .tgh-uiverse-card-xopc333-soft-shrimp-30 .border line.right {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .border line.left, .puzel-uiverse-card-xopc333-soft-shrimp-30 .border line.right {
   stroke-dasharray: 320;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .logo {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .logo {
   width: 50%;
   margin: auto;
   fill: #212121;
@@ -38,32 +38,32 @@
   opacity: 0.9;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover {
   background-color: transparent;
   transition-delay: 0s;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line {
   transition-delay: 0.1s;
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.top {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.top {
   transform: translateX(-400px);
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.bottom {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.bottom {
   transform: translateX(400px);
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.left {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.left {
   transform: translateY(640px);
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.right {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover .border line.right {
   transform: translateY(-640px);
 }
 
-.tgh-uiverse-card-xopc333-soft-shrimp-30 .card:hover .logo {
+.puzel-uiverse-card-xopc333-soft-shrimp-30 .card:hover .logo {
   transition-delay: 0s;
   transform: scale(1.1);
   fill: #C6C6D0;

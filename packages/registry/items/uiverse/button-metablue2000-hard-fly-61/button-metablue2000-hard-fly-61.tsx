@@ -10,7 +10,7 @@ export interface ButtonMetablue2000HardFly61Props {
 export function ButtonMetablue2000HardFly61({ text = "J", className }: ButtonMetablue2000HardFly61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-metablue2000-hard-fly-61 " + className : "tgh-uiverse-button-metablue2000-hard-fly-61"}
+      className={className ? "puzel-uiverse-button-metablue2000-hard-fly-61 " + className : "puzel-uiverse-button-metablue2000-hard-fly-61"}
       style={{ display: "contents" }}
     >
       <button className="button">

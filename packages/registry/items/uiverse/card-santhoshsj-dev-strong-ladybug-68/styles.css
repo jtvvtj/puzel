@@ -1,4 +1,4 @@
-.tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div {
+.puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div {
   width: 300px;
   height: 200px;
   display: grid;
@@ -7,28 +7,28 @@
   background: radial-gradient(circle 44px at top,#0000 94%,#5dc1e4) 0 40px, radial-gradient(circle 44px at top,#0000 94%,#008cd9) 0 0;
   background-size: 80px 100%;
   background-repeat: repeat-x;
-  animation: a-tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 1s infinite linear;
+  animation: a-puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 1s infinite linear;
   border-radius: 20px;
   transition: height 1s;
   cursor: pointer;
 }
 
-.tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div:hover {
+.puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div:hover {
   height: 350px;
 }
 
-.tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div:before {
+.puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div:before {
   content: "";
   width: 100%;
   z-index: 1;
   background: radial-gradient(circle 44px at top,#0000 94%,#b0e5f3) 0 70px;
   background-size: 80px 100%;
   background-repeat: repeat-x;
-  animation: b-tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 1s infinite linear;
+  animation: b-puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 1s infinite linear;
   border-radius: 20px;
 }
 
-.tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div:after {
+.puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 .one-div:after {
   content: "";
   position: absolute;
   width: 70px;
@@ -39,10 +39,10 @@
   left: calc(50% - 35px);
   top: 0px;
   transform: rotate(45deg);
-  animation: c-tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 1s infinite linear;
+  animation: c-puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 1s infinite linear;
 }
 
-@keyframes a-tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 {
+@keyframes a-puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 {
   50% {
     background-position: -40px 15px,45px 10px
   }
@@ -52,7 +52,7 @@
   }
 }
 
-@keyframes b-tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 {
+@keyframes b-puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 {
   50% {
     background-position: 40px 45px
   }
@@ -62,7 +62,7 @@
   }
 }
 
-@keyframes c-tgh-uiverse-card-santhoshsj-dev-strong-ladybug-68 {
+@keyframes c-puzel-uiverse-card-santhoshsj-dev-strong-ladybug-68 {
   0%,100% {
     transform: translate(0,0) rotate(40deg)
   }

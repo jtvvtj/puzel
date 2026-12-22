@@ -8,7 +8,7 @@ export interface CardJkhugerDullImpala9Props {
 export function CardJkhugerDullImpala9({ text = "Hi, put your text here", className }: CardJkhugerDullImpala9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-jkhuger-dull-impala-9 " + className : "tgh-uiverse-card-jkhuger-dull-impala-9"}
+      className={className ? "puzel-uiverse-card-jkhuger-dull-impala-9 " + className : "puzel-uiverse-card-jkhuger-dull-impala-9"}
       style={{ display: "contents" }}
     >
       <div className="cardBox">

@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .checkbox-container {
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .checkbox-container {
   display: inline-block;
   position: relative;
   padding-left: 35px;
@@ -8,7 +8,7 @@
   user-select: none;
 }
 
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox {
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox {
   position: absolute;
   opacity: 0;
   cursor: pointer;
@@ -16,7 +16,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .checkmark {
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .checkmark {
   position: absolute;
   top: 0;
   left: 0;
@@ -28,7 +28,7 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .checkmark:after {
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
@@ -41,16 +41,16 @@
   transform: rotate(45deg);
 }
 
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox:checked ~ .checkmark {
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox:checked ~ .checkmark {
   background-color: #2196F3;
   box-shadow: 0 3px 7px rgba(33, 150, 243, 0.3);
 }
 
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox:checked ~ .checkmark:after {
   display: block;
 }
 
-@keyframes checkAnim-tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 {
+@keyframes checkAnim-puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 {
   0% {
     height: 0;
   }
@@ -60,6 +60,6 @@
   }
 }
 
-.tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox:checked ~ .checkmark:after {
-  animation: checkAnim-tgh-uiverse-checkbox-danilomgutavo-stupid-mouse-85 0.2s forwards;
+.puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 .custom-checkbox:checked ~ .checkmark:after {
+  animation: checkAnim-puzel-uiverse-checkbox-danilomgutavo-stupid-mouse-85 0.2s forwards;
 }

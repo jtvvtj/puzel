@@ -1,4 +1,4 @@
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button {
   background-color: #000fdb;
   border: none;
   padding: 20px 48px;
@@ -10,12 +10,12 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button span {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button span {
   font-size: 24px;
   font-weight: bold;
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::before, .tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::after {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::before, .puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::after {
   content: "";
   position: absolute;
   width: 100px;
@@ -26,29 +26,29 @@
   transition: all 0.3s 0.3s cubic-bezier(0.215, 0.610, 0.355, 1);
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::after {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::after {
   right: -30px;
   transform: translateX(30px) translateY(-110px) rotate(30deg);
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::before {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button::before {
   left: -20px;
   transform: translateX(-10px) translateY(50px) rotate(30deg);
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button:hover::before {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button:hover::before {
   transform: rotate(30deg) translateY(10px) translateX(-15px);
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button:hover::after {
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button:hover::after {
   transform: rotate(30deg) translateY(-70px) translateX(-30px);
 }
 
-.tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button:hover {
-  animation: wobel-tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 0.3s ease-in-out;
+.puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 .button:hover {
+  animation: wobel-puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 0.3s ease-in-out;
 }
 
-@keyframes wobel-tgh-uiverse-button-pradipkaityuiux-hungry-lizard-38 {
+@keyframes wobel-puzel-uiverse-button-pradipkaityuiux-hungry-lizard-38 {
   0% {
     transform: scale(1);
   }

@@ -8,7 +8,7 @@ export interface ButtonWasimRanaLazyFish83Props {
 export function ButtonWasimRanaLazyFish83({ text = "click me", className }: ButtonWasimRanaLazyFish83Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-wasim-rana-lazy-fish-83 " + className : "tgh-uiverse-button-wasim-rana-lazy-fish-83"}
+      className={className ? "puzel-uiverse-button-wasim-rana-lazy-fish-83 " + className : "puzel-uiverse-button-wasim-rana-lazy-fish-83"}
       style={{ display: "contents" }}
     >
       <div className="btn-container">

@@ -8,7 +8,7 @@ export interface CardAhmed150upCleverPanda88Props {
 export function CardAhmed150upCleverPanda88({ text = "Code to Infinity!", className }: CardAhmed150upCleverPanda88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-ahmed150up-clever-panda-88 " + className : "tgh-uiverse-card-ahmed150up-clever-panda-88"}
+      className={className ? "puzel-uiverse-card-ahmed150up-clever-panda-88 " + className : "puzel-uiverse-card-ahmed150up-clever-panda-88"}
       style={{ display: "contents" }}
     >
       <div className="card">

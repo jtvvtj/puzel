@@ -6,7 +6,7 @@ export interface InputSpacious74ColdGoose63Props {
 export function InputSpacious74ColdGoose63({ className }: InputSpacious74ColdGoose63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-spacious74-cold-goose-63 " + className : "tgh-uiverse-input-spacious74-cold-goose-63"}
+      className={className ? "puzel-uiverse-input-spacious74-cold-goose-63 " + className : "puzel-uiverse-input-spacious74-cold-goose-63"}
       style={{ display: "contents" }}
     >
       <div className="container">

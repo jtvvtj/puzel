@@ -8,7 +8,7 @@ export interface SwitchTypeDeltaSmartFox47Props {
 export function SwitchTypeDeltaSmartFox47({ className }: SwitchTypeDeltaSmartFox47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-type-delta-smart-fox-47 " + className : "tgh-uiverse-switch-type-delta-smart-fox-47"}
+      className={className ? "puzel-uiverse-switch-type-delta-smart-fox-47 " + className : "puzel-uiverse-switch-type-delta-smart-fox-47"}
       style={{ display: "contents" }}
     >
       <label

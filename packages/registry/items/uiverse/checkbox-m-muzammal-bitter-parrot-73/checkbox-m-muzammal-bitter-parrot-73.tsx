@@ -6,7 +6,7 @@ export interface CheckboxMMuzammalBitterParrot73Props {
 export function CheckboxMMuzammalBitterParrot73({ className }: CheckboxMMuzammalBitterParrot73Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-m-muzammal-bitter-parrot-73 " + className : "tgh-uiverse-checkbox-m-muzammal-bitter-parrot-73"}
+      className={className ? "puzel-uiverse-checkbox-m-muzammal-bitter-parrot-73 " + className : "puzel-uiverse-checkbox-m-muzammal-bitter-parrot-73"}
       style={{ display: "contents" }}
     >
       <div className="col-md-6 reject-checkbox">

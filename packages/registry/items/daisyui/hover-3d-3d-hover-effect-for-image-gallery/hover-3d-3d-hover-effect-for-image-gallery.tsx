@@ -6,7 +6,7 @@ export interface Hover3d3dHoverEffectForImageGalleryProps {
 export function Hover3d3dHoverEffectForImageGallery({ className }: Hover3d3dHoverEffectForImageGalleryProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="hover-3d">

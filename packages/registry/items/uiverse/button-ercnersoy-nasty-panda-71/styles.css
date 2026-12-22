@@ -1,4 +1,4 @@
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .button {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .button {
   width: 200px;
   padding: 20px 40px;
   position: relative;
@@ -11,11 +11,11 @@
   box-shadow: 0 0 5px 0px rgba(0, 0, 0, 0.5);
 }
 
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .button:hover .wave {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .button:hover .wave {
   top: -120px;
 }
 
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .text {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .text {
   position: relative;
   z-index: 1;
   color: white;
@@ -24,7 +24,7 @@
   font-weight: 600;
 }
 
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .wave {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .wave {
   width: 200px;
   height: 200px;
   background-color: #27a9ff;
@@ -35,7 +35,7 @@
   transition: 0.4s;
 }
 
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .wave::before, .tgh-uiverse-button-ercnersoy-nasty-panda-71 a .wave::after {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .wave::before, .puzel-uiverse-button-ercnersoy-nasty-panda-71 a .wave::after {
   width: 200%;
   height: 200%;
   content: "";
@@ -45,19 +45,19 @@
   transform: translate(-50%, -75%);
 }
 
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .wave::before {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .wave::before {
   border-radius: 45%;
   background-color: #0581b3;
-  animation: wave-tgh-uiverse-button-ercnersoy-nasty-panda-71 5s linear infinite;
+  animation: wave-puzel-uiverse-button-ercnersoy-nasty-panda-71 5s linear infinite;
 }
 
-.tgh-uiverse-button-ercnersoy-nasty-panda-71 .wave::after {
+.puzel-uiverse-button-ercnersoy-nasty-panda-71 .wave::after {
   border-radius: 40%;
   background-color: rgba(20, 20, 20, 0.5);
-  animation: wave-tgh-uiverse-button-ercnersoy-nasty-panda-71 10s linear infinite;
+  animation: wave-puzel-uiverse-button-ercnersoy-nasty-panda-71 10s linear infinite;
 }
 
-@keyframes wave-tgh-uiverse-button-ercnersoy-nasty-panda-71 {
+@keyframes wave-puzel-uiverse-button-ercnersoy-nasty-panda-71 {
   0% {
     transform: translate(-50%, -75%) rotate(0deg);
   }

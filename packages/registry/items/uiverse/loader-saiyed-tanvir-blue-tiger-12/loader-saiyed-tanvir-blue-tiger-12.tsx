@@ -6,7 +6,7 @@ export interface LoaderSaiyedTanvirBlueTiger12Props {
 export function LoaderSaiyedTanvirBlueTiger12({ className }: LoaderSaiyedTanvirBlueTiger12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-saiyed-tanvir-blue-tiger-12 " + className : "tgh-uiverse-loader-saiyed-tanvir-blue-tiger-12"}
+      className={className ? "puzel-uiverse-loader-saiyed-tanvir-blue-tiger-12 " + className : "puzel-uiverse-loader-saiyed-tanvir-blue-tiger-12"}
       style={{ display: "contents" }}
     >
       <div className="box" />

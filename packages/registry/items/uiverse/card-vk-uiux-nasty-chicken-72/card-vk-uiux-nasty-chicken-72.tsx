@@ -8,7 +8,7 @@ export interface CardVkUiuxNastyChicken72Props {
 export function CardVkUiuxNastyChicken72({ text = "Check all your favourites in one place.", className }: CardVkUiuxNastyChicken72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-vk-uiux-nasty-chicken-72 " + className : "tgh-uiverse-card-vk-uiux-nasty-chicken-72"}
+      className={className ? "puzel-uiverse-card-vk-uiux-nasty-chicken-72 " + className : "puzel-uiverse-card-vk-uiux-nasty-chicken-72"}
       style={{ display: "contents" }}
     >
       <div className="card">

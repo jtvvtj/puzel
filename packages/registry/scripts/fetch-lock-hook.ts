@@ -1,17 +1,17 @@
 /**
  * Precarga para los importers (`node --import tsx --import ./fetch-lock-hook.ts importer.ts`): fija la versión de lo
- * que se descarga de la fuente del autor. Cada respuesta se registra con su sha256 en `TGH_FETCH_LOCK`:
+ * que se descarga de la fuente del autor. Cada respuesta se registra con su sha256 en `PUZEL_FETCH_LOCK`:
  *   - primera descarga: graba el hash (confianza en el primer uso);
- *   - siguientes: si el contenido cambió, avisa «cambió en la fuente» y lo anota en `TGH_FETCH_CHANGES` (JSON).
- * Solo mira las URLs de la fuente (`TGH_FETCH_HOSTS`, separados por coma). No se fijan los índices (registry.json,
+ *   - siguientes: si el contenido cambió, avisa «cambió en la fuente» y lo anota en `PUZEL_FETCH_CHANGES` (JSON).
+ * Solo mira las URLs de la fuente (`PUZEL_FETCH_HOSTS`, separados por coma). No se fijan los índices (registry.json,
  * index.json: cambian cada vez que el autor publica algo nuevo) ni la API de GitHub.
  */
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
-const lockPath = process.env.TGH_FETCH_LOCK
-const hosts = (process.env.TGH_FETCH_HOSTS ?? '').split(',').filter(Boolean)
-const changesPath = process.env.TGH_FETCH_CHANGES
+const lockPath = process.env.PUZEL_FETCH_LOCK
+const hosts = (process.env.PUZEL_FETCH_HOSTS ?? '').split(',').filter(Boolean)
+const changesPath = process.env.PUZEL_FETCH_CHANGES
 
 if (lockPath) {
   const lock: Record<string, string> = existsSync(lockPath) ? (JSON.parse(readFileSync(lockPath, 'utf8')) as Record<string, string>) : {}

@@ -8,7 +8,7 @@ export interface CardArshshaikh06HardCobra69Props {
 export function CardArshshaikh06HardCobra69({ text = "53421 saves", className }: CardArshshaikh06HardCobra69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-arshshaikh06-hard-cobra-69 " + className : "tgh-uiverse-card-arshshaikh06-hard-cobra-69"}
+      className={className ? "puzel-uiverse-card-arshshaikh06-hard-cobra-69 " + className : "puzel-uiverse-card-arshshaikh06-hard-cobra-69"}
       style={{ display: "contents" }}
     >
       <div className="container">

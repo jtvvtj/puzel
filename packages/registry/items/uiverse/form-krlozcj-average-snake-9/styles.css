@@ -1,4 +1,4 @@
-.tgh-uiverse-form-krlozcj-average-snake-9 .container {
+.puzel-uiverse-form-krlozcj-average-snake-9 .container {
   width: 300px;
   position: relative;
   border-radius: 5px;
@@ -6,22 +6,22 @@
   box-shadow: 1.5px 1.5px 3px #0e0e0e, -1.5px -1.5px 3px rgb(95 94 94 / 25%), inset 0px 0px 0px #0e0e0e, inset 0px -0px 0px #5f5e5e;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 .container .slider {
+.puzel-uiverse-form-krlozcj-average-snake-9 .container .slider {
   width: 200%;
   position: relative;
   transition: transform ease-out 0.3s;
   display: flex;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 #register_toggle {
+.puzel-uiverse-form-krlozcj-average-snake-9 #register_toggle {
   display: none;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 .container #register_toggle:checked + .slider {
+.puzel-uiverse-form-krlozcj-average-snake-9 .container #register_toggle:checked + .slider {
   transform: translateX(-50%);
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 .form {
+.puzel-uiverse-form-krlozcj-average-snake-9 .form {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -31,19 +31,19 @@
   width: 50%;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 .title {
+.puzel-uiverse-form-krlozcj-average-snake-9 .title {
   text-align: center;
   font-weight: 700;
   font-size: 2em;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form .form_control {
+.puzel-uiverse-form-krlozcj-average-snake-9 form .form_control {
   width: 100%;
   position: relative;
   overflow: hidden;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form .form_control .label {
+.puzel-uiverse-form-krlozcj-average-snake-9 form .form_control .label {
   position: absolute;
   top: 50%;
   left: 10px;
@@ -55,7 +55,7 @@
   color: #b0b0b0;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form .form_control .input {
+.puzel-uiverse-form-krlozcj-average-snake-9 form .form_control .input {
   width: 100%;
   background-color: transparent;
   border: none;
@@ -68,15 +68,15 @@
   box-shadow: 0px 0px 0px #0e0e0e, 0px 0px 0px rgb(95 94 94 / 25%), inset 1.5px 1.5px 3px #0e0e0e, inset -1.5px -1.5px 3px #5f5e5e;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form .form_control .input:focus, .tgh-uiverse-form-krlozcj-average-snake-9 form .form_control .input:valid {
+.puzel-uiverse-form-krlozcj-average-snake-9 form .form_control .input:focus, .puzel-uiverse-form-krlozcj-average-snake-9 form .form_control .input:valid {
   box-shadow: 0px 0px 0px #0e0e0e, 0px 0px 0px rgb(95 94 94 / 25%), inset 3px 3px 4px #0e0e0e, inset -3px -3px 4px #5f5e5e;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form .form_control .input:focus + .label, .tgh-uiverse-form-krlozcj-average-snake-9 form .form_control .input:valid + .label {
+.puzel-uiverse-form-krlozcj-average-snake-9 form .form_control .input:focus + .label, .puzel-uiverse-form-krlozcj-average-snake-9 form .form_control .input:valid + .label {
   transform: translate(-150%, -50%);
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form button {
+.puzel-uiverse-form-krlozcj-average-snake-9 form button {
   width: 100%;
   background-color: transparent;
   border: none;
@@ -89,15 +89,15 @@
   box-shadow: 1.5px 1.5px 3px #0e0e0e, -1.5px -1.5px 3px rgb(95 94 94 / 25%), inset 0px 0px 0px #0e0e0e, inset 0px -0px 0px #5f5e5e;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 form button:active {
+.puzel-uiverse-form-krlozcj-average-snake-9 form button:active {
   box-shadow: 0px 0px 0px #0e0e0e, 0px 0px 0px rgb(95 94 94 / 25%), inset 3px 3px 4px #0e0e0e, inset -3px -3px 4px #5f5e5e;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 .bottom_text {
+.puzel-uiverse-form-krlozcj-average-snake-9 .bottom_text {
   font-size: 0.65em;
 }
 
-.tgh-uiverse-form-krlozcj-average-snake-9 .bottom_text .swtich {
+.puzel-uiverse-form-krlozcj-average-snake-9 .bottom_text .swtich {
   font-weight: 700;
   cursor: pointer;
 }

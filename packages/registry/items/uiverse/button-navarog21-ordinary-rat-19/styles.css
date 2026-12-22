@@ -1,4 +1,4 @@
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button {
   position: relative;
   width: 11em;
   height: 4em;
@@ -11,7 +11,7 @@
   color: #ddebf0;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #clip {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #clip {
   --color: #2761c3;
   position: absolute;
   top: 0;
@@ -23,7 +23,7 @@
   -webkit-clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 .arrow {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 .arrow {
   position: absolute;
   transition: 0.2s;
   background-color: #2761c3;
@@ -32,29 +32,29 @@
   height: 30%;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #leftArrow {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #leftArrow {
   left: -13.5%;
   -webkit-clip-path: polygon(100% 0, 100% 100%, 0 50%);
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #rightArrow {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #rightArrow {
   -webkit-clip-path: polygon(100% 49%, 0 0, 0 100%);
   left: 102%;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #rightArrow {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #rightArrow {
   background-color: #27c39f;
   left: -15%;
-  animation: 0.6s ease-in-out both infinite alternate rightArrow8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+  animation: 0.6s ease-in-out both infinite alternate rightArrow8-puzel-uiverse-button-navarog21-ordinary-rat-19;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #leftArrow {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #leftArrow {
   background-color: #27c39f;
   left: 103%;
-  animation: 0.6s ease-in-out both infinite alternate leftArrow8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+  animation: 0.6s ease-in-out both infinite alternate leftArrow8-puzel-uiverse-button-navarog21-ordinary-rat-19;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 .corner {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 .corner {
   position: absolute;
   width: 4em;
   height: 4em;
@@ -64,56 +64,56 @@
   transition: 0.2s;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #rightTop {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #rightTop {
   top: -1.98em;
   left: 91%;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #leftTop {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #leftTop {
   top: -1.96em;
   left: -3.0em;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #leftBottom {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #leftBottom {
   top: 2.10em;
   left: -2.15em;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 #rightBottom {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 #rightBottom {
   top: 45%;
   left: 88%;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #leftTop {
-  animation: 0.1s ease-in-out 0.05s both changeColor8-tgh-uiverse-button-navarog21-ordinary-rat-19,
-  0.2s linear 0.4s both lightEffect8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #leftTop {
+  animation: 0.1s ease-in-out 0.05s both changeColor8-puzel-uiverse-button-navarog21-ordinary-rat-19,
+  0.2s linear 0.4s both lightEffect8-puzel-uiverse-button-navarog21-ordinary-rat-19;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #rightTop {
-  animation: 0.1s ease-in-out 0.15s both changeColor8-tgh-uiverse-button-navarog21-ordinary-rat-19,
-  0.2s linear 0.4s both lightEffect8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #rightTop {
+  animation: 0.1s ease-in-out 0.15s both changeColor8-puzel-uiverse-button-navarog21-ordinary-rat-19,
+  0.2s linear 0.4s both lightEffect8-puzel-uiverse-button-navarog21-ordinary-rat-19;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #rightBottom {
-  animation: 0.1s ease-in-out 0.25s both changeColor8-tgh-uiverse-button-navarog21-ordinary-rat-19,
-  0.2s linear 0.4s both lightEffect8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #rightBottom {
+  animation: 0.1s ease-in-out 0.25s both changeColor8-puzel-uiverse-button-navarog21-ordinary-rat-19,
+  0.2s linear 0.4s both lightEffect8-puzel-uiverse-button-navarog21-ordinary-rat-19;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #leftBottom {
-  animation: 0.1s ease-in-out 0.35s both changeColor8-tgh-uiverse-button-navarog21-ordinary-rat-19,
-  0.2s linear 0.4s both lightEffect8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #leftBottom {
+  animation: 0.1s ease-in-out 0.35s both changeColor8-puzel-uiverse-button-navarog21-ordinary-rat-19,
+  0.2s linear 0.4s both lightEffect8-puzel-uiverse-button-navarog21-ordinary-rat-19;
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover .corner {
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover .corner {
   transform: scale(1.25) rotate(45deg);
 }
 
-.tgh-uiverse-button-navarog21-ordinary-rat-19 button:hover #clip {
-  animation: 0.2s ease-in-out 0.55s both greenLight8-tgh-uiverse-button-navarog21-ordinary-rat-19;
+.puzel-uiverse-button-navarog21-ordinary-rat-19 button:hover #clip {
+  animation: 0.2s ease-in-out 0.55s both greenLight8-puzel-uiverse-button-navarog21-ordinary-rat-19;
   --color: #27c39f;
 }
 
-@keyframes changeColor8-tgh-uiverse-button-navarog21-ordinary-rat-19 {
+@keyframes changeColor8-puzel-uiverse-button-navarog21-ordinary-rat-19 {
   from {
     background-color: #2781c3;
   }
@@ -123,7 +123,7 @@
   }
 }
 
-@keyframes lightEffect8-tgh-uiverse-button-navarog21-ordinary-rat-19 {
+@keyframes lightEffect8-puzel-uiverse-button-navarog21-ordinary-rat-19 {
   from {
     box-shadow: 1px 1px 5px #27c39f;
   }
@@ -133,7 +133,7 @@
   }
 }
 
-@keyframes greenLight8-tgh-uiverse-button-navarog21-ordinary-rat-19 {
+@keyframes greenLight8-puzel-uiverse-button-navarog21-ordinary-rat-19 {
   from {
   }
 
@@ -142,7 +142,7 @@
   }
 }
 
-@keyframes leftArrow8-tgh-uiverse-button-navarog21-ordinary-rat-19 {
+@keyframes leftArrow8-puzel-uiverse-button-navarog21-ordinary-rat-19 {
   from {
     transform: translate(0px);
   }
@@ -152,7 +152,7 @@
   }
 }
 
-@keyframes rightArrow8-tgh-uiverse-button-navarog21-ordinary-rat-19 {
+@keyframes rightArrow8-puzel-uiverse-button-navarog21-ordinary-rat-19 {
   from {
     transform: translate(0px);
   }

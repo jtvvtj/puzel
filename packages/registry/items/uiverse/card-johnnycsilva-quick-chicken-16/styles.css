@@ -1,4 +1,4 @@
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .card {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .card {
   width: 195px;
   height: 285px;
   background: #313131;
@@ -12,14 +12,14 @@
   transition: 0.2s ease-in-out;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .img {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .img {
   height: 30%;
   position: absolute;
   transition: 0.2s ease-in-out;
   z-index: 1;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .textBox {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .textBox {
   opacity: 0;
   display: flex;
   flex-direction: column;
@@ -30,34 +30,34 @@
   z-index: 2;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > .text {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > .text {
   font-weight: bold;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > .head {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > .head {
   font-size: 20px;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > .price {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > .price {
   font-size: 17px;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > span {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .textBox > span {
   font-size: 12px;
   color: lightgrey;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .card:hover > .textBox {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .card:hover > .textBox {
   opacity: 1;
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .card:hover > .img {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .card:hover > .img {
   height: 65%;
   filter: blur(7px);
-  animation: anim-tgh-uiverse-card-johnnycsilva-quick-chicken-16 3s infinite;
+  animation: anim-puzel-uiverse-card-johnnycsilva-quick-chicken-16 3s infinite;
 }
 
-@keyframes anim-tgh-uiverse-card-johnnycsilva-quick-chicken-16 {
+@keyframes anim-puzel-uiverse-card-johnnycsilva-quick-chicken-16 {
   0% {
     transform: translateY(0);
   }
@@ -71,6 +71,6 @@
   }
 }
 
-.tgh-uiverse-card-johnnycsilva-quick-chicken-16 .card:hover {
+.puzel-uiverse-card-johnnycsilva-quick-chicken-16 .card:hover {
   transform: scale(1.04) rotate(-1deg);
 }

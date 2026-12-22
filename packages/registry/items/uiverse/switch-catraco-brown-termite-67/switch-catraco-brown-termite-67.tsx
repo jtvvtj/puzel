@@ -6,7 +6,7 @@ export interface SwitchCatracoBrownTermite67Props {
 export function SwitchCatracoBrownTermite67({ className }: SwitchCatracoBrownTermite67Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-catraco-brown-termite-67 " + className : "tgh-uiverse-switch-catraco-brown-termite-67"}
+      className={className ? "puzel-uiverse-switch-catraco-brown-termite-67 " + className : "puzel-uiverse-switch-catraco-brown-termite-67"}
       style={{ display: "contents" }}
     >
       <label className="switch-name">

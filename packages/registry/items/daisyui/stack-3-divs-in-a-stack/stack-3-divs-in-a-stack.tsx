@@ -8,7 +8,7 @@ export interface Stack3DivsInAStackProps {
 export function Stack3DivsInAStack({ text = "1", className }: Stack3DivsInAStackProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stack h-20 w-32">

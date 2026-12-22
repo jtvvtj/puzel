@@ -6,7 +6,7 @@ export interface SwitchMobinkakeiSpicyMoose47Props {
 export function SwitchMobinkakeiSpicyMoose47({ className }: SwitchMobinkakeiSpicyMoose47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-mobinkakei-spicy-moose-47 " + className : "tgh-uiverse-switch-mobinkakei-spicy-moose-47"}
+      className={className ? "puzel-uiverse-switch-mobinkakei-spicy-moose-47 " + className : "puzel-uiverse-switch-mobinkakei-spicy-moose-47"}
       style={{ display: "contents" }}
     >
       <div className="toggler">

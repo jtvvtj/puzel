@@ -8,7 +8,7 @@ export interface CardAnthonypreiteTinyShrimp10Props {
 export function CardAnthonypreiteTinyShrimp10({ text = "Get Started", className }: CardAnthonypreiteTinyShrimp10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-anthonypreite-tiny-shrimp-10 " + className : "tgh-uiverse-card-anthonypreite-tiny-shrimp-10"}
+      className={className ? "puzel-uiverse-card-anthonypreite-tiny-shrimp-10 " + className : "puzel-uiverse-card-anthonypreite-tiny-shrimp-10"}
       style={{ display: "contents" }}
     >
       <div className="cards__inner">

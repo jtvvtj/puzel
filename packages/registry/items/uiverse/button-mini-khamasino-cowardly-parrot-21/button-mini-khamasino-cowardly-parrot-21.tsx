@@ -8,7 +8,7 @@ export interface ButtonMiniKhamasinoCowardlyParrot21Props {
 export function ButtonMiniKhamasinoCowardlyParrot21({ text = "Send message", className }: ButtonMiniKhamasinoCowardlyParrot21Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-mini-khamasino-cowardly-parrot-21 " + className : "tgh-uiverse-button-mini-khamasino-cowardly-parrot-21"}
+      className={className ? "puzel-uiverse-button-mini-khamasino-cowardly-parrot-21 " + className : "puzel-uiverse-button-mini-khamasino-cowardly-parrot-21"}
       style={{ display: "contents" }}
     >
       <button className="button">

@@ -8,7 +8,7 @@ export interface KbdBasicoProps {
 export function KbdBasico({ text = "K", className }: KbdBasicoProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <kbd className="kbd">{text}</kbd>

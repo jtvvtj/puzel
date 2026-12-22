@@ -6,7 +6,7 @@ export interface MockupCodeWithColorProps {
 export function MockupCodeWithColor({ className }: MockupCodeWithColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-code bg-primary text-primary-content w-full">

@@ -8,7 +8,7 @@ export interface ButtonDeepanshukantDryRattlesnake75Props {
 export function ButtonDeepanshukantDryRattlesnake75({ text = "Button", className }: ButtonDeepanshukantDryRattlesnake75Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-deepanshukant-dry-rattlesnake-75 " + className : "tgh-uiverse-button-deepanshukant-dry-rattlesnake-75"}
+      className={className ? "puzel-uiverse-button-deepanshukant-dry-rattlesnake-75 " + className : "puzel-uiverse-button-deepanshukant-dry-rattlesnake-75"}
       style={{ display: "contents" }}
     >
       <button className="btn">{text}</button>

@@ -8,7 +8,7 @@ export interface StackedCardsEndDirectionProps {
 export function StackedCardsEndDirection({ text = "A", className }: StackedCardsEndDirectionProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stack stack-end size-28">

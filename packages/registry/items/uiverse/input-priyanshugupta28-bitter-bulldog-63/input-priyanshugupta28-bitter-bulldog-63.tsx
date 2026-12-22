@@ -8,7 +8,7 @@ export interface InputPriyanshugupta28BitterBulldog63Props {
 export function InputPriyanshugupta28BitterBulldog63({ text = "Name:", className }: InputPriyanshugupta28BitterBulldog63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-priyanshugupta28-bitter-bulldog-63 " + className : "tgh-uiverse-input-priyanshugupta28-bitter-bulldog-63"}
+      className={className ? "puzel-uiverse-input-priyanshugupta28-bitter-bulldog-63 " + className : "puzel-uiverse-input-priyanshugupta28-bitter-bulldog-63"}
       style={{ display: "contents" }}
     >
       <div className="input-container">

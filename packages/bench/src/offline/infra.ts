@@ -3,7 +3,7 @@
  * se rearman los arquetipos sin ella, se le ocultan los rasgos de hosting (host:* y los de Cloudflare cf:*) y se mira
  * si su hosting real sale como opción 1 o entre las 3 opciones. Se compara con adivinar siempre el más común.
  *
- *   pnpm --filter @tgh/bench exec tsx src/offline/infra.ts [--sample N] [--out archivo.json]
+ *   pnpm --filter @puzel/bench exec tsx src/offline/infra.ts [--sample N] [--out archivo.json]
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'

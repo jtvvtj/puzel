@@ -6,7 +6,7 @@ export interface InputJaydipprajapati1910FoolishLiger62Props {
 export function InputJaydipprajapati1910FoolishLiger62({ className }: InputJaydipprajapati1910FoolishLiger62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62 " + className : "tgh-uiverse-input-jaydipprajapati1910-foolish-liger-62"}
+      className={className ? "puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62 " + className : "puzel-uiverse-input-jaydipprajapati1910-foolish-liger-62"}
       style={{ display: "contents" }}
     >
       <div className="group">

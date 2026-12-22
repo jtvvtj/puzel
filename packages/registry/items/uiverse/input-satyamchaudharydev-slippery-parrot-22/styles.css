@@ -2,7 +2,7 @@
 /* this button is inspired by -- whatsapp input */
 /* == type to see fully interactive and click the close buttom to remove the text  == */
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form {
   --input-bg: #FFf;
  /*  background of input */
   --padding: 1.5em;
@@ -22,14 +22,14 @@
   border-radius: 4px;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form label {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form label {
   display: flex;
   align-items: center;
   width: 100%;
   height: var(--height);
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input {
   width: 100%;
   padding-inline-start: calc(var(--padding) + var(--gap));
   outline: none;
@@ -37,7 +37,7 @@
   border: 0;
 }
 /* style for both icons -- search,close */
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form svg {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form svg {
   /* display: block; */
   color: #111;
   transition: 0.3s cubic-bezier(.4,0,.2,1);
@@ -45,7 +45,7 @@
   height: 15px;
 }
 /* search icon */
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .icon {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .icon {
   position: absolute;
   left: var(--padding);
   transition: 0.3s cubic-bezier(.4,0,.2,1);
@@ -54,13 +54,13 @@
   align-items: center;
 }
 /* arrow-icon*/
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .swap-off {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .swap-off {
   transform: rotate(-80deg);
   opacity: 0;
   visibility: hidden;
 }
 /* close button */
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .close-btn {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .close-btn {
   /* removing default bg of button */
   background: none;
   border: none;
@@ -80,38 +80,38 @@
   visibility: hidden;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:focus ~ .icon {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:focus ~ .icon {
   transform: rotate(var(--rotate)) scale(1.3);
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:focus ~ .icon .swap-off {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:focus ~ .icon .swap-off {
   opacity: 1;
   transform: rotate(-80deg);
   visibility: visible;
   color: var(--icon-change-color);
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:focus ~ .icon .swap-on {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:focus ~ .icon .swap-on {
   opacity: 0;
   visibility: visible;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .icon {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .icon {
   transform: scale(1.3) rotate(var(--rotate))
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .icon .swap-off {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .icon .swap-off {
   opacity: 1;
   visibility: visible;
   color: var(--icon-change-color);
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .icon .swap-on {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .icon .swap-on {
   opacity: 0;
   visibility: visible;
 }
 
-.tgh-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .close-btn {
+.puzel-uiverse-input-satyamchaudharydev-slippery-parrot-22 .form input:valid ~ .close-btn {
   opacity: 1;
   visibility: visible;
   transform: scale(1);

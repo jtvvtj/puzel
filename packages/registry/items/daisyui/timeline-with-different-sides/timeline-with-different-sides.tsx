@@ -8,7 +8,7 @@ export interface TimelineWithDifferentSidesProps {
 export function TimelineWithDifferentSides({ text = "First Macintosh computer", className }: TimelineWithDifferentSidesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <ul className="timeline">

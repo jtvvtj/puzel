@@ -1,4 +1,4 @@
-.tgh-uiverse-button-escannord-white-starfish-13 .button {
+.puzel-uiverse-button-escannord-white-starfish-13 .button {
   cursor: pointer;
   padding: 0.3rem 1rem;
   min-width: 10rem;
@@ -17,12 +17,12 @@
     0px 15px 30px #1c1c1c2c, 0px 12px 6px #1c1c1c18;
 }
 
-.tgh-uiverse-button-escannord-white-starfish-13 button:hover:before {
+.puzel-uiverse-button-escannord-white-starfish-13 button:hover:before {
   background: linear-gradient(#ffffff8f 50%, #cacaca86 100%);
   box-shadow: 0 -1px rgba(0, 0, 0, 0.171);
 }
 
-.tgh-uiverse-button-escannord-white-starfish-13 .button::before {
+.puzel-uiverse-button-escannord-white-starfish-13 .button::before {
   content: "";
   transition: 0.8s all;
   inset: 7px 5px;
@@ -32,19 +32,19 @@
   z-index: -1;
   position: absolute;
 }
-.tgh-uiverse-button-escannord-white-starfish-13 .button:active {
+.puzel-uiverse-button-escannord-white-starfish-13 .button:active {
   box-shadow: none;
 }
-.tgh-uiverse-button-escannord-white-starfish-13 .icon {
+.puzel-uiverse-button-escannord-white-starfish-13 .icon {
   display: inline-block;
   transition: all 0.5s;
   transform: none;
 }
 
-.tgh-uiverse-button-escannord-white-starfish-13 .button:hover .icon {
+.puzel-uiverse-button-escannord-white-starfish-13 .button:hover .icon {
   transform: translateX(-7px) rotate(45deg);
 }
-.tgh-uiverse-button-escannord-white-starfish-13 .button::after {
+.puzel-uiverse-button-escannord-white-starfish-13 .button::after {
   content: "";
   position: absolute;
   width: 97%;

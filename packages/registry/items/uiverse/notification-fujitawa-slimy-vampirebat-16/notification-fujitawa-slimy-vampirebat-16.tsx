@@ -8,7 +8,7 @@ export interface NotificationFujitawaSlimyVampirebat16Props {
 export function NotificationFujitawaSlimyVampirebat16({ text = "Next", className }: NotificationFujitawaSlimyVampirebat16Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 " + className : "tgh-uiverse-notification-fujitawa-slimy-vampirebat-16"}
+      className={className ? "puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 " + className : "puzel-uiverse-notification-fujitawa-slimy-vampirebat-16"}
       style={{ display: "contents" }}
     >
       <div className="notification">

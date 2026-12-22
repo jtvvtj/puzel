@@ -1,14 +1,14 @@
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input {
   display: none;
 }
 
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input + label {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input + label {
   position: relative;
   height: 40px;
   width: 40px;
@@ -32,11 +32,11 @@
   transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input label:hover {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input label:hover {
   background-color: #FBB03B;
 }
 
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input + label::before {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input + label::before {
   content: "";
   position: absolute;
   top: -5px;
@@ -50,7 +50,7 @@
   transition: border-color 0.3s ease;
 }
 
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input:checked + label {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input:checked + label {
   background-color: #D4145A;
   background-image: linear-gradient(to top left, #D4145A, #FBB03B);
   color: #000;
@@ -58,14 +58,14 @@
   z-index: 1;
 }
 
-.tgh-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input:checked + label::before {
+.puzel-uiverse-radio-yaya12085-spicy-dingo-98 .radio-input input:checked + label::before {
   border-color: #D4145A;
   transform: rotate(90deg);
   transition: transform .15s ease;
-  animation: pulse-border-tgh-uiverse-radio-yaya12085-spicy-dingo-98 1s ease infinite alternate-reverse;
+  animation: pulse-border-puzel-uiverse-radio-yaya12085-spicy-dingo-98 1s ease infinite alternate-reverse;
 }
 
-@keyframes pulse-border-tgh-uiverse-radio-yaya12085-spicy-dingo-98 {
+@keyframes pulse-border-puzel-uiverse-radio-yaya12085-spicy-dingo-98 {
   0% {
     border-color: #D4145A;
   }

@@ -8,7 +8,7 @@ export interface LinkBasico2Props {
 export function LinkBasico2({ text = "normal link", className }: LinkBasico2Props) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <p>

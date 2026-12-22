@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-aqfox-fast-bat-33 .spinner {
+.puzel-uiverse-loader-aqfox-fast-bat-33 .spinner {
  --R: 28px;
  --g1: #004dff 96%, #0000;
  --g2: #d6d6fc 96%, #0000;
@@ -7,10 +7,10 @@
  border-radius: 50%;
  display: grid;
  -webkit-mask: linear-gradient(#000 0 0);
- animation: spinner-maxc6n-tgh-uiverse-loader-aqfox-fast-bat-33 2s infinite linear;
+ animation: spinner-maxc6n-puzel-uiverse-loader-aqfox-fast-bat-33 2s infinite linear;
 }
 
-.tgh-uiverse-loader-aqfox-fast-bat-33 .spinner::before, .tgh-uiverse-loader-aqfox-fast-bat-33 .spinner::after {
+.puzel-uiverse-loader-aqfox-fast-bat-33 .spinner::before, .puzel-uiverse-loader-aqfox-fast-bat-33 .spinner::after {
  content: "";
  grid-area: 1/1;
  width: 50%;
@@ -26,12 +26,12 @@
  background-repeat: no-repeat;
 }
 
-.tgh-uiverse-loader-aqfox-fast-bat-33 .spinner::after {
+.puzel-uiverse-loader-aqfox-fast-bat-33 .spinner::after {
  transform: rotate(180deg);
  transform-origin: right;
 }
 
-@keyframes spinner-maxc6n-tgh-uiverse-loader-aqfox-fast-bat-33 {
+@keyframes spinner-maxc6n-puzel-uiverse-loader-aqfox-fast-bat-33 {
  100% {
   transform: rotate(-1turn);
  }

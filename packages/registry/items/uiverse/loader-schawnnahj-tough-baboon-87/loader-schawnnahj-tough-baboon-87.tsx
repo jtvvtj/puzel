@@ -6,7 +6,7 @@ export interface LoaderSchawnnahjToughBaboon87Props {
 export function LoaderSchawnnahjToughBaboon87({ className }: LoaderSchawnnahjToughBaboon87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-schawnnahj-tough-baboon-87 " + className : "tgh-uiverse-loader-schawnnahj-tough-baboon-87"}
+      className={className ? "puzel-uiverse-loader-schawnnahj-tough-baboon-87 " + className : "puzel-uiverse-loader-schawnnahj-tough-baboon-87"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

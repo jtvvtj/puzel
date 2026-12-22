@@ -136,7 +136,7 @@ const THEME_TRIGGERS: [RegExp, string][] = [
 
 const fetchText = async (url: string): Promise<string | null> => {
   try {
-    const r = await fetch(url, { headers: { 'user-agent': 'tgh-registry-importer' } })
+    const r = await fetch(url, { headers: { 'user-agent': 'puzel-registry-importer' } })
     return r.ok ? await r.text() : null
   } catch {
     return null

@@ -6,7 +6,7 @@ export interface PatternUiverseAstronautJollyParrot30Props {
 export function PatternUiverseAstronautJollyParrot30({ className }: PatternUiverseAstronautJollyParrot30Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-uiverse-astronaut-jolly-parrot-30 " + className : "tgh-uiverse-pattern-uiverse-astronaut-jolly-parrot-30"}
+      className={className ? "puzel-uiverse-pattern-uiverse-astronaut-jolly-parrot-30 " + className : "puzel-uiverse-pattern-uiverse-astronaut-jolly-parrot-30"}
       style={{ display: "contents" }}
     >
       <div className="container" />

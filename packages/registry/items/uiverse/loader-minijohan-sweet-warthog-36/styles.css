@@ -1,4 +1,4 @@
-.tgh-uiverse-loader-minijohan-sweet-warthog-36 .body {
+.puzel-uiverse-loader-minijohan-sweet-warthog-36 .body {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -7,7 +7,7 @@
   background-color: #f0f0f0;
 }
 
-.tgh-uiverse-loader-minijohan-sweet-warthog-36 .coin {
+.puzel-uiverse-loader-minijohan-sweet-warthog-36 .coin {
   position: relative;
   width: 100px;
   height: 100px;
@@ -19,10 +19,10 @@
     rgba(255, 255, 255, 0.5) 0%,
     rgba(255, 255, 255, 0) 80%
   ); /* Coin texture */
-  animation: flip-tgh-uiverse-loader-minijohan-sweet-warthog-36 1s infinite;
+  animation: flip-puzel-uiverse-loader-minijohan-sweet-warthog-36 1s infinite;
 }
 
-.tgh-uiverse-loader-minijohan-sweet-warthog-36 .engraving {
+.puzel-uiverse-loader-minijohan-sweet-warthog-36 .engraving {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -33,7 +33,7 @@
   text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.5); /* Engraving shadow */
 }
 
-@keyframes flip-tgh-uiverse-loader-minijohan-sweet-warthog-36 {
+@keyframes flip-puzel-uiverse-loader-minijohan-sweet-warthog-36 {
   0% {
     transform: rotateY(0deg);
   }

@@ -6,7 +6,7 @@ export interface RadioXuyeeanAngryDonkey87Props {
 export function RadioXuyeeanAngryDonkey87({ className }: RadioXuyeeanAngryDonkey87Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-xuyeean-angry-donkey-87 " + className : "tgh-uiverse-radio-xuyeean-angry-donkey-87"}
+      className={className ? "puzel-uiverse-radio-xuyeean-angry-donkey-87 " + className : "puzel-uiverse-radio-xuyeean-angry-donkey-87"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

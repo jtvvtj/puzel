@@ -1,5 +1,5 @@
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,7 +10,7 @@
   width: 0;
 }
 
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container {
   display: block;
   position: relative;
   cursor: pointer;
@@ -22,7 +22,7 @@
 }
 
 /* Create a custom checkbox */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .checkmark {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .checkmark {
   position: relative;
   top: 0;
   left: 0;
@@ -37,19 +37,19 @@
 }
 
 /* When the checkbox is checked, modify the checkmark appearance */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input:checked ~ .checkmark {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input:checked ~ .checkmark {
   transform: translateY(40px); /* Move down */
-  animation: wipeDown-tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 0.6s ease-in-out forwards; /* Apply wipe animation */
+  animation: wipeDown-puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 0.6s ease-in-out forwards; /* Apply wipe animation */
 }
 
 /* When the checkbox is not checked, modify the checkmark appearance */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input:not(:checked) ~ .checkmark {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input:not(:checked) ~ .checkmark {
   transform: translateY(-40px); /* Move up */
-  animation: wipeUp-tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 0.6s ease-in-out forwards; /* Apply wipe animation */
+  animation: wipeUp-puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 0.6s ease-in-out forwards; /* Apply wipe animation */
 }
 
 /* Keyframes for wipe animations */
-@keyframes wipeDown-tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 {
+@keyframes wipeDown-puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 {
   0% {
     transform: translateY(0); /* Starting position */
   }
@@ -58,7 +58,7 @@
   }
 }
 
-@keyframes wipeUp-tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 {
+@keyframes wipeUp-puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 {
   0% {
     transform: translateY(40); /* Starting position */
   }
@@ -68,19 +68,19 @@
 }
 
 /* Create the checkmark/indicator */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .checkmark:after {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .checkmark:after {
   content: "";
   position: absolute;
   display: none;
 }
 
 /* Show the checkmark when checked */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input:checked ~ .checkmark:after {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container input:checked ~ .checkmark:after {
   display: block;
 }
 
 /* Style the checkmark/indicator */
-.tgh-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container .checkmark:before {
+.puzel-uiverse-checkbox-elijahgummer-friendly-wombat-2 .container .checkmark:before {
   content: "";
   position: absolute;
   left: 10px;

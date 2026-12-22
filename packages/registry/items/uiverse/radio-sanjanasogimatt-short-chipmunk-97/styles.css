@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input {
+.puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input {
   box-shadow: -10px -15px 15px rgba(255, 255, 255, 0.5),
     10px 10px 25px rgba(70, 70, 70, 0.5);
   margin: auto;
@@ -16,11 +16,11 @@
   background-color: white;
 }
 
-.tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input input[type="radio"] {
+.puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input input[type="radio"] {
   display: none;
 }
 
-.tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .label {
+.puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .label {
   font-size: .9rem;
   font-weight: 600;
   font-family: 'poppins',sans-serif;
@@ -31,7 +31,7 @@
   color: black;
 }
 
-.tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input input[type="radio"]:checked + label {
+.puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input input[type="radio"]:checked + label {
   box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.151),
     10px 10px 15px rgba(0, 0, 0, 0.218);
   background: linear-gradient(45deg,#cf6efb,#4f29cd);
@@ -39,7 +39,7 @@
   transform: translateY(-4px);
 }
 
-.tgh-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input input[type="radio"]:hover:not(:checked)+ label {
+.puzel-uiverse-radio-sanjanasogimatt-short-chipmunk-97 .radio-input input[type="radio"]:hover:not(:checked)+ label {
   box-shadow: inset 10px 10px 15px rgba(0, 0, 0, 0.151),
     inset 10px 10px 15px rgba(0, 0, 0, 0.218);
 }

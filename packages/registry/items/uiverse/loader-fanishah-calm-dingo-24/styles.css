@@ -1,61 +1,61 @@
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader {
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader {
   display: block;
   width: 150px;
   height: auto;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_body, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_front, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_handlebars, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals-spin, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_seat, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes-spin, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
-  animation: bikeBody-tgh-uiverse-loader-fanishah-calm-dingo-24 3s ease-in-out infinite;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_body, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_front, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_handlebars, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals-spin, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_seat, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes-spin, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
+  animation: bikeBody-puzel-uiverse-loader-fanishah-calm-dingo-24 3s ease-in-out infinite;
   stroke: var(--primary);
   transition: stroke var(--trans-dur);
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_front {
-  animation-name: bikeFront-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_front {
+  animation-name: bikeFront-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_handlebars {
-  animation-name: bikeHandlebars-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_handlebars {
+  animation-name: bikeHandlebars-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals {
-  animation-name: bikePedals-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals {
+  animation-name: bikePedals-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals-spin {
-  animation-name: bikePedalsSpin-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_pedals-spin {
+  animation-name: bikePedalsSpin-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_seat {
-  animation-name: bikeSeat-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_seat {
+  animation-name: bikeSeat-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes, .tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes, .puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
   stroke: currentColor;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes {
-  animation-name: bikeSpokes-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes {
+  animation-name: bikeSpokes-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes-spin {
-  animation-name: bikeSpokesSpin-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_spokes-spin {
+  animation-name: bikeSpokesSpin-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
-.tgh-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
-  animation-name: bikeTire-tgh-uiverse-loader-fanishah-calm-dingo-24;
+.puzel-uiverse-loader-fanishah-calm-dingo-24 .loader_tire {
+  animation-name: bikeTire-puzel-uiverse-loader-fanishah-calm-dingo-24;
 }
 
   /* Dark theme */
 @media (prefers-color-scheme: dark) {
-  .tgh-uiverse-loader-fanishah-calm-dingo-24 {
+  .puzel-uiverse-loader-fanishah-calm-dingo-24 {
     --bg: hsl(var(--hue), 90%, 10%);
     --fg: hsl(var(--hue), 90%, 90%);
   }
 }
 
   /* Animations */
-@keyframes bikeBody-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeBody-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     stroke-dashoffset: 79;
   }
@@ -70,7 +70,7 @@
   }
 }
 
-@keyframes bikeFront-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeFront-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     stroke-dashoffset: 19;
   }
@@ -85,7 +85,7 @@
   }
 }
 
-@keyframes bikeHandlebars-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeHandlebars-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     stroke-dashoffset: 10;
   }
@@ -100,7 +100,7 @@
   }
 }
 
-@keyframes bikePedals-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikePedals-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     animation-timing-function: ease-in;
     stroke-dashoffset: -25.133;
@@ -117,7 +117,7 @@
   }
 }
 
-@keyframes bikePedalsSpin-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikePedalsSpin-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     transform: rotate(0.1875turn);
   }
@@ -127,7 +127,7 @@
   }
 }
 
-@keyframes bikeSeat-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeSeat-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     stroke-dashoffset: 5;
   }
@@ -142,7 +142,7 @@
   }
 }
 
-@keyframes bikeSpokes-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeSpokes-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     animation-timing-function: ease-in;
     stroke-dashoffset: -31.416;
@@ -159,7 +159,7 @@
   }
 }
 
-@keyframes bikeSpokesSpin-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeSpokesSpin-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     transform: rotate(0);
   }
@@ -169,7 +169,7 @@
   }
 }
 
-@keyframes bikeTire-tgh-uiverse-loader-fanishah-calm-dingo-24 {
+@keyframes bikeTire-puzel-uiverse-loader-fanishah-calm-dingo-24 {
   from {
     animation-timing-function: ease-in;
     stroke-dashoffset: 56.549;

@@ -6,7 +6,7 @@ export interface InputGarerimRareMoth56Props {
 export function InputGarerimRareMoth56({ className }: InputGarerimRareMoth56Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-garerim-rare-moth-56 " + className : "tgh-uiverse-input-garerim-rare-moth-56"}
+      className={className ? "puzel-uiverse-input-garerim-rare-moth-56 " + className : "puzel-uiverse-input-garerim-rare-moth-56"}
       style={{ display: "contents" }}
     >
       <div className="container-input">

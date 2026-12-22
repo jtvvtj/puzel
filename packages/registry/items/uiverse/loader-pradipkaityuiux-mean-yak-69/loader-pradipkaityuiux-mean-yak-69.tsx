@@ -8,7 +8,7 @@ export interface LoaderPradipkaityuiuxMeanYak69Props {
 export function LoaderPradipkaityuiuxMeanYak69({ text = "Loading", className }: LoaderPradipkaityuiuxMeanYak69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-pradipkaityuiux-mean-yak-69 " + className : "tgh-uiverse-loader-pradipkaityuiux-mean-yak-69"}
+      className={className ? "puzel-uiverse-loader-pradipkaityuiux-mean-yak-69 " + className : "puzel-uiverse-loader-pradipkaityuiux-mean-yak-69"}
       style={{ display: "contents" }}
     >
       <div className="loader">{text} <span /></div>

@@ -6,7 +6,7 @@ export interface ButtonIlkhoeriChillySloth36Props {
 export function ButtonIlkhoeriChillySloth36({ className }: ButtonIlkhoeriChillySloth36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-ilkhoeri-chilly-sloth-36 " + className : "tgh-uiverse-button-ilkhoeri-chilly-sloth-36"}
+      className={className ? "puzel-uiverse-button-ilkhoeri-chilly-sloth-36 " + className : "puzel-uiverse-button-ilkhoeri-chilly-sloth-36"}
       style={{ display: "contents" }}
     >
       <button className="action_has has_saved" aria-label="save" type="button">

@@ -8,7 +8,7 @@ export interface ButtonSatyamchaudharydevRudeWolverine24Props {
 export function ButtonSatyamchaudharydevRudeWolverine24({ text = "Apply Now", className }: ButtonSatyamchaudharydevRudeWolverine24Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24 " + className : "tgh-uiverse-button-satyamchaudharydev-rude-wolverine-24"}
+      className={className ? "puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24 " + className : "puzel-uiverse-button-satyamchaudharydev-rude-wolverine-24"}
       style={{ display: "contents" }}
     >
       <button className="button">

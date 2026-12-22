@@ -1,0 +1,81 @@
+{
+  "name": "login",
+  "title": "Inicio de sesión",
+  "description": "Login con correo y contraseña, mostrar/ocultar, recordarme y accesos con Google/Apple.",
+  "library": "puzel-mobile",
+  "categories": [
+    "mobile-screen",
+    "auth",
+    "form"
+  ],
+  "tags": [
+    "react-native",
+    "expo",
+    "pantalla",
+    "login",
+    "auth",
+    "formulario"
+  ],
+  "platforms": [
+    "mobile"
+  ],
+  "runtime": "react-native",
+  "exportName": "Login",
+  "files": [
+    "login.tsx"
+  ],
+  "demo": "demo.tsx",
+  "dependencies": [
+    "react-native-web"
+  ],
+  "registryDependencies": [
+    "puzel-mobile/kit"
+  ],
+  "props": {
+    "title": {
+      "type": "text",
+      "label": "Título",
+      "default": "Hola de nuevo 👋"
+    },
+    "subtitle": {
+      "type": "textarea",
+      "label": "Subtítulo",
+      "default": "Ingresa a tu cuenta para continuar donde lo dejaste."
+    },
+    "accent": {
+      "type": "color",
+      "label": "Color de acento",
+      "default": "#4f46e5"
+    },
+    "dark": {
+      "type": "boolean",
+      "label": "Modo oscuro",
+      "default": false
+    },
+    "buttonLabel": {
+      "type": "text",
+      "label": "Texto del botón",
+      "default": "Iniciar sesión"
+    },
+    "showSocial": {
+      "type": "boolean",
+      "label": "Mostrar accesos sociales",
+      "default": true
+    }
+  },
+  "defaultProps": {},
+  "preview": {
+    "height": 860,
+    "layout": "centered",
+    "theme": "both"
+  },
+  "source": {
+    "url": "https://github.com/jtvvtj/puzel/tree/main/packages/registry/items/puzel-mobile/login",
+    "repo": "https://github.com/jtvvtj/puzel",
+    "license": "MIT",
+    "licenseKind": "permissive",
+    "author": "Puzel"
+  },
+  "status": "ok",
+  "addedAt": "2026-11-14"
+}

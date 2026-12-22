@@ -6,7 +6,7 @@ export interface LoaderMobinkakeiFuzzyFish86Props {
 export function LoaderMobinkakeiFuzzyFish86({ className }: LoaderMobinkakeiFuzzyFish86Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-mobinkakei-fuzzy-fish-86 " + className : "tgh-uiverse-loader-mobinkakei-fuzzy-fish-86"}
+      className={className ? "puzel-uiverse-loader-mobinkakei-fuzzy-fish-86 " + className : "puzel-uiverse-loader-mobinkakei-fuzzy-fish-86"}
       style={{ display: "contents" }}
     >
       <div className="loader">

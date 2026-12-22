@@ -1,5 +1,5 @@
 /* This is an example, feel free to delete this code */
-.tgh-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip-container {
+.puzel-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip-container {
   --background: linear-gradient(45deg, #22d3ee, #1f9df5);
   position: relative;
   background: var(--background);
@@ -12,7 +12,7 @@
   color: #fff;
 }
 
-.tgh-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip {
+.puzel-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip {
   position: absolute;
   top: 100%;
   left: 50%;
@@ -27,7 +27,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.tgh-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip::before {
+.puzel-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip::before {
   position: absolute;
   content: "";
   height: 0.6em;
@@ -38,13 +38,13 @@
   background: var(--background);
 }
 
-.tgh-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip-container:hover .tooltip {
   top: -45px;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) scale(1);
 }
-.tgh-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip-container:hover {
+.puzel-uiverse-tooltip-jhavelang-strange-wasp-98 .tooltip-container:hover {
   transform: scale(0.9);
 }

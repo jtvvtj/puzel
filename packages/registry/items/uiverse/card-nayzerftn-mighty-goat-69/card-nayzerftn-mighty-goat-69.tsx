@@ -8,7 +8,7 @@ export interface CardNayzerftnMightyGoat69Props {
 export function CardNayzerftnMightyGoat69({ text = "Code to Infinity!", className }: CardNayzerftnMightyGoat69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-nayzerftn-mighty-goat-69 " + className : "tgh-uiverse-card-nayzerftn-mighty-goat-69"}
+      className={className ? "puzel-uiverse-card-nayzerftn-mighty-goat-69 " + className : "puzel-uiverse-card-nayzerftn-mighty-goat-69"}
       style={{ display: "contents" }}
     >
       <div className="card">

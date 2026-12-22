@@ -6,7 +6,7 @@ export interface InputTechbyelijahFluffyDolphin33Props {
 export function InputTechbyelijahFluffyDolphin33({ className }: InputTechbyelijahFluffyDolphin33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-techbyelijah-fluffy-dolphin-33 " + className : "tgh-uiverse-input-techbyelijah-fluffy-dolphin-33"}
+      className={className ? "puzel-uiverse-input-techbyelijah-fluffy-dolphin-33 " + className : "puzel-uiverse-input-techbyelijah-fluffy-dolphin-33"}
       style={{ display: "contents" }}
     >
       <div className="input-container">

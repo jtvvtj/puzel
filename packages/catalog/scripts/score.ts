@@ -1,7 +1,7 @@
 /**
  * SCORE + TIER — aplica exclusiones duras, calcula score/tier y escribe data/apps/<owner>__<repo>.yml.
  * Conserva resultados de `verify` existentes. Borra YAML de repos que ya no califican.
- *   pnpm --filter @tgh/catalog score
+ *   pnpm --filter @puzel/catalog score
  */
 import { readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'

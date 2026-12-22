@@ -8,7 +8,7 @@ export interface CardJvcrzQuietRobin20Props {
 export function CardJvcrzQuietRobin20({ text = "ui/ux designer trying to be an fullstack devolper", className }: CardJvcrzQuietRobin20Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-jvcrz-quiet-robin-20 " + className : "tgh-uiverse-card-jvcrz-quiet-robin-20"}
+      className={className ? "puzel-uiverse-card-jvcrz-quiet-robin-20 " + className : "puzel-uiverse-card-jvcrz-quiet-robin-20"}
       style={{ display: "contents" }}
     >
       <div className="card">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-akshat-patel28-brown-panther-60 .button-container {
+.puzel-uiverse-button-akshat-patel28-brown-panther-60 .button-container {
   display: flex;
   background-color: rgba(245, 73, 144);
   width: 250px;
@@ -10,7 +10,7 @@
         rgba(245, 73, 144, 0.5) 5px 10px 15px;
 }
 
-.tgh-uiverse-button-akshat-patel28-brown-panther-60 .button {
+.puzel-uiverse-button-akshat-patel28-brown-panther-60 .button {
   outline: 0 !important;
   border: 0 !important;
   width: 40px;
@@ -25,10 +25,10 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-akshat-patel28-brown-panther-60 .button:hover {
+.puzel-uiverse-button-akshat-patel28-brown-panther-60 .button:hover {
   transform: translateY(-3px);
 }
 
-.tgh-uiverse-button-akshat-patel28-brown-panther-60 .icon {
+.puzel-uiverse-button-akshat-patel28-brown-panther-60 .icon {
   font-size: 20px;
 }

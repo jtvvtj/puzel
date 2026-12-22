@@ -6,7 +6,7 @@ export interface LoaderRatinaxHardChipmunk89Props {
 export function LoaderRatinaxHardChipmunk89({ className }: LoaderRatinaxHardChipmunk89Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-ratinax-hard-chipmunk-89 " + className : "tgh-uiverse-loader-ratinax-hard-chipmunk-89"}
+      className={className ? "puzel-uiverse-loader-ratinax-hard-chipmunk-89 " + className : "puzel-uiverse-loader-ratinax-hard-chipmunk-89"}
       style={{ display: "contents" }}
     >
       <div className="loader">

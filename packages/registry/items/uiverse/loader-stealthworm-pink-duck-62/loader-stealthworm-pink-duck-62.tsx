@@ -8,7 +8,7 @@ export interface LoaderStealthwormPinkDuck62Props {
 export function LoaderStealthwormPinkDuck62({ text = "loading...", className }: LoaderStealthwormPinkDuck62Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-stealthworm-pink-duck-62 " + className : "tgh-uiverse-loader-stealthworm-pink-duck-62"}
+      className={className ? "puzel-uiverse-loader-stealthworm-pink-duck-62 " + className : "puzel-uiverse-loader-stealthworm-pink-duck-62"}
       style={{ display: "contents" }}
     >
       <div className="loader">

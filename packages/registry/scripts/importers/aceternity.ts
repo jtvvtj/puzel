@@ -177,7 +177,7 @@ const SHIMS: Record<string, { file: string; content: string }> = {
     file: 'simplex-noise.ts',
     content: `/**
  * createNoise3D compatible con el paquete simplex-noise (algoritmo de ruido simplex de Ken Perlin,
- * implementación de dominio público de Stefan Gustavson). Generado por el importer de tgh.
+ * implementación de dominio público de Stefan Gustavson). Generado por el importer de Puzel.
  */
 const F3 = 1 / 3
 const G3 = 1 / 6
@@ -253,7 +253,7 @@ export function createNoise3D(random: () => number = Math.random): NoiseFunction
     file: 'use-dropzone.ts',
     content: `/**
  * Subconjunto mínimo de useDropzone (react-dropzone) que usa FileUpload: arrastrar y soltar,
- * isDragActive y multiple. Generado por el importer de tgh.
+ * isDragActive y multiple. Generado por el importer de Puzel.
  */
 import { useCallback, useRef, useState, type DragEvent } from 'react'
 
@@ -303,7 +303,7 @@ export function useDropzone({ multiple = true, onDrop, onDropRejected }: Options
   },
   'react-icons/go': {
     file: 'react-icons.tsx',
-    content: `/** Equivalentes lucide-react de los íconos de react-icons usados (generado por el importer de tgh). */
+    content: `/** Equivalentes lucide-react de los íconos de react-icons usados (generado por el importer de Puzel). */
 import { Bot } from 'lucide-react'
 import type { ComponentProps } from 'react'
 
@@ -451,12 +451,12 @@ export const OVERRIDES: Record<string, Override> = {
     defaultProps: { words: ['moderno', 'rápido', 'accesible', 'hermoso'] },
   },
   'typewriter-effect': { exportName: 'TypewriterEffectSmooth' },
-  'colourful-text': { exportName: 'ColourfulText', props: { text: P.text('tgh', 'Texto') } },
+  'colourful-text': { exportName: 'ColourfulText', props: { text: P.text('Puzel', 'Texto') } },
   'encrypted-text': {
     exportName: 'EncryptedText',
     props: { text: P.text('Bienvenido a la Matrix', 'Texto'), revealDelayMs: P.num(50, 10, 300, 5, 'Retardo por letra (ms)') },
   },
-  'text-hover-effect': { exportName: 'TextHoverEffect', props: { text: P.text('TGH', 'Texto'), duration: P.num(0, 0, 2, 0.1, 'Duración') }, preview: { height: 320, layout: 'centered', theme: 'both' } },
+  'text-hover-effect': { exportName: 'TextHoverEffect', props: { text: P.text('PUZEL', 'Texto'), duration: P.num(0, 0, 2, 0.1, 'Duración') }, preview: { height: 320, layout: 'centered', theme: 'both' } },
   'container-text-flip': { exportName: 'ContainerTextFlip', props: { interval: P.num(3000, 500, 10000, 100, 'Intervalo (ms)'), animationDuration: P.num(700, 100, 3000, 50, 'Animación (ms)') }, defaultProps: { words: ['mejor', 'moderno', 'bonito', 'increíble'] } },
   'layout-text-flip': { exportName: 'LayoutTextFlip', props: { text: P.text('Crea interfaces ', 'Texto fijo'), duration: P.num(3000, 500, 10000, 100, 'Intervalo (ms)') }, defaultProps: { words: ['animadas', 'accesibles', 'rápidas', 'hermosas'] } },
   meteors: { exportName: 'Meteors', props: { number: P.num(20, 1, 80, 1, 'Cantidad') } },
@@ -619,7 +619,7 @@ async function pool<T>(xs: T[], n: number, fn: (x: T) => Promise<void>) {
 }
 
 async function tryFetch(url: string): Promise<RegItem | 'pro' | null> {
-  const r = await fetch(url, { headers: { 'user-agent': 'tgh-registry-importer', accept: 'application/json' } })
+  const r = await fetch(url, { headers: { 'user-agent': 'puzel-registry-importer', accept: 'application/json' } })
   if (r.status === 401 || r.status === 403) return 'pro'
   if (!r.ok) return null
   return (await r.json()) as RegItem

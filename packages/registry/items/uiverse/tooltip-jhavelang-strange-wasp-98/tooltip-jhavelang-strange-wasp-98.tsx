@@ -8,7 +8,7 @@ export interface TooltipJhavelangStrangeWasp98Props {
 export function TooltipJhavelangStrangeWasp98({ text = "Uiverse.io", className }: TooltipJhavelangStrangeWasp98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-jhavelang-strange-wasp-98 " + className : "tgh-uiverse-tooltip-jhavelang-strange-wasp-98"}
+      className={className ? "puzel-uiverse-tooltip-jhavelang-strange-wasp-98 " + className : "puzel-uiverse-tooltip-jhavelang-strange-wasp-98"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

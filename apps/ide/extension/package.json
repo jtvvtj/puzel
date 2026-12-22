@@ -17,10 +17,16 @@
     "configuration": {
       "title": "Puzel",
       "properties": {
+        "puzel.root": {
+          "type": "string",
+          "default": "",
+          "description": "Carpeta del repo de Puzel. Vacío: la que se fijó al compilar el IDE o la variable PUZEL_ROOT.",
+          "scope": "machine"
+        },
         "puzel.tghRoot": {
           "type": "string",
           "default": "",
-          "description": "Carpeta del repo de tgh (libro + Puzel). Vacío: la que se fijó al compilar el IDE o la variable TGH_ROOT.",
+          "markdownDeprecationMessage": "Ahora se llama `puzel.root`. Este ajuste se sigue leyendo si el nuevo está vacío.",
           "scope": "machine"
         },
         "puzel.studioUrl": {
@@ -147,6 +153,7 @@
       "supported": "limited",
       "description": "En carpetas no confiables Puzel no ejecuta comandos en el proyecto.",
       "restrictedConfigurations": [
+        "puzel.root",
         "puzel.tghRoot",
         "puzel.studioUrl"
       ]

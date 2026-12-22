@@ -1,4 +1,4 @@
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card {
   width: 190px;
   height: 120px;
   transition: all .5s;
@@ -8,12 +8,12 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card:hover {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card:hover {
   height: 260px;
   background: linear-gradient(360deg, #edededc5 60%, hsla(0, 0%, 13%, 1) 70%);
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .header {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .header {
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -23,11 +23,11 @@
   margin-bottom: 16px;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .header .img-box {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .header .img-box {
   width: 50px;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .header .title {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .header .title {
   font-size: 1em;
   letter-spacing: .1em;
   font-weight: 900;
@@ -37,28 +37,28 @@
   color: #edededc5;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card:hover .header {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card:hover .header {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 96%);
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card:hover .card .header .title {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card:hover .card .header .title {
   padding: 0;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content {
   display: block;
   text-align: left;
   color: #212121;
   margin: 0 18px;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content p {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content p {
   transition: all .5s;
   font-size: .8em;
   margin-bottom: 8px;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content a {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content a {
   color: #1d8122;
   cursor: pointer;
   transition: all .5s;
@@ -67,6 +67,6 @@
   text-transform: uppercase;
 }
 
-.tgh-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content .btn-link:hover {
+.puzel-uiverse-card-joe-watson-sbf-wise-quail-35 .card .content .btn-link:hover {
   border-bottom: 1px solid #1d8122;
 }

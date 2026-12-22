@@ -8,7 +8,7 @@ export interface FooterWithAFormProps {
 export function FooterWithAForm({ buttonText = "Subscribe", className }: FooterWithAFormProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10">

@@ -8,7 +8,7 @@ export interface RadioSpj2401devLuckyMoth60Props {
 export function RadioSpj2401devLuckyMoth60({ text = "Frameworks", className }: RadioSpj2401devLuckyMoth60Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-spj2401dev-lucky-moth-60 " + className : "tgh-uiverse-radio-spj2401dev-lucky-moth-60"}
+      className={className ? "puzel-uiverse-radio-spj2401dev-lucky-moth-60 " + className : "puzel-uiverse-radio-spj2401dev-lucky-moth-60"}
       style={{ display: "contents" }}
     >
       <fieldset>

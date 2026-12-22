@@ -6,7 +6,7 @@ export interface LoaderHtwarriors108MassiveDodo50Props {
 export function LoaderHtwarriors108MassiveDodo50({ className }: LoaderHtwarriors108MassiveDodo50Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-htwarriors108-massive-dodo-50 " + className : "tgh-uiverse-loader-htwarriors108-massive-dodo-50"}
+      className={className ? "puzel-uiverse-loader-htwarriors108-massive-dodo-50 " + className : "puzel-uiverse-loader-htwarriors108-massive-dodo-50"}
       style={{ display: "contents" }}
     >
       <div className="cube">

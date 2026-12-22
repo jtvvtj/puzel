@@ -8,7 +8,7 @@ export interface Button0xnihilismPrettyFireant33Props {
 export function Button0xnihilismPrettyFireant33({ text = "Powered By", className }: Button0xnihilismPrettyFireant33Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-0xnihilism-pretty-fireant-33 " + className : "tgh-uiverse-button-0xnihilism-pretty-fireant-33"}
+      className={className ? "puzel-uiverse-button-0xnihilism-pretty-fireant-33 " + className : "puzel-uiverse-button-0xnihilism-pretty-fireant-33"}
       style={{ display: "contents" }}
     >
       <div className="button-container">

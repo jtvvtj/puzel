@@ -6,7 +6,7 @@ export interface InputCobpLazyFrog59Props {
 export function InputCobpLazyFrog59({ className }: InputCobpLazyFrog59Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-cobp-lazy-frog-59 " + className : "tgh-uiverse-input-cobp-lazy-frog-59"}
+      className={className ? "puzel-uiverse-input-cobp-lazy-frog-59 " + className : "puzel-uiverse-input-cobp-lazy-frog-59"}
       style={{ display: "contents" }}
     >
       <div className="container">

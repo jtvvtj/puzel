@@ -1,4 +1,4 @@
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -8,12 +8,12 @@
   padding: 0;
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li {
   list-style: none;
   margin: 0 5px;
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a span {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a span {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -30,7 +30,7 @@
   font-weight: 900;
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a {
   text-decoration: none;
   display: block;
   width: 200px;
@@ -42,7 +42,7 @@
   box-shadow: -20px 20px 10px rgba(0,0,0,.5);
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a:before {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a:before {
   content: '';
   position: absolute;
   top: 10px;
@@ -54,7 +54,7 @@
   transform: rotate(0deg) skewY(-45deg);
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a:after {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a:after {
   content: '';
   position: absolute;
   bottom: -20px;
@@ -66,23 +66,23 @@
   transform: rotate(0deg) skewX(-45deg);
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a:hover {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li a:hover {
   transform: rotate(-30deg) skew(25deg) translate(20px,-15px);
   box-shadow: -50px 50px 50px rgba(0,0,0,.5);
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover span {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover span {
   color: #fff;
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover:nth-child(1) a {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover:nth-child(1) a {
   background: #00aced;
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover:nth-child(1) a:before {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover:nth-child(1) a:before {
   background: #097aa5;
 }
 
-.tgh-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover:nth-child(1) a:after {
+.puzel-uiverse-card-jaydipprajapati1910-popular-walrus-75 ul li:hover:nth-child(1) a:after {
   background: #53b9e0;
 }

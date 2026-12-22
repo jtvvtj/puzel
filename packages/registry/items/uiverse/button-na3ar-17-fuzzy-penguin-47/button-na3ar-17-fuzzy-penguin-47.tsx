@@ -8,7 +8,7 @@ export interface ButtonNa3ar17FuzzyPenguin47Props {
 export function ButtonNa3ar17FuzzyPenguin47({ text = "S", className }: ButtonNa3ar17FuzzyPenguin47Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-na3ar-17-fuzzy-penguin-47 " + className : "tgh-uiverse-button-na3ar-17-fuzzy-penguin-47"}
+      className={className ? "puzel-uiverse-button-na3ar-17-fuzzy-penguin-47 " + className : "puzel-uiverse-button-na3ar-17-fuzzy-penguin-47"}
       style={{ display: "contents" }}
     >
       <div className="container">

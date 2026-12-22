@@ -8,7 +8,7 @@ export interface ButtonPradeepsaranbishnoiDullMole49Props {
 export function ButtonPradeepsaranbishnoiDullMole49({ text = "Button", className }: ButtonPradeepsaranbishnoiDullMole49Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49 " + className : "tgh-uiverse-button-pradeepsaranbishnoi-dull-mole-49"}
+      className={className ? "puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49 " + className : "puzel-uiverse-button-pradeepsaranbishnoi-dull-mole-49"}
       style={{ display: "contents" }}
     >
       <div className="voltage-button">

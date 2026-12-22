@@ -8,7 +8,7 @@ export interface TooltipSeyedMohsenMousaviRedPanda0Props {
 export function TooltipSeyedMohsenMousaviRedPanda0({ text = "Uiverse.io :) Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", className }: TooltipSeyedMohsenMousaviRedPanda0Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 " + className : "tgh-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0"}
+      className={className ? "puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0 " + className : "puzel-uiverse-tooltip-seyed-mohsen-mousavi-red-panda-0"}
       style={{ display: "contents" }}
     >
       <div className="tooltip-container">

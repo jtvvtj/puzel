@@ -6,7 +6,7 @@ export interface CheckboxGalahhadMightyWarthog42Props {
 export function CheckboxGalahhadMightyWarthog42({ className }: CheckboxGalahhadMightyWarthog42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-galahhad-mighty-warthog-42 " + className : "tgh-uiverse-checkbox-galahhad-mighty-warthog-42"}
+      className={className ? "puzel-uiverse-checkbox-galahhad-mighty-warthog-42 " + className : "puzel-uiverse-checkbox-galahhad-mighty-warthog-42"}
       style={{ display: "contents" }}
     >
       <label className="ui-bookmark">

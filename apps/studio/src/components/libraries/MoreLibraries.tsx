@@ -15,7 +15,7 @@ import type { DownloadableLib, FetchJob } from '../../../lib-fetch-plugin'
 
 async function loadLibs(): Promise<DownloadableLib[] | null> {
   try {
-    const r = await fetch('/__tgh/libs')
+    const r = await fetch('/__puzel/libs')
     return r.ok ? ((await r.json()) as DownloadableLib[]) : null
   } catch {
     return null
@@ -34,7 +34,7 @@ function useFetchJob(onFinish: () => void) {
     let timer = 0
     const poll = async () => {
       try {
-        const r = await fetch('/__tgh/libs/job')
+        const r = await fetch('/__puzel/libs/job')
         const j = r.ok ? ((await r.json()) as FetchJob | null) : null
         if (stop) return
         setJob((prev) => {
@@ -107,7 +107,7 @@ function LibraryCard({ lib, local, job, onStart }: { lib: DownloadableLib; local
 
   async function download() {
     setError(null)
-    const r = await fetch(`/__tgh/libs/${lib.library}/fetch?thumbs=1`, { method: 'POST', headers: { 'x-tgh-action': 'fetch-lib' } }).catch(() => null)
+    const r = await fetch(`/__puzel/libs/${lib.library}/fetch?thumbs=1`, { method: 'POST', headers: { 'x-puzel-action': 'fetch-lib' } }).catch(() => null)
     if (!r || !r.ok) return setError(r?.status === 409 ? t('pantalla-shell.librerias.error_ya_descargando') : t('pantalla-shell.librerias.error_no_iniciar'))
     onStart()
   }

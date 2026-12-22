@@ -1,4 +1,4 @@
-.tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification {
+.puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification {
   width: 250px;
   height: 60px;
   color: black;
@@ -8,8 +8,8 @@
   grid-auto-flow: column;
   align-items: center;
   justify-items: center;
-  -webkit-animation-name: pulse-tgh-uiverse-notification-fujitawa-slimy-vampirebat-16;
-  animation-name: pulse-tgh-uiverse-notification-fujitawa-slimy-vampirebat-16;
+  -webkit-animation-name: pulse-puzel-uiverse-notification-fujitawa-slimy-vampirebat-16;
+  animation-name: pulse-puzel-uiverse-notification-fujitawa-slimy-vampirebat-16;
   -webkit-animation-duration: 1s;
   animation-duration: 1s;
   -webkit-animation-fill-mode: both;
@@ -18,19 +18,19 @@
   border: 3px solid #ece0b4;
 }
 
-.tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification:hover  button.ff3 {
+.puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification:hover  button.ff3 {
   background-color: #f4e0a6;
 }
 
-.tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification:hover {
+.puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification:hover {
   border-color: #f4e0a6;
 }
 
-.tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification:hover .lvl {
+.puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 .notification:hover .lvl {
   border-color: #f4e0a6;
 }
 
-.tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 button.ff3 {
+.puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 button.ff3 {
   background-color: #ece0b4;
   height: 100%;
   display: flex;
@@ -45,7 +45,7 @@
   font-weight: bold;
 }
 
-.tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 .lvl {
+.puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 .lvl {
   background: white;
   padding: 6px;
   border-radius: 100px;
@@ -56,7 +56,7 @@
   top: -10px;
 }
 
-@-webkit-keyframes pulse-tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 {
+@-webkit-keyframes pulse-puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 {
   0% {
     -webkit-transform: scale3d(1, 1, 1);
     transform: scale3d(1, 1, 1);
@@ -73,7 +73,7 @@
   }
 }
 
-@keyframes pulse-tgh-uiverse-notification-fujitawa-slimy-vampirebat-16 {
+@keyframes pulse-puzel-uiverse-notification-fujitawa-slimy-vampirebat-16 {
   0% {
     -webkit-transform: scale3d(1, 1, 1);
     transform: scale3d(1, 1, 1);

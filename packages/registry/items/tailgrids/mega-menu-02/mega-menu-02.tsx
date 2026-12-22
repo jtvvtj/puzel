@@ -10,7 +10,7 @@ export interface MegaMenu02Props {
 export function MegaMenu02({ text = "Resources", className }: MegaMenu02Props) {
   return (
     <div
-      className={className ? "tgh-tailgrids-mega-menu-02 " + className : "tgh-tailgrids-mega-menu-02"}
+      className={className ? "puzel-tailgrids-mega-menu-02 " + className : "puzel-tailgrids-mega-menu-02"}
       style={{ display: "contents" }}
     >
       <AlpineScope className="contents">

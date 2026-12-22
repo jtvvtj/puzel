@@ -1,6 +1,6 @@
 /* you can choose any color you want. don't be afraid to experiment  */
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .input, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .input, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button {
   width: 100%;
   height: 40px;
   position: relative;
@@ -8,17 +8,17 @@
   border: 0.1px solid #575cb5;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button {
   background: #6d74e3;
   border: none;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper {
   position: relative;
   transform: skewY(-14deg);
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button {
   position: relative;
   list-style: none;
   width: 200px;
@@ -27,7 +27,7 @@
   color: white;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li::before, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button::before {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li::before, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button::before {
   position: absolute;
   content: '';
   background: #6d74e3;
@@ -40,7 +40,7 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li::after, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button::after {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li::after, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button::after {
   position: absolute;
   content: '';
   background: #6d74e3;
@@ -53,64 +53,64 @@
   transition: 0.3s;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(1)::after, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(1)::before {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(1)::after, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(1)::before {
   background-color: #d8daf7;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(2)::after, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(2)::before {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(2)::after, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(2)::before {
   background-color: #c2c5f3;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(3)::after, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(3)::before {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(3)::after, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:nth-child(3)::before {
   background-color: #989deb;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li .input {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li .input {
   outline: none;
   border: none;
   color: black;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li .input::placeholder {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li .input::placeholder {
   color: black;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(1) .input {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(1) .input {
   background: #d8daf7;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(2) .input {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(2) .input {
   background: #c2c5f3;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(3) .input {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(3) .input {
   background: #989deb;
 }
 
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(1) .input:focus {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(1) .input:focus {
   outline: none;
   border: 3.5px solid #d8daf7;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(2) .input:focus {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(2) .input:focus {
   outline: none;
   border: 3.5px solid #c2c5f3;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(3) .input:focus {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 li:nth-child(3) .input:focus {
   outline: none;
   border: 3.5px solid #989deb;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:hover, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 .wrapper li:hover, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover {
   transform: translateX(-20px);
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover::before, .tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover::after {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover::before, .puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:hover::after {
   background: #575cb5;
 }
 
-.tgh-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:active {
+.puzel-uiverse-form-andrew-demchenk0-ordinary-lizard-16 button:active {
   transform: translateX(0px);
 }

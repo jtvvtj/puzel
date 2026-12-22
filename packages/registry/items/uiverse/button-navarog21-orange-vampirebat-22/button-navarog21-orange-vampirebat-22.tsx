@@ -8,7 +8,7 @@ export interface ButtonNavarog21OrangeVampirebat22Props {
 export function ButtonNavarog21OrangeVampirebat22({ text = "Send", className }: ButtonNavarog21OrangeVampirebat22Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-navarog21-orange-vampirebat-22 " + className : "tgh-uiverse-button-navarog21-orange-vampirebat-22"}
+      className={className ? "puzel-uiverse-button-navarog21-orange-vampirebat-22 " + className : "puzel-uiverse-button-navarog21-orange-vampirebat-22"}
       style={{ display: "contents" }}
     >
       <button>

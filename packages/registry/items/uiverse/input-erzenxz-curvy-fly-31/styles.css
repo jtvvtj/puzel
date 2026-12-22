@@ -1,4 +1,4 @@
-.tgh-uiverse-input-erzenxz-curvy-fly-31 .input {
+.puzel-uiverse-input-erzenxz-curvy-fly-31 .input {
   background-color: #F4F4F4;
   border: none;
   border-radius: 10px;
@@ -18,16 +18,16 @@
   transition: background-color 0.3s ease-in-out;
 }
 
-.tgh-uiverse-input-erzenxz-curvy-fly-31 .input:focus {
+.puzel-uiverse-input-erzenxz-curvy-fly-31 .input:focus {
   background-color: #EAEAEA;
 }
 
-.tgh-uiverse-input-erzenxz-curvy-fly-31 .input:disabled {
+.puzel-uiverse-input-erzenxz-curvy-fly-31 .input:disabled {
   background-color: #DADADA;
   color: #A3A3A3;
 }
 
-.tgh-uiverse-input-erzenxz-curvy-fly-31 .input:read-only {
+.puzel-uiverse-input-erzenxz-curvy-fly-31 .input:read-only {
   background-color: #F4F4F4;
   color: #A3A3A3;
   cursor: not-allowed;

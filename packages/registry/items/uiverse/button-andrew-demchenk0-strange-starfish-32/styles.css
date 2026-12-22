@@ -1,4 +1,4 @@
-.tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 .button {
+.puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 .button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 .lable {
+.puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 .lable {
   line-height: 20px;
   font-size: 17px;
   color: #fff;
@@ -20,15 +20,15 @@
   letter-spacing: 1px;
 }
 
-.tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 .button:hover {
+.puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 .button:hover {
   background: #056DFA;
 }
 
-.tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 .button:hover .svg-icon {
-  animation: msg-tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 2s linear infinite;
+.puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 .button:hover .svg-icon {
+  animation: msg-puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 2s linear infinite;
 }
 
-@keyframes msg-tgh-uiverse-button-andrew-demchenk0-strange-starfish-32 {
+@keyframes msg-puzel-uiverse-button-andrew-demchenk0-strange-starfish-32 {
   0% {
     transform: translate(0, 0) scale(1);
   }

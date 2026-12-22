@@ -8,7 +8,7 @@ export interface FormAkshatPatel28RareCobra61Props {
 export function FormAkshatPatel28RareCobra61({ text = "Log in", className }: FormAkshatPatel28RareCobra61Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-akshat-patel28-rare-cobra-61 " + className : "tgh-uiverse-form-akshat-patel28-rare-cobra-61"}
+      className={className ? "puzel-uiverse-form-akshat-patel28-rare-cobra-61 " + className : "puzel-uiverse-form-akshat-patel28-rare-cobra-61"}
       style={{ display: "contents" }}
     >
       <div className="form-container">

@@ -8,7 +8,7 @@ export interface SwitchAmitDasitAverageRobin42Props {
 export function SwitchAmitDasitAverageRobin42({ text = "Night", className }: SwitchAmitDasitAverageRobin42Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-amit-dasit-average-robin-42 " + className : "tgh-uiverse-switch-amit-dasit-average-robin-42"}
+      className={className ? "puzel-uiverse-switch-amit-dasit-average-robin-42 " + className : "puzel-uiverse-switch-amit-dasit-average-robin-42"}
       style={{ display: "contents" }}
     >
       <input id="checkbox_toggle" type="checkbox" className="check" />

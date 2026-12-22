@@ -6,7 +6,7 @@ export interface SelectAccentColorProps {
 export function SelectAccentColor({ className }: SelectAccentColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <select className="select select-accent" defaultValue="Color scheme">

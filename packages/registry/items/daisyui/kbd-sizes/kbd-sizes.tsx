@@ -8,7 +8,7 @@ export interface KbdSizesProps {
 export function KbdSizes({ text = "Xsmall", className }: KbdSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <kbd className="kbd kbd-xs">{text}</kbd>

@@ -8,7 +8,7 @@ export interface CheckboxUmangladhaBigSheep9Props {
 export function CheckboxUmangladhaBigSheep9({ text = "To-do", className }: CheckboxUmangladhaBigSheep9Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-umangladha-big-sheep-9 " + className : "tgh-uiverse-checkbox-umangladha-big-sheep-9"}
+      className={className ? "puzel-uiverse-checkbox-umangladha-big-sheep-9 " + className : "puzel-uiverse-checkbox-umangladha-big-sheep-9"}
       style={{ display: "contents" }}
     >
       <div className="checkbox-wrapper">

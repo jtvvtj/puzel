@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-shoh2008-cowardly-catfish-27 .checkbox-wrapper-25 input[type="checkbox"] {
+.puzel-uiverse-switch-shoh2008-cowardly-catfish-27 .checkbox-wrapper-25 input[type="checkbox"] {
   background-image: -webkit-linear-gradient(hsla(0,0%,0%,.1), hsla(0,0%,100%,.1)),
                       -webkit-linear-gradient(left, #f66 50%, #6cf 50%);
   background-size: 100% 100%, 200% 100%;
@@ -17,7 +17,7 @@
   -webkit-transition: .25s;
 }
 
-.tgh-uiverse-switch-shoh2008-cowardly-catfish-27 .checkbox-wrapper-25 input[type="checkbox"]:after {
+.puzel-uiverse-switch-shoh2008-cowardly-catfish-27 .checkbox-wrapper-25 input[type="checkbox"]:after {
   background-color: #eee;
   background-image: -webkit-linear-gradient(hsla(0,0%,100%,.1), hsla(0,0%,0%,.1));
   border-radius: 25px;
@@ -31,7 +31,7 @@
   width: 50px;
 }
 
-.tgh-uiverse-switch-shoh2008-cowardly-catfish-27 .checkbox-wrapper-25 input[type="checkbox"]:checked {
+.puzel-uiverse-switch-shoh2008-cowardly-catfish-27 .checkbox-wrapper-25 input[type="checkbox"]:checked {
   background-position: 0 0, 35px 0;
   padding-left: 25px;
   padding-right: 0;

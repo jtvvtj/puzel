@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input {
+.puzel-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input {
   display: flex;
   flex-direction: row;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -7,11 +7,11 @@
   color: white;
 }
 
-.tgh-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input input[type="radio"] {
+.puzel-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input input[type="radio"] {
   display: none;
 }
 
-.tgh-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input label {
+.puzel-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input label {
   display: flex;
   align-items: center;
   padding: 10px;
@@ -24,7 +24,7 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input label:before {
+.puzel-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input label:before {
   content: "";
   display: block;
   position: absolute;
@@ -39,19 +39,19 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tgh-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input input[type="radio"]:checked + label:before {
+.puzel-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input input[type="radio"]:checked + label:before {
   background-color: green;
   top: 0;
 }
 
-.tgh-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input input[type="radio"]:checked + label {
+.puzel-uiverse-radio-yaya12085-wonderful-owl-52 .radio-input input[type="radio"]:checked + label {
   background-color: royalblue;
   color: #fff;
   border-color: rgb(129, 235, 129);
-  animation: radio-translate-tgh-uiverse-radio-yaya12085-wonderful-owl-52 0.5s ease-in-out;
+  animation: radio-translate-puzel-uiverse-radio-yaya12085-wonderful-owl-52 0.5s ease-in-out;
 }
 
-@keyframes radio-translate-tgh-uiverse-radio-yaya12085-wonderful-owl-52 {
+@keyframes radio-translate-puzel-uiverse-radio-yaya12085-wonderful-owl-52 {
   0% {
     transform: translateX(0);
   }

@@ -1,4 +1,4 @@
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .card-client {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .card-client {
   background: #2cb5a0;
   width: 13rem;
   padding-top: 25px;
@@ -14,11 +14,11 @@
   transition: all 0.3s ease;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .card-client:hover {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .card-client:hover {
   transform: translateY(-10px);
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .user-picture {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .user-picture {
   overflow: hidden;
   object-fit: cover;
   width: 5rem;
@@ -31,25 +31,25 @@
   margin: auto;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .user-picture svg {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .user-picture svg {
   width: 2.5rem;
   fill: currentColor;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .name-client {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .name-client {
   margin: 0;
   margin-top: 20px;
   font-weight: 600;
   font-size: 18px;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .name-client span {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .name-client span {
   display: block;
   font-weight: 200;
   font-size: 16px;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media:before {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media:before {
   content: " ";
   display: block;
   width: 100%;
@@ -58,24 +58,24 @@
   background: #7cdacc;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a {
   position: relative;
   margin-right: 15px;
   text-decoration: none;
   color: inherit;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a:last-child {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a:last-child {
   margin-right: 0;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a svg {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a svg {
   width: 1.1rem;
   fill: currentColor;
 }
 
 /*-- Tooltip Social Media --*/
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .tooltip-social {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .tooltip-social {
   background: #262626;
   display: block;
   position: absolute;
@@ -92,7 +92,7 @@
   z-index: 1;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .tooltip-social:after {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .tooltip-social:after {
   content: " ";
   position: absolute;
   bottom: 1px;
@@ -103,11 +103,11 @@
   transform: translate(-50%, 100%);
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a .tooltip-social:after {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a .tooltip-social:after {
   border-top-color: #262626;
 }
 
-.tgh-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a:hover .tooltip-social {
+.puzel-uiverse-card-abrahamcalsin-grumpy-ape-40 .social-media a:hover .tooltip-social {
   opacity: 1;
   transform: translate(-50%, -130%);
 }

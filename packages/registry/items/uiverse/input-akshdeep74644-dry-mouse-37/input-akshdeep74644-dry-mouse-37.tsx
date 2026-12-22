@@ -8,7 +8,7 @@ export interface InputAkshdeep74644DryMouse37Props {
 export function InputAkshdeep74644DryMouse37({ text = "Full Name", className }: InputAkshdeep74644DryMouse37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-akshdeep74644-dry-mouse-37 " + className : "tgh-uiverse-input-akshdeep74644-dry-mouse-37"}
+      className={className ? "puzel-uiverse-input-akshdeep74644-dry-mouse-37 " + className : "puzel-uiverse-input-akshdeep74644-dry-mouse-37"}
       style={{ display: "contents" }}
     >
       <section>

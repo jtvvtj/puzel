@@ -8,7 +8,7 @@ export interface FormKhelversHotPanther2Props {
 export function FormKhelversHotPanther2({ text = "Login", className }: FormKhelversHotPanther2Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-khelvers-hot-panther-2 " + className : "tgh-uiverse-form-khelvers-hot-panther-2"}
+      className={className ? "puzel-uiverse-form-khelvers-hot-panther-2 " + className : "puzel-uiverse-form-khelvers-hot-panther-2"}
       style={{ display: "contents" }}
     >
       <div className="login-container">

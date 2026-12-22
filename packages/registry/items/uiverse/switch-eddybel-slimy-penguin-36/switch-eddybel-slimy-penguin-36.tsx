@@ -6,7 +6,7 @@ export interface SwitchEddybelSlimyPenguin36Props {
 export function SwitchEddybelSlimyPenguin36({ className }: SwitchEddybelSlimyPenguin36Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-eddybel-slimy-penguin-36 " + className : "tgh-uiverse-switch-eddybel-slimy-penguin-36"}
+      className={className ? "puzel-uiverse-switch-eddybel-slimy-penguin-36 " + className : "puzel-uiverse-switch-eddybel-slimy-penguin-36"}
       style={{ display: "contents" }}
     >
       <label className="switch">

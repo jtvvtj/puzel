@@ -8,7 +8,7 @@ export interface CheckboxWhitenervosaOrangeChipmunk72Props {
 export function CheckboxWhitenervosaOrangeChipmunk72({ text = "Toggle Me", className }: CheckboxWhitenervosaOrangeChipmunk72Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-checkbox-whitenervosa-orange-chipmunk-72 " + className : "tgh-uiverse-checkbox-whitenervosa-orange-chipmunk-72"}
+      className={className ? "puzel-uiverse-checkbox-whitenervosa-orange-chipmunk-72 " + className : "puzel-uiverse-checkbox-whitenervosa-orange-chipmunk-72"}
       style={{ display: "contents" }}
     >
       <div className="customCheckBoxHolder">

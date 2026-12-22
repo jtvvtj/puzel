@@ -6,7 +6,7 @@ export interface RadioYaya12085SpicyDingo98Props {
 export function RadioYaya12085SpicyDingo98({ className }: RadioYaya12085SpicyDingo98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-yaya12085-spicy-dingo-98 " + className : "tgh-uiverse-radio-yaya12085-spicy-dingo-98"}
+      className={className ? "puzel-uiverse-radio-yaya12085-spicy-dingo-98 " + className : "puzel-uiverse-radio-yaya12085-spicy-dingo-98"}
       style={{ display: "contents" }}
     >
       <div className="radio-input">

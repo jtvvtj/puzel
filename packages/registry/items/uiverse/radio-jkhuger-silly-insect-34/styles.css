@@ -1,8 +1,8 @@
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .rating {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .rating {
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .card {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .card {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -14,7 +14,7 @@
   width: 33rem;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .rating-container {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .rating-container {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -25,19 +25,19 @@
   width: 100%;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .rating {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .rating {
   background-color: rgba(0, 0, 16, 0.8);
   padding: 0.4rem 0.4rem 0.1rem 0.4rem;
   border-radius: 2.2rem;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .rating-form {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .rating-form {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .svg {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .svg {
   fill: rgb(242, 242, 242);
   height: 3.6rem;
   width: 3.6rem;
@@ -47,37 +47,37 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .rating-form-2 svg {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .rating-form-2 svg {
   height: 3rem;
   width: 3rem;
   margin: 0.5rem;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 #radios label {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 #radios label {
   position: relative;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .super-happy, .tgh-uiverse-radio-jkhuger-silly-insect-34 [type="radio"] {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .super-happy, .puzel-uiverse-radio-jkhuger-silly-insect-34 [type="radio"] {
   position: absolute;
   opacity: 0;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .input, .tgh-uiverse-radio-jkhuger-silly-insect-34 [type="radio"] + svg {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .input, .puzel-uiverse-radio-jkhuger-silly-insect-34 [type="radio"] + svg {
   -webkit-transition: all 0.2s;
   transition: all 0.2s;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .super-happy[class="super-happy"]:hover + svg, .tgh-uiverse-radio-jkhuger-silly-insect-34 .super-happy[class="super-happy"]:checked + svg, .tgh-uiverse-radio-jkhuger-silly-insect-34 .super-happy[class="super-happy"]:focus + svg {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .super-happy[class="super-happy"]:hover + svg, .puzel-uiverse-radio-jkhuger-silly-insect-34 .super-happy[class="super-happy"]:checked + svg, .puzel-uiverse-radio-jkhuger-silly-insect-34 .super-happy[class="super-happy"]:focus + svg {
   fill: rgb(0, 204, 79);
   transition: 1.5s;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .neutral[class="neutral"]:hover + svg, .tgh-uiverse-radio-jkhuger-silly-insect-34 .neutral[class="neutral"]:checked + svg, .tgh-uiverse-radio-jkhuger-silly-insect-34 .neutral[class="neutral"]:focus + svg {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .neutral[class="neutral"]:hover + svg, .puzel-uiverse-radio-jkhuger-silly-insect-34 .neutral[class="neutral"]:checked + svg, .puzel-uiverse-radio-jkhuger-silly-insect-34 .neutral[class="neutral"]:focus + svg {
   fill: rgb(232, 214, 0);
   transition: 1.5s;
 }
 
-.tgh-uiverse-radio-jkhuger-silly-insect-34 .super-sad[class="super-sad"]:hover + svg, .tgh-uiverse-radio-jkhuger-silly-insect-34 .super-sad[class="super-sad"]:checked + svg, .tgh-uiverse-radio-jkhuger-silly-insect-34 .super-sad[class="super-sad"]:focus + svg {
+.puzel-uiverse-radio-jkhuger-silly-insect-34 .super-sad[class="super-sad"]:hover + svg, .puzel-uiverse-radio-jkhuger-silly-insect-34 .super-sad[class="super-sad"]:checked + svg, .puzel-uiverse-radio-jkhuger-silly-insect-34 .super-sad[class="super-sad"]:focus + svg {
   fill: rgb(239, 42, 16);
   transition: 1.5s;
 }

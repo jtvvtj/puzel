@@ -8,7 +8,7 @@ export interface CardDavidMohseniBlackBobcat14Props {
 export function CardDavidMohseniBlackBobcat14({ text = "Front", className }: CardDavidMohseniBlackBobcat14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-david-mohseni-black-bobcat-14 " + className : "tgh-uiverse-card-david-mohseni-black-bobcat-14"}
+      className={className ? "puzel-uiverse-card-david-mohseni-black-bobcat-14 " + className : "puzel-uiverse-card-david-mohseni-black-bobcat-14"}
       style={{ display: "contents" }}
     >
       <div className="flip">

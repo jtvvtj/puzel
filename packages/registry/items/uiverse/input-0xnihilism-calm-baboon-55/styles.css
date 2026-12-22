@@ -1,10 +1,10 @@
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-container {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-container {
   position: relative;
   width: 250px;
   font-family: monospace;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input {
   width: 100%;
   padding: 15px;
   font-size: 18px;
@@ -20,7 +20,7 @@
   box-shadow: 5px 5px 0 #000, 10px 10px 0 #4a90e2;
 }
 
-@keyframes glitch-tgh-uiverse-input-0xnihilism-calm-baboon-55 {
+@keyframes glitch-puzel-uiverse-input-0xnihilism-calm-baboon-55 {
   0% {
     transform: translate(0);
   }
@@ -41,12 +41,12 @@
   }
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus {
-  animation: focus-pulse-tgh-uiverse-input-0xnihilism-calm-baboon-55 4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite,
-    glitch-tgh-uiverse-input-0xnihilism-calm-baboon-55 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus {
+  animation: focus-pulse-puzel-uiverse-input-0xnihilism-calm-baboon-55 4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite,
+    glitch-puzel-uiverse-input-0xnihilism-calm-baboon-55 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus::after {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus::after {
   content: "";
   position: absolute;
   top: -2px;
@@ -57,7 +57,7 @@
   z-index: -1;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus::before {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus::before {
   content: "";
   position: absolute;
   top: 0;
@@ -67,10 +67,10 @@
   background: black;
   z-index: -2;
   clip-path: inset(0 100% 0 0);
-  animation: glitch-slice-tgh-uiverse-input-0xnihilism-calm-baboon-55 4s steps(2, end) infinite;
+  animation: glitch-slice-puzel-uiverse-input-0xnihilism-calm-baboon-55 4s steps(2, end) infinite;
 }
 
-@keyframes glitch-slice-tgh-uiverse-input-0xnihilism-calm-baboon-55 {
+@keyframes glitch-slice-puzel-uiverse-input-0xnihilism-calm-baboon-55 {
   0% {
     clip-path: inset(0 100% 0 0);
   }
@@ -106,7 +106,7 @@
   }
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-label {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-label {
   position: absolute;
   left: -3px;
   top: -35px;
@@ -120,17 +120,17 @@
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus + .brutalist-label {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus + .brutalist-label {
   transform: rotate(0deg) scale(1.05);
   background-color: #4a90e2;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .smooth-type {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .smooth-type {
   position: relative;
   overflow: hidden;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .smooth-type::before {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .smooth-type::before {
   content: "";
   position: absolute;
   top: 0;
@@ -143,12 +143,12 @@
   transition: opacity 0.3s ease;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .smooth-type:focus::before {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .smooth-type:focus::before {
   opacity: 1;
-  animation: type-gradient-tgh-uiverse-input-0xnihilism-calm-baboon-55 2s linear infinite;
+  animation: type-gradient-puzel-uiverse-input-0xnihilism-calm-baboon-55 2s linear infinite;
 }
 
-@keyframes type-gradient-tgh-uiverse-input-0xnihilism-calm-baboon-55 {
+@keyframes type-gradient-puzel-uiverse-input-0xnihilism-calm-baboon-55 {
   0% {
     background-position: 300px 0;
   }
@@ -157,20 +157,20 @@
   }
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input::placeholder {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input::placeholder {
   color: #888;
   transition: color 0.3s ease;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus::placeholder {
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus::placeholder {
   color: transparent;
 }
 
-.tgh-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus {
-  animation: focus-pulse-tgh-uiverse-input-0xnihilism-calm-baboon-55 4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+.puzel-uiverse-input-0xnihilism-calm-baboon-55 .brutalist-input:focus {
+  animation: focus-pulse-puzel-uiverse-input-0xnihilism-calm-baboon-55 4s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
 
-@keyframes focus-pulse-tgh-uiverse-input-0xnihilism-calm-baboon-55 {
+@keyframes focus-pulse-puzel-uiverse-input-0xnihilism-calm-baboon-55 {
   0%,
   100% {
     border-color: #000;

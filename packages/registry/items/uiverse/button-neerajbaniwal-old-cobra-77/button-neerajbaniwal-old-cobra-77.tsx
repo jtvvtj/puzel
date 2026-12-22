@@ -6,7 +6,7 @@ export interface ButtonNeerajbaniwalOldCobra77Props {
 export function ButtonNeerajbaniwalOldCobra77({ className }: ButtonNeerajbaniwalOldCobra77Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-neerajbaniwal-old-cobra-77 " + className : "tgh-uiverse-button-neerajbaniwal-old-cobra-77"}
+      className={className ? "puzel-uiverse-button-neerajbaniwal-old-cobra-77 " + className : "puzel-uiverse-button-neerajbaniwal-old-cobra-77"}
       style={{ display: "contents" }}
     >
       <div className="container">

@@ -2,7 +2,7 @@
 I'm also too lazy to figure out how to add the arrow
 without excessive SVG. I know I'm not going to win, so
 why not just try to emulate the thing in the image */
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-container {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-container {
   --background: #fefbff;
   --inner-shadow: #9faef9;
   --inner-outline: #34217d;
@@ -31,25 +31,25 @@ why not just try to emulate the thing in the image */
     0px 4px 0px 7px var(--inner-outline-outer-bottom-1);
 }
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-icon {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-icon {
   display: inline-block;
   vertical-align: top;
   width: 1.5em;
 }
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-icon path {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-icon path {
   stroke-width: 2px;
   stroke: var(--inner-outline);
   stroke-linejoin: round;
 }
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-lines {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-lines {
   display: flex;
   flex-direction: column;
   gap: 0.4em;
 }
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-line-1 {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-line-1 {
   height: 0.2em;
   width: 4em;
   border-radius: 10em;
@@ -57,7 +57,7 @@ why not just try to emulate the thing in the image */
   background: var(--line-1);
 }
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-line-2 {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-line-2 {
   height: 0.2em;
   width: 3em;
   border-radius: 10em;
@@ -65,7 +65,7 @@ why not just try to emulate the thing in the image */
   background: var(--line-2);
 }
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip {
   position: absolute;
   display: flex;
   gap: 0.4em;
@@ -104,7 +104,7 @@ why not just try to emulate the thing in the image */
   border-radius: 0.2em;
 } */
 
-.tgh-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-container:hover .tooltip {
+.puzel-uiverse-tooltip-selfmadesystem-neat-emu-37 .tooltip-container:hover .tooltip {
   top: -4.5em;
   opacity: 1;
   visibility: visible;

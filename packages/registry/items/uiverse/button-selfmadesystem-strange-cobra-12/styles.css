@@ -1,7 +1,7 @@
 /* Yoinked from CodePen, but improved the animation
 so that it is smooth among other more minor things */
 
-.tgh-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button {
+.puzel-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button {
   display: block;
   cursor: pointer;
   color: white;
@@ -15,7 +15,7 @@ so that it is smooth among other more minor things */
   isolation: isolate;
 }
 
-.tgh-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button::before {
+.puzel-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button::before {
   content: "";
   position: absolute;
   top: 0;
@@ -24,25 +24,25 @@ so that it is smooth among other more minor things */
   height: 100%;
   background: linear-gradient(115deg,#4fcf70,#fad648,#a767e5,#12bcfe,#44ce7b);
   background-size: 25% 100%;
-  animation: an-at-keyframe-css-at-rule-that-translates-via-the-transform-property-the-background-by-negative-25-percent-of-its-width-so-that-it-gives-a-nice-border-animation_-We-use-the-translate-property-to-have-a-nice-transition-so-it_s-not-a-jerk-of-a-start-or-stop-tgh-uiverse-button-selfmadesystem-strange-cobra-12 .75s linear infinite;
+  animation: an-at-keyframe-css-at-rule-that-translates-via-the-transform-property-the-background-by-negative-25-percent-of-its-width-so-that-it-gives-a-nice-border-animation_-We-use-the-translate-property-to-have-a-nice-transition-so-it_s-not-a-jerk-of-a-start-or-stop-puzel-uiverse-button-selfmadesystem-strange-cobra-12 .75s linear infinite;
   animation-play-state: paused;
   translate: -5% 0%;
   transition: translate 0.25s ease-out;
 }
 
-.tgh-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button:hover::before {
+.puzel-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button:hover::before {
   animation-play-state: running;
   transition-duration: 0.75s;
   translate: 0% 0%;
 }
 
-@keyframes an-at-keyframe-css-at-rule-that-translates-via-the-transform-property-the-background-by-negative-25-percent-of-its-width-so-that-it-gives-a-nice-border-animation_-We-use-the-translate-property-to-have-a-nice-transition-so-it_s-not-a-jerk-of-a-start-or-stop-tgh-uiverse-button-selfmadesystem-strange-cobra-12 {
+@keyframes an-at-keyframe-css-at-rule-that-translates-via-the-transform-property-the-background-by-negative-25-percent-of-its-width-so-that-it-gives-a-nice-border-animation_-We-use-the-translate-property-to-have-a-nice-transition-so-it_s-not-a-jerk-of-a-start-or-stop-puzel-uiverse-button-selfmadesystem-strange-cobra-12 {
   to {
     transform: translateX(-25%);
   }
 }
 
-.tgh-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button span {
+.puzel-uiverse-button-selfmadesystem-strange-cobra-12 .codepen-button span {
   position: relative;
   display: block;
   padding: 1rem 1.5rem;

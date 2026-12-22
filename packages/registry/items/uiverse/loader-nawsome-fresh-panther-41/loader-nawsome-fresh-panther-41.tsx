@@ -6,7 +6,7 @@ export interface LoaderNawsomeFreshPanther41Props {
 export function LoaderNawsomeFreshPanther41({ className }: LoaderNawsomeFreshPanther41Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-nawsome-fresh-panther-41 " + className : "tgh-uiverse-loader-nawsome-fresh-panther-41"}
+      className={className ? "puzel-uiverse-loader-nawsome-fresh-panther-41 " + className : "puzel-uiverse-loader-nawsome-fresh-panther-41"}
       style={{ display: "contents" }}
     >
       <div className="gearbox">

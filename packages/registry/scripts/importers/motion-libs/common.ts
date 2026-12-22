@@ -16,9 +16,9 @@
  */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { createRequire } from 'node:module'
 import { basename, dirname, join, posix } from 'node:path'
+import { carpetaCache } from '../cache-privada'
 import { fileURLToPath } from 'node:url'
 import type { Category, ItemInput, PropField } from '../../../src/schema'
 import { detectProps, fetchJson, importRegistryItem } from '../shadcn-registry'
@@ -70,7 +70,7 @@ export const titleCase = (s: string) =>
 // ---------------------------------------------------------------------------------------------
 // Repos de GitHub (tarball cacheado)
 // ---------------------------------------------------------------------------------------------
-const CACHE = process.env.TGH_IMPORT_CACHE ?? join(tmpdir(), 'tgh-motion-libs-cache')
+const CACHE = carpetaCache('motion-libs')
 
 /** Descarga `owner/repo` (rama por defecto) y devuelve la ruta local extraída. */
 export function ensureRepo(repo: string): string {

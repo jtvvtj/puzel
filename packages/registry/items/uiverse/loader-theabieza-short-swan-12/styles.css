@@ -1,22 +1,22 @@
-.tgh-uiverse-loader-theabieza-short-swan-12 .container {
+.puzel-uiverse-loader-theabieza-short-swan-12 .container {
   width: fit-content;
   gap: 10px
 }
 
-.tgh-uiverse-loader-theabieza-short-swan-12 .folder {
+.puzel-uiverse-loader-theabieza-short-swan-12 .folder {
   width: min-content;
   margin: auto;
-  animation: float-tgh-uiverse-loader-theabieza-short-swan-12 2s infinite linear;
+  animation: float-puzel-uiverse-loader-theabieza-short-swan-12 2s infinite linear;
 }
 
-.tgh-uiverse-loader-theabieza-short-swan-12 .folder .top {
+.puzel-uiverse-loader-theabieza-short-swan-12 .folder .top {
   background-color: #FF8F56;
   width: 60px;
   height: 12px;
   border-top-right-radius: 10px;
 }
 
-.tgh-uiverse-loader-theabieza-short-swan-12 .folder .bottom {
+.puzel-uiverse-loader-theabieza-short-swan-12 .folder .bottom {
   background-color: #FFCE63;
   width: 100px;
   height: 70px;
@@ -24,14 +24,14 @@
   border-top-right-radius: 8px;
 }
 
-.tgh-uiverse-loader-theabieza-short-swan-12 .container .title {
+.puzel-uiverse-loader-theabieza-short-swan-12 .container .title {
   font-size: .9em;
   color: #283149;
   text-align: center;
   margin-top: 15px;
 }
 
-@keyframes float-tgh-uiverse-loader-theabieza-short-swan-12 {
+@keyframes float-puzel-uiverse-loader-theabieza-short-swan-12 {
   0% {
     transform: translatey(0px);
   }

@@ -8,7 +8,7 @@ export interface InputMrhyddennFluffyBird66Props {
 export function InputMrhyddennFluffyBird66({ text = "Name", className }: InputMrhyddennFluffyBird66Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-mrhyddenn-fluffy-bird-66 " + className : "tgh-uiverse-input-mrhyddenn-fluffy-bird-66"}
+      className={className ? "puzel-uiverse-input-mrhyddenn-fluffy-bird-66 " + className : "puzel-uiverse-input-mrhyddenn-fluffy-bird-66"}
       style={{ display: "contents" }}
     >
       <div className="form__group field">

@@ -1,4 +1,4 @@
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input {
   display: flex;
   box-shadow: inset 0px 0px 10px 1px #ffffff;
   border-radius: 25px;
@@ -6,19 +6,19 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input:has(input:nth-child(1):checked) {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input:has(input:nth-child(1):checked) {
   background: conic-gradient(from 300deg at 18% 50%, #e5719e, #7af4ec, #1a3271, #101a2e, #a859a0);
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input:has(input:nth-child(2):checked) {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input:has(input:nth-child(2):checked) {
   background: conic-gradient(from 300deg at 51% 50%, #e5719e, #7af4ec, #1a3271, #101a2e, #a859a0);
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input:has(input:nth-child(3):checked) {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input:has(input:nth-child(3):checked) {
   background: conic-gradient(from 300deg at 84% 50%, #e5719e, #7af4ec, #1a3271, #101a2e, #a859a0);
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"] {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"] {
   appearance: none;
   backdrop-filter: blur(16px);
   background-color: transparent;
@@ -31,7 +31,7 @@
   margin: 10px;
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]::before {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]::before {
   content: "";
   width: 0.5em;
   height: 0.5em;
@@ -43,16 +43,16 @@
   border: 1px solid #0000005d;
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]:hover::before {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]:hover::before {
   background-color: #7af4ec;
   box-shadow: 0px 0px 10px 1px #7af4ec;
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]:checked {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]:checked {
   background: conic-gradient(from 300deg at 50% 50%, #e5719e, #7af4ec, #1a3271, #101a2e, #a859a0);
 }
 
-.tgh-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]:checked::before {
+.puzel-uiverse-radio-shlomo20-tough-parrot-85 .radio-input input[type="radio"]:checked::before {
   /* transform: scale(1); */
   width: 1em;
   height: 1em;

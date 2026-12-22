@@ -1,4 +1,4 @@
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container {
   --UnChacked-color: hsl(0, 0%, 10%);
   --chacked-color: hsl(216, 100%, 60%);
   --font-color: white;
@@ -9,7 +9,7 @@
   --base-radius: 0.8em;
 }
 
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container {
   display: flex;
   align-items: center;
   position: relative;
@@ -21,43 +21,43 @@
 }
 
 /* Hide the default checkbox */
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input {
   display: none;
 }
 
 /* Base custom checkbox */
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark {
   background: var(--UnChacked-color);
   border-radius: var(--base-radius);
 
   display: flex;
   padding: 0.5em;
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .icon {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .icon {
   width: var(--icon-size);
   height: auto;
   filter: drop-shadow(0px 2px var(--base-radius) rgba(0, 0, 0, 0.25));
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .name {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .name {
   margin: 0 0.25em;
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .Yes {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .Yes {
   width: 0;
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .name.Yes {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .name.Yes {
   display: none;
 }
 
 /* action custom checkbox */
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:hover .checkmark, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:hover .icon, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:hover .name {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:hover .checkmark, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:hover .icon, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:hover .name {
   transform: scale(calc(1 + var(--anim-scale)));
 }
 
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:active .checkmark, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:active .icon, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:active .name {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:active .checkmark, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:active .icon, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container:active .name {
   transform: scale(calc(1 - var(--anim-scale) / 2));
   border-radius: calc(var(--base-radius) * 2);
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark::before {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark::before {
   content: "";
   opacity: 0.5;
   transform: scale(1);
@@ -69,43 +69,43 @@
   height: 100%;
   width: 100%;
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark:hover:before {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark:hover:before {
   background-color: hsla(0, 0%, 50%, 0.2);
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked + .checkmark:before {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked + .checkmark:before {
   animation: boon calc(var(--anim-time)) ease;
   animation-delay: calc(var(--anim-time) / 2);
 }
 
 /* When the checkbox is checked*/
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked + .checkmark {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked + .checkmark {
   --UnChacked-color: var(--chacked-color);
   fill: var(--chacked-font-color);
   color: var(--chacked-font-color);
 }
 
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .No {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .No {
   width: 0;
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .name.No {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .name.No {
   display: none;
 }
 
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .Yes {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .Yes {
   width: var(--icon-size);
 }
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .name.Yes {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container input:checked ~ .checkmark .name.Yes {
   width: auto;
   display: unset;
 }
 
 /*Animation*/
-.tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .container, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark:after, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .icon, .tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark .name {
+.puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .container, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark:after, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .icon, .puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 .checkmark .name {
   transition: all var(--anim-time);
 }
 
 /*Unuse*/
-@keyframes icon-rot-tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 {
+@keyframes icon-rot-puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 {
   50% {
     transform: rotateZ(180deg) scale(calc(1 - var(--anim-scale)));
     border-radius: 1em;
@@ -116,7 +116,7 @@
   }
 }
 /*Unuse*/
-@keyframes boo-tgh-uiverse-checkbox-milegelu-grumpy-wombat-18 {
+@keyframes boo-puzel-uiverse-checkbox-milegelu-grumpy-wombat-18 {
   80% {
     transform: scale(1.4);
   }

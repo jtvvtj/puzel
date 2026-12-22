@@ -6,7 +6,7 @@ export interface CarouselSnapToCenterProps {
 export function CarouselSnapToCenter({ className }: CarouselSnapToCenterProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="carousel carousel-center rounded-box">

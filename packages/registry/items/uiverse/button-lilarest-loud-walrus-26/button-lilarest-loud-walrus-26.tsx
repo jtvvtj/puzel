@@ -8,7 +8,7 @@ export interface ButtonLilarestLoudWalrus26Props {
 export function ButtonLilarestLoudWalrus26({ text = "Like", className }: ButtonLilarestLoudWalrus26Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-lilarest-loud-walrus-26 " + className : "tgh-uiverse-button-lilarest-loud-walrus-26"}
+      className={className ? "puzel-uiverse-button-lilarest-loud-walrus-26 " + className : "puzel-uiverse-button-lilarest-loud-walrus-26"}
       style={{ display: "contents" }}
     >
       <button>

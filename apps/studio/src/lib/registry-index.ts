@@ -3,8 +3,8 @@
  * la búsqueda, ⌘K y las colecciones. El detalle completo de cada item (props, archivos, preview…)
  * se carga por librería con `getItem` (registry-detail.ts); el canvas usa registry-full.ts.
  */
-import type { ManifestIndex, ManifestIndexEntry } from '@tgh/registry/schema'
-import indexJson from '@tgh/registry/manifest-index.json'
+import type { ManifestIndex, ManifestIndexEntry } from '@puzel/registry/schema'
+import indexJson from '@puzel/registry/manifest-index.json'
 
 export const index = indexJson as unknown as ManifestIndex
 /** Items visibles (status ≠ broken). */

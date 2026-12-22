@@ -6,7 +6,7 @@ export interface StatusSizesProps {
 export function StatusSizes({ className }: StatusSizesProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div aria-label="status" className="status status-xs" />

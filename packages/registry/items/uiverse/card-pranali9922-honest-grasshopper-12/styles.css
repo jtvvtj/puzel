@@ -1,4 +1,4 @@
-.tgh-uiverse-card-pranali9922-honest-grasshopper-12 .card {
+.puzel-uiverse-card-pranali9922-honest-grasshopper-12 .card {
   width: 200px;
   height: 200px;
   transition: all 0.2s;
@@ -6,7 +6,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-card-pranali9922-honest-grasshopper-12 .card-inner {
+.puzel-uiverse-card-pranali9922-honest-grasshopper-12 .card-inner {
   width: inherit;
   height: inherit;
   background: rgba(255, 255, 255, 0.05);
@@ -15,37 +15,37 @@
   border-radius: 8px;
 }
 
-.tgh-uiverse-card-pranali9922-honest-grasshopper-12 .card:hover {
+.puzel-uiverse-card-pranali9922-honest-grasshopper-12 .card:hover {
   transform: scale(1.04) rotate(1deg);
 }
 
-.tgh-uiverse-card-pranali9922-honest-grasshopper-12 .circle {
+.puzel-uiverse-card-pranali9922-honest-grasshopper-12 .circle {
   width: 100px;
   height: 100px;
   background: repeating-linear-gradient(48deg, #3023ae 0%, #ff0099 100%);
   border-radius: 35% 30% 75% 30% / 49% 30% 70% 51%;
   position: absolute;
-  animation: move-up6-tgh-uiverse-card-pranali9922-honest-grasshopper-12 2s ease-in infinite alternate-reverse;
+  animation: move-up6-puzel-uiverse-card-pranali9922-honest-grasshopper-12 2s ease-in infinite alternate-reverse;
 }
 
-.tgh-uiverse-card-pranali9922-honest-grasshopper-12 .circle:nth-child(1) {
+.puzel-uiverse-card-pranali9922-honest-grasshopper-12 .circle:nth-child(1) {
   top: -25px;
   left: -25px;
 }
 
-.tgh-uiverse-card-pranali9922-honest-grasshopper-12 .circle:nth-child(2) {
+.puzel-uiverse-card-pranali9922-honest-grasshopper-12 .circle:nth-child(2) {
   bottom: -25px;
   right: -25px;
-  animation-name: move-down1-tgh-uiverse-card-pranali9922-honest-grasshopper-12;
+  animation-name: move-down1-puzel-uiverse-card-pranali9922-honest-grasshopper-12;
 }
 
-@keyframes move-up6-tgh-uiverse-card-pranali9922-honest-grasshopper-12 {
+@keyframes move-up6-puzel-uiverse-card-pranali9922-honest-grasshopper-12 {
   to {
     transform: translateY(-10px);
   }
 }
 
-@keyframes move-down1-tgh-uiverse-card-pranali9922-honest-grasshopper-12 {
+@keyframes move-down1-puzel-uiverse-card-pranali9922-honest-grasshopper-12 {
   to {
     transform: translateY(10px);
   }

@@ -6,7 +6,7 @@ export interface PatternMobinkakeiTidyCheetah71Props {
 export function PatternMobinkakeiTidyCheetah71({ className }: PatternMobinkakeiTidyCheetah71Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-pattern-mobinkakei-tidy-cheetah-71 " + className : "tgh-uiverse-pattern-mobinkakei-tidy-cheetah-71"}
+      className={className ? "puzel-uiverse-pattern-mobinkakei-tidy-cheetah-71 " + className : "puzel-uiverse-pattern-mobinkakei-tidy-cheetah-71"}
       style={{ display: "contents" }}
     >
       <div className="container" />

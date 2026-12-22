@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type { PropField } from '@tgh/registry/schema'
+import type { PropField } from '@puzel/registry/schema'
 import { cn } from '@/lib/cn'
 import { useT } from '@/lib/idioma'
 import { Selector } from '@/components/Selector'
@@ -72,7 +72,7 @@ export function PropsForm({ fields, value, onChange }: { fields: Record<string, 
                   <input
                     type="range"
                     aria-label={t('pantalla-resto-2.propsform.deslizador', { label })}
-                    className="tgh-range min-w-0 flex-1"
+                    className="puzel-range min-w-0 flex-1"
                     min={f.min}
                     max={f.max}
                     step={f.step ?? (f.max - f.min > 20 ? 1 : 0.1)}

@@ -1,8 +1,8 @@
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card svg {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card svg {
   height: 25px;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card {
   position: relative;
   display: flex;
   align-items: center;
@@ -15,7 +15,7 @@
   width: 200px;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card::before, .tgh-uiverse-card-g4b413l-pretty-fireant-44 .card::after {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card::before, .puzel-uiverse-card-g4b413l-pretty-fireant-44 .card::after {
   position: absolute;
   display: flex;
   align-items: center;
@@ -25,40 +25,40 @@
   z-index: 1;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card::before {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card::before {
   content: "";
   left: 0;
   justify-content: flex-end;
   background-color: #4d60b6;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card::after {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card::after {
   content: "";
   right: 0;
   justify-content: flex-start;
   background-color: #4453a6;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card:hover {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card:hover {
   box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22);
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card:hover span {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card:hover span {
   opacity: 0;
   z-index: -3;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card:hover::before {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card:hover::before {
   opacity: 0.5;
   transform: translateY(-100%);
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card:hover::after {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card:hover::after {
   opacity: 0.5;
   transform: translateY(100%);
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card span {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card span {
   position: absolute;
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
   z-index: 2;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card .social-link {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card .social-link {
   position: relative;
   display: flex;
   align-items: center;
@@ -87,17 +87,17 @@
   transition: 0.25s;
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card .social-link svg {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card .social-link svg {
   text-shadow: 1px 1px rgba(31, 74, 121, 0.7);
   transform: scale(1);
 }
 
-.tgh-uiverse-card-g4b413l-pretty-fireant-44 .card .social-link:hover {
+.puzel-uiverse-card-g4b413l-pretty-fireant-44 .card .social-link:hover {
   background-color: rgba(249, 244, 255, 0.774);
-  animation: bounce_613-tgh-uiverse-card-g4b413l-pretty-fireant-44 0.4s linear;
+  animation: bounce_613-puzel-uiverse-card-g4b413l-pretty-fireant-44 0.4s linear;
 }
 
-@keyframes bounce_613-tgh-uiverse-card-g4b413l-pretty-fireant-44 {
+@keyframes bounce_613-puzel-uiverse-card-g4b413l-pretty-fireant-44 {
   40% {
     transform: scale(1.4);
   }

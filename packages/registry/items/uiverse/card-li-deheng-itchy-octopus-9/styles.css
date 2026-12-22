@@ -1,11 +1,11 @@
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-conteiner {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-conteiner {
   cursor: default;
   --color-primary: #275efe;
   --color-headline: #3f4656;
   --color-text: #99a3ba;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content {
   width: 100%;
   max-width: 312px;
   padding: 36px 32px;
@@ -14,7 +14,7 @@
   box-shadow: 0 1px 4px rgba(18, 22, 33, .12);
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .card-title {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .card-title {
   font-family: inherit;
   font-size: 32px;
   font-weight: 700;
@@ -22,37 +22,37 @@
   color: var(--color-headline);
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .card-title span {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .card-title span {
   font-weight: 500;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values div, .tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .current-range div {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values div, .puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .current-range div {
   display: inline-block;
   vertical-align: top;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values {
   margin: 0;
   font-weight: 500;
   color: var(--color-primary);
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values > div:first-child {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values > div:first-child {
   margin-right: 2px;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values > div:last-child {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .values > div:last-child {
   margin-left: 2px;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .current-range {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .current-range {
   display: block;
   color: var(--color-text);
   margin-top: 8px;
   font-size: 14px;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .card-content .slider {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .card-content .slider {
   display: flex;
   justify-content: space-between;
   margin-top: 20px;
@@ -61,29 +61,29 @@
 }
 
 /* Range Slider */
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range'] {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range'] {
   width: 210px;
   height: 30px;
   overflow: hidden;
   outline: none;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range'], .tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-runnable-track, .tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range'], .puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-runnable-track, .puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   background: none;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-runnable-track {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-runnable-track {
   width: 200px;
   height: 1px;
   background: var(--color-headline);
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']:nth-child(2)::-webkit-slider-runnable-track {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']:nth-child(2)::-webkit-slider-runnable-track {
   background: none;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb {
   position: relative;
   height: 15px;
   width: 15px;
@@ -100,21 +100,21 @@
   -o-transition: .5s;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb:hover {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb:hover {
   background: #eaefff;
   border: 1px solid var(--color-primary);
   outline: .5px solid var(--color-primary);
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb:active {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']::-webkit-slider-thumb:active {
   cursor: grabbing;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']:nth-child(1)::-webkit-slider-thumb {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .input-ranges[type='range']:nth-child(1)::-webkit-slider-thumb {
   z-index: 2;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider {
   font-family: sans-serif;
   font-size: 14px;
   position: relative;
@@ -124,17 +124,17 @@
   margin-top: -5px;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider input {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider input {
   position: absolute;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider span {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider span {
   position: absolute;
   margin-top: 20px;
   left: 0;
 }
 
-.tgh-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider .right {
+.puzel-uiverse-card-li-deheng-itchy-octopus-9 .rangeslider .right {
   position: relative;
   float: right;
   margin-right: -5px;

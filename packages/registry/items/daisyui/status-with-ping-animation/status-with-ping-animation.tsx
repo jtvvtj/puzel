@@ -8,7 +8,7 @@ export interface StatusWithPingAnimationProps {
 export function StatusWithPingAnimation({ text = "Server is down", className }: StatusWithPingAnimationProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="inline-grid *:[grid-area:1/1]">

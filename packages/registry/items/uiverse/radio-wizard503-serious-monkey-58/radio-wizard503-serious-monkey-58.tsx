@@ -8,7 +8,7 @@ export interface RadioWizard503SeriousMonkey58Props {
 export function RadioWizard503SeriousMonkey58({ text = "Dreaming", className }: RadioWizard503SeriousMonkey58Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-radio-wizard503-serious-monkey-58 " + className : "tgh-uiverse-radio-wizard503-serious-monkey-58"}
+      className={className ? "puzel-uiverse-radio-wizard503-serious-monkey-58 " + className : "puzel-uiverse-radio-wizard503-serious-monkey-58"}
       style={{ display: "contents" }}
     >
       <div className="box">

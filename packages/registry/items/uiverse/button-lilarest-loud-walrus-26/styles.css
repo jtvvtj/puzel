@@ -1,4 +1,4 @@
-.tgh-uiverse-button-lilarest-loud-walrus-26 button {
+.puzel-uiverse-button-lilarest-loud-walrus-26 button {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -19,7 +19,7 @@
   word-spacing: -2px;
 }
 
-@keyframes movingBorders-tgh-uiverse-button-lilarest-loud-walrus-26 {
+@keyframes movingBorders-puzel-uiverse-button-lilarest-loud-walrus-26 {
   0% {
     border-color: #fce4e4;
   }
@@ -33,26 +33,26 @@
   }
 }
 
-.tgh-uiverse-button-lilarest-loud-walrus-26 button:hover {
+.puzel-uiverse-button-lilarest-loud-walrus-26 button:hover {
   background-color: #eee;
   transform: scale(105%);
-  animation: movingBorders-tgh-uiverse-button-lilarest-loud-walrus-26 3s infinite;
+  animation: movingBorders-puzel-uiverse-button-lilarest-loud-walrus-26 3s infinite;
 }
 
-.tgh-uiverse-button-lilarest-loud-walrus-26 button svg {
+.puzel-uiverse-button-lilarest-loud-walrus-26 button svg {
   margin-right: 11px;
   fill: rgb(255, 110, 110);
   transition: opacity 100ms ease-in-out;
 }
 
-.tgh-uiverse-button-lilarest-loud-walrus-26 .filled {
+.puzel-uiverse-button-lilarest-loud-walrus-26 .filled {
   position: absolute;
   opacity: 0;
   top: 20px;
   left: 22px;
 }
 
-@keyframes beatingHeart-tgh-uiverse-button-lilarest-loud-walrus-26 {
+@keyframes beatingHeart-puzel-uiverse-button-lilarest-loud-walrus-26 {
   0% {
     transform: scale(1);
   }
@@ -74,11 +74,11 @@
   }
 }
 
-.tgh-uiverse-button-lilarest-loud-walrus-26 button:hover .empty {
+.puzel-uiverse-button-lilarest-loud-walrus-26 button:hover .empty {
   opacity: 0;
 }
 
-.tgh-uiverse-button-lilarest-loud-walrus-26 button:hover .filled {
+.puzel-uiverse-button-lilarest-loud-walrus-26 button:hover .filled {
   opacity: 1;
-  animation: beatingHeart-tgh-uiverse-button-lilarest-loud-walrus-26 1.2s infinite;
+  animation: beatingHeart-puzel-uiverse-button-lilarest-loud-walrus-26 1.2s infinite;
 }

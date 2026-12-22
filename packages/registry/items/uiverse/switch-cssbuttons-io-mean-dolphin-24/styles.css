@@ -1,4 +1,4 @@
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border {
  border: 2px solid #f0ebeb;
  border-radius: 130px;
  margin-bottom: 45px;
@@ -10,15 +10,15 @@
  align-items: center;
 }
 
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border:last-child {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border:last-child {
  margin-bottom: 0;
 }
 
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border input[type="checkbox"] {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border input[type="checkbox"] {
  display: none;
 }
 
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border label {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border label {
  position: relative;
  display: inline-block;
  width: 65px;
@@ -30,11 +30,11 @@
  transition: background .5s;
 }
 
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border input[type="checkbox"]:checked + label {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border input[type="checkbox"]:checked + label {
  background: #13d162;
 }
 
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .handle {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .handle {
  position: absolute;
  top: -8px;
  left: -10px;
@@ -47,6 +47,6 @@
  transition: left .4s;
 }
 
-.tgh-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border input[type="checkbox"]:checked + label > .handle {
+.puzel-uiverse-switch-cssbuttons-io-mean-dolphin-24 .toggle-border input[type="checkbox"]:checked + label > .handle {
  left: calc(100% - 35px + 10px);
 }

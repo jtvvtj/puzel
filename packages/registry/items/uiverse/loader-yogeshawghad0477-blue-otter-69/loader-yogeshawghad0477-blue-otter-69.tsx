@@ -6,7 +6,7 @@ export interface LoaderYogeshawghad0477BlueOtter69Props {
 export function LoaderYogeshawghad0477BlueOtter69({ className }: LoaderYogeshawghad0477BlueOtter69Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-yogeshawghad0477-blue-otter-69 " + className : "tgh-uiverse-loader-yogeshawghad0477-blue-otter-69"}
+      className={className ? "puzel-uiverse-loader-yogeshawghad0477-blue-otter-69 " + className : "puzel-uiverse-loader-yogeshawghad0477-blue-otter-69"}
       style={{ display: "contents" }}
     >
       <div id="div1">

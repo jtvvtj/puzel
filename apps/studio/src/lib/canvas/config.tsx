@@ -8,9 +8,9 @@ import { Component, createElement, useMemo, type ReactNode } from 'react'
 import * as React from 'react'
 import type { ComponentConfig, Config, Field, Fields } from '@puckeditor/core'
 import { transform } from 'sucrase'
-import type { ManifestEntry, PropField } from '@tgh/registry/schema'
-import { PRIMITIVES, normalizeCustomCode, type PrimitiveDef, type PrimitiveField } from '@tgh/exporter'
-import { FILL_HEIGHT_LABELS, HEIGHT_PROP, VIEW_PROP, isFillItem, defaultView } from '@tgh/exporter/registry-node'
+import type { ManifestEntry, PropField } from '@puzel/registry/schema'
+import { PRIMITIVES, normalizeCustomCode, type PrimitiveDef, type PrimitiveField } from '@puzel/exporter'
+import { FILL_HEIGHT_LABELS, HEIGHT_PROP, VIEW_PROP, idNuevo, isFillItem, defaultView, propsNuevas } from '@puzel/exporter/registry-node'
 import { items, initialProps } from '@/lib/registry-full'
 import { t as tr, useT } from '@/lib/idioma'
 import { renderSpec } from './primitives-render'
@@ -234,10 +234,12 @@ export function sanitizeData<T extends { content?: unknown; root?: unknown }>(da
   const nodes = (v: unknown): Node[] => (Array.isArray(v) ? v.map(node).filter((n): n is Node => n !== null) : [])
   const node = (v: unknown): Node | null => {
     if (!v || typeof v !== 'object') return null
-    const { type, props } = v as { type?: unknown; props?: unknown }
+    const { type: crudo, props } = v as { type?: unknown; props?: unknown }
+    // proyectos de antes de llamarse Puzel: ids tgh-mobile/… y props _tghView/_tghHeight
+    const type = typeof crudo === 'string' ? idNuevo(crudo) : crudo
     if (typeof type !== 'string' || !Object.hasOwn(config.components, type)) return null
     const fields = (config.components[type]!.fields ?? {}) as Record<string, { type: string }>
-    const src = props && typeof props === 'object' ? (props as AnyProps) : {}
+    const src = props && typeof props === 'object' ? (propsNuevas(props as AnyProps) as AnyProps) : {}
     const out: AnyProps = { id: typeof src.id === 'string' ? src.id : `${type}-${Math.random().toString(36).slice(2, 10)}` }
     for (const [k, f] of Object.entries(fields)) {
       if (!Object.hasOwn(src, k)) continue

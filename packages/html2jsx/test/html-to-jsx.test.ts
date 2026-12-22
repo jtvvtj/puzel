@@ -214,7 +214,7 @@ describe('texto, entidades y espacios', () => {
   })
 
   it('decodifica entidades y conserva nbsp', () => {
-    expect(jsx('<p>&copy; 2024&nbsp;tgh &hellip;</p>')).toBe('<p>© 2024&nbsp;tgh …</p>')
+    expect(jsx('<p>&copy; 2024&nbsp;Puzel &hellip;</p>')).toBe('<p>© 2024&nbsp;Puzel …</p>')
   })
 
   it('un & literal que parece entidad se escapa', () => {

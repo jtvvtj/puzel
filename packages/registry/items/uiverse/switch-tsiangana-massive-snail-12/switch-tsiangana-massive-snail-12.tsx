@@ -6,7 +6,7 @@ export interface SwitchTsianganaMassiveSnail12Props {
 export function SwitchTsianganaMassiveSnail12({ className }: SwitchTsianganaMassiveSnail12Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-switch-tsiangana-massive-snail-12 " + className : "tgh-uiverse-switch-tsiangana-massive-snail-12"}
+      className={className ? "puzel-uiverse-switch-tsiangana-massive-snail-12 " + className : "puzel-uiverse-switch-tsiangana-massive-snail-12"}
       style={{ display: "contents" }}
     >
       <label className="switch">

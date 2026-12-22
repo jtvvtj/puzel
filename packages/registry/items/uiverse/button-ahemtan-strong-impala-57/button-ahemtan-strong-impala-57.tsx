@@ -8,7 +8,7 @@ export interface ButtonAhemtanStrongImpala57Props {
 export function ButtonAhemtanStrongImpala57({ text = "Hover Me!", className }: ButtonAhemtanStrongImpala57Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-ahemtan-strong-impala-57 " + className : "tgh-uiverse-button-ahemtan-strong-impala-57"}
+      className={className ? "puzel-uiverse-button-ahemtan-strong-impala-57 " + className : "puzel-uiverse-button-ahemtan-strong-impala-57"}
       style={{ display: "contents" }}
     >
       <button>

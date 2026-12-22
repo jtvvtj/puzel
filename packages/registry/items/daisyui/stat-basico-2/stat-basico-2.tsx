@@ -8,7 +8,7 @@ export interface StatBasico2Props {
 export function StatBasico2({ text = "Jan 1st - Feb 1st", className }: StatBasico2Props) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="stats shadow">

@@ -6,7 +6,7 @@ export interface LoaderTsianganaMightyGrasshopper37Props {
 export function LoaderTsianganaMightyGrasshopper37({ className }: LoaderTsianganaMightyGrasshopper37Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-tsiangana-mighty-grasshopper-37 " + className : "tgh-uiverse-loader-tsiangana-mighty-grasshopper-37"}
+      className={className ? "puzel-uiverse-loader-tsiangana-mighty-grasshopper-37 " + className : "puzel-uiverse-loader-tsiangana-mighty-grasshopper-37"}
       style={{ display: "contents" }}
     >
       <div className="loader">

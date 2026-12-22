@@ -1,4 +1,4 @@
-.tgh-uiverse-card-notreal22-popular-gecko-14 .card-2 {
+.puzel-uiverse-card-notreal22-popular-gecko-14 .card-2 {
   position: relative;
   width: 300px;
   height: 400px;
@@ -8,7 +8,7 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 .h1-circle {
+.puzel-uiverse-card-notreal22-popular-gecko-14 .h1-circle {
   position: absolute;
   right: 70px;
   border-radius: 50%;
@@ -18,17 +18,17 @@
   opacity: .8;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 .card-2:hover .h1-circle, .tgh-uiverse-card-notreal22-popular-gecko-14 .h1-circle:hover {
-  animation: moving-weel-tgh-uiverse-card-notreal22-popular-gecko-14 1s linear;
+.puzel-uiverse-card-notreal22-popular-gecko-14 .card-2:hover .h1-circle, .puzel-uiverse-card-notreal22-popular-gecko-14 .h1-circle:hover {
+  animation: moving-weel-puzel-uiverse-card-notreal22-popular-gecko-14 1s linear;
   animation-fill-mode: forwards;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 .h1-circle:not(:hover) {
-  animation: moving-weel-2-tgh-uiverse-card-notreal22-popular-gecko-14 1s linear;
+.puzel-uiverse-card-notreal22-popular-gecko-14 .h1-circle:not(:hover) {
+  animation: moving-weel-2-puzel-uiverse-card-notreal22-popular-gecko-14 1s linear;
   animation-fill-mode: backwards;
 }
 
-@keyframes moving-weel-2-tgh-uiverse-card-notreal22-popular-gecko-14 {
+@keyframes moving-weel-2-puzel-uiverse-card-notreal22-popular-gecko-14 {
   0% {
     rotate: 160deg;
     right: -170px;
@@ -44,7 +44,7 @@
   }
 }
 
-@keyframes moving-weel-tgh-uiverse-card-notreal22-popular-gecko-14 {
+@keyframes moving-weel-puzel-uiverse-card-notreal22-popular-gecko-14 {
   0% {
     rotate: 0deg;
   }
@@ -60,14 +60,14 @@
   }
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 .h1-circle ul li {
+.puzel-uiverse-card-notreal22-popular-gecko-14 .h1-circle ul li {
   list-style: none;
   color: white;
   font-size: 20px;
   margin: 20px;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 #h1-circle-ul-1 {
+.puzel-uiverse-card-notreal22-popular-gecko-14 #h1-circle-ul-1 {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -77,7 +77,7 @@
   transition: 500ms ease-in;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 #h1-circle-ul-2 {
+.puzel-uiverse-card-notreal22-popular-gecko-14 #h1-circle-ul-2 {
   opacity: 0;
   flex: 1;
   flex-direction: column;
@@ -87,13 +87,13 @@
   transition: 1s ease-in;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 #h1-circle-ul-2 li {
+.puzel-uiverse-card-notreal22-popular-gecko-14 #h1-circle-ul-2 li {
   transform: rotate(180deg);
   font-size: 20px;
   margin: 30px;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 #card-2-h1 {
+.puzel-uiverse-card-notreal22-popular-gecko-14 #card-2-h1 {
   position: absolute;
   left: 60px;
   top: 10px;
@@ -108,12 +108,12 @@
   transition: 1s ease-in;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 .card-2:hover #h1-circle-ul-2 {
+.puzel-uiverse-card-notreal22-popular-gecko-14 .card-2:hover #h1-circle-ul-2 {
   opacity: 1;
   transition: 1s ease-in;
 }
 
-.tgh-uiverse-card-notreal22-popular-gecko-14 .card-2:hover #h1-circle-ul-1 {
+.puzel-uiverse-card-notreal22-popular-gecko-14 .card-2:hover #h1-circle-ul-1 {
   opacity: 0;
   transition: 500ms ease-in;
 }

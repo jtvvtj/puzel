@@ -6,7 +6,7 @@ export interface SelectPrimaryColorProps {
 export function SelectPrimaryColor({ className }: SelectPrimaryColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <select className="select select-primary" defaultValue="Pick a text editor">

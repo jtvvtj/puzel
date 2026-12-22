@@ -6,7 +6,7 @@ export interface LoaderCarhtubeHappyPuma68Props {
 export function LoaderCarhtubeHappyPuma68({ className }: LoaderCarhtubeHappyPuma68Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-carhtube-happy-puma-68 " + className : "tgh-uiverse-loader-carhtube-happy-puma-68"}
+      className={className ? "puzel-uiverse-loader-carhtube-happy-puma-68 " + className : "puzel-uiverse-loader-carhtube-happy-puma-68"}
       style={{ display: "contents" }}
     >
       <div className="loader"><div className="worm" /><div className="circleMiddle" /></div>

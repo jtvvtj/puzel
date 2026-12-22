@@ -8,7 +8,7 @@ export interface ButtonShrinildhordaPinkZebra4Props {
 export function ButtonShrinildhordaPinkZebra4({ text = "crush", className }: ButtonShrinildhordaPinkZebra4Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-shrinildhorda-pink-zebra-4 " + className : "tgh-uiverse-button-shrinildhorda-pink-zebra-4"}
+      className={className ? "puzel-uiverse-button-shrinildhorda-pink-zebra-4 " + className : "puzel-uiverse-button-shrinildhorda-pink-zebra-4"}
       style={{ display: "contents" }}
     >
       <button className="crushbtn">

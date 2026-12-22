@@ -8,7 +8,7 @@ export interface CardShrinildhordaStrongMayfly18Props {
 export function CardShrinildhordaStrongMayfly18({ text = "Code to Infinity!", className }: CardShrinildhordaStrongMayfly18Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-shrinildhorda-strong-mayfly-18 " + className : "tgh-uiverse-card-shrinildhorda-strong-mayfly-18"}
+      className={className ? "puzel-uiverse-card-shrinildhorda-strong-mayfly-18 " + className : "puzel-uiverse-card-shrinildhorda-strong-mayfly-18"}
       style={{ display: "contents" }}
     >
       <div className="card">

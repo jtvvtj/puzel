@@ -8,7 +8,7 @@ export interface FormDavidtm96EmptySkunk88Props {
 export function FormDavidtm96EmptySkunk88({ text = "Send Message", className }: FormDavidtm96EmptySkunk88Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-davidtm96-empty-skunk-88 " + className : "tgh-uiverse-form-davidtm96-empty-skunk-88"}
+      className={className ? "puzel-uiverse-form-davidtm96-empty-skunk-88 " + className : "puzel-uiverse-form-davidtm96-empty-skunk-88"}
       style={{ display: "contents" }}
     >
       <div className="form-card1">

@@ -8,7 +8,7 @@ export interface CardNotreal22PopularGecko14Props {
 export function CardNotreal22PopularGecko14({ text = "Welcome", className }: CardNotreal22PopularGecko14Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-notreal22-popular-gecko-14 " + className : "tgh-uiverse-card-notreal22-popular-gecko-14"}
+      className={className ? "puzel-uiverse-card-notreal22-popular-gecko-14 " + className : "puzel-uiverse-card-notreal22-popular-gecko-14"}
       style={{ display: "contents" }}
     >
       <div className="card-2">

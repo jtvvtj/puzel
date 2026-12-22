@@ -1,4 +1,4 @@
-.tgh-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 .button {
+.puzel-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 .button {
   background: rgba(55, 51, 51, 0.49);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
@@ -13,11 +13,11 @@
   cursor: pointer;
   transition: ease-in-out 0.5s;
 }
-.tgh-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 .button:hover {
+.puzel-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 .button:hover {
   transform: rotate3d(1, 1, 1, 360deg);
-  animation: shadow-tgh-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 1s both;
+  animation: shadow-puzel-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 1s both;
 }
-@keyframes shadow-tgh-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 {
+@keyframes shadow-puzel-uiverse-button-seyed-mohsen-mousavi-bitter-snail-5 {
   0% {
     filter: drop-shadow(1px 1px 8px black);
   }

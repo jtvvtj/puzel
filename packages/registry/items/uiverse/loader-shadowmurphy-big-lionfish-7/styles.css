@@ -1,26 +1,26 @@
-.tgh-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1 {
+.puzel-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1 {
   display: block;
   width: 8em;
   height: 8em;
 }
 
-.tgh-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__g, .tgh-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__rect {
-  animation: pl1-a-tgh-uiverse-loader-shadowmurphy-big-lionfish-7 1.5s cubic-bezier(0.65,0,0.35,1) infinite;
+.puzel-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__g, .puzel-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__rect {
+  animation: pl1-a-puzel-uiverse-loader-shadowmurphy-big-lionfish-7 1.5s cubic-bezier(0.65,0,0.35,1) infinite;
 }
 
-.tgh-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__g {
+.puzel-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__g {
   transform-origin: 64px 64px;
 }
 
-.tgh-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__rect:first-child {
-  animation-name: pl1-b-tgh-uiverse-loader-shadowmurphy-big-lionfish-7;
+.puzel-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__rect:first-child {
+  animation-name: pl1-b-puzel-uiverse-loader-shadowmurphy-big-lionfish-7;
 }
 
-.tgh-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__rect:nth-child(2) {
-  animation-name: pl1-c-tgh-uiverse-loader-shadowmurphy-big-lionfish-7;
+.puzel-uiverse-loader-shadowmurphy-big-lionfish-7 .pl1__rect:nth-child(2) {
+  animation-name: pl1-c-puzel-uiverse-loader-shadowmurphy-big-lionfish-7;
 }
 
-@keyframes pl1-a-tgh-uiverse-loader-shadowmurphy-big-lionfish-7 {
+@keyframes pl1-a-puzel-uiverse-loader-shadowmurphy-big-lionfish-7 {
   from {
     transform: rotate(0);
   }
@@ -32,7 +32,7 @@
   }
 }
 
-@keyframes pl1-b-tgh-uiverse-loader-shadowmurphy-big-lionfish-7 {
+@keyframes pl1-b-puzel-uiverse-loader-shadowmurphy-big-lionfish-7 {
   from {
     animation-timing-function: cubic-bezier(0.33,0,0.67,0);
     width: 40px;
@@ -58,7 +58,7 @@
   }
 }
 
-@keyframes pl1-c-tgh-uiverse-loader-shadowmurphy-big-lionfish-7 {
+@keyframes pl1-c-puzel-uiverse-loader-shadowmurphy-big-lionfish-7 {
   from {
     animation-timing-function: cubic-bezier(0.33,0,0.67,0);
     width: 40px;

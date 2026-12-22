@@ -6,7 +6,7 @@ export interface ButtonGharsh11032000HotGrasshopper70Props {
 export function ButtonGharsh11032000HotGrasshopper70({ className }: ButtonGharsh11032000HotGrasshopper70Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-gharsh11032000-hot-grasshopper-70 " + className : "tgh-uiverse-button-gharsh11032000-hot-grasshopper-70"}
+      className={className ? "puzel-uiverse-button-gharsh11032000-hot-grasshopper-70 " + className : "puzel-uiverse-button-gharsh11032000-hot-grasshopper-70"}
       style={{ display: "contents" }}
     >
       <button className="button">

@@ -8,7 +8,7 @@ export interface ButtonLilarestAfraidFox80Props {
 export function ButtonLilarestAfraidFox80({ text = "Like", className }: ButtonLilarestAfraidFox80Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-button-lilarest-afraid-fox-80 " + className : "tgh-uiverse-button-lilarest-afraid-fox-80"}
+      className={className ? "puzel-uiverse-button-lilarest-afraid-fox-80 " + className : "puzel-uiverse-button-lilarest-afraid-fox-80"}
       style={{ display: "contents" }}
     >
       <button>

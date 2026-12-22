@@ -8,7 +8,7 @@ export interface CardPraashoo7PopularLionfish100Props {
 export function CardPraashoo7PopularLionfish100({ text = "Code to Infinity!", className }: CardPraashoo7PopularLionfish100Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-card-praashoo7-popular-lionfish-100 " + className : "tgh-uiverse-card-praashoo7-popular-lionfish-100"}
+      className={className ? "puzel-uiverse-card-praashoo7-popular-lionfish-100 " + className : "puzel-uiverse-card-praashoo7-popular-lionfish-100"}
       style={{ display: "contents" }}
     >
       <div className="card">

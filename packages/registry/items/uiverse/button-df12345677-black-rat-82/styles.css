@@ -1,4 +1,4 @@
-.tgh-uiverse-button-df12345677-black-rat-82 .button {
+.puzel-uiverse-button-df12345677-black-rat-82 .button {
   height: 60px;
   width: 200px;
   background-color: #132233;
@@ -14,29 +14,29 @@
   overflow: hidden;
 }
 
-.tgh-uiverse-button-df12345677-black-rat-82 .button span {
+.puzel-uiverse-button-df12345677-black-rat-82 .button span {
   transform: translateX(10px);
   transition: .5s;
 }
 
-.tgh-uiverse-button-df12345677-black-rat-82 .button svg {
+.puzel-uiverse-button-df12345677-black-rat-82 .button svg {
   transform: translateX(-300px);
   transition: .6s;
   z-index: 3;
   height: 20px;
 }
 
-.tgh-uiverse-button-df12345677-black-rat-82 .button:hover {
+.puzel-uiverse-button-df12345677-black-rat-82 .button:hover {
   width: 60px;
   background-color: rgba(51, 34, 51, 0.815);
   box-shadow: 20px 20px 96px #bebebe,-20px -20px 96px #ffffff;
 }
 
-.tgh-uiverse-button-df12345677-black-rat-82 .button:hover svg {
+.puzel-uiverse-button-df12345677-black-rat-82 .button:hover svg {
   transform: translateX(-5px);
 }
 
-.tgh-uiverse-button-df12345677-black-rat-82 .button:hover span {
+.puzel-uiverse-button-df12345677-black-rat-82 .button:hover span {
   transform: translateY(70px);
   font-size: .1rem;
 }

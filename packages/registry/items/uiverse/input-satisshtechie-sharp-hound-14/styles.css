@@ -1,4 +1,4 @@
-.tgh-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider {
+.puzel-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider {
   -webkit-appearance: none;
   width: 100%;
   height: 4px;
@@ -10,7 +10,7 @@
   transition: opacity .2s;
 }
 
-.tgh-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider::-webkit-slider-thumb {
+.puzel-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 15px;
@@ -21,12 +21,12 @@
   transition: 0.3s ease-in-out;
 }
 
-.tgh-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider::-webkit-slider-thumb:hover {
+.puzel-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider::-webkit-slider-thumb:hover {
   box-shadow: 0px 0px 0px 8px rgba(0, 0, 0, 0.16);
   transition: 0.3s ease-in-out;
 }
 
-.tgh-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider::-moz-range-thumb {
+.puzel-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider::-moz-range-thumb {
   width: 15px;
   height: 15px;
   border-radius: 50%;
@@ -34,7 +34,7 @@
   cursor: pointer;
 }
 
-.tgh-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider-div {
+.puzel-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slider-div {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,6 +45,6 @@
   box-shadow: 0px 1px 2px 0px #1F1E241F;
 }
 
-.tgh-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slidervalue {
+.puzel-uiverse-input-satisshtechie-sharp-hound-14 .PB-range-slidervalue {
   font-weight: 600;
 }

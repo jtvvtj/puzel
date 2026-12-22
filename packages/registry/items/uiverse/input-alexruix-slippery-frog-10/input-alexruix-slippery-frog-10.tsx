@@ -6,7 +6,7 @@ export interface InputAlexruixSlipperyFrog10Props {
 export function InputAlexruixSlipperyFrog10({ className }: InputAlexruixSlipperyFrog10Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-input-alexruix-slippery-frog-10 " + className : "tgh-uiverse-input-alexruix-slippery-frog-10"}
+      className={className ? "puzel-uiverse-input-alexruix-slippery-frog-10 " + className : "puzel-uiverse-input-alexruix-slippery-frog-10"}
       style={{ display: "contents" }}
     >
       <div className="group">

@@ -1,4 +1,4 @@
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 button {
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 button {
   position: relative;
   margin: 0;
   padding: 17px 35px;
@@ -20,23 +20,23 @@
   transition: all 0.3s cubic-bezier(0.02, 0.01, 0.47, 1);
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 button span {
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 button span {
   color: #164ca7;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.7px;
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 button:hover {
-  animation: rotate624-tgh-uiverse-button-mobinkakei-silent-kangaroo-88 0.7s ease-in-out both;
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 button:hover {
+  animation: rotate624-puzel-uiverse-button-mobinkakei-silent-kangaroo-88 0.7s ease-in-out both;
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 button:hover span {
-  animation: storm1261-tgh-uiverse-button-mobinkakei-silent-kangaroo-88 0.7s ease-in-out both;
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 button:hover span {
+  animation: storm1261-puzel-uiverse-button-mobinkakei-silent-kangaroo-88 0.7s ease-in-out both;
   animation-delay: 0.06s;
 }
 
-@keyframes rotate624-tgh-uiverse-button-mobinkakei-silent-kangaroo-88 {
+@keyframes rotate624-puzel-uiverse-button-mobinkakei-silent-kangaroo-88 {
   0% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
@@ -58,7 +58,7 @@
   }
 }
 
-@keyframes storm1261-tgh-uiverse-button-mobinkakei-silent-kangaroo-88 {
+@keyframes storm1261-puzel-uiverse-button-mobinkakei-silent-kangaroo-88 {
   0% {
     transform: translate3d(0, 0, 0) translateZ(0);
   }
@@ -80,17 +80,17 @@
   }
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine {
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine {
   border: 1px solid;
   overflow: hidden;
   position: relative;
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine span {
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine span {
   z-index: 20;
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine:after {
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine:after {
   background: #38ef7d;
   content: "";
   height: 155px;
@@ -104,7 +104,7 @@
   z-index: -10;
 }
 
-.tgh-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine:hover:after {
+.puzel-uiverse-button-mobinkakei-silent-kangaroo-88 .btn-shine:hover:after {
   left: 120%;
   transition: all 550ms cubic-bezier(0.19, 1, 0.22, 1);
 }

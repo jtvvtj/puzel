@@ -1,4 +1,4 @@
-.tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 .advice-container {
+.puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 .advice-container {
   font-family: "Manrope", sans-serif;
   display: flex;
   flex-direction: column;
@@ -11,7 +11,7 @@
   padding: 30px 16px 0 16px;
 }
 
-.tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 .paragraph {
+.puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 .paragraph {
   font-size: 17px;
   background-image: linear-gradient(to right, hsl(150, 100%, 66%),#C031B5);
   -webkit-background-clip: text;
@@ -22,7 +22,7 @@
   /*Reason: there are some contrast issues*/
 }
 
-.tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 .advice-details {
+.puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 .advice-details {
   color: hsl(193, 38%, 86%);
   font-size: 20px;
   font-weight: 500;
@@ -32,11 +32,11 @@
   letter-spacing: 1px;
 }
 
-.tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 .pattern-divider path {
+.puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 .pattern-divider path {
   fill: hsl(217, 19%, 38%);
 }
 
-.tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 button {
+.puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 button {
   height: 55px;
   width: 55px;
   border-radius: 50%;
@@ -48,6 +48,6 @@
   transition: 0.3s all
 }
 
-.tgh-uiverse-card-sabbircoder07-selfish-treefrog-55 button:hover {
+.puzel-uiverse-card-sabbircoder07-selfish-treefrog-55 button:hover {
   box-shadow: 0rem 0rem 10px 10px rgba(82, 255, 168, 0.5);
 }

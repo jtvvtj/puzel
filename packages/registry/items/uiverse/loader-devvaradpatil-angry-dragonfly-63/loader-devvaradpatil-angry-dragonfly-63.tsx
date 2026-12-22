@@ -6,7 +6,7 @@ export interface LoaderDevvaradpatilAngryDragonfly63Props {
 export function LoaderDevvaradpatilAngryDragonfly63({ className }: LoaderDevvaradpatilAngryDragonfly63Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-loader-devvaradpatil-angry-dragonfly-63 " + className : "tgh-uiverse-loader-devvaradpatil-angry-dragonfly-63"}
+      className={className ? "puzel-uiverse-loader-devvaradpatil-angry-dragonfly-63 " + className : "puzel-uiverse-loader-devvaradpatil-angry-dragonfly-63"}
       style={{ display: "contents" }}
     >
       <div className="loader" />

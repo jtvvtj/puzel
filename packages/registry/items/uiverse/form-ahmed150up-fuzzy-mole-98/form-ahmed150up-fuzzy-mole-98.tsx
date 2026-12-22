@@ -8,7 +8,7 @@ export interface FormAhmed150upFuzzyMole98Props {
 export function FormAhmed150upFuzzyMole98({ text = "Username:", className }: FormAhmed150upFuzzyMole98Props) {
   return (
     <div
-      className={className ? "tgh-uiverse-form-ahmed150up-fuzzy-mole-98 " + className : "tgh-uiverse-form-ahmed150up-fuzzy-mole-98"}
+      className={className ? "puzel-uiverse-form-ahmed150up-fuzzy-mole-98 " + className : "puzel-uiverse-form-ahmed150up-fuzzy-mole-98"}
       style={{ display: "contents" }}
     >
       <div className="login-card">

@@ -30,7 +30,7 @@ test('ayuda del canvas: video, tour y menús del header', async ({ page }) => {
   await page.getByRole('tab', { name: /Tour en tu pantalla/ }).click()
   await page.getByRole('button', { name: /Empezar el tour/ }).click()
   // las paradas dependen del modo abierto (libre por defecto): se recorren hasta que el tour termina
-  const title = page.locator('#tgh-tour-title')
+  const title = page.locator('#puzel-tour-title')
   // el tour se monta tras la animación de salida del centro de ayuda: esperar a la primera parada
   await expect(title).toBeVisible()
   let steps = 0

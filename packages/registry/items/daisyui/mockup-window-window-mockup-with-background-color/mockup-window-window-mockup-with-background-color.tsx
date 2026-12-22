@@ -8,7 +8,7 @@ export interface MockupWindowWindowMockupWithBackgroundColorProps {
 export function MockupWindowWindowMockupWithBackgroundColor({ text = "Hello!", className }: MockupWindowWindowMockupWithBackgroundColorProps) {
   return (
     <div
-      className={className ? "tgh-daisyui " + className : "tgh-daisyui"}
+      className={className ? "puzel-daisyui " + className : "puzel-daisyui"}
       style={{ display: "contents" }}
     >
       <div className="mockup-window bg-base-100 border border-base-300">
