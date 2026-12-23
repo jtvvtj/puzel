@@ -65,6 +65,9 @@ require('node:readline').createInterface({ input: process.stdin }).on('line', (l
 const bin = join(tmp, 'bin')
 mkdirSync(bin)
 const poner = (texto: string, nombre = 'codex') => (writeFileSync(join(bin, nombre), texto), chmodSync(join(bin, nombre), 0o755))
+// desde el principio: Puzel recuerda unos segundos si un programa está instalado, y donde no hay un Codex de verdad (GitHub)
+// la primera prueba dejaría recordado que no
+poner(guion('bien'))
 const cuenta = (n: string, a: object | null) => {
   const d = join(tmp, n)
   mkdirSync(d, { recursive: true })
