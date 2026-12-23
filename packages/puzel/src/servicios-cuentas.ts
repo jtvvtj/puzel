@@ -6,13 +6,15 @@
  *
  * Entrar es el inicio de sesión oficial de cada servicio (OAuth del MCP remoto, con el cliente de
  * @modelcontextprotocol/sdk): descubrimiento, registro del cliente, PKCE y vuelta a un puerto de 127.0.0.1 que se abre
- * para una sola entrada. Cada app elige qué cuenta de cada servicio usa, o ninguna (<raíz>/.puzel/servicios/apps/<id>.json).
+ * para una sola entrada. El correo de la persona («correo») es una cuenta más, pero entra con una contraseña de aplicación
+ * (correo.ts) y cada app parte sin acceso. En las demás, cada app elige qué cuenta de cada servicio usa, o ninguna (<raíz>/.puzel/servicios/apps/<id>.json).
  */
 import { randomBytes } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { dirname, join } from 'node:path'
+import { datosCorreo, FallaCorreo, probarCorreo, type DatosCorreo, type OpcionesCorreo } from './correo'
 import { t as tr } from './idioma'
 import { auth, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
@@ -35,10 +37,14 @@ export interface Cuenta {
   descubrimiento?: OAuthDiscoveryState
   /** el servicio ya no acepta la sesión: hay que entrar de nuevo */
   falta?: boolean
+  /** solo en las de correo: servidores y contraseña de aplicación */
+  correo?: DatosCorreo
 }
 /** Lo que ve la pantalla: sin pases. */
 export interface CuentaVisible { id: string; servicio: string; apodo: string; clave: string; creada: string; falta: boolean }
 export type Eleccion = string | 'ninguna'
+/** El correo de la persona, entre los servicios. */
+export const CORREO = 'correo'
 
 const NINGUNA = 'ninguna'
 const ESPERA_ENTRADA = 10 * 60_000
@@ -92,7 +98,7 @@ export class CuentasServicios {
   private entradas = new Map<string, Entrada>()
   constructor(
     readonly raiz: string,
-    private readonly o: { servidores?: Record<string, Servidor>; fetchFn?: typeof fetch } = {},
+    private readonly o: { servidores?: Record<string, Servidor>; fetchFn?: typeof fetch; /** solo para las pruebas */ correo?: OpcionesCorreo } = {},
   ) {
     this.carpeta = join(raiz, '.puzel', 'servicios')
   }
@@ -126,7 +132,43 @@ export class CuentasServicios {
     return this.leer().find((c) => c.id === id)
   }
   lista(): CuentaVisible[] {
-    return this.leer().map((c) => ({ id: c.id, servicio: c.servicio, apodo: c.apodo, clave: c.clave, creada: c.creada, falta: !!c.falta || !c.tokens }))
+    return this.leer().map((c) => ({ id: c.id, servicio: c.servicio, apodo: c.apodo, clave: c.clave, creada: c.creada, falta: !!c.falta || !(c.servicio === CORREO ? c.correo : c.tokens) }))
+  }
+
+  // ---------- el correo de la persona ----------
+
+  get opcionesCorreo(): OpcionesCorreo {
+    return this.o.correo ?? {}
+  }
+  /** Prueba la cuenta y, solo si entra a leer y a enviar, la guarda. Con una dirección que ya estaba, la reemplaza. */
+  async conectarCorreo(x: Record<string, unknown>): Promise<CuentaVisible> {
+    const correo = await probarCorreo(datosCorreo(x), this.opcionesCorreo)
+    const todas = this.leer()
+    const igual = (c: Cuenta) => c.servicio === CORREO && c.apodo.toLowerCase() === correo.direccion.toLowerCase()
+    const vieja = todas.find(igual)
+    // dos direcciones parecidas no pueden quedar con el mismo nombre de herramientas
+    let clave = vieja?.clave ?? claveDe(correo.direccion)
+    for (let n = 2; !vieja && todas.some((c) => c.servicio === CORREO && c.clave === clave); n++) clave = `${claveDe(correo.direccion).slice(0, 17)}${n}`
+    const c: Cuenta = { id: vieja?.id ?? `c${randomBytes(6).toString('hex')}`, servicio: CORREO, apodo: correo.direccion, clave, url: '', redirect: '', creada: vieja?.creada ?? new Date().toISOString(), correo }
+    this.escribir([...todas.filter((y) => !igual(y)), c])
+    return this.lista().find((y) => y.id === c.id)!
+  }
+  /** Vuelve a probar una cuenta guardada. Si ya no acepta la contraseña, queda como «falta entrar». */
+  async probarCorreo(id: string): Promise<void> {
+    const c = this.cuenta(id)
+    if (!c?.correo) throw new Error(tr('servicios-gasto.cuentas.no_encuentro_cuenta'))
+    try {
+      await probarCorreo(c.correo, this.opcionesCorreo)
+      this.cambiar(id, (y) => (y.falta = false))
+    } catch (e) {
+      if (e instanceof FallaCorreo && e.que === 'clave') this.cambiar(id, (y) => (y.falta = true))
+      throw e
+    }
+  }
+  /** Las cuentas de correo y qué apps pueden usar cada una. */
+  correos(): (CuentaVisible & { apps: string[] })[] {
+    const usan = this.appsConEleccion().map((app) => [app, this.elegidas(app)[CORREO]] as const)
+    return this.lista().filter((c) => c.servicio === CORREO).map((c) => ({ ...c, apps: usan.filter(([, id]) => id === c.id).map(([app]) => app) }))
   }
 
   // ---------- entrar ----------
@@ -323,7 +365,8 @@ export class CuentasServicios {
     const el = this.elegidas(app)
     const todas = this.lista()
     const por: Record<string, CuentaVisible | null> = {}
-    for (const c of todas) if (!(c.servicio in por)) por[c.servicio] = c
+    // el correo no: cada app parte sin acceso, y solo usa la cuenta que la persona le eligió
+    for (const c of todas) if (c.servicio !== CORREO && !(c.servicio in por)) por[c.servicio] = c
     for (const [s, v] of Object.entries(el)) por[s] = v === NINGUNA ? null : (todas.find((c) => c.id === v && c.servicio === s) ?? por[s] ?? null)
     return por
   }

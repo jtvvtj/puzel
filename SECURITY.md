@@ -35,6 +35,12 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 **«Revisar con las reglas de AWS»** (en Arquitectura) usa OpenCode encerrado sobre una copia de solo lectura, sin `.env` y con las claves que Puzel reconoce tapadas. No tiene terminal ni entra a tu cuenta de AWS, y su única salida a internet es el modelo y, si revisa a fondo, docs.aws.amazon.com.
 
+**Tu correo** («Tus cuentas»), si lo conectas:
+
+- La contraseña de aplicación queda en este computador, en un archivo que solo lee tu usuario, fuera de tus apps. No llega a la pantalla, a los registros ni a la IA encerrada. Solo se conecta cifrado y con certificado válido.
+- Cada app parte sin acceso. Leer pide permiso en cada conversación y enviar pregunta siempre, con el mensaje entero, aunque el chat esté en «no preguntes nada». No existe forma de borrar, mover ni marcar.
+- Un correo puede traer órdenes escondidas para la IA. Lo que lee va como texto simple, entre marcas con un número al azar, y sin lo que el correo esconde a la vista. Eso ayuda, pero no es el freno: desde que la IA leyó un correo, esa conversación solo llega a los servidores de su modelo, y Puzel te pregunta por cada sitio nuevo y por cada uso de otro servicio conectado ([puente-servicios.ts](packages/puzel/src/puente-servicios.ts)).
+
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
 ## Qué no cubre
@@ -42,6 +48,8 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - El asistente puede leer la clave del servicio que elegiste y lo que le escribas: los necesita para trabajar. Como tiene internet, un asistente malicioso podría enviarlos a otro lado.
 - Puzel deja fuera los modelos de internet que Ollama y Jan muestran en su lista, pero no puede saber si otro programa tuyo reenvía los pedidos, ni si LM Studio usa un modelo de otro equipo tuyo (LM Link).
 - Puzel cuida los repositorios de Git de tu app, pero no revisa los que aparezcan nuevos dentro de `node_modules` al compilar. No corras Git dentro de esos paquetes.
+- Después de leer tu correo, la IA todavía podría escribir algo de él en los archivos de tu app, y esa app lo podría mandar afuera cuando la abras en el navegador o la publiques. También podría usar el servidor de su propio modelo para sacarlo, o darte un enlace con datos adentro: mira los cambios y no abras enlaces que no esperabas. Lo leído queda además en la conversación guardada en tu computador y pasa por el servicio de la IA que elegiste.
+- En la terminal sin encierro (Codex, o si lo apagas), el asistente ve todo tu computador, también el archivo con la contraseña de aplicación y las sesiones de tus servicios.
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.
 - Que Ciberseguridad no encuentre nada no significa que no haya fallas.

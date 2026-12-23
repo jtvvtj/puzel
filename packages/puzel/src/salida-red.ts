@@ -106,6 +106,11 @@ export interface OpcionesSalida {
    * ni eso era): se puede anotar tal cual
    */
   alCortar?: (servidor: string) => void
+  /**
+   * se pregunta por cada servidor antes de resolver su nombre: «libre» pasa como siempre, «si» pasa revisando además que
+   * el saludo TLS vaya a ese mismo, y «no» no sale (puente-servicios.ts, después de que la IA leyó un correo)
+   */
+  vigila?: (servidor: string) => Promise<'libre' | 'si' | 'no'>
 }
 
 export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
@@ -130,6 +135,9 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
     const nombre = solo ? nombreServidor(pedido ?? '') : (pedido ?? null)
     // con `solo`, el no va antes de resolver el nombre: preguntar por él en el DNS ya sería una forma de sacar datos
     if (!nombre || m?.[2] !== '443' || (solo && !solo.has(nombre))) return cortar(q.url ?? ''), no('403 Forbidden')
+    const que = o.vigila ? await o.vigila(nombreServidor(nombre) ?? '').catch(() => 'no' as const) : 'libre'
+    if (que === 'no') return no('403 Forbidden')
+    const revisa = !!solo || que === 'si'
     const ips = await lookup(nombre, { all: true }).catch(() => [])
     if (!ips.length) return no('502 Bad Gateway')
     if (!ips.every((x) => esPublica(x.address))) return no('403 Forbidden')
@@ -145,13 +153,13 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
         if (b.length) d.write(b)
         s.pipe(d).pipe(s)
       }
-      if (!solo) return pasar(primero)
+      if (!revisa) return pasar(primero)
       let junto = primero
       const mirar = () => {
         const quien = servidorDelSaludo(junto)
         if (quien === 'falta') return
         s.off('data', llega).pause()
-        if (quien === nombre) return pasar(junto)
+        if (quien === nombreServidor(nombre)) return pasar(junto)
         cortar(quien ?? '?')
         s.destroy()
       }

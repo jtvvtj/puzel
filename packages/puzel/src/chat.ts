@@ -22,6 +22,8 @@ import { abrirCodex } from './chat-codex'
 import { cobroDe, pagaPorUso, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
+import type { cuidadoDelCorreo, Servicios } from './puente-servicios'
+import { CORREO, cuentasDe } from './servicios-cuentas'
 import type { Taller } from './taller'
 import { elFinal, explicarFalla, sinSecretos } from './falla-asistente'
 import { Aviso, entornoAgente, limiteAgotado } from './taller'
@@ -125,6 +127,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { qu
   const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
   // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
   const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
+  const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(n)?.[1]
+  if (delCorreo) return { que: `correo_${delCorreo}`, x: '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -455,9 +459,11 @@ export interface Abrir {
   /** archivo de configuración de MCP de Puzel, fuera de la carpeta de la app */
   mcpConfig?: string
   /** el puente de servicios (cuentas de Vercel, Supabase…), si la app usa alguna: el MCP y su relevo en la red del encierro */
-  servicios?: { mcp: { command: string; args: string[] }; enRed: (carpeta: string) => Promise<() => void> }
+  servicios?: Servicios
   /** con una IA de este computador: por dónde llega a ella */
   local?: IaPreparada
+  /** la app puede leer el correo de la persona (o ya lo leyó): su salida a internet pregunta por cada sitio */
+  cuidado?: ReturnType<typeof cuidadoDelCorreo>
   /** cada salida traducida; `cerrado` cuando el programa termina */
   alSalir: (s: Salida) => void
   alCerrar: (problema: string) => void
@@ -477,9 +483,9 @@ const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_S
 export async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
   const e0 = process.env.PUZEL_SIN_ENCIERRO
     ? sinEncerrar(o.agente, args, entornoAgente())
-    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, ...(o.local ? { local: o.local } : {}), conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, ...(o.local ? { local: o.local } : {}), conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.cuidado ? { vigila: o.cuidado.vigila } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
   const e = o.agente === 'opencode' ? conPuente(e0) : e0
-  const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
+  const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...o.cuidado?.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
   return { h, e }
 }
 /** Devuelve cómo olvidar lo dicho hasta ahora: un tropiezo de un mensaje anterior no explica el de este. */
@@ -499,6 +505,7 @@ const loUltimo = (cola: string, claves?: string[]) => explicarFalla({ error: '',
 
 async function abrirClaude(o: Abrir): Promise<Programa> {
   const lector = new LectorClaude(o.dir)
+  const libres = [...(o.permisos === 'todo' ? ['Bash', 'WebFetch', 'WebSearch', ...(o.mcp ? ['mcp__puzel'] : []), ...(o.servicios ? ['mcp__servicios'] : [])] : []), ...(o.servicios?.directas ?? []).map((x) => `mcp__servicios__${x}`)]
   const args = [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
     '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', o.instruye,
@@ -506,7 +513,7 @@ async function abrirClaude(o: Abrir): Promise<Programa> {
     // «mv» de la consola pasarían sin preguntar
     '--permission-mode', o.permisos === 'todo' ? 'acceptEdits' : 'default',
     '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
-    ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}${o.servicios ? ',mcp__servicios' : ''}`] : []),
+    ...(libres.length ? ['--allowedTools', libres.join(',')] : []),
     // nada de lo que la carpeta trae para el asistente decide: ni sus MCP, ni sus permisos, ni sus agentes
     '--strict-mcp-config', ...(o.mcpConfig ? ['--mcp-config', mcpAdentro(o)!] : []), '--setting-sources', 'user',
     ...(o.sesion ? ['--resume', o.sesion] : []),
@@ -633,6 +640,8 @@ interface Vivo {
   reglas: string
   /** con una IA de este computador: si puede bajar paquetes. Si la persona lo cambia, se abre de nuevo */
   paquetes: boolean
+  /** el correo que podía usar al abrirse: si la persona da o quita el acceso, se abre de nuevo */
+  correo: string
   prog: Programa | null
   abriendo: Promise<Programa> | null
   turno: Turno | null
@@ -832,10 +841,11 @@ export class Chats {
   private vivoPara(app: string, c: Conversacion): Vivo {
     const v = this.vivos.get(app)
     const reglas = this.reglasDe(app)
+    const correo = cuentasDe(this.t.raiz).usadas(app)[CORREO]?.id ?? ''
     const paquetes = esLocal(c.modelo) && iaLocalDe(this.t.raiz).conPaquetes
-    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes) return v
+    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes && v.correo === correo) return v
     if (v) this.cerrarVivo(app)
-    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, paquetes, prog: null, abriendo: null, turno: null }
+    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, paquetes, correo, prog: null, abriendo: null, turno: null }
     this.vivos.set(app, nuevo)
     return nuevo
   }
@@ -849,7 +859,9 @@ export class Chats {
       let mcpConfig: string | undefined
       // las cuentas de servicios llegan por el puente de Puzel (sin encierro no hay red propia: no van)
       // y a una IA de este computador no se le dan: serían una salida a internet
-      const servicios = process.env.PUZEL_SIN_ENCIERRO || esLocal(v.modelo) ? null : await import('./puente-servicios').then((p) => p.paraEncierro(this.t.raiz, app)).catch(() => null)
+      const p0 = process.env.PUZEL_SIN_ENCIERRO ? null : await import('./puente-servicios')
+      const cuidado = p0?.cuidadoDelCorreo(this.t.raiz, app, c.id, v.agente) ?? null
+      const servicios = (esLocal(v.modelo) ? null : await p0?.paraEncierro(this.t.raiz, app, { conv: c.id, gratis: cobroDe(v.agente, v.modelo) === 'gratis' ? 'si' : 'no', vigilada: !!cuidado }).catch(() => null)) ?? null
       if (this.g.mcp || servicios) {
         const [command, ...args] = this.g.mcp ?? []
         mcpConfig = join(this.dirChats(app), 'mcp.json')
@@ -860,7 +872,7 @@ export class Chats {
       const guardada = conversacionDe(this.t.raiz, app, v.agente, !!local)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}), ...(local ? { local } : {}),
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}), ...(local ? { local } : {}), ...(cuidado ? { cuidado } : {}),
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }

@@ -1538,7 +1538,7 @@ export class Taller {
       quitar(this.raiz, id)
       olvidarApp(this.raiz, id)
       const guarda = join(this.raiz, '.puzel')
-      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+      for (const f of [join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
     }
     if (this.prueba(id)) await this.dejarPrueba(id)
@@ -1549,7 +1549,7 @@ export class Taller {
     await rm(join(this.raiz, id), { recursive: true, force: true })
     // sus reglas propias se van con ella; las de su tipo y las de siempre quedan
     olvidarApp(this.raiz, id)
-    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+    for (const f of [this.aparte(id), join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
     return this.lista()
   }
   /** Hace algo con la app quieta: mientras dura, nadie la cambia (Mis reglas la compila y la prueba). */

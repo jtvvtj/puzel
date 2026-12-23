@@ -512,8 +512,9 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
 
   const politica = { approvalPolicy: o.permisos === 'todo' ? 'never' : 'untrusted', approvalsReviewer: 'user' }
   const mcp = (x: { command: string; args: string[] }) => ({ ...x, tool_timeout_sec: 600, default_tools_approval_mode: 'approve', env_vars: ['PUZEL_ROOT', 'PLAYWRIGHT_BROWSERS_PATH', 'npm_config_cache', 'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy', 'NODE_USE_ENV_PROXY'] })
+  // con el correo a mano, sin su búsqueda web: abre páginas desde los servidores de OpenAI, donde Puzel no puede preguntar
   const servidores = { ...(o.mcp?.length && o.permisos === 'todo' ? { puzel: mcp({ command: o.mcp[0]!, args: o.mcp.slice(1) }) } : {}), ...(o.servicios ? { servicios: mcp(o.servicios.mcp) } : {}) }
-  const hilo = { cwd: o.dir, model: o.modelo, ...politica, developerInstructions: o.instruye, ...(Object.keys(servidores).length ? { config: { mcp_servers: servidores } } : {}) }
+  const hilo = { cwd: o.dir, model: o.modelo, ...politica, developerInstructions: o.instruye, ...(Object.keys(servidores).length || o.cuidado ? { config: { ...(Object.keys(servidores).length ? { mcp_servers: servidores } : {}), ...(o.cuidado ? { web_search: 'disabled' } : {}) } } : {}) }
   try {
     await bien(async () => {
       await cliente.saluda()

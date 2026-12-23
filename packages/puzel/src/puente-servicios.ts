@@ -9,6 +9,9 @@
  *   al servidor oficial con el pase de esa cuenta, que se renueva solo cuando vence.
  * - Frenos: lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel, aunque la IA esté en
  *   «no preguntes nada». Todo queda anotado por app (sin pases ni valores).
+ * - El correo de la persona (correo-herramientas.ts) tiene permisos propios: leer, una vez por conversación; enviar,
+ *   siempre. Desde que la IA leyó un correo, esa conversación sale a internet solo a los servidores de su modelo y a los
+ *   sitios que la persona permita: un correo con órdenes escondidas no puede sacar datos por una dirección web.
  */
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { closeSync, constants, existsSync, lstatSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs'
@@ -19,7 +22,12 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from '@modelcontextprotocol/sdk/types.js'
-import { carpetaSegura, cuentasDe, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
+import { carpetaDe } from './abiertas'
+import type { Mensaje } from './correo'
+import { HERRAMIENTAS_CORREO, REGLAS_CORREO, usarCorreo } from './correo-herramientas'
+import type { AgentName } from './open'
+import { nombreServidor } from './salida-red'
+import { carpetaSegura, CORREO, cuentasDe, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 /** Lo que hace el programa de adentro del encierro: une su entrada y salida con el socket del relevo. */
@@ -89,7 +97,24 @@ export interface Pendiente {
   /** qué pidió la IA, en corto, para que la persona decida */
   detalle: string
   cuando: string
+  /** los del correo: leerlo, enviar un mensaje o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
+  tipo?: 'leer' | 'enviar' | 'salida'
+  /** el mensaje entero, tal como se va a enviar */
+  mensaje?: Mensaje
+  /** el sitio al que quiere salir */
+  sitio?: string
+  /** la IA de esta conversación es gratis (o puede serlo, en la terminal): algunas guardan lo que reciben */
+  gratis?: Gratis
 }
+type Gratis = 'si' | 'quizas' | 'no'
+/** De qué conversación viene un pedido. Lo dice Puzel al abrir el encierro, no la IA. */
+export interface Sesion {
+  conv: string
+  gratis: Gratis
+  /** su salida a internet pasa por `vigila`: sin eso no se le entrega ningún correo */
+  vigilada: boolean
+}
+const EN_TERMINAL = 'terminal'
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
 
 interface Conectada { cuenta: CuentaVisible; nombre: string; cliente: Client | null; herramientas: Tool[] | null; error: string }
@@ -98,6 +123,10 @@ export class PuenteServicios {
   private esperas = new Map<string, Espera>()
   private oyentes = new Set<(p: Pendiente[]) => void>()
   private socket: ServidorRed | null = null
+  /** permisos de leer el correo ya dados: conversación, cuenta y si la IA es gratis */
+  private leen = new Map<string, Promise<boolean>>()
+  /** sitios ya contestados después de leer un correo, por conversación */
+  private sitios = new Map<string, Promise<boolean>>()
   constructor(
     readonly cuentas: CuentasServicios,
     private readonly o: { esperaPermiso?: number; fetchFn?: typeof fetch } = {},
@@ -123,19 +152,99 @@ export class PuenteServicios {
     const l = this.pendientes()
     for (const f of this.oyentes) f(l)
   }
-  private pedirPermiso(p: Omit<Pendiente, 'id' | 'cuando'>): Promise<boolean> {
+  /** true, false, o null si nadie contestó a tiempo. */
+  private pedirPermiso(p: Omit<Pendiente, 'id' | 'cuando'>): Promise<boolean | null> {
     return new Promise((ok) => {
       const id = `p${randomBytes(6).toString('hex')}`
-      const fin = (si: boolean) => {
+      const fin = (si: boolean | null) => {
         clearTimeout(reloj)
         if (!this.esperas.delete(id)) return
         ok(si)
         this.avisar()
       }
-      const reloj = setTimeout(() => fin(false), this.o.esperaPermiso ?? ESPERA_PERMISO)
+      const reloj = setTimeout(() => fin(null), this.o.esperaPermiso ?? ESPERA_PERMISO)
       this.esperas.set(id, { p: { ...p, id, cuando: new Date().toISOString() }, decidir: fin })
       this.avisar()
     })
+  }
+
+  /** Pregunta una vez y recuerda la respuesta. Un «no» se recuerda solo si `y_no`; si nadie contestó, se vuelve a preguntar. */
+  private unaVez(m: Map<string, Promise<boolean>>, k: string, preguntar: () => Promise<boolean | null>, y_no: boolean): Promise<boolean> {
+    let p = m.get(k)
+    if (!p) {
+      p = preguntar().then((r) => {
+        if (!r && !(r === false && y_no)) m.delete(k)
+        return !!r
+      })
+      p.catch(() => m.delete(k))
+      m.set(k, p)
+    }
+    return p
+  }
+
+  // ---------- después de leer un correo ----------
+
+  private get rutaLeido() {
+    return join(this.cuentas.carpeta, 'correo-leido.json')
+  }
+  private leidas(): string[] {
+    try {
+      if (lstatSync(this.rutaLeido).isSymbolicLink()) return []
+      const x = JSON.parse(readFileSync(this.rutaLeido, 'utf8'))
+      return Array.isArray(x) ? x : []
+    } catch {
+      return []
+    }
+  }
+  private anotarLeido(app: string, conv: string) {
+    const k = `${app}/${conv.startsWith(EN_TERMINAL) ? EN_TERMINAL : conv}`
+    const l = this.leidas()
+    if (!l.includes(k)) escribirSeguro(this.rutaLeido, JSON.stringify([...l, k].slice(-2000)))
+  }
+  /**
+   * ¿Esta conversación ya leyó un correo? Queda anotado: la conversación se puede retomar otro día. La terminal puede
+   * seguir una del chat, y al revés: ante la duda, sí.
+   */
+  leyoCorreo(app: string, conv: string): boolean {
+    const l = this.leidas()
+    return conv.startsWith(EN_TERMINAL) ? l.some((k) => k.startsWith(`${app}/`)) : l.includes(`${app}/${conv}`) || l.includes(`${app}/${EN_TERMINAL}`)
+  }
+  /** ¿Puede salir a este sitio? Antes de leer un correo, como siempre; después, solo si la persona lo permite. */
+  async salir(app: string, conv: string, sitio: string): Promise<'libre' | 'si' | 'no'> {
+    if (!this.leyoCorreo(app, conv)) return 'libre'
+    const s = nombreServidor(sitio)
+    if (!s) return 'no'
+    const si = await this.unaVez(this.sitios, `${app}/${conv}/${s}`, async () => {
+      const r = await this.pedirPermiso({ app, servicio: s, apodo: '', herramienta: 'salir', motivo: '', detalle: '', tipo: 'salida', sitio: s })
+      this.anotar(app, { servicio: 'internet', sitio: s, permitida: !!r })
+      return r
+    }, true)
+    return si ? 'si' : 'no'
+  }
+  private async conCorreo(app: string, s: Sesion, cuenta: CuentaVisible, que: string, args: Record<string, unknown>): Promise<CallToolResult> {
+    const base = { app, servicio: CORREO, apodo: cuenta.apodo, herramienta: que, motivo: '', detalle: '', gratis: s.gratis }
+    const nota = { servicio: CORREO, cuenta: cuenta.apodo, herramienta: que, campos: Object.keys(args).slice(0, 20).map((k) => k.slice(0, 40)) }
+    const r = await usarCorreo(que, args, {
+      leer: async () => {
+        const si = await this.unaVez(this.leen, `${app}/${s.conv}/${cuenta.id}/${s.gratis}`, async () => {
+          const x = await this.pedirPermiso({ ...base, tipo: 'leer' })
+          this.anotar(app, { ...nota, frenada: 'leer', permitida: !!x })
+          return x
+        }, false)
+        // antes de entregar nada: si no se puede anotar, no se lee
+        if (si) this.anotarLeido(app, s.conv)
+        return si
+      },
+      enviar: async (mensaje) => {
+        const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje })
+        this.anotar(app, { ...nota, frenada: 'enviar', permitida: !!x })
+        return !!x
+      },
+      datos: () => (this.cuentas.usadas(app)[CORREO]?.id === cuenta.id ? (this.cuentas.cuenta(cuenta.id)?.correo ?? null) : null),
+      dir: () => carpetaDe(this.cuentas.raiz, app),
+    }, this.cuentas.opcionesCorreo)
+    this.anotar(app, { ...nota, ok: !r.isError })
+    return r
   }
 
   // ---------- registro ----------
@@ -163,15 +272,18 @@ export class PuenteServicios {
   // ---------- el MCP que ve la IA ----------
 
   /** Un servidor MCP para una app: solo las cuentas elegidas para ella. */
-  async servidorPara(app: string): Promise<Server> {
+  async servidorPara(app: string, sesion: Sesion = { conv: randomBytes(6).toString('hex'), gratis: 'quizas', vigilada: false }): Promise<Server> {
     const servidores = await this.cuentas.servidores()
-    const usadas = Object.values(this.cuentas.usadas(app)).filter((c): c is CuentaVisible => !!c && !!servidores[c.servicio])
-    const con = new Map<string, Conectada>(usadas.map((c) => [`${c.servicio}_${c.clave}__`, { cuenta: c, nombre: servidores[c.servicio]!.nombre, cliente: null, herramientas: null, error: '' }]))
+    const todas = this.cuentas.usadas(app)
+    const suCorreo = sesion.vigilada && todas[CORREO] && !todas[CORREO].falta ? todas[CORREO] : null
+    const preCorreo = suCorreo ? prefijo(suCorreo) : ''
+    const usadas = Object.values(todas).filter((c): c is CuentaVisible => !!c && !!servidores[c.servicio])
+    const con = new Map<string, Conectada>(usadas.map((c) => [prefijo(c), { cuenta: c, nombre: servidores[c.servicio]!.nombre, cliente: null, herramientas: null, error: '' }]))
     const srv = new Server(
       { name: 'servicios', version: '1.0.0' },
       {
         capabilities: { tools: {} },
-        instructions: `Servicios que la persona conectó en Puzel: ${usadas.map((c) => `${servidores[c.servicio]!.nombre} (cuenta «${c.apodo}»)`).join(', ') || 'ninguno'}. Cada herramienta lleva el servicio y la cuenta en el nombre. Lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel; si dice que no, pregúntale qué prefiere.`,
+        instructions: `Servicios que la persona conectó en Puzel: ${usadas.map((c) => `${servidores[c.servicio]!.nombre} (cuenta «${c.apodo}»)`).join(', ') || (suCorreo ? 'su correo' : 'ninguno')}. Cada herramienta lleva el servicio y la cuenta en el nombre. Lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel; si dice que no, pregúntale qué prefiere.${suCorreo ? ` ${REGLAS_CORREO}` : ''}`,
       },
     )
     // los pases de estas cuentas no deben aparecer nunca en lo que recibe la IA
@@ -211,11 +323,13 @@ export class PuenteServicios {
       for (const [pre, x] of con) {
         for (const t of await abrir(x)) tools.push({ ...t, name: `${pre}${t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
       }
+      if (suCorreo) for (const t of HERRAMIENTAS_CORREO) tools.push({ ...t, name: `${preCorreo}${t.name}`, description: `[Correo de la persona, ${suCorreo.apodo}] ${t.description}` })
       return { tools }
     })
     srv.setRequestHandler(CallToolRequestSchema, async (req): Promise<CallToolResult> => {
       const nombre = req.params.name
       const args = (req.params.arguments ?? {}) as Record<string, unknown>
+      if (suCorreo && nombre.startsWith(preCorreo)) return this.conCorreo(app, sesion, suCorreo, nombre.slice(preCorreo.length), args)
       const pre = [...con.keys()].find((p) => nombre.startsWith(p))
       const x = pre ? con.get(pre)! : undefined
       const malo = (t: string): CallToolResult => ({ isError: true, content: [{ type: 'text', text: t }] })
@@ -224,10 +338,11 @@ export class PuenteServicios {
       const t = (await abrir(x)).find((h) => h.name === herramienta)
       if (!t) return malo(x.error || 'Esa herramienta no existe. Pide la lista de nuevo.')
       const base = { servicio: x.cuenta.servicio, cuenta: x.cuenta.apodo, herramienta, campos: Object.keys(args).slice(0, 20) }
-      const motivo = frena(t, args)
+      // después de leer un correo, también lo que solo lee puede llevar datos afuera (una dirección, una búsqueda)
+      const motivo = frena(t, args) ?? (this.leyoCorreo(app, sesion.conv) ? tr('correo.motivo.servicio') : null)
       if (motivo) {
         const si = await this.pedirPermiso({ app, servicio: x.nombre, apodo: x.cuenta.apodo, herramienta: t.annotations?.title ?? herramienta, motivo, detalle: ocultar(JSON.stringify(args)).slice(0, 400) })
-        this.anotar(app, { ...base, frenada: motivo, permitida: si })
+        this.anotar(app, { ...base, frenada: motivo, permitida: !!si })
         if (!si) return malo('La persona no lo permitió en Puzel. No lo intentes de otra forma: pregúntale qué prefiere.')
       }
       try {
@@ -255,7 +370,7 @@ export class PuenteServicios {
   private get rutaLlave() {
     return join(this.cuentas.carpeta, 'llave')
   }
-  /** Empieza a escuchar (una vez). Cada conexión trae primero {app, llave} en un renglón; después habla MCP. */
+  /** Empieza a escuchar (una vez). Cada conexión trae primero {app, llave, …} en un renglón; después habla MCP o, con `sitio`, recibe si puede salir. */
   async servir(): Promise<void> {
     if (this.socket) return
     const llave = randomBytes(24).toString('base64url')
@@ -275,15 +390,18 @@ export class PuenteServicios {
         if (i < 0) return previo.length > 4096 ? c.destroy() : undefined
         c.off('data', leer)
         c.pause()
-        let h: { app?: unknown; llave?: unknown } = {}
+        let h: { app?: unknown; llave?: unknown; conv?: unknown; gratis?: unknown; vigilada?: unknown; sitio?: unknown } = {}
         try {
           h = JSON.parse(previo.subarray(0, i).toString('utf8'))
         } catch {}
         const app = String(h.app ?? '')
         if (!igual(String(h.llave ?? '')) || !/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) return void c.destroy()
+        const conv = String(h.conv ?? '')
+        const deQuien = /^[a-z0-9-]{1,60}$/.test(conv) ? conv : ''
+        if (typeof h.sitio === 'string') return void (deQuien ? this.salir(app, deQuien, h.sitio) : Promise.resolve('no')).then((r) => c.end(`${r}\n`), () => c.end('no\n'))
         const resto = previo.subarray(i + 1)
         if (resto.length) c.unshift(resto)
-        void this.servidorPara(app).then(
+        void this.servidorPara(app, ...(deQuien ? [{ conv: deQuien, gratis: (h.gratis === 'si' || h.gratis === 'no' ? h.gratis : 'quizas') as Gratis, vigilada: h.vigilada === true }] : [])).then(
           (srv) => {
             const t = new StdioServerTransport(c, c)
             c.on('close', () => void srv.close().catch(() => {}))
@@ -312,19 +430,51 @@ export function puenteDe(raiz: string): PuenteServicios {
   return p
 }
 
+const prefijo = (c: { servicio: string; clave: string }) => `${c.servicio}_${c.clave}__`
+const llaveDe = (carpeta: string) => {
+  try {
+    return readFileSync(join(carpeta, 'llave'), 'utf8').trim()
+  } catch {
+    return ''
+  }
+}
+
+/** Los servidores del modelo de cada programa: sin ellos no puede seguir conversando. */
+const DEL_MODELO: Record<AgentName, string[]> = { claude: ['api.anthropic.com'], codex: ['chatgpt.com', 'api.openai.com'], opencode: ['opencode.ai', 'models.opencode.ai'] }
+/**
+ * Lo que lleva el encierro de una conversación que puede leer el correo, o que ya lo leyó: una salida a internet que
+ * pregunta al puente por cada sitio (null si no hace falta). Si el puente no contesta, no sale. `env` apaga lo que el
+ * programa manda por su cuenta: compartir conversaciones y estadísticas.
+ */
+export function cuidadoDelCorreo(raiz: string, app: string, conv: string, agente: AgentName): { vigila: (sitio: string) => Promise<'libre' | 'si' | 'no'>; env: Record<string, string> } | null {
+  if (!cuentasDe(raiz).usadas(app)[CORREO] && !puenteDe(raiz).leyoCorreo(app, conv)) return null
+  const carpeta = join(raiz, '.puzel', 'servicios')
+  return {
+    env: { CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', OPENCODE_DISABLE_SHARE: '1' },
+    vigila: (sitio) =>
+      DEL_MODELO[agente].includes(sitio)
+        ? Promise.resolve('si')
+        : new Promise((ok) => {
+            const b = connect(join(carpeta, 'puente.sock'))
+            let r = ''
+            b.on('data', (d) => (r += String(d)))
+            b.on('error', () => ok('no'))
+            b.on('close', () => ok(r === 'libre\n' ? 'libre' : r === 'si\n' ? 'si' : 'no'))
+            b.write(`${JSON.stringify({ app, llave: llaveDe(carpeta), conv, sitio })}\n`)
+          }),
+  }
+}
+
 /**
  * Para el encierro de una app: abre en su carpeta de red un socket que lleva al puente, diciendo de qué app es.
  * Lo de adentro no puede elegir otra app ni ver la llave. Devuelve cómo cerrarlo.
  */
-export async function relevo(raiz: string, app: string, carpetaRed: string): Promise<() => void> {
+export async function relevo(raiz: string, app: string, carpetaRed: string, sesion?: Sesion): Promise<() => void> {
   const carpeta = join(raiz, '.puzel', 'servicios')
   const s = createServer((a: Socket) => {
-    let llave = ''
-    try {
-      llave = readFileSync(join(carpeta, 'llave'), 'utf8').trim()
-    } catch {}
+    const llave = llaveDe(carpeta)
     const b = connect(join(carpeta, 'puente.sock'))
-    b.write(`${JSON.stringify({ app, llave })}\n`)
+    b.write(`${JSON.stringify({ app, llave, ...sesion })}\n`)
     a.pipe(b).pipe(a)
     for (const [x, y] of [[a, b], [b, a]] as const) x.on('error', () => y.destroy()).on('close', () => y.destroy())
   })
@@ -334,9 +484,17 @@ export async function relevo(raiz: string, app: string, carpetaRed: string): Pro
 }
 
 /** Si la app usa alguna cuenta: el MCP que se le da a la IA encerrada y el relevo para su carpeta de red. */
-export async function paraEncierro(raiz: string, app: string): Promise<{ mcp: { command: string; args: string[] }; enRed: (carpeta: string) => Promise<() => void> } | null> {
+export interface Servicios {
+  mcp: { command: string; args: string[] }
+  enRed: (carpeta: string) => Promise<() => void>
+  /** las herramientas del correo: ya preguntan en el puente, así que el programa no pregunta además por su cuenta */
+  directas: string[]
+}
+export async function paraEncierro(raiz: string, app: string, sesion?: Sesion): Promise<Servicios | null> {
   const c = cuentasDe(raiz)
   const servidores = await c.servidores()
-  if (!Object.values(c.usadas(app)).some((x) => x && !x.falta && servidores[x.servicio])) return null
-  return { mcp: { command: 'node', args: [UNIR, SOCKET_ADENTRO] }, enRed: (carpeta) => relevo(raiz, app, carpeta) }
+  const usadas = c.usadas(app)
+  const correo = sesion?.vigilada && usadas[CORREO] && !usadas[CORREO].falta ? usadas[CORREO] : null
+  if (!correo && !Object.values(usadas).some((x) => x && !x.falta && servidores[x.servicio])) return null
+  return { mcp: { command: 'node', args: [UNIR, SOCKET_ADENTRO] }, enRed: (carpeta) => relevo(raiz, app, carpeta, sesion), directas: correo ? HERRAMIENTAS_CORREO.map((t) => `${prefijo(correo)}${t.name}`) : [] }
 }

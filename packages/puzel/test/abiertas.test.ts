@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { anotar, carpetaValida, conversacionesDe } from '../src/abiertas'
 import { Taller } from '../src/taller'
@@ -49,8 +49,13 @@ it('abre una carpeta tuya donde está, guarda versiones aparte y al quitarla no 
   await expect(Promise.resolve().then(() => t.esAbierta(v.id))).resolves.toBe(true)
   const suyas = conversacionesDe(t.raiz, v.id)
   for (const d of suyas) mkdirSync(d, { recursive: true })
+  // otra app con el mismo nombre no puede heredar el acceso a tus cuentas
+  const acceso = join(t.raiz, '.puzel', 'servicios', 'apps', `${v.id}.json`)
+  mkdirSync(dirname(acceso), { recursive: true })
+  writeFileSync(acceso, '{"correo":"c1"}')
   await t.borrar(v.id, { confirmo: v.nombre })
   expect(suyas.filter((d) => existsSync(d))).toEqual([])
+  expect(existsSync(acceso)).toBe(false)
   expect(t.lista().map((p) => p.id)).not.toContain(v.id)
   expect(readFileSync(join(mia, 'src', 'index.ts'), 'utf8')).toBe('export const hola = 1\n')
   expect(readFileSync(join(mia, 'AGENTS.md'), 'utf8')).toBe('mis instrucciones\n')

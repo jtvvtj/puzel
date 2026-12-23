@@ -67,6 +67,19 @@ Fuente: `packages/registry/scripts/notices.ts`, que lee `items/*/library.json`, 
 Los lectores de documentos de «Archivos» (pdf.js, mammoth, marked y DOMPurify) viajan dentro del programa. Sus licencias
 completas están en [`apps/studio/public/licencias/documentos.txt`](../apps/studio/public/licencias/documentos.txt).
 
+## Correo de la persona («Tus cuentas»)
+
+Para leer y enviar se usan dos librerías, con versión exacta y su licencia dentro de cada paquete:
+
+| Librería | Licencia | Para qué | Por qué esta |
+| --- | --- | --- | --- |
+| [imapflow](https://github.com/postalsys/imapflow) 2.12.2 (20-nov-2026) | MIT | Leer (IMAP) | Se mantiene, sin fallas conocidas en OSV al 23-dic-2026, pide solo la parte del correo que hace falta y nunca lo marca como leído |
+| [nodemailer](https://github.com/nodemailer/nodemailer) 10.6.5 (8-dic-2026) | MIT-0 | Armar y enviar (SMTP) | Es la más usada, no trae dependencias. Ha tenido varias fallas al interpretar direcciones, todas corregidas antes de esta versión; Puzel además le entrega solo direcciones simples, ya revisadas |
+
+Con las dependencias de imapflow (pino, libmime, iconv-lite, socks y otras; todas MIT o ISC) son unos 9 MB. No se
+agregó otra librería para abrir el correo: imapflow ya entrega cada parte, y el texto de los correos con formato lo saca
+Puzel sin armar la página.
+
 ## Tabla por librería
 
 La tabla siguiente la regenera el script; no la edites a mano.
