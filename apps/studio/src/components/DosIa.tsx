@@ -9,7 +9,7 @@ import { COBRO } from '@/components/QuienConstruye'
 import { Selector } from '@/components/Selector'
 import { hayEscritorio } from '@/escritorio/conexion'
 import { cn } from '@/lib/cn'
-import { deOtroCupo, propuesta, topes, type Forma, type Quien } from '@/lib/dos-ia'
+import { deOtroCupo, FORMAS, propuesta, topes, type Forma, type Quien } from '@/lib/dos-ia'
 import { locale, useT } from '@/lib/idioma'
 import type { Opciones } from '@/lib/taller'
 
@@ -71,18 +71,20 @@ export function CamposDosIa({ d }: { d: DosIaElegido }) {
   const plata = new Intl.NumberFormat(locale(), { maximumFractionDigits: 2 })
   return (
     <div className="space-y-4">
-      <fieldset>
-        <legend className="mb-1.5 text-sm text-muted-foreground">{t('pantalla-equipo.forma.titulo')}</legend>
-        <div className="grid gap-2">
-          {(['rotacion', 'orquestacion'] as const).map((f) => (
-            <label key={f} className={cn('cursor-pointer rounded-lg px-3.5 py-2.5 has-focus-visible:ring-2 has-focus-visible:ring-ring', d.forma === f ? 'bg-[var(--boton)] text-white' : 'bg-[var(--campo)] hover:bg-[var(--boton-gris-encima)]')}>
-              <input type="radio" name={`${id}-forma`} className="sr-only" checked={d.forma === f} onChange={() => d.ponerForma(f)} />
-              <span className="block font-medium">{t(`pantalla-equipo.forma.${f}`)}</span>
-              <span className={cn('block text-sm', d.forma !== f && 'text-muted-foreground')}>{t(`pantalla-equipo.forma.${f}_d`)}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {FORMAS.length > 1 && (
+        <fieldset>
+          <legend className="mb-1.5 text-sm text-muted-foreground">{t('pantalla-equipo.forma.titulo')}</legend>
+          <div className="grid gap-2">
+            {FORMAS.map((f) => (
+              <label key={f} className={cn('cursor-pointer rounded-lg px-3.5 py-2.5 has-focus-visible:ring-2 has-focus-visible:ring-ring', d.forma === f ? 'bg-[var(--boton)] text-white' : 'bg-[var(--campo)] hover:bg-[var(--boton-gris-encima)]')}>
+                <input type="radio" name={`${id}-forma`} className="sr-only" checked={d.forma === f} onChange={() => d.ponerForma(f)} />
+                <span className="block font-medium">{t(`pantalla-equipo.forma.${f}`)}</span>
+                <span className={cn('block text-sm', d.forma !== f && 'text-muted-foreground')}>{t(`pantalla-equipo.forma.${f}_d`)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <div>
         <label htmlFor={`${id}-b`} className="mb-1.5 block text-sm text-muted-foreground">{t(`pantalla-equipo.elegir.b.${d.forma}`)}</label>
         <ElegirModelo id={`${id}-b`} opciones={d.otras} valor={d.b?.modelo ?? ''} alElegir={(q) => d.ponerB(q.modelo)} />

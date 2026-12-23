@@ -191,7 +191,7 @@ Your apps are ordinary folders, so any developer can carry on without Puzel.
 | Part | What it's for |
 |---|---|
 | **Chat** | Ask questions or request changes. You decide whether the AI asks before each change or command, and see what the conversation has cost |
-| **Two AI tools** | For long jobs. They can take turns, so one continues when the other runs out of usage, or one can plan and review while the other writes. You approve the task list first ([guide](docs/dos-ia.md)) |
+| **Two AI tools** | For long jobs. They take turns, so one continues when the other runs out of usage. You approve the task list first ([guide](docs/dos-ia.md)) |
 | **AI on your computer** | Use a model from Ollama, LM Studio, llama.cpp, LocalAI, vLLM or Jan. We tested it with simulated servers, not yet with real models ([guide](docs/ia-local.md)) |
 | **Terminal** | Claude Code, OpenCode, Codex, Linux or PowerShell, in tabs, inside the same window. Here, Codex can see your whole computer |
 | **Versions** | Saved before every change. Going back doesn't delete orders or accounts |

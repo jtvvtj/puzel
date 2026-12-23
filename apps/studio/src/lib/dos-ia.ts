@@ -4,6 +4,8 @@ import type { Opciones, Resumen } from './taller'
 export type Papel = 'a' | 'b'
 /** rotacion: se turnan. orquestacion: una piensa y la otra escribe */
 export type Forma = 'rotacion' | 'orquestacion'
+/** Las que se ofrecen. «orquestacion» está hecha y probada, pero al medirla en una tienda no ahorró cupo: se ofrece cuando ahorre. */
+export const FORMAS: readonly Forma[] = ['rotacion']
 export type EstadoEquipo = 'planificando' | 'por_aprobar' | 'trabajando' | 'esperando' | 'pausada' | 'terminada' | 'detenida'
 export type Que = 'planificar' | 'hacer' | 'revisar' | 'corregir'
 export interface Cupo { usado?: number; vuelve?: number; ventana?: number; agotado: boolean; corte?: number }

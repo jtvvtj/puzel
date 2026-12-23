@@ -4,10 +4,10 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 
 ## 0.7.6
 
-- **Una piensa y la otra escribe.** Otra forma de trabajar con dos IA: la principal hace el plan y revisa de a varias tareas; la otra escribe, que es lo que más gasta. Puzel compila y prueba cada tarea sin usar el cupo de nadie. Si algo falla, vuelve a la que escribe con el error, y al segundo intento lo hace la principal. Se elige en «Crear» y en «Dos IA».
-- **Sirve con la IA de tu computador,** para pensar o para escribir. También puedes usar dos modelos tuyos distintos.
 - **El chat avisa si la IA no contesta.** Cuando el servicio de un modelo de OpenCode fallaba, el chat esperaba callado hasta 10 minutos. Ahora dice que lo está intentando de nuevo y, si no resulta, se detiene cerca del minuto y te cuenta por qué. Si se acabó el uso gratis, lo dice de inmediato.
-- Todavía no medimos cuánto cupo ahorra: cuando lo sepamos, lo contamos con los números. [Guía](docs/dos-ia.md).
+- **Dos IA de tu computador.** En «Dos IA» puedes elegir dos modelos tuyos distintos. La página ya no les busca un cupo que no tienen.
+- **Ves todo antes de aprobar.** En la lista de tareas de «Dos IA» sale también cómo se comprueba cada una y qué no se debe tocar.
+- **Si una tarea se devuelve, se saca solo lo suyo.** Lo que hicieron otras tareas después queda. [Guía](docs/dos-ia.md).
 
 ## 0.7.5
 
