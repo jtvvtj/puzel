@@ -1,9 +1,11 @@
 /** Lee los valores de un Excel (.xlsx): por dentro es un zip con XML. Ni gráficos ni fórmulas, solo lo que se ve en cada celda. */
 import { locale } from '@/lib/idioma'
-import { abrirZip } from './zip'
+import { abrirZip, pocasEtiquetas } from './zip'
 
 export const FILAS = 2000
 export const COLUMNAS = 100
+/** De una celda se muestra el comienzo: un texto enorme repetido en miles de celdas congelaría la pantalla. */
+export const LETRAS = 2000
 /** `filas` trae solo las primeras; `masFilas` y `masColumnas` dicen si quedó algo afuera. */
 export interface Hoja { nombre: string; filas: string[][]; masFilas: boolean; masColumnas: boolean }
 /** Con contraseña, Excel no guarda un zip: guarda un contenedor OLE. */
@@ -16,7 +18,7 @@ const si = (x: string | null) => x === '1' || x === 'true'
 function leerXml(texto: string | null) {
   // un XML de Office nunca trae DOCTYPE: si lo trae, es para hacer daño
   if (texto === null || texto.includes('<!DOCTYPE')) throw new Error('xml')
-  const doc = new DOMParser().parseFromString(texto, 'application/xml')
+  const doc = new DOMParser().parseFromString(pocasEtiquetas(texto, 2_000_000), 'application/xml')
   if (!doc.documentElement || todos(doc, 'parsererror').length) throw new Error('xml')
   return doc
 }
@@ -46,7 +48,7 @@ export async function leerExcel(datos: Uint8Array, tope?: number): Promise<Hoja[
     return xml === null ? null : leerXml(xml)
   }
   const textos = await opcional('sharedStrings')
-  const compartidos = textos ? todos(textos, 'si') : []
+  const compartidos = textos ? todos(textos, 'si').map((e) => textoDe(e).slice(0, LETRAS)) : []
   const estilos = formatos(await opcional('styles'), todos(libro, 'workbookPr').some((p) => si(p.getAttribute('date1904'))))
 
   const hojas: Hoja[] = []
@@ -100,7 +102,7 @@ function recortar(xml: string) {
   return { ...r, xml: salida + xml.slice(desde) }
 }
 
-function leerHoja(texto: string, compartidos: Element[], estilos: (n: number) => Formato) {
+function leerHoja(texto: string, compartidos: string[], estilos: (n: number) => Formato) {
   const { xml, ...mas } = recortar(texto)
   const filas: string[][] = []
   let f = 0
@@ -110,7 +112,7 @@ function leerHoja(texto: string, compartidos: Element[], estilos: (n: number) =>
     for (const celda of Array.from(fila.children)) {
       if (celda.localName !== 'c') continue
       c = columna(celda.getAttribute('r')) || c + 1
-      const v = valor(celda, compartidos, estilos)
+      const v = valor(celda, compartidos, estilos).slice(0, LETRAS)
       if (!v) continue
       // lo que cae lejos solo se anota: no se reserva lugar para llegar hasta allá
       if (f > FILAS) mas.masFilas = true
@@ -128,12 +130,12 @@ function leerHoja(texto: string, compartidos: Element[], estilos: (n: number) =>
 /** «AB12» → 28. */
 const columna = (r: string | null) => Array.from(/^[A-Z]{1,3}/.exec(r ?? '')?.[0] ?? '').reduce((n, l) => n * 26 + l.charCodeAt(0) - 64, 0)
 
-function valor(celda: Element, compartidos: Element[], estilos: (n: number) => Formato): string {
+function valor(celda: Element, compartidos: string[], estilos: (n: number) => Formato): string {
   const tipo = celda.getAttribute('t') ?? 'n'
   if (tipo === 'inlineStr') return textoDe(celda)
   const v = Array.from(celda.children).find((x) => x.localName === 'v')?.textContent ?? ''
   if (!v) return ''
-  if (tipo === 's') return compartidos[Number(v)] ? textoDe(compartidos[Number(v)]!) : ''
+  if (tipo === 's') return compartidos[Number(v)] ?? ''
   if (tipo === 'b') return si(v) ? 'TRUE' : 'FALSE'
   if (tipo !== 'n' && tipo !== 'd') return v // resultado de fórmula o error, tal cual
   // las fechas ISO se pasan al número de día de Excel para mostrarlas igual que las demás
@@ -174,7 +176,8 @@ function formato(codigo: string, desde1904: boolean): Formato {
   const enorme = numero({ maximumSignificantDigits: 15, notation: 'scientific' })
   const general: Formato = (n) => (n && (Math.abs(n) >= 1e21 || Math.abs(n) < 1e-9) ? enorme : normal).format(n)
 
-  const limpio = codigo.replace(/"[^"]*"|[\\_*]./g, '')
+  // Excel no deja pasar de 255 letras
+  const limpio = codigo.slice(0, 255).replace(/"[^"]*"|[\\_*]./g, '')
   if (/\[[hms]+\]/i.test(limpio)) return duracion(/s/i.test(limpio))
   const c = limpio.replace(/\[[^\]]*\]/g, '').split(';')[0]!
   if (/[dmyhs]/i.test(c)) return fecha(c, idioma, desde1904, general)

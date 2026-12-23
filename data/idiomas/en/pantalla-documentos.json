@@ -12,6 +12,7 @@
   "pantalla-documentos.hojas": "Sheets",
   "pantalla-documentos.imagen_afuera": "Image from the internet, not loaded here: {nombre}",
   "pantalla-documentos.muy_grande": "This document is too large to view here.",
+  "pantalla-documentos.no_se_puede": "Can't show it formatted. Switch to \"Text\" to see all of it.",
   "pantalla-documentos.pagina": "Page {n} of {total}",
   "pantalla-documentos.vacio": "This document is empty.",
   "pantalla-documentos.ver_tabla": "Table",

@@ -3,6 +3,12 @@ import JSZip from 'jszip'
 
 export class MuyGrande extends Error {}
 const TOPE = 60_000_000
+/** Un XML chico puede traer millones de etiquetas vacías, y cada una ocupa mucho más ya abierta. */
+export function pocasEtiquetas(xml: string, tope: number) {
+  let n = 0
+  for (let i = xml.indexOf('<'); i >= 0; i = xml.indexOf('<', i + 1)) if (++n > tope) throw new MuyGrande()
+  return xml
+}
 
 /** Abre el zip y lee sus partes de a una; entre todas no pueden pasar del tope. Si no es un zip, falla. */
 export async function abrirZip(datos: Uint8Array, tope = TOPE) {

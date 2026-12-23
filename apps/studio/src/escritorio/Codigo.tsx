@@ -13,6 +13,7 @@ import { useT } from '@/lib/idioma'
 import { useTheme } from '@/lib/theme'
 import { pedir, textoDe, useMia } from '@/lib/taller'
 import { IR } from '@/lib/notas'
+import { Cuidado } from './documentos/Cuidado'
 import { VisorDiferencias } from './scm/EditorDiferencias'
 import { configMargen, margenGit, ponerBases } from './margen-git'
 import { aBloque, type Bases, type Mapeo } from './scm/quick-diff'
@@ -23,6 +24,14 @@ const Md = lazy(() => import('./documentos/Md'))
 const Pdf = lazy(() => import('./documentos/Pdf'))
 const Tabla = lazy(() => import('./documentos/Tabla'))
 const Word = lazy(() => import('./documentos/Word'))
+
+/** Con un «for»: Uint8Array.from tarda un segundo con 20 MB. */
+function enBytes(base64: string) {
+  const s = atob(base64)
+  const b = new Uint8Array(s.length)
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i)
+  return b
+}
 
 interface Abierto { texto: string; huella: string; nuevos: [number, number][]; soloLectura: boolean; binario?: boolean; imagen?: string; documento?: string }
 type Guardado = { estado: 'guardando' } | { estado: 'bien' } | { estado: 'mal' | 'error'; texto: string } | null
@@ -82,7 +91,7 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
   const esMd = /\.(md|markdown)$/i.test(ruta)
   const esPlanilla = /\.(csv|tsv)$/i.test(ruta)
   const [formado, setFormado] = useState(esPlanilla)
-  const datos = useMemo(() => (a?.documento ? Uint8Array.from(atob(a.documento), (c) => c.charCodeAt(0)) : null), [a?.documento])
+  const datos = useMemo(() => (a?.documento ? enBytes(a.documento) : null), [a?.documento])
   const vista = useRef<EditorView | null>(null)
   // los renglones marcados, para dárselos a la IA del lado
   const alSeleccionar = useRef(onSeleccion)
@@ -282,8 +291,9 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
         <div role="alert" className="flex flex-wrap items-center gap-2 border-b border-aviso/60 bg-aviso/10 px-4 py-2 text-sm">
           <span className="mr-auto font-medium">{tr('pantalla-archivos.codigo.cambio_afuera')}</span>
           <Button size="xs" onClick={() => (ponerA(afuera), ponerTexto(afuera.texto), ponerAfuera(null))}>{tr('pantalla-archivos.codigo.usar_nuevo')}</Button>
-          <Button size="xs" onClick={() => void guardar(afuera.huella)}>{tr('pantalla-archivos.codigo.quedarme')}</Button>
-          <Button size="xs" variant="ghost" aria-pressed={verDif} onClick={() => setVerDif((v) => !v)}>{verDif ? tr('pantalla-archivos.codigo.volver_mio') : tr('pantalla-archivos.codigo.ver_diferencias')}</Button>
+          {/* si lo nuevo ya no se puede editar, tampoco se pisa */}
+          {!afuera.binario && <Button size="xs" onClick={() => void guardar(afuera.huella)}>{tr('pantalla-archivos.codigo.quedarme')}</Button>}
+          {!afuera.binario && <Button size="xs" variant="ghost" aria-pressed={verDif} onClick={() => setVerDif((v) => !v)}>{verDif ? tr('pantalla-archivos.codigo.volver_mio') : tr('pantalla-archivos.codigo.ver_diferencias')}</Button>}
         </div>
       )}
       {verDif && afuera && (
@@ -295,17 +305,17 @@ export function Codigo({ ruta, activo = true, onSucio, onSeleccion }: { ruta: st
       {a.imagen ? (
         <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto p-6"><img src={a.imagen} alt={partes.at(-1)} className="max-h-full max-w-full rounded border bg-[repeating-conic-gradient(#8882_0_25%,transparent_0_50%)] bg-[length:16px_16px]" /></div>
       ) : datos ? (
-        <Suspense fallback={<Espera>{tr('pantalla-documentos.abriendo')}</Espera>}>
+        <Cuidado key={a.huella} aviso={<Mensaje>{tr('pantalla-documentos.danado')}</Mensaje>}><Suspense fallback={<Espera>{tr('pantalla-documentos.abriendo')}</Espera>}>
           {/\.pdf$/i.test(ruta) ? <Pdf datos={datos} nombre={nombre} /> : /\.docx$/i.test(ruta) ? <Word datos={datos} nombre={nombre} /> : <Tabla datos={datos} nombre={nombre} />}
-        </Suspense>
+        </Suspense></Cuidado>
       ) : a.binario ? (
         <Mensaje>{antiguo ? tr('pantalla-documentos.formato_antiguo', { nuevo: `.${antiguo}x` }) : tr('pantalla-archivos.codigo.no_texto')}</Mensaje>
       ) : (
         <>
         {conFormato && (
-          <Suspense fallback={<Espera>{tr('pantalla-documentos.abriendo')}</Espera>}>
+          <Cuidado key={a.huella} aviso={<Mensaje>{tr('pantalla-documentos.danado')}</Mensaje>}><Suspense fallback={<Espera>{tr('pantalla-documentos.abriendo')}</Espera>}>
             {esMd ? <Md app={id} ruta={ruta} texto={texto} /> : <Tabla texto={texto} nombre={nombre} />}
-          </Suspense>
+          </Suspense></Cuidado>
         )}
         <CodeMirror
           className={cn('min-h-0 flex-1 overflow-hidden', ((verDif && afuera) || conFormato) && 'hidden')}

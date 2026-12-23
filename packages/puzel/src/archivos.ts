@@ -6,6 +6,7 @@ import { safeTarget } from './add'
 import { t as tr } from './idioma'
 
 const TOPE = 400_000
+const BOM = Buffer.from([0xef, 0xbb, 0xbf])
 const huella = (t: string | Buffer) => createHash('sha256').update(t).digest('hex').slice(0, 24)
 
 // ---------------------------------------------------------------- el explorador: carpetas reales, una por una
@@ -127,8 +128,12 @@ export function escribir(dir: string, ruta: string, texto: string, eraHuella: st
   if (PESADA.test(r) || DOCUMENTO.test(ext(r))) throw new Error(tr('motor-barrido.archivo.solo_mirar'))
   if (texto.length > TOPE) throw new Error(tr('motor-barrido.archivo.texto_largo'))
   const b = readFileSync(f)
+  // una planilla larga se mira, pero su texto nunca llegó a la pantalla: guardarla sería borrarla
+  if (b.length > TOPE) throw new Error(tr('motor-barrido.archivo.muy_grande'))
   if (comoTexto(b) === null) throw new Error(tr('motor-barrido.archivo.no_se_cambia'))
   if (huella(b) !== eraHuella) throw new Error(tr('motor-barrido.archivo.cambio'))
-  writeFileSync(f, texto)
-  return huella(texto)
+  // la marca del comienzo (BOM) no llega al editor: sin ella, Excel muestra mal las tildes de un CSV
+  const entero = b.subarray(0, 3).equals(BOM) && !texto.startsWith('\uFEFF') ? `\uFEFF${texto}` : texto
+  writeFileSync(f, entero)
+  return huella(entero)
 }

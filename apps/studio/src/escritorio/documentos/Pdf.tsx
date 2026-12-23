@@ -6,13 +6,14 @@ import { Espera } from '@/components/piezas-ui'
 import { Button } from '@/components/ui'
 import { useT } from '@/lib/idioma'
 import { abrirPdf } from './pdf-datos'
+import { MuyGrande } from './zip'
 import { colocar, laQueSeVe, MAYOR, type Medida, MENOR, nitidez, paginaEn, paso, SEPARA } from './pdf-medidas'
 
 /** Un punto de PDF son 1/72 de pulgada; un píxel, 1/96. */
 const PUNTO = 96 / 72
 const A4: Medida = { ancho: 794, alto: 1123 }
 const TANDA = 100
-type Estado = { doc: PDFDocumentProxy; medidas: Medida[] } | 'abriendo' | 'danado' | 'con_clave'
+type Estado = { doc: PDFDocumentProxy; medidas: Medida[] } | 'abriendo' | 'danado' | 'muy_grande' | 'con_clave'
 
 export default function Pdf({ datos, nombre }: { datos: Uint8Array; nombre: string }) {
   const tr = useT()
@@ -24,6 +25,8 @@ export default function Pdf({ datos, nombre }: { datos: Uint8Array; nombre: stri
     const abrir = async () => {
       const doc = await tarea.promise
       if (!doc.numPages) throw new Error('pdf: 0')
+      // uno hecho con mala intención dice tener millones de páginas
+      if (doc.numPages > 10_000) throw new MuyGrande()
       const medir = async (n: number) => {
         const v = (await doc.getPage(n)).getViewport({ scale: PUNTO })
         return { ancho: v.width, alto: v.height }
@@ -37,7 +40,7 @@ export default function Pdf({ datos, nombre }: { datos: Uint8Array; nombre: stri
         if (vivo) setEstado({ doc, medidas: [...medidas] })
       }
     }
-    abrir().catch((e: unknown) => vivo && setEstado((e as Error)?.name === 'PasswordException' ? 'con_clave' : 'danado'))
+    abrir().catch((e: unknown) => vivo && setEstado((e as Error)?.name === 'PasswordException' ? 'con_clave' : e instanceof MuyGrande ? 'muy_grande' : 'danado'))
     return () => {
       vivo = false
       void tarea.destroy().catch(() => {})

@@ -12,6 +12,7 @@
   "pantalla-documentos.hojas": "工作表",
   "pantalla-documentos.imagen_afuera": "来自互联网的图片，此处不加载：{nombre}",
   "pantalla-documentos.muy_grande": "此文档太大，无法在此查看。",
+  "pantalla-documentos.no_se_puede": "无法以排版形式显示。请切换到“文本”查看全部内容。",
   "pantalla-documentos.pagina": "第 {n} 页，共 {total} 页",
   "pantalla-documentos.vacio": "此文档为空。",
   "pantalla-documentos.ver_tabla": "表格",

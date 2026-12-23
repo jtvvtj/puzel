@@ -12,6 +12,7 @@
   "pantalla-documentos.hojas": "Hojas",
   "pantalla-documentos.imagen_afuera": "Imagen de internet, no se carga aquí: {nombre}",
   "pantalla-documentos.muy_grande": "Este documento es demasiado grande para verlo aquí.",
+  "pantalla-documentos.no_se_puede": "No se puede mostrar con formato. En «Texto» lo ves completo.",
   "pantalla-documentos.pagina": "Página {n} de {total}",
   "pantalla-documentos.vacio": "Este documento está vacío.",
   "pantalla-documentos.ver_tabla": "Tabla",

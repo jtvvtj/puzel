@@ -100,6 +100,11 @@ describe('leerExcel', () => {
     expect([ultima.filas.at(-1)!.length, ultima.masFilas, ultima.masColumnas]).toEqual([100, false, true])
   })
 
+  it('un texto enorme repetido en muchas celdas se corta', async () => {
+    const h = await una('<row><c t="s"><v>0</v></c><c t="s"><v>0</v></c></row>', { 'xl/sharedStrings.xml': `<sst ${NS}><si><t>${'a'.repeat(100_000)}</t></si></sst>` })
+    expect(h.filas[0]!.map((x) => x.length)).toEqual([2000, 2000])
+  })
+
   it('dañado, con contraseña y bomba dan errores distintos', async () => {
     const bueno = await libro({ 'xl/worksheets/sheet1.xml': hoja(`<row><c t="str"><v>${'a'.repeat(200_000)}</v></c></row>`) })
     await expect(leerExcel(new TextEncoder().encode('no soy un zip'))).rejects.toThrow()
@@ -108,7 +113,7 @@ describe('leerExcel', () => {
     await expect(una('', { 'xl/workbook.xml': `<!DOCTYPE x [<!ENTITY a "b">]><workbook ${NS}/>` })).rejects.toThrow('xml')
     await expect(leerExcel(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1]))).rejects.toBeInstanceOf(ConClave)
     await expect(leerExcel(bueno, 50_000)).rejects.toBeInstanceOf(MuyGrande)
-    expect((await leerExcel(bueno))[0]!.filas[0]![0]).toHaveLength(200_000)
+    expect((await leerExcel(bueno))[0]!.filas[0]![0]).toHaveLength(2000)
   })
 })
 

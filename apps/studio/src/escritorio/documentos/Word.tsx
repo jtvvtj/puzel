@@ -4,18 +4,35 @@ import { Espera } from '@/components/piezas-ui'
 import { useT } from '@/lib/idioma'
 import { Hoja } from './Hoja'
 import { limpiar } from './limpio'
-import { abrirZip, MuyGrande } from './zip'
+import { abrirZip, MuyGrande, pocasEtiquetas } from './zip'
 
 /** Con contraseña, Office no guarda un zip sino otra caja, que empieza así. */
 const cerrado = (b: Uint8Array) => b[0] === 0xd0 && b[1] === 0xcf && b[2] === 0x11 && b[3] === 0xe0
 
+/** Una misma imagen puede estar puesta mil veces: se cuenta cada una. */
+const TOPE = 60_000_000
+
 async function abrir(datos: Uint8Array): Promise<DocumentFragment> {
   // mammoth descomprime sin límite: antes se cuenta cuánto sale
   const zip = await abrirZip(datos)
-  for (const r of zip.rutas) await zip.leer(r)
+  for (const r of zip.rutas) /\.(xml|rels)$/i.test(r) ? pocasEtiquetas((await zip.texto(r)) ?? '', 500_000) : await zip.leer(r)
   const mammoth = (await import('mammoth')).default
   // su propia copia y nada más: con esto no busca archivos ni imágenes de afuera
-  const { value } = await mammoth.convertToHtml({ arrayBuffer: datos.slice().buffer }, { styleMap: ["p[style-name='Title'] => h1:fresh", "p[style-name='Subtitle'] => h2:fresh"] })
+  let van = 0
+  // de a una: mammoth las pide todas juntas, y así al pasar del tope ya no se lee ninguna más
+  let fila: Promise<unknown> = Promise.resolve()
+  const convertImage = mammoth.images.imgElement((i) => {
+    const una = fila.then(async () => {
+      if (van > TOPE) return { src: '' }
+      const b = await i.read('base64')
+      van += b.length
+      return { src: `data:${i.contentType};base64,${b}` }
+    })
+    fila = una.catch(() => {})
+    return una
+  })
+  const { value } = await mammoth.convertToHtml({ arrayBuffer: datos.slice().buffer }, { convertImage, styleMap: ["p[style-name='Title'] => h1:fresh", "p[style-name='Subtitle'] => h2:fresh"] })
+  if (van > TOPE || value.length > TOPE * 1.1) throw new MuyGrande()
   return limpiar(value)
 }
 
