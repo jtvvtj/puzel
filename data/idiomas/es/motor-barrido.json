@@ -127,6 +127,7 @@
   "motor-barrido.modelo.cuenta": "{nombre}, con tu cuenta de Claude",
   "motor-barrido.modelo.gratis": "{nombre}, gratis",
   "motor-barrido.modelo.plan": "{nombre}, con tu plan OpenCode Go",
+  "motor-barrido.modelo.cuenta_chatgpt": "{nombre}, con tu cuenta de ChatGPT",
   "motor-barrido.paquete.no_instala": "El paquete armado no se pudo instalar en un proyecto limpio.",
   "motor-barrido.paquete.no_instala_py": "El paquete armado no se pudo instalar en un entorno limpio (¿hay internet?).",
   "motor-barrido.paquete.no_instala_red": "El paquete armado no se pudo instalar en un proyecto limpio (¿hay internet?).",

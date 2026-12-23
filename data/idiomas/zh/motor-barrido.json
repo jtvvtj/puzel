@@ -127,6 +127,7 @@
   "motor-barrido.modelo.cuenta": "{nombre}，使用你的 Claude 账号",
   "motor-barrido.modelo.gratis": "{nombre}，免费",
   "motor-barrido.modelo.plan": "{nombre}，使用你的 OpenCode Go 套餐",
+  "motor-barrido.modelo.cuenta_chatgpt": "{nombre}，使用你的 ChatGPT 账户",
   "motor-barrido.paquete.no_instala": "打包后的包无法安装到一个干净的项目中。",
   "motor-barrido.paquete.no_instala_py": "打包后的包无法安装到一个干净的环境中（网络正常吗？）。",
   "motor-barrido.paquete.no_instala_red": "打包后的包无法安装到一个干净的项目中（网络正常吗？）。",
