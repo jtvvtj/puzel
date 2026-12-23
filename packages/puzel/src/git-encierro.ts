@@ -23,6 +23,8 @@ const estado = (f: string) => lstatSync(B(f), { throwIfNoEntry: false })
 const raizDe = (dir: string) => crudo(realpathSync(dir))
 const hijos = (f: string) => readdirSync(B(f), { encoding: 'latin1' as BufferEncoding })
 
+/** Git toma por repositorio cualquier carpeta con esto, aunque no se llame .git. */
+const esPelado = (hay: Set<string>) => hay.has('HEAD') && (hay.has('commondir') || (hay.has('objects') && hay.has('refs')))
 interface Busca { abre: boolean; /** algo no se pudo mirar */ mal: boolean }
 /**
  * Todos los .git de la carpeta, sin seguir enlaces, y las carpetas que son un repositorio aunque no se llamen así. `abre`:
@@ -49,7 +51,7 @@ function buscar(raiz: string, o: Busca, paquetes: boolean): string[] {
       continue
     }
     const hay = new Set(xs.map((x) => x.name))
-    if (d && hay.has('HEAD') && (hay.has('commondir') || (hay.has('objects') && hay.has('refs')))) r.push(d.slice(0, -1))
+    if (d && esPelado(hay)) r.push(d.slice(0, -1))
     for (const x of xs) {
       const rel = `${d}${x.name}`
       if (x.name === '.git') r.push(rel)
@@ -246,6 +248,11 @@ function revisar(raiz: string, antes: [string, string][]): string[] {
       o.mal = true
     }
   }
+  // la carpeta de la app convertida ella misma en repositorio: sin HEAD deja de serlo
+  if (esPelado(new Set(hijos(raiz)))) {
+    renameSync(B(`${raiz}/HEAD`), B(`${raiz}/HEAD.retirado-${Date.now()}`))
+    sanados.push('HEAD')
+  }
   if (o.mal) throw new Error(tr('motor-barrido.encierro.git_raro'))
   return sanados
 }
@@ -291,7 +298,7 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
         return true
       }
     }
-    if (suyos.length > MAXIMO || antes.some(([x, t]) => /[\n\r]/.test(x) || crudo(texto(x)) !== x || seDesvia(x, t))) throw raro()
+    if (suyos.length > MAXIMO || esPelado(new Set(hijos(raiz))) || antes.some(([x, t]) => /[\n\r]/.test(x) || crudo(texto(x)) !== x || seDesvia(x, t))) throw raro()
     writeFileSync(mia, JSON.stringify({ quien: proceso(process.pid), antes } satisfies Nota), { mode: 0o600 })
     return suyos.map(texto)
   })

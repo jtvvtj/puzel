@@ -148,3 +148,10 @@ it('una tubería en lugar del índice no deja a Puzel esperando', () => {
   spawnSync('mkfifo', [join(d, '.git', 'index')])
   expect(c.soltar()).toEqual(['.git'])
 }, 10_000)
+it('la carpeta de la app no puede quedar convertida en repositorio', () => {
+  const d = app()
+  const c = cuidarGit(d)
+  git(d, 'init', '-q', '--bare', '.')
+  expect(c.soltar()).toEqual(['HEAD'])
+  expect(git(d, 'rev-parse', '--git-dir').status).not.toBe(0)
+})
