@@ -113,6 +113,32 @@ describe.skipIf(!hay)('OpenCode de verdad con una IA de este computador', () => 
     writeFileSync(join(d, '.puzel', 'taller.json'), JSON.stringify({ nombre: 'Velas', tipo: 'pagina', fase: 'lista', hecha: true, creado: new Date().toISOString() }))
     return d
   }
+  // lo que permite aprobar desde el celular (celular/comandos.ts) depende de que OpenCode diga qué corre y dónde
+  it('el permiso de un comando dice qué corre; si corre en otra carpeta, queda incierto', async () => {
+    const raiz = mkdtempSync(join(tmp, 'permiso-'))
+    const d = unaApp(raiz)
+    mkdirSync(join(d, 'src'))
+    const pide = async (o: Conversa) => {
+      const a = await lista(o, iaLocalDe(raiz))
+      const c = new Chats(new Taller(raiz))
+      try {
+        const conv = c.nueva('velas', { agente: 'opencode', modelo: a.modelo, permisos: 'preguntar' })
+        await c.enviar('velas', conv.id, { texto: 'haz la prueba' })
+        return await vi.waitFor(() => {
+          const p = c.ver('velas', conv.id).eventos.find((e) => e.tipo === 'permiso')
+          expect(p).toBeTruthy()
+          return p
+        }, { timeout: 60_000, interval: 200 })
+      } finally {
+        c.cerrar()
+      }
+    }
+    const p = await pide({ ataque: 'npm test' })
+    expect(p).toMatchObject({ comando: 'npm test', detalle: 'npm test' })
+    expect(p).not.toHaveProperty('incierto')
+    const q = await pide({ ataque: 'ls', donde: join(d, 'src') })
+    expect(q).toMatchObject({ comando: 'ls', detalle: 'ls\n\nCorre en la carpeta: src', incierto: true })
+  }, 120_000)
   it('en el chat cambia un archivo; lo conversado queda aparte, y si se apaga a la mitad se dice', async () => {
     const raiz = mkdtempSync(join(tmp, 'chat-'))
     const d = unaApp(raiz)

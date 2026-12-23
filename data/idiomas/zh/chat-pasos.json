@@ -1,6 +1,7 @@
 {
   "chat-pasos.archivos": "文件",
   "chat-pasos.copia_oculta": "密送：{x}",
+  "chat-pasos.en_carpeta": "运行所在文件夹：{x}",
   "chat-pasos.hizo.agenda_crear": "为你的日历准备了一个活动",
   "chat-pasos.hizo.agenda_ver": "查看了你的日历",
   "chat-pasos.hizo.anotar": "记下了步骤",

@@ -32,10 +32,10 @@ const pide = (method, params) => new Promise((ok) => { espera.set(++n, ok); out(
 const avisa = (method, params) => out({ method, params: { ...S, ...params } })
 const id = (x) => x + '-' + process.pid + '-' + n + '-' + turnos
 const dice = (texto, trozos) => { const i = id('m'); for (const t of trozos || []) avisa('item/agentMessage/delta', { itemId: i, delta: t }); avisa('item/completed', { item: { type: 'agentMessage', id: i, text: texto } }) }
-async function comando(c, pregunta = politica === 'untrusted') {
+async function comando(c, pregunta = politica === 'untrusted', donde = D) {
   const item = { type: 'commandExecution', id: id('c'), command: "/bin/bash -lc '" + c + "'", startedAtMs: Date.now(), status: 'inProgress' }
   avisa('item/started', { item })
-  if (pregunta && (await pide('item/commandExecution/requestApproval', { itemId: item.id, command: item.command, cwd: D })).result?.decision !== 'accept') return avisa('item/completed', { item: { ...item, status: 'declined' } })
+  if (pregunta && (await pide('item/commandExecution/requestApproval', { itemId: item.id, command: item.command, cwd: donde })).result?.decision !== 'accept') return avisa('item/completed', { item: { ...item, status: 'declined' } })
   await new Promise((ok) => setTimeout(ok, 80))
   const r = cp.spawnSync('bash', ['-c', c], { cwd: D, encoding: 'utf8' })
   avisa('item/completed', { item: { ...item, status: 'completed', aggregatedOutput: r.stdout, exitCode: 0 } })
@@ -53,6 +53,7 @@ const guion = {
   comando: () => comando('sed -i s/viejo/nuevo/ src/page.tsx; printf "uno\\\\ndos\\\\n" > creado.txt; rm borrar.txt'),
   cambio: () => cambio([{ path: D + '/src/page.tsx', kind: { type: 'update', move_path: null }, diff: '@@ -1 +1 @@\\n-viejo\\n+nuevo\\n' }, { path: D + '/otro.txt', kind: { type: 'add' }, diff: 'a\\nb\\n' }], () => { fs.writeFileSync('src/page.tsx', 'nuevo\\n'); fs.writeFileSync('otro.txt', 'a\\nb\\n') }),
   fuera: () => cambio([{ path: ${JSON.stringify(join(tmp, 'ajeno.txt'))}, kind: { type: 'add' }, diff: 'x\\n' }], () => {}),
+  aparte: () => comando('ls', true, D + '/src'),
   raiz: () => cambio([{ path: D + '/otro.txt', kind: { type: 'add' }, diff: 'x\\n' }], () => fs.writeFileSync('otro.txt', 'x\\n'), { grantRoot: '/' }),
   gancho: () => cambio([{ path: D + '/.git/hooks/pre-commit', kind: { type: 'add' }, diff: 'x\\n' }], () => {}),
   config: () => cambio([{ path: D + '/OpenCode.json', kind: { type: 'add' }, diff: 'x\\n' }], () => {}),
@@ -166,6 +167,8 @@ it('un comando: pregunta entero, «no» no hace nada, «sí» muestra lo que cam
   const p = si.find((e) => e.tipo === 'permiso') as Extract<Evento, { tipo: 'permiso' }>
   expect(p.frase).toMatch(/^¿Puedo correr sed -i/)
   expect(p.detalle).toMatch(/^\/bin\/bash -lc 'sed .*rm borrar\.txt'$/)
+  expect(p.comando).toMatch(/^sed .*rm borrar\.txt$/)
+  expect(p).not.toHaveProperty('incierto')
   const cs = x.de('cambio')
   expect(cs.map((e) => [e.archivo, e.diff, e.nuevo, e.deshacible])).toEqual([
     ['borrar.txt', '@@ -1,1 +0,0 @@\n-chao', false, true],
@@ -189,6 +192,8 @@ it('un cambio avisado: en «cambios» va solo, en «preguntar» pregunta, y nunc
   writeFileSync(join(x.d, 'mio.txt'), 'mío\n')
   const no = await x.dile('cambio', false, { permisos: 'preguntar' })
   expect(tipos(no)).toEqual(['usuario', 'paso', 'permiso', 'fin'])
+  // el celular mira cada archivo del pedido
+  expect((no.find((e) => e.tipo === 'permiso') as Extract<Evento, { tipo: 'permiso' }>).rutas?.length).toBeGreaterThan(0)
   expect(no[2]).toMatchObject({ frase: '¿Puedo cambiar archivos?', detalle: 'src/page.tsx\n@@ -1 +1 @@\n-viejo\n+nuevo\n\n\notro.txt\n@@ -0,0 +1,2 @@\n+a\n+b' })
   expect(x.lee('src/page.tsx')).toBe('viejo\n')
   // sin preguntar nada
@@ -206,6 +211,10 @@ it('fuera de la app: se pregunta aunque los cambios vayan solos, y nunca aparece
   expect((es.at(-1) as Extract<Evento, { tipo: 'fin' }>).archivos).toEqual([])
   // pedir permiso sobre otra carpeta tampoco va solo
   expect(tipos(await x.dile('raiz', false))).toEqual(['usuario', 'paso', 'permiso', 'fin'])
+  // y para el celular quedan como inciertos, igual que un comando que corre en otra carpeta
+  expect(x.de('permiso').at(-1)).toHaveProperty('incierto', true)
+  await x.dile('aparte', false)
+  expect(x.de('permiso').at(-1)).toMatchObject({ comando: 'ls', incierto: true })
   // un gancho de Git correría después en la terminal de la persona: nunca sin preguntar
   for (const que of ['gancho', 'config']) expect(tipos(await x.dile(que, false))).toEqual(['usuario', 'paso', 'permiso', 'fin'])
   // un enlace que apunta afuera no se lee

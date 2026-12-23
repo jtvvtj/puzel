@@ -1,6 +1,7 @@
 {
   "chat-pasos.archivos": "archivos",
   "chat-pasos.copia_oculta": "copia oculta: {x}",
+  "chat-pasos.en_carpeta": "Corre en la carpeta: {x}",
   "chat-pasos.hizo.agenda_crear": "Preparé un evento para tu agenda",
   "chat-pasos.hizo.agenda_ver": "Vi tu agenda",
   "chat-pasos.hizo.anotar": "Anoté los pasos",

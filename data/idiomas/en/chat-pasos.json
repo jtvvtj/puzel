@@ -1,6 +1,7 @@
 {
   "chat-pasos.archivos": "files",
   "chat-pasos.copia_oculta": "hidden copy: {x}",
+  "chat-pasos.en_carpeta": "Runs in the folder: {x}",
   "chat-pasos.hizo.agenda_crear": "Prepared an event for your calendar",
   "chat-pasos.hizo.agenda_ver": "Looked at your calendar",
   "chat-pasos.hizo.anotar": "Noted the steps",

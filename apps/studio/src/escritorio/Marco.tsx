@@ -18,6 +18,7 @@ import { aplicar, useAjustes } from './ajustes'
 import { conectar, pe, useEstados } from './conexion'
 import { BarraGit, IconoGit, useGit } from './Cambios'
 import { Terminales } from './Terminal'
+import { AvisoCelular } from './AvisoCelular'
 import { PermisosServicios } from './PermisosServicios'
 import { useVentanas } from './ventanas'
 import { BarraApps, useAvisoTermino } from './BarraApps'
@@ -294,8 +295,9 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
         {/* la rama y sincronizar, abajo a la izquierda como en VS Code */}
         <span className="-ml-2 flex items-center gap-1"><BarraGit /></span>
         <Link to="/ajustes" search={{ ver: 'computador' }} title={t('pantalla-marco.pie.computador_titulo')} className={cn('flex min-w-0 items-center gap-2 rounded', foco, partes && (mal ? 'text-destructive' : falta ? 'text-aviso' : 'text-enlace'))}><Monitor className="size-4 shrink-0" aria-hidden /><span className="truncate">{!partes ? t('pantalla-marco.pie.revisando') : dichoComputador(partes)}</span></Link>
-        {hayAvance ? <BarraApps /> : cuentas?.pruebas != null && <span>{t('pantalla-marco.pie.pruebas', { hechas: cuentas.pruebas, total: cuentas.deTantas })}</span>}
+        {hayAvance ? <BarraApps /> : cuentas?.pruebas != null && <span className="shrink-0 whitespace-nowrap">{t('pantalla-marco.pie.pruebas', { hechas: cuentas.pruebas, total: cuentas.deTantas })}</span>}
         <span className="ml-auto" />
+        <AvisoCelular />
         {prog && <span>{{ claude: 'Claude Code', opencode: 'OpenCode', codex: 'Codex' }[prog]}</span>}
         {ultima && <span>{t('pantalla-marco.pie.guardada', { cuando: hace(ultima) })}</span>}
       </footer>

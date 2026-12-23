@@ -10,7 +10,7 @@ import { spawn, type ChildProcess } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { dirname, isAbsolute, join, relative, sep } from 'node:path'
+import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe, conversacionDe } from './abiertas'
 import { safeTarget } from './add'
@@ -42,9 +42,9 @@ export type Adjunto =
 type Cuerpo =
   | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string; /** la imagen en chico (data:), para verla en el chat */ mini?: string }[] }
   | { tipo: 'texto'; id: string; texto: string }
-  | { tipo: 'paso'; id: string; frase: string; detalle?: string; estado: 'andando' | 'listo' | 'fallo' }
+  | { tipo: 'paso'; id: string; frase: string; /** la frase sin acortar, si se acortó: para tapar claves hay que verlas enteras */ entera?: string; detalle?: string; estado: 'andando' | 'listo' | 'fallo' }
   | { tipo: 'cambio'; id: string; archivo: string; diff: string; mas: number; menos: number; nuevo: boolean; deshacible: boolean; deshecho?: boolean }
-  | { tipo: 'permiso'; id: string; frase: string; detalle: string; respuesta?: 'si' | 'no' }
+  | { tipo: 'permiso'; id: string; frase: string; entera?: string; detalle: string; /** todos los archivos que toca, si es sobre archivos */ rutas?: string[]; /** si es un comando, entero */ comando?: string; /** no se sabe todo lo que hace: falta el comando o el cambio, corre en otra carpeta o pide algo más */ incierto?: true; respuesta?: 'si' | 'no' }
   | { tipo: 'fin'; archivos: string[]; costo: number; segundos: number; detenido?: boolean }
   | { tipo: 'error'; texto: string }
 export type Evento = Cuerpo & { n: number; turno: number }
@@ -64,6 +64,9 @@ export interface Conversacion {
   turno: number
   n: number
   eventos: Evento[]
+  /** alguna vez habló aquí una IA de este computador, o una con acceso al correo o Notion: el celular no muestra nada (celular/reservada.ts) */
+  local?: true
+  cuentas?: true
 }
 export interface Ganchos {
   /** antes de cada mensaje (puntos de regreso, vigía). Si lanza un Aviso, el mensaje no se envía */
@@ -104,6 +107,7 @@ export function menuParaIa(suya = false): string {
 }
 const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
 const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode', codex: '.codex/sessions' } as const
+const ENTERA = 4000
 export const corto = (s: unknown, n: number) => {
   const t = String(s ?? '').replace(/\s+/g, ' ').trim()
   return t.length > n ? `${t.slice(0, n - 1)}…` : t
@@ -137,8 +141,15 @@ function paraQuien(pedido: Record<string, unknown>, dijo: string): string {
   const { para, cco } = deBorrador(dijo) ?? { para: [...lista('para'), ...lista('cc')], cco: lista('cco') }
   return [para.join(', '), cco.length ? tr('chat-pasos.copia_oculta', { x: cco.join(', ') }) : ''].filter(Boolean).join(' · ') || tr('chat-pasos.nadie')
 }
+export interface ComoFrase {
+  /** sin acortar */
+  entera?: boolean
+  /** lo que contestó la herramienta, si ya terminó */
+  dijo?: string
+}
 /** Qué hace una herramienta, en palabras: la clave (chat-pasos.hizo.<que> y chat-pasos.puedo.<que>) y sobre qué. */
-function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo = ''): { que: string; x: string } {
+function accionDe(nombre: string, e: Record<string, unknown>, dir: string, { entera, dijo = '' }: ComoFrase = {}): { que: string; x: string } {
+  const corto = entera ? (s: unknown) => acortar(s, ENTERA) : acortar
   const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
   const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
   // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
@@ -161,22 +172,33 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo 
   if (n === 'todowrite' || n === 'todoread') return { que: 'anotar', x: '' }
   return { que: 'usar', x: nombre }
 }
+const acortar = corto
+/** `entera` solo si la frase quedó acortada. */
+export const conEntera = (corta: string, entera: string) => (corta === entera ? {} : { entera })
 /** Una herramienta → frase para cualquiera: «Cambié page.tsx». */
-export function frase(nombre: string, e: Record<string, unknown>, dir: string, /** lo que contestó, si ya terminó */ dijo = ''): string {
-  const { que, x } = accionDe(nombre, e, dir, dijo)
+export function frase(nombre: string, e: Record<string, unknown>, dir: string, o: ComoFrase = {}): string {
+  const { que, x } = accionDe(nombre, e, dir, o)
   return tr(`chat-pasos.hizo.${que}`, { x })
 }
 /** La misma, como permiso: «¿Puedo cambiar page.tsx?» */
-export function pregunta(nombre: string, e: Record<string, unknown>, dir: string): string {
-  const { que, x } = accionDe(nombre, e, dir)
+export function pregunta(nombre: string, e: Record<string, unknown>, dir: string, o: ComoFrase = {}): string {
+  const { que, x } = accionDe(nombre, e, dir, o)
   return tr(`chat-pasos.puedo.${que}`, { x })
 }
+/** La frase como se ve y, si se acortó, también entera. */
+export function frases(f: typeof frase, nombre: string, e: Record<string, unknown>, dir: string, dijo = '') {
+  const corta = f(nombre, e, dir, { dijo })
+  return { frase: corta, ...conEntera(corta, f(nombre, e, dir, { dijo, entera: true })) }
+}
+/** Letras de un cambio que se guardan para mostrar: un solo renglón puede medir varios megas. */
+const MAX_DIFF = 60_000
 /** Hunks de un parche unificado (sin cabeceras) y cuántos renglones suma y quita. */
 export function hunks(patch: string): { diff: string; mas: number; menos: number } {
   const ls = patch.split('\n')
   const i = ls.findIndex((l) => l.startsWith('@@'))
   const cuerpo = i < 0 ? [] : ls.slice(i).filter((l) => l !== '')
-  return { diff: cuerpo.slice(0, 400).join('\n'), mas: cuerpo.filter((l) => l.startsWith('+')).length, menos: cuerpo.filter((l) => l.startsWith('-')).length }
+  const diff = cuerpo.slice(0, 400).join('\n')
+  return { diff: diff.length > MAX_DIFF ? `${diff.slice(0, MAX_DIFF)}…` : diff, mas: cuerpo.filter((l) => l.startsWith('+')).length, menos: cuerpo.filter((l) => l.startsWith('-')).length }
 }
 /** Desde el archivo de ahora y su parche, cómo era antes. null si no calza. */
 export function revertir(despues: string, patch: string): string | null {
@@ -234,6 +256,8 @@ export class LectorClaude {
   private conDeltas = new Set<string>()
   private actual = ''
   private usos = new Map<string, { nombre: string; entrada: Record<string, unknown> }>()
+  /** la consola de Claude Code recuerda en qué carpeta quedó: después de un «cd» no se sabe dónde corre lo que sigue */
+  private otraCarpeta = false
   constructor(private dir: string) {}
   leer(linea: string): Salida[] {
     let e: any
@@ -260,7 +284,8 @@ export class LectorClaude {
         if (b?.type === 'tool_use') {
           const entrada = b.input && typeof b.input === 'object' ? b.input : {}
           this.usos.set(String(b.id), { nombre: String(b.name), entrada })
-          r.push({ ev: { tipo: 'paso', id: String(b.id), frase: frase(String(b.name), entrada, this.dir), estado: 'andando' } })
+          if (b.name === 'Bash' && /\b(cd|pushd|popd|chdir)\b/.test(String((entrada as Record<string, unknown>).command ?? '').replace(/["'\\]/g, ''))) this.otraCarpeta = true
+          r.push({ ev: { tipo: 'paso', id: String(b.id), ...frases(frase, String(b.name), entrada, this.dir), estado: 'andando' } })
         }
       }
     }
@@ -271,7 +296,7 @@ export class LectorClaude {
         const u = this.usos.get(id)
         if (!u) continue
         const salida = typeof b.content === 'string' ? b.content : Array.isArray(b.content) ? b.content.map((x: any) => x?.text ?? '').join('\n') : ''
-        r.push({ ev: { tipo: 'paso', id, frase: frase(u.nombre, u.entrada, this.dir, salida), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
+        r.push({ ev: { tipo: 'paso', id, ...frases(frase, u.nombre, u.entrada, this.dir, salida), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
         const t = e.tool_use_result
         if (!b.is_error && t && typeof t === 'object' && /^(Edit|Write|MultiEdit)$/.test(u.nombre)) {
           const archivo = String(t.filePath ?? u.entrada.file_path ?? '')
@@ -294,7 +319,7 @@ export class LectorClaude {
       const extra = Object.keys(resto).length ? `\n\n${JSON.stringify(resto, null, 2)}` : ''
       const detalle = (que === 'Bash' ? String(command ?? '') : que === 'Edit' ? `- ${String(old_string ?? '')}\n+ ${String(new_string ?? '')}` : que === 'Write' ? String(content ?? '') : JSON.stringify({ command, old_string, new_string, content }, null, 2)) + extra
       void description
-      r.push({ ev: { tipo: 'permiso', id: String(e.request_id), frase: pregunta(que, entrada, this.dir), detalle: muestra(String(e.request_id), detalle) } })
+      r.push({ ev: { tipo: 'permiso', id: String(e.request_id), ...frases(pregunta, que, entrada, this.dir), detalle: muestra(String(e.request_id), detalle), rutas: /^(Edit|Write|MultiEdit|NotebookEdit|Read|Glob|Grep)$/.test(que) ? [entrada.file_path, entrada.path, entrada.notebook_path].filter((x): x is string => typeof x === 'string') : [], ...(que === 'Bash' ? { comando: String(command ?? '') } : {}), ...(que === 'Bash' && (typeof command !== 'string' || this.otraCarpeta || Object.keys(resto).some((k) => k !== 'timeout')) ? { incierto: true as const } : {}) } })
     }
     if (e.type === 'result') {
       const total = Number(e.total_cost_usd) || 0
@@ -316,6 +341,8 @@ export class LectorOpencode {
   private roles = new Map<string, string>()
   private partes = new Map<string, { tipo: string; emitido: number }>()
   private costos = new Map<string, number>()
+  /** cada comando con su carpeta ('' si no dice), por mensaje y llamada: OpenCode 1.18.35 no pone la carpeta en el permiso */
+  private comandos = new Map<string, { comando: string; carpeta: string }>()
   private ocupado = false
   private terminado = false
   constructor(private dir: string) {}
@@ -362,11 +389,12 @@ export class LectorOpencode {
         const id = String(x.callID ?? x.id)
         const s = x.state ?? {}
         const entrada = s.input && typeof s.input === 'object' ? s.input : {}
-        const f = frase(String(x.tool), entrada, this.dir, s.status === 'completed' ? String(s.output ?? '') : '')
-        if (s.status === 'running') r.push({ ev: { tipo: 'paso', id, frase: f, estado: 'andando' } })
-        if (s.status === 'error') r.push({ ev: { tipo: 'paso', id, frase: f, detalle: recorte(s.error, 2000), estado: 'fallo' } })
+        const f = frases(frase, String(x.tool), entrada, this.dir, s.status === 'completed' ? String(s.output ?? '') : '')
+        if (x.tool === 'bash' && typeof s.input?.command === 'string') this.comandos.set(`${x.messageID} ${id}`, { comando: s.input.command, carpeta: String(s.input.workdir ?? '') })
+        if (s.status === 'running') r.push({ ev: { tipo: 'paso', id, ...f, estado: 'andando' } })
+        if (s.status === 'error') r.push({ ev: { tipo: 'paso', id, ...f, detalle: recorte(s.error, 2000), estado: 'fallo' } })
         if (s.status === 'completed') {
-          r.push({ ev: { tipo: 'paso', id, frase: f, detalle: recorte(s.output, 2000) || undefined, estado: 'listo' } })
+          r.push({ ev: { tipo: 'paso', id, ...f, detalle: recorte(s.output, 2000) || undefined, estado: 'listo' } })
           const m = s.metadata ?? {}
           if (/^(edit|write|patch|apply_patch|multiedit)$/.test(String(x.tool))) {
             const archivo = String(m.filediff?.file ?? entrada.filePath ?? m.filepath ?? '')
@@ -387,8 +415,16 @@ export class LectorOpencode {
       const m = p.metadata ?? {}
       const que = String(p.permission)
       const donde = (Array.isArray(p.patterns) ? p.patterns : []).join(' ')
-      const f = que === 'edit' ? tr('chat-pasos.puedo.cambiar', { x: relDe(this.dir, m.filepath) || donde }) : que === 'bash' ? tr('chat-pasos.puedo.correr', { x: corto(m.command ?? donde, 80) }) : que === 'webfetch' ? tr('chat-pasos.puedo.una_pagina') : tr('chat-pasos.puedo.usar', { x: que })
-      r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, detalle: muestra(String(p.id), String(m.diff ?? m.command ?? donde)) } })
+      // la herramienta que pide este permiso, y no otra: mismo mensaje y misma llamada
+      const llamada = que === 'bash' && p.tool?.callID !== undefined ? this.comandos.get(`${p.tool.messageID} ${p.tool.callID}`) : undefined
+      const orden = typeof m.command === 'string' ? m.command : llamada?.comando
+      const comando = orden ?? donde
+      const carpeta = m.workdir ?? m.cwd ?? (p.tool?.callID === undefined ? '' : llamada?.carpeta)
+      // «undefined»: hay una llamada, pero no se alcanzó a saber dónde corre
+      const enOtra = carpeta === undefined || (!!carpeta && resolve(this.dir, String(carpeta)) !== resolve(this.dir))
+      const incierto = que === 'bash' ? orden === undefined || (!!llamada && llamada.comando !== orden) || enOtra : que === 'edit' && typeof m.diff !== 'string'
+      const f = que === 'edit' ? tr('chat-pasos.puedo.cambiar', { x: relDe(this.dir, m.filepath) || donde }) : que === 'bash' ? tr('chat-pasos.puedo.correr', { x: corto(comando, 80) }) : que === 'webfetch' ? tr('chat-pasos.puedo.una_pagina') : tr('chat-pasos.puedo.usar', { x: que })
+      r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, ...(que === 'bash' ? conEntera(f, tr('chat-pasos.puedo.correr', { x: corto(comando, ENTERA) })) : {}), detalle: muestra(String(p.id), que === 'bash' ? `${comando}${enOtra && carpeta ? `\n\n${tr('chat-pasos.en_carpeta', { x: relDe(this.dir, carpeta) || String(carpeta) })}` : ''}` : String(m.diff ?? m.command ?? donde)), rutas: /^(edit|read|write|list|glob|grep)$/.test(que) ? [...rutasDe(m), ...(Array.isArray(p.patterns) ? p.patterns.map(String) : [])].filter(Boolean) : [], ...(que === 'bash' ? { comando } : {}), ...(incierto ? { incierto: true as const } : {}) } })
     }
     if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? tr('chat.error.ia_problema'), 300), ...(p.error?.data?.ref ? { ref: String(p.error.data.ref) } : {}) })
     if ((e.type === 'session.idle' || (e.type === 'session.status' && p.status?.type === 'idle')) && this.ocupado && !this.terminado) {
@@ -722,7 +758,7 @@ export class Chats {
       .map((f) => {
         try {
           const c = this.leer(app, f.slice(0, -5))
-          return { id: c.id, titulo: c.titulo, cambiado: c.cambiado, agente: c.agente, modelo: c.modelo, costo: c.costo }
+          return { id: c.id, titulo: c.titulo, cambiado: c.cambiado, agente: c.agente, modelo: c.modelo, costo: c.costo, ...(c.local ? { local: c.local } : {}), ...(c.cuentas ? { cuentas: c.cuentas } : {}) }
         } catch {
           return null
         }
@@ -852,11 +888,15 @@ export class Chats {
     if (this.g.puedeGastar && pagaPorUso(c.agente, c.modelo) && !this.g.puedeGastar(app)) throw new Aviso(tr('chat.enviar.tope_gasto'))
     this.reglasDe(app)
     await this.g.antesDeMensaje?.(app)
+    // mientras se guardaba el punto de regreso pudo llegar otro mensaje (la pantalla y el celular a la vez)
+    if (this.ocupado(app)) throw new Aviso(tr('chat.enviar.respondiendo_mismo'))
     c.turno++
     if (c.titulo === 'Conversación nueva') c.titulo = corto(texto || tr('chat.enviar.solo_imagen'), 60)
     const v = this.vivoPara(app, c)
     const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
     v.turno = t
+    if (esLocal(c.modelo)) c.local = true
+    if (v.correo) c.cuentas = true
     this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta, ...(a.tipo === 'imagen' && a.mini ? { mini: a.mini } : {}) })) })
     if (sinLoLeido) this.emitir(app, c, { tipo: 'paso', id: `otra-ia-${c.turno}`, frase: tr('chat.otra_ia_sin_lo_leido'), estado: 'listo' })
     this.guardar(app, c)

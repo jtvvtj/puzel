@@ -1531,6 +1531,7 @@ export class Taller {
     await (await import('./revision-aws/rutas')).olvidarRevision(this.raiz, id)
     await (await this.conEquipo()).olvidar(id)
     // el chat se cierra antes: si no, volvería a escribir lo que se va a borrar
+    await (await import('./celular/telegram')).telegramDe(this).olvidar(id)
     ;(await import('./chat')).chatsDe(this).olvidar(id)
     // una carpeta tuya: solo sale de la lista. La carpeta no se toca
     if (p.abierta) {
@@ -2177,6 +2178,7 @@ export class Taller {
     v?.serv?.cerrar()
   }
   async cerrarTodo() {
+    await import('./celular/telegram').then(({ telegramDe }) => telegramDe(this).parar()).catch(() => {})
     const { vivo } = this
     this.vivo = null
     vivo?.parar()
@@ -2396,7 +2398,8 @@ export function entender(texto: unknown): { tipo: string | null; nombre: string 
 }
 /** Sirve el taller en 127.0.0.1. Solo responde a quien trae la llave (el Studio la recibe al lanzarlo). */
 export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64url')): Promise<{ url: string; llave: string; server: Server }> {
-  void t.enchufarChat()
+  // el celular usa el chat: parte cuando ya tiene sus ganchos (puntos de regreso, tope de gasto)
+  void t.enchufarChat().then(() => import('./celular/telegram')).then(({ telegramDe }) => telegramDe(t).partir()).catch(() => {})
   // el puente de servicios (cuentas de Vercel, Supabase…) para la IA encerrada, en el chat y en la terminal
   void import('./puente-servicios').then(({ puenteDe }) => puenteDe(t.raiz).servir()).catch(() => {})
   // un trabajo de dos IA que quedó a medias al apagarse
@@ -2410,6 +2413,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
     if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: tr('taller.http.falta_llave') })
     ponerIdioma(req.headers['x-puzel-idioma'])
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
+    if (/^\/celular(\/|$)/.test(ruta)) return void import('./celular/rutas').then(({ rutasCelular }) => rutasCelular(t, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
     if (/^\/servicios(\/|$)/.test(ruta)) return void Promise.all([import('./servicios-rutas'), import('./chat')]).then(([{ rutasServicios }, { chatsDe }]) => rutasServicios(t.raiz, req, res, ruta, chatsDe(t).alBorrarLeidas)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
     // la Tienda de conexiones: catálogo y «Agregar a tu app» (conexiones-rutas.ts)
     if (/^\/conexiones(\/|$)/.test(ruta)) return void import('./conexiones-rutas').then(({ rutasConexiones }) => rutasConexiones((app) => t.ver(app).carpeta, req, res, ruta, (r) => cuerpo(r))).then((hecho) => hecho || json(404, { error: tr('taller.aviso.no_existe') }), () => json(500, { error: tr('taller.http.algo_fallo') }))

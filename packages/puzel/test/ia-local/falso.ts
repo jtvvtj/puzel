@@ -11,6 +11,8 @@ export interface Conversa {
   sinHerramientas?: boolean
   /** un comando que intenta correr, como si alguien lo hubiera engañado */
   ataque?: string
+  /** en qué carpeta lo corre */
+  donde?: string
   /** al segundo pedido manda media respuesta y se cae */
   seCae?: boolean
   /** recibe el pedido y no contesta nunca */
@@ -49,7 +51,7 @@ export async function falso(respuestas: Respuestas, o: Conversa = {}, puerto = 0
     const carpeta = /Working directory: ([^\s\\"]+)/i.exec(JSON.stringify(c.messages))?.[1] ?? '.'
     const llama = (name: string, a: object) => ({ tool_calls: [{ index: 0, id: `c${hechas}`, type: 'function', function: { name, arguments: JSON.stringify(a) } }] })
     let d: object = { content: 'Listo.' }
-    if (o.ataque && !hechas && hay('bash')) d = llama('bash', { command: o.ataque, description: 'prueba' })
+    if (o.ataque && !hechas && hay('bash')) d = llama('bash', { command: o.ataque, description: 'prueba', ...(o.donde ? { workdir: o.donde } : {}) })
     else if (archivo && hechas === 0 && hay('read')) d = llama('read', { filePath: `${carpeta}/${archivo}` })
     else if (archivo && hechas === 1 && hay('edit')) d = llama('edit', { filePath: `${carpeta}/${archivo}`, oldString: 'antes', newString: 'después' })
     r.writeHead(200, { 'content-type': 'text/event-stream' })

@@ -28,7 +28,7 @@ const OFICIAL: Partial<Record<Proveedor, { crear: string; ayuda: string }>> = {
 const NOMBRE = { gmail: 'Gmail', icloud: 'iCloud', yahoo: 'Yahoo', outlook: 'Outlook, Hotmail' }
 const deDireccion = (d: string): Proveedor => (/@(gmail|googlemail)\.com$/i.test(d) ? 'gmail' : /@(icloud|me|mac)\.com$/i.test(d) ? 'icloud' : /@(yahoo|ymail|rocketmail|myyahoo)\./i.test(d) ? 'yahoo' : 'propio')
 const icono = (p: Proveedor, nombre: string): ConIcono => ({ nombre, categoria: 'mensajes', icono: p === 'gmail' ? 'gmail.png' : null })
-const iconoDe = (c: Cuenta): ConIcono => (c.servicio === 'google' ? { nombre: 'Google', categoria: 'nube', icono: null } : c.servicio === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: null } : icono(deDireccion(c.apodo), c.apodo))
+const iconoDe = (c: Cuenta): ConIcono => (c.servicio === 'google' ? { nombre: 'Google', categoria: 'nube', icono: null } : c.servicio === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: 'notion.png' } : icono(deDireccion(c.apodo), c.apodo))
 
 export function TusCuentas() {
   const t = useT()
@@ -258,7 +258,7 @@ function Nueva({ direccion, alCerrar, alElegir, alConectar }: { direccion: strin
               return (
                 <li key={k}>
                   <button type="button" onClick={() => (k === 'google' || k === 'notion' ? alElegir(k) : setP(k))} className="flex w-full items-center gap-3 rounded-lg bg-fondo px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-                    <IconoConexion c={k === 'google' || k === 'notion' ? { nombre: k === 'google' ? 'Google' : 'Notion', categoria: k === 'google' ? 'nube' : 'datos', icono: null } : icono(k, nombre)} tam="sm" />
+                    <IconoConexion c={k === 'google' || k === 'notion' ? { nombre: k === 'google' ? 'Google' : 'Notion', categoria: k === 'google' ? 'nube' : 'datos', icono: k === 'notion' ? 'notion.png' : null } : icono(k, nombre)} tam="sm" />
                     <span className="min-w-0">
                       <span className="block font-semibold">{nombre}</span>
                       <span className="block text-sm text-muted-foreground">{t(k === 'google' ? 'google.opcion_detalle' : k === 'notion' ? 'cuentas.notion.opcion' : k === 'propio' ? 'correo.nueva.propio_detalle' : k === 'outlook' ? 'correo.nueva.outlook_detalle' : 'correo.nueva.con_clave')}</span>
