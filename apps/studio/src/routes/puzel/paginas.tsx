@@ -1,5 +1,6 @@
 /** «Conectar» y «Mi computador». */
 import { ArrowUpRight, RefreshCw } from '@/components/icons'
+import { CopyButton } from '@/components/CodeView'
 import { LogoDe } from '@/components/LogoDe'
 import { Cabeza, Caja, Dicho, Espera, Etiqueta, Hoja, Lista, Punto, Renglon } from '@/components/piezas-ui'
 import { btn, Button, Dialog } from '@/components/ui'
@@ -38,10 +39,12 @@ const DICE: Record<string, string> = {
 }
 
 const SALIR: Record<string, string> = { claude: 'claude auth logout', opencode: 'opencode auth logout', codex: 'codex logout' }
+const ENTRAR: Record<string, string> = { claude: 'claude auth login', opencode: 'opencode auth login', codex: 'codex login' }
 export function ConectarPage() {
   const tr = useT()
   const { datos, error, otraVez } = useDatos<Servicios>('/conectar')
   const [salir, setSalir] = useState<Servicios['asistentes'][number] | null>(null)
+  const [entrar, setEntrar] = useState<Servicios['asistentes'][number] | null>(null)
   const [mal, setMal] = useState('')
   // la respuesta de si entraste llega un poco después: se vuelve a mirar mientras falte
   const falta = !!datos?.asistentes.some((a) => a.instalado && a.sesion === null)
@@ -50,6 +53,14 @@ export function ConectarPage() {
     const t = setTimeout(otraVez, 2500)
     return () => clearTimeout(t)
   }, [falta, datos, otraVez])
+  // entrar a la cuenta pasa en la terminal y en el navegador: se mira al volver a la ventana y, mientras falte entrar, cada
+  // tanto (la terminal de Puzel puede estar en esta misma ventana, y ahí no hay ningún «volver»)
+  const sinEntrar = !!datos?.asistentes.some((a) => a.instalado && a.sesion === false)
+  useEffect(() => {
+    addEventListener('focus', otraVez)
+    const reloj = sinEntrar ? setInterval(() => document.hidden || otraVez(), 5000) : undefined
+    return () => (clearInterval(reloj), removeEventListener('focus', otraVez))
+  }, [sinEntrar, otraVez])
   const cambia = (x: object) => void pedir('/ajustes', x).then(otraVez, (e) => setMal(textoDe(e)))
   return (
     <Hoja titulo={tr('pantalla-conectar-hechas.comun.conectar')} bajada={tr('pantalla-conectar-hechas.conectar.bajada')}>
@@ -68,7 +79,8 @@ export function ConectarPage() {
                       <a href={BAJAR[a.id]} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>{tr('pantalla-conectar-hechas.conectar.instalar')} <ArrowUpRight /></a>
                     ) : (
                       <span className="flex flex-wrap gap-2">
-                        {a.enPuzel ? <Button size="md" onClick={() => cambia({ apagar: a.id })}>{tr('pantalla-conectar-hechas.conectar.no_usar_puzel')}</Button> : <Button size="md" variant="primary" onClick={() => cambia({ prender: a.id })}>{tr('pantalla-conectar-hechas.conectar.usar_puzel')}</Button>}
+                        {a.sesion === false && <Button size="md" variant="primary" onClick={() => setEntrar(a)}>{tr('pantalla-conectar-hechas.conectar.iniciar_sesion')}</Button>}
+                        {a.enPuzel ? <Button size="md" onClick={() => cambia({ apagar: a.id })}>{tr('pantalla-conectar-hechas.conectar.no_usar_puzel')}</Button> : <Button size="md" variant={a.sesion === false ? undefined : 'primary'} onClick={() => cambia({ prender: a.id })}>{tr('pantalla-conectar-hechas.conectar.usar_puzel')}</Button>}
                         {a.sesion && <Button size="md" variant="ghost" onClick={() => setSalir(a)}>{tr('pantalla-conectar-hechas.comun.cerrar_sesion')}</Button>}
                       </span>
                     )}
@@ -83,6 +95,17 @@ export function ConectarPage() {
           <p className="text-xs text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.aviso_legal')}</p>
         </>
       )}
+      <Dialog open={!!entrar} onClose={() => setEntrar(null)} title={tr('pantalla-conectar-hechas.conectar.iniciar_sesion_titulo', { nombre: entrar?.nombre ?? '' })} className="max-w-lg">
+        <div className="space-y-4 px-6 pb-6">
+          <p>{window.puzelEscritorio ? tr('pantalla-conectar-hechas.conectar.comando_escrito') : tr('pantalla-conectar-hechas.conectar.escribe_terminal')}</p>
+          {entrar && <p className="flex items-center justify-between gap-3 rounded-lg bg-muted px-3 py-2"><code className="select-all">{ENTRAR[entrar.id]}</code>{!window.puzelEscritorio && <CopyButton text={ENTRAR[entrar.id]!} className="h-7" />}</p>}
+          <p className="text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.entrar_sigue')}</p>
+          <div className="flex justify-end gap-2">
+            <Button size="md" onClick={() => setEntrar(null)}>{tr('pantalla-resto-2.ui.cerrar')}</Button>
+            {window.puzelEscritorio && <Button size="md" variant="primary" onClick={() => (entrar && void import('@/escritorio/comando').then((m) => m.escribeComando(ENTRAR[entrar.id]!)), setEntrar(null))}>{tr('pantalla-conectar-hechas.conectar.escribirlo_terminal')}</Button>}
+          </div>
+        </div>
+      </Dialog>
       <Dialog open={!!salir} onClose={() => setSalir(null)} title={tr('pantalla-conectar-hechas.conectar.cerrar_sesion_titulo', { nombre: salir?.nombre ?? '' })} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
           <p>{tr('pantalla-conectar-hechas.conectar.salir_inicio')}<strong>{tr('pantalla-conectar-hechas.conectar.salir_fuerte')}</strong>{tr('pantalla-conectar-hechas.conectar.salir_fin')}</p>

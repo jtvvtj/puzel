@@ -24,10 +24,21 @@ Medido el 2026-12-20 en este Linux: Claude Code 2.1.353 y OpenCode 1.18.35. Cost
 - El encierro tiene su propia red: desde afuera no se llega al puerto de `serve`. Por eso adentro corre un puente chico (`node -e`, en `chat.ts`) que habla con `serve` y pasa pedidos y eventos por stdin/stdout.
 - Ojo: un comando que la persona permitió podría llamar al mismo `serve` y darse permisos. El límite de verdad es el encierro; los permisos son para que la persona vea y decida.
 
+## Codex
+
+Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una cuenta de ChatGPT, también la gratis, que tiene un cupo limitado.
+
+- `codex app-server`: JSON por stdin/stdout, la misma conexión que usa su extensión de VS Code.
+- Encierro: es el de Puzel, igual que con los otros dos. A Codex se le dice que ya está encerrado (`sandboxPolicy: externalSandbox`). Solo ve la carpeta de la app.
+- Permisos: con `approvalPolicy: untrusted` pide permiso **antes** de cada comando y de cada cambio, y un «no» se respeta. Con `on-request` y `externalSandbox` no pregunta nada.
+- Cambios: a veces escribe un archivo con un comando (`cat > …`) en vez de avisar con `fileChange`. Un archivo nuevo trae en `diff` su contenido, no un parche.
+- Uso: entrega tokens y porcentaje del cupo, no dólares.
+- En la terminal es distinto: ahí Codex no va encerrado y guarda sus conversaciones en la carpeta de la persona. Por eso el chat no muestra «Abrir en la terminal» cuando la conversación es de Codex.
+
 ## Cómo quedó en Puzel
 
 - `packages/puzel/src/chat.ts`: sesiones por app en `<raiz>/.puzel/chats/<app>/`, eventos comunes (`usuario`, `texto`, `paso`, `cambio`, `permiso`, `fin`, `error`), rutas HTTP (`rutasChat`).
-- Lo que el programa guarda de sus conversaciones va en `<raiz>/.puzel/conversaciones/<app>-<programa>` (la misma carpeta que usa la terminal), así «Abrir en la terminal» puede seguir la misma conversación.
+- Lo que el programa guarda de sus conversaciones va en `<raiz>/.puzel/conversaciones/<app>-<programa>` (la misma carpeta que usa la terminal con Claude Code y OpenCode), así «Abrir en la terminal» puede seguir la misma conversación.
 - `apps/studio/src/escritorio/Chat.tsx`: el panel.
 
 ## Carpetas de la persona («abiertas») y configuración que trae la app

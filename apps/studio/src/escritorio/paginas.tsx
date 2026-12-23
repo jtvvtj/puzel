@@ -228,11 +228,12 @@ export function BienvenidaPage() {
               {terminal && (
                 <section data-bloque="terminal">
                   <h2 className="mb-4 font-semibold">{t('pantalla-ajustes-2.bienvenida.terminal_titulo')}</h2>
-                  <div className="grid gap-3 sm:grid-cols-3">
-                    {([['claude', 'Claude Code'], ['opencode', 'OpenCode'], ['vacia', 'Terminal']] as const).map(([q, n]) => (
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {([['claude', 'Claude Code'], ['opencode', 'OpenCode'], ['codex', 'Codex'], ['vacia', 'Terminal']] as const).map(([q, n]) => (
                       <button key={q} type="button" onClick={() => void useVentanas.getState().abrir(q)} className="flex h-[50px] min-w-0 cursor-pointer items-center justify-center gap-3 rounded-[10px] bg-[#0c0d0e] px-3 font-medium whitespace-nowrap text-white hover:bg-[#1d1f21] dark:bg-[var(--boton-gris)] dark:hover:bg-[var(--boton-gris-encima)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"><Simbolo e={{ programa: q === 'vacia' ? '' : q, simbolo: '' }} />{q === 'vacia' ? t('pantalla-ajustes-2.bienvenida.terminal_vacia') : n}</button>
                     ))}
                   </div>
+                  <p className="mt-3 text-sm text-muted-foreground">{t('pantalla-ajustes-2.bienvenida.terminal_ojo')}</p>
                 </section>
               )}
               {!!apps?.length && (

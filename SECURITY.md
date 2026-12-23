@@ -18,18 +18,18 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 ## Cómo te cuida Puzel
 
-**El asistente de «Crear» trabaja aislado** ([encierro-agente.sh](packages/puzel/comprobar/encierro-agente.sh)):
+**En el chat, en «Crear» y en «Seguir», el asistente trabaja aislado,** sea Claude Code, OpenCode o Codex ([encierro-agente.sh](packages/puzel/comprobar/encierro-agente.sh)):
 
 - Ve la carpeta de la app, y en solo lectura Node, Puzel y su propio programa. No ve el resto de tu carpeta personal, los discos de Windows, Docker, tus terminales abiertas ni tus otros procesos.
 - Sale a internet solo por https y a direcciones públicas. No llega a los programas de tu computador (una base de datos local, por ejemplo) ni a tu red.
-- Recibe únicamente la clave del servicio que elegiste. De Claude Code recibe solo el pase de corta duración, no el que renueva la sesión.
+- Recibe únicamente la clave del servicio que elegiste. De Claude Code y de Codex recibe solo un pase temporal, no el que renueva la sesión.
 - Si el sistema no permite aislarlo, no arranca. `PUZEL_SIN_ENCIERRO=1` lo salta bajo tu responsabilidad.
 
-**En el programa de escritorio,** Claude Code y OpenCode abren con ese mismo encierro en la terminal, viendo solo la carpeta de tu app. Se puede apagar. Codex y la terminal vacía no van encerrados, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.
+**En la terminal del programa de escritorio,** Claude Code y OpenCode abren con ese mismo encierro, viendo solo la carpeta de tu app. Se puede apagar. Ahí Codex y la terminal vacía no van encerrados: ven todo tu computador, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.
 
 **La app que escribió** se compila, se prueba y se muestra en otro encierro. Al revisarla y al mostrarla no tiene internet. Correos, pagos e IA son simulados.
 
-**La sección Ciberseguridad** prueba una copia de tu app, en tu computador y con datos inventados, y solo si tú lo autorizas. Los agentes corren encerrados. Si además eliges revisar tu sitio publicado, antes tienes que demostrar que el dominio es tuyo, y Puzel solo lo mira desde afuera.
+**La sección Ciberseguridad** prueba una copia de tu app, en tu computador y con datos inventados, y solo si tú lo autorizas. Los agentes corren encerrados y usan OpenCode. Si además eliges revisar tu sitio publicado, antes tienes que demostrar que el dominio es tuyo, y Puzel solo lo mira desde afuera.
 
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 

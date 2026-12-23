@@ -63,7 +63,7 @@
   "servicios-gasto.cuentas.ya_tienes_cuenta": "Ya tienes una cuenta de {servicio} con ese apodo. Elige otro.",
   "servicios-gasto.gasto.app_grande": "Esta app es grande: tiene {n} páginas. Va a usar más que una app normal.",
   "servicios-gasto.gasto.centavos": "{n} {n|centavo|centavos} de dólar",
-  "servicios-gasto.gasto.cobro_cuenta": "Se descuenta del uso de tu cuenta de Claude. No es un cobro aparte, salvo que tu cuenta cobre por uso.",
+  "servicios-gasto.gasto.cobro_cuenta": "Se descuenta del uso de tu cuenta. No es un cobro aparte, salvo que tu cuenta cobre por uso.",
   "servicios-gasto.gasto.cobro_gratis": "Es gratis. Puede acabarse a la mitad: en ese caso guardo lo hecho y te aviso.",
   "servicios-gasto.gasto.cobro_plan": "Se descuenta del uso de tu plan OpenCode Go. No es un cobro aparte.",
   "servicios-gasto.gasto.cobro_uso": "Esta IA cobra por uso: es plata extra.",

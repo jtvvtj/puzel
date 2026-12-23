@@ -63,7 +63,7 @@
   "servicios-gasto.cuentas.ya_tienes_cuenta": "You already have a {servicio} account with that nickname. Choose another.",
   "servicios-gasto.gasto.app_grande": "This app is large: it has {n} pages. It will use more than a normal app.",
   "servicios-gasto.gasto.centavos": "{n} {n|cent|cents}",
-  "servicios-gasto.gasto.cobro_cuenta": "It comes out of your Claude account usage. It's not a separate charge, unless your account charges by usage.",
+  "servicios-gasto.gasto.cobro_cuenta": "It comes out of your account usage. It's not a separate charge, unless your account charges by usage.",
   "servicios-gasto.gasto.cobro_gratis": "It's free. It can run out midway: if so, I save what's done and let you know.",
   "servicios-gasto.gasto.cobro_plan": "It comes out of your OpenCode Go plan usage. It's not a separate charge.",
   "servicios-gasto.gasto.cobro_uso": "This AI charges by usage: it's extra money.",

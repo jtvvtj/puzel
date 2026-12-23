@@ -54,7 +54,16 @@ Instala WSL (`wsl --install` en PowerShell como administrador, y reinicia). Abre
 
 ## El asistente
 
-Puzel no trae un modelo. El más simple para empezar es [OpenCode](https://opencode.ai), que tiene modelos gratis. También sirven [Claude Code](https://claude.com/product/claude-code) y [Codex](https://openai.com/codex/) (Codex no está en la página «Crear»).
+Puzel no trae un modelo. El más simple para empezar es [OpenCode](https://opencode.ai), que tiene modelos gratis. También sirven [Claude Code](https://claude.com/product/claude-code) y [Codex](https://openai.com/codex/).
+
+Codex funciona con una cuenta de ChatGPT, también la gratis, que tiene un cupo limitado. Para instalarlo y entrar a tu cuenta:
+
+```bash
+npm i -g @openai/codex
+codex login
+```
+
+Con cualquiera de los tres, la página **Conectar** te dice si ya entraste a tu cuenta y, si falta, tiene el botón «Iniciar sesión». La sección Ciberseguridad usa OpenCode.
 
 ## Actualizar y revisar
 

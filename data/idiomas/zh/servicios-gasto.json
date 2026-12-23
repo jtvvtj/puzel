@@ -63,7 +63,7 @@
   "servicios-gasto.cuentas.ya_tienes_cuenta": "你已经有一个使用该昵称的 {servicio} 账户。换一个。",
   "servicios-gasto.gasto.app_grande": "这个应用很大：有 {n} 页。它会比普通应用用得多。",
   "servicios-gasto.gasto.centavos": "{n} 分",
-  "servicios-gasto.gasto.cobro_cuenta": "从你的 Claude 账户用量中扣除。不是单独收费，除非你的账户按用量收费。",
+  "servicios-gasto.gasto.cobro_cuenta": "从你的账户用量中扣除。不是单独收费，除非你的账户按用量收费。",
   "servicios-gasto.gasto.cobro_gratis": "它是免费的。可能中途用完：那样的话我会保存已完成的并通知你。",
   "servicios-gasto.gasto.cobro_plan": "从你的 OpenCode Go 套餐用量中扣除。不是单独收费。",
   "servicios-gasto.gasto.cobro_uso": "这个 AI 按用量收费：是额外的钱。",

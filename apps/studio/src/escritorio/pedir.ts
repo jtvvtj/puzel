@@ -5,7 +5,7 @@ import { pe, useEstados } from './conexion'
 import type { EstadoT } from './protocolo'
 import { useVentanas, vistas } from './ventanas'
 
-/** Claude Code avisa que está listo con su símbolo; OpenCode, poniendo su nombre en el título. */
+/** Claude Code avisa que está listo con su símbolo. OpenCode y Codex no avisan: se espera un poco desde que abren. */
 const lista = (e: EstadoT | undefined, desde: number) => !!e && (e.programa === 'claude' ? e.simbolo !== '' && !e.trabajando : e.programa !== '' && Date.now() - desde > 2500)
 export async function pedirEnTerminal(texto: string) {
   const { agente } = useAjustes.getState()

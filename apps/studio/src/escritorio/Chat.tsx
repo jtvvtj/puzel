@@ -1,7 +1,7 @@
 /**
  * El chat con la IA, a la derecha de «Archivos», como en Codex o Claude Desktop: lo que escribes, lo que responde (con
  * formato y código con colores), los pasos que dio, los cambios en verde y rojo, y las preguntas de permiso.
- * Por dentro usa Claude Code u OpenCode encerrados en la carpeta de la app (packages/puzel/src/chat.ts).
+ * Por dentro usa Claude Code, OpenCode o Codex encerrados en la carpeta de la app (packages/puzel/src/chat.ts).
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
 import * as L from '@/components/icons'
@@ -10,7 +10,7 @@ import { ElegirModelo } from '@/components/ElegirModelo'
 import { Selector } from '@/components/Selector'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { chat, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
+import { chat, sigueEnTerminal, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
@@ -206,7 +206,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.nueva_conversacion')} aria-label={t('pantalla-chat.chat.nueva_conversacion')} onClick={() => elegir(null)}>
           <L.Plus className="size-4" />
         </Button>
-        {onAbrirEnTerminal && (
+        {onAbrirEnTerminal && sigueEnTerminal(c?.agente ?? programa?.agente) && (
           <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.abrir_terminal')} aria-label={t('pantalla-chat.chat.abrir_terminal')} disabled={!c?.sesion} onClick={() => c && onAbrirEnTerminal({ agente: c.agente, modelo: c.modelo, sesion: c.sesion, conversacion: c.id })}>
             <L.Terminal className="size-4" />
           </Button>

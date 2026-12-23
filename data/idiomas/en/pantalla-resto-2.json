@@ -4,6 +4,7 @@
   "pantalla-resto-2.propsform.sin_props": "This component doesn't expose editable props. Use the Playground tab to change its code live.",
   "pantalla-resto-2.propsform.slot_placeholder": "Example text (in the canvas: drop zone)",
   "pantalla-resto-2.quien.cobro.claude": "It comes out of your Claude account.",
+  "pantalla-resto-2.quien.cobro.codex": "It comes out of your ChatGPT account. A free account has a limited allowance that can run out midway: I save what's done and let you know.",
   "pantalla-resto-2.quien.cobro.gratis": "Free. It can run out midway: I save what's done and let you know.",
   "pantalla-resto-2.quien.cobro.opencode_go": "It comes out of your OpenCode Go plan. It's not a separate charge.",
   "pantalla-resto-2.quien.ir_a_opencode": "Go to OpenCode",

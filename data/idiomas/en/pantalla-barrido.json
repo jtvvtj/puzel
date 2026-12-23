@@ -101,7 +101,7 @@
   "pantalla-barrido.hace.dias": "{n} days ago",
   "pantalla-barrido.hace.hoy": "today",
   "pantalla-barrido.hace.meses": "{n} {n|month|months} ago",
-  "pantalla-barrido.ia.cuenta": "With your Claude account",
+  "pantalla-barrido.ia.cuenta": "With your account",
   "pantalla-barrido.ia.falta": "You need to install an AI",
   "pantalla-barrido.ia.gratis": "Free",
   "pantalla-barrido.ia.plan": "With your OpenCode Go plan",
