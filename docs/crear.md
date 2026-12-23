@@ -45,7 +45,7 @@ Se abre una página en tu navegador. Hay dos formas de empezar. También puedes 
 
 1. **Elige qué quieres hacer.** Una tienda, reservas, cursos, una página para tu negocio…
 2. **Cuéntalo.** Cómo se llama, qué ofreces y cómo quieres que se vea.
-3. **Elige la IA que la construye.** Aparecen las que tienes instaladas; primero, las gratis.
+3. **Elige la IA que la construye.** Sirven Claude Code, OpenCode y Codex: aparecen las que tienes instaladas; primero, las gratis. Codex usa tu cuenta de ChatGPT. Si es la gratis, su cupo es limitado y una app entera puede gastarlo.
 4. **Espera.** Entre 5 y 20 minutos. Puedes cerrar la página: sigue mientras el computador y Puzel estén encendidos.
 
 ## Desde una app ya hecha

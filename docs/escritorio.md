@@ -11,7 +11,7 @@ Una sola ventana con tu app funcionando, su código, las páginas de Puzel y la 
 - Abre Claude Code, OpenCode, Codex, una terminal vacía de Linux o PowerShell, en pestañas.
 - **Ctrl + ñ** la muestra y la esconde. Se cambia en Ajustes.
 
-**Qué puede ver cada una.** Claude Code y OpenCode abren viendo solo la carpeta de tu app; se puede apagar al elegir qué abrir. Codex y la terminal vacía ven todo tu computador, como cualquier terminal.
+**Qué puede ver cada una.** Claude Code y OpenCode abren viendo solo la carpeta de tu app; se puede apagar al elegir qué abrir. Codex y la terminal vacía ven todo tu computador, como cualquier terminal, y Puzel lo avisa. En el chat, en «Crear» y en «Seguir» es distinto: ahí Codex también trabaja encerrado y ve solo la carpeta de tu app. Por eso una conversación del chat con Codex no se puede seguir en la terminal.
 
 Cuando la IA termina un cambio, Puzel guarda una versión y te ofrece probarla.
 

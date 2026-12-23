@@ -189,7 +189,7 @@ Your apps are ordinary folders, so any developer can carry on without Puzel.
 | Part | What it's for |
 |---|---|
 | **Chat** | Ask questions or request changes. You decide whether the AI asks before each change or command, and see what the conversation has cost |
-| **Terminal** | Claude Code, OpenCode, Codex, Linux or PowerShell, in tabs, inside the same window |
+| **Terminal** | Claude Code, OpenCode, Codex, Linux or PowerShell, in tabs, inside the same window. Here, Codex can see your whole computer |
 | **Versions** | Saved before every change. Going back doesn't delete orders or accounts |
 | **Try a change** | Puzel makes it in a copy. You compare before and after, then decide |
 | **Icons and fonts** | See them on your own app before choosing, without using AI |
@@ -256,8 +256,8 @@ That is about 5 cents per app. It costs a little more than the model alone becau
 
 ## Security
 
-- **The AI sees only your app's folder.** Claude Code and OpenCode run in a sandbox: they can't open your other files or reach your local network. If your system can't sandbox them, Puzel won't let them build. In the terminal, you can turn the sandbox off if you want to.
-- **Codex is the exception.** It runs without that sandbox, so it can see all the files on your computer, like any program you open in a terminal. Puzel says so on screen, and offers Codex only in the terminal, not in the guided **Create** flow. If you'd rather not allow that, use Claude Code or OpenCode.
+- **The AI sees only your app's folder.** In the chat, when creating an app and when changing it, Claude Code, OpenCode and Codex run in a sandbox: they can't open your other files or reach your local network. If your system can't sandbox them, Puzel won't let them build.
+- **The terminal is different.** Claude Code and OpenCode open in that same sandbox, and you can turn it off. Codex opens without it, so there it can see all the files on your computer, like any program you open in a terminal. Puzel says so on screen. If you'd rather not allow that, use Codex from the chat.
 - **Your keys stay with you.** Puzel notes which keys your app needs, never their values. You put them in the app's `.env` file, which is inside the folder the AI can see.
 - **Your app is tested apart**, in its own sandbox with no internet and with simulated payments, emails and AI.
 - **Downloads can be verified.** Every release lists the SHA-256 checksum of each file. Starting with 0.7.1, they are also [signed](docs/escritorio.md#comprobar-que-la-descarga-es-de-puzel-firma), and Puzel only updates to versions that carry its signature.
