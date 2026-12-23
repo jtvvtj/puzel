@@ -103,7 +103,7 @@ async function atacar(t: Taller, id: string, dir: string, datos: Record<string, 
   }
   let vivo: AtaqueVivo
   try {
-    vivo = lanzarAtaque(dir, plan)
+    vivo = lanzarAtaque(dir, plan, { app: { raiz: t.raiz, id } })
   } catch (e) {
     // no se sabe a qué servidor va ese modelo: no se parte, y se dice por qué
     throw new Aviso(e instanceof Error ? e.message : String(e))

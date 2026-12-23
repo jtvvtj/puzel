@@ -6,7 +6,7 @@
  */
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js'
-import { cuentasDe } from '../servicios-cuentas'
+import { CORREO, cuentasDe } from '../servicios-cuentas'
 import { agregarPersona, arquitectura, descubrir, olvidar, quitarPersona } from './index'
 import { FUENTES, type Conexion } from './fuentes'
 import type { Arquitectura, ProveedorCuenta } from './tipos'
@@ -18,7 +18,7 @@ interface App { raiz: string; id: string; carpeta: string; nombre: string; abier
 
 const conectadas = (raiz: string) => {
   try {
-    return [...new Set(cuentasDe(raiz).lista().filter((c) => !c.falta).map((c) => c.servicio))]
+    return [...new Set(cuentasDe(raiz).lista().filter((c) => !c.falta && c.servicio !== CORREO).map((c) => c.servicio))]
   } catch {
     return []
   }

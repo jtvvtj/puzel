@@ -56,6 +56,16 @@ Git corre lo que hay en `.git/hooks` y `.git/config` en la terminal de la person
 - Lo que el programa guarda de sus conversaciones va en `<raiz>/.puzel/conversaciones/<app>-<programa>` (la misma carpeta que usa la terminal con Claude Code y OpenCode), así «Abrir en la terminal» puede seguir la misma conversación.
 - `apps/studio/src/escritorio/Chat.tsx`: el panel. Los adjuntos van en orden: imágenes arriba y archivos debajo, con un ícono según el tipo. Todavía no se puede adjuntar un PDF de fuera de la app.
 
+## Con acceso al correo
+
+En una app que puede leer el correo de la persona, o que ya lo leyó, los tres programas hablan con su modelo por un filtro de Puzel (`salida-modelo.ts`), sin modificarlos. Adentro del encierro, `salida.mjs` lo ofrece en `http://127.0.0.1:47199`. Probado el 2026-12-23 con Claude Code 2.1.357, OpenCode 1.18.35 y Codex 0.179.0 contra servidores de mentira; falta un mensaje con cuentas reales.
+
+- Claude Code: `ANTHROPIC_BASE_URL` y un pase inventado en `CLAUDE_CODE_OAUTH_TOKEN` (o `ANTHROPIC_AUTH_TOKEN` si la persona usa clave de API).
+- OpenCode: el catálogo de modelos que se le presta trae las direcciones del filtro. Sin catálogo lo pide al filtro (`OPENCODE_MODELS_URL`).
+- Codex: `openai_base_url` y un pase inventado con forma de JWT. Prueba primero con un WebSocket, el filtro contesta 426 y sigue por HTTP.
+- La lista de herramientas permitidas es cerrada: si un programa nuevo manda un tipo que el filtro no conoce, el pedido se rechaza y el mensaje de error lo nombra. Se agrega en `HACE_EL_PROGRAMA` solo si esa herramienta corre en el programa y no en el servidor.
+- Lo mismo con los campos de la raíz del pedido (`RAIZ`): si un programa actualizado manda uno nuevo, el error dice «campo», que Puzel no conoce. Se agrega solo si no hace que el servidor salga a internet ni lea algo guardado allá. Comprobado el 2026-12-23 con esas mismas versiones: un comando de ida y vuelta, imagen, compactar y pensar más.
+
 ## Carpetas de la persona («abiertas») y configuración que trae la app
 
 - En apps de Puzel se borra antes de cada conversación lo que la app pudo dejar para el asistente (opencode.json, .mcp.json, .claude, AGENTS.md…), igual que en «Crear». En las abiertas no se toca nada.

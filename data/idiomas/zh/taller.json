@@ -75,6 +75,7 @@
   "taller.aviso.tardo_demasiado": "助手花的时间太长，我把它停下了。它已经做完的部分保存了。",
   "taller.aviso.termino_sin_crear": "助手结束了，但什么都没创建（代码 {codigo}）。",
   "taller.aviso.trabajando_app": "我还在这个应用上工作。等它完成。",
+  "taller.aviso.vista_solo_programa": "AI 在这个应用里读过你的一个账户。想在不向互联网发送任何内容的情况下查看，请在 Puzel 桌面程序里打开。你也可以在“连接”的“你的账户”里去掉标记。",
   "taller.aviso.version_no_compila": "那个版本无法构建。",
   "taller.aviso.version_no_existe": "那个版本不存在。",
   "taller.aviso.ya_tienes_app": "你已经有一个叫 {pid} 的应用。换个名字才能在这里试。",

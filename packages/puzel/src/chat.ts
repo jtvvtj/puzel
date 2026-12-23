@@ -14,14 +14,19 @@ import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe, conversacionDe } from './abiertas'
 import { safeTarget } from './add'
+import { esDireccion, sinOcultas } from './correo'
+import { deBorrador } from './correo-herramientas'
 import { cambioTranquilo } from './delicados'
-import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
+import { encerrarAgente, sinEncerrar, type Cuidado, type Encerrado } from './encierro-agente'
 import { esLocal, iaLocalDe, type IaPreparada } from './ia-local'
 import { misReglasPara, NoSeGuarda } from './mis-reglas/datos'
 import { abrirCodex } from './chat-codex'
 import { cobroDe, pagaPorUso, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
+import { leyoCorreo } from './correo-leido'
+import type { Servicios } from './puente-servicios'
+import { CORREO, cuentasDe } from './servicios-cuentas'
 import type { Taller } from './taller'
 import { elFinal, explicarFalla, sinSecretos } from './falla-asistente'
 import { Aviso, entornoAgente, limiteAgotado } from './taller'
@@ -52,6 +57,8 @@ export interface Conversacion {
   cambiado: string
   /** id de la conversación dentro del programa (para seguirla, también desde la terminal) */
   sesion: string
+  /** aquí la IA pudo leer una cuenta de la persona: aunque se quite la marca de la app, lo leído sigue en la conversación */
+  leyo?: boolean
   costo: number
   turno: number
   n: number
@@ -119,12 +126,24 @@ export function relDe(dir: string, f: unknown): string {
   return !r || r.startsWith('..') || isAbsolute(r) ? '' : r.split(sep).join('/')
 }
 
+/**
+ * Para quién es un borrador, también las copias ocultas: no siempre se pregunta, pero siempre se dice. Vale lo que el puente
+ * dice que guardó; mientras no termina, lo que pidió la IA con la misma limpieza que le hace el puente.
+ */
+function paraQuien(pedido: Record<string, unknown>, dijo: string): string {
+  const e = sinOcultas(pedido) as Record<string, unknown>
+  const lista = (k: string) => (Array.isArray(e[k]) ? e[k] : e[k] === undefined || e[k] === null || e[k] === '' ? [] : [e[k]]).map((x) => (esDireccion(x) ? x : tr('chat-pasos.no_reconocida')))
+  const { para, cco } = deBorrador(dijo) ?? { para: [...lista('para'), ...lista('cc')], cco: lista('cco') }
+  return [para.join(', '), cco.length ? tr('chat-pasos.copia_oculta', { x: cco.join(', ') }) : ''].filter(Boolean).join(' · ') || tr('chat-pasos.nadie')
+}
 /** Qué hace una herramienta, en palabras: la clave (chat-pasos.hizo.<que> y chat-pasos.puedo.<que>) y sobre qué. */
-function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { que: string; x: string } {
+function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo = ''): { que: string; x: string } {
   const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
   const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
   // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
   const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
+  const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
+  if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -139,8 +158,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { qu
   return { que: 'usar', x: nombre }
 }
 /** Una herramienta → frase para cualquiera: «Cambié page.tsx». */
-export function frase(nombre: string, e: Record<string, unknown>, dir: string): string {
-  const { que, x } = accionDe(nombre, e, dir)
+export function frase(nombre: string, e: Record<string, unknown>, dir: string, /** lo que contestó, si ya terminó */ dijo = ''): string {
+  const { que, x } = accionDe(nombre, e, dir, dijo)
   return tr(`chat-pasos.hizo.${que}`, { x })
 }
 /** La misma, como permiso: «¿Puedo cambiar page.tsx?» */
@@ -248,7 +267,7 @@ export class LectorClaude {
         const u = this.usos.get(id)
         if (!u) continue
         const salida = typeof b.content === 'string' ? b.content : Array.isArray(b.content) ? b.content.map((x: any) => x?.text ?? '').join('\n') : ''
-        r.push({ ev: { tipo: 'paso', id, frase: frase(u.nombre, u.entrada, this.dir), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
+        r.push({ ev: { tipo: 'paso', id, frase: frase(u.nombre, u.entrada, this.dir, salida), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
         const t = e.tool_use_result
         if (!b.is_error && t && typeof t === 'object' && /^(Edit|Write|MultiEdit)$/.test(u.nombre)) {
           const archivo = String(t.filePath ?? u.entrada.file_path ?? '')
@@ -339,7 +358,7 @@ export class LectorOpencode {
         const id = String(x.callID ?? x.id)
         const s = x.state ?? {}
         const entrada = s.input && typeof s.input === 'object' ? s.input : {}
-        const f = frase(String(x.tool), entrada, this.dir)
+        const f = frase(String(x.tool), entrada, this.dir, s.status === 'completed' ? String(s.output ?? '') : '')
         if (s.status === 'running') r.push({ ev: { tipo: 'paso', id, frase: f, estado: 'andando' } })
         if (s.status === 'error') r.push({ ev: { tipo: 'paso', id, frase: f, detalle: recorte(s.error, 2000), estado: 'fallo' } })
         if (s.status === 'completed') {
@@ -455,9 +474,12 @@ export interface Abrir {
   /** archivo de configuración de MCP de Puzel, fuera de la carpeta de la app */
   mcpConfig?: string
   /** el puente de servicios (cuentas de Vercel, Supabase…), si la app usa alguna: el MCP y su relevo en la red del encierro */
-  servicios?: { mcp: { command: string; args: string[] }; enRed: (carpeta: string) => Promise<() => void> }
+  servicios?: Servicios
   /** con una IA de este computador: por dónde llega a ella */
   local?: IaPreparada
+  app: { raiz: string; id: string }
+  /** la app puede leer el correo de la persona (o ya lo leyó): su salida a internet pregunta por cada sitio */
+  cuidado?: Cuidado | null
   /** cada salida traducida; `cerrado` cuando el programa termina */
   alSalir: (s: Salida) => void
   alCerrar: (problema: string) => void
@@ -477,7 +499,7 @@ const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_S
 export async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
   const e0 = process.env.PUZEL_SIN_ENCIERRO
     ? sinEncerrar(o.agente, args, entornoAgente())
-    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, ...(o.local ? { local: o.local } : {}), conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, ...(o.local ? { local: o.local } : {}), conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), app: o.app, cuidado: o.cuidado, ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
   const e = o.agente === 'opencode' ? conPuente(e0) : e0
   const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
   return { h, e }
@@ -499,14 +521,17 @@ const loUltimo = (cola: string, claves?: string[]) => explicarFalla({ error: '',
 
 async function abrirClaude(o: Abrir): Promise<Programa> {
   const lector = new LectorClaude(o.dir)
+  // con el correo a mano, sin su búsqueda web: la hacen los servidores de Anthropic, donde Puzel no puede preguntar
+  const busca = o.cuidado ? [] : ['WebSearch']
+  const libres = [...(o.permisos === 'todo' ? ['Bash', 'WebFetch', ...busca, ...(o.mcp ? ['mcp__puzel'] : []), ...(o.servicios ? ['mcp__servicios'] : [])] : []), ...(o.servicios?.directas ?? []).map((x) => `mcp__servicios__${x}`)]
   const args = [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
     '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', o.instruye,
     // en «cambios» también pregunta todo, y lo que no es delicado se contesta aquí mismo: con acceptEdits, un «cp» o un
     // «mv» de la consola pasarían sin preguntar
     '--permission-mode', o.permisos === 'todo' ? 'acceptEdits' : 'default',
-    '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
-    ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}${o.servicios ? ',mcp__servicios' : ''}`] : []),
+    '--tools', ['Bash', 'Read', 'Write', 'Edit', 'Glob', 'Grep', 'WebFetch', ...busca, 'TodoWrite'].join(','),
+    ...(libres.length ? ['--allowedTools', libres.join(',')] : []),
     // nada de lo que la carpeta trae para el asistente decide: ni sus MCP, ni sus permisos, ni sus agentes
     '--strict-mcp-config', ...(o.mcpConfig ? ['--mcp-config', mcpAdentro(o)!] : []), '--setting-sources', 'user',
     ...(o.sesion ? ['--resume', o.sesion] : []),
@@ -554,7 +579,7 @@ const rutasDe = (m: any): string[] => (Array.isArray(m?.files) ? m.files.flatMap
 async function abrirOpencode(o: Abrir): Promise<Programa> {
   const lector = new LectorOpencode(o.dir)
   const modo = o.permisos === 'todo' ? 'allow' : 'ask'
-  const permission = { external_directory: 'deny', edit: modo, bash: modo, webfetch: modo }
+  const permission = { external_directory: 'deny', edit: modo, bash: modo, webfetch: modo, ...(o.cuidado ? { websearch: 'deny' } : {}) }
   const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0', '--print-logs', '--log-level', 'ERROR'], {
     // el opencode.json de la carpeta no se lee: la configuración es solo la de Puzel
     OPENCODE_DISABLE_PROJECT_CONFIG: '1',
@@ -633,6 +658,8 @@ interface Vivo {
   reglas: string
   /** con una IA de este computador: si puede bajar paquetes. Si la persona lo cambia, se abre de nuevo */
   paquetes: boolean
+  /** el correo que podía usar al abrirse: si la persona da o quita el acceso, se abre de nuevo */
+  correo: string
   prog: Programa | null
   abriendo: Promise<Programa> | null
   turno: Turno | null
@@ -768,11 +795,15 @@ export class Chats {
     if (fase === 'trabajando' || fase === 'probando') throw new Aviso(tr('chat.enviar.trabajando'))
     const otra = this.ocupado(app)
     if (otra) throw new Aviso(otra === conv ? tr('chat.enviar.respondiendo_mismo') : tr('chat.enviar.respondiendo_otra'))
+    let sinLoLeido = false
     // cambiar de IA en medio de una conversación: el programa nuevo no sabe lo anterior, así que se parte de nuevo
     if (x.agente !== undefined || x.modelo !== undefined) {
       const q = this.elegido(x)
-      // y lo dicho a la IA de este computador no se le manda después a una de internet
-      if (q.agente !== c.agente || esLocal(q.modelo) !== esLocal(c.modelo)) c.sesion = ''
+      this.anotarLeido(app, c)
+      const otroModelo = q.agente !== c.agente || q.modelo !== c.modelo
+      sinLoLeido = otroModelo && !!c.leyo && !!c.sesion
+      // y lo dicho a la IA de este computador no se le manda después a una de internet; lo leído de una cuenta, a ninguna otra
+      if (q.agente !== c.agente || esLocal(q.modelo) !== esLocal(c.modelo) || sinLoLeido) c.sesion = ''
       Object.assign(c, q)
     }
     if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
@@ -785,6 +816,7 @@ export class Chats {
     const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
     v.turno = t
     this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta, ...(a.tipo === 'imagen' && a.mini ? { mini: a.mini } : {}) })) })
+    if (sinLoLeido) this.emitir(app, c, { tipo: 'paso', id: `otra-ia-${c.turno}`, frase: tr('chat.otra_ia_sin_lo_leido'), estado: 'listo' })
     this.guardar(app, c)
     clearTimeout(v.reposo)
     v.latido = setInterval(() => {
@@ -829,13 +861,18 @@ export class Chats {
       throw e instanceof NoSeGuarda ? new Aviso(e.message) : e
     }
   }
+  private anotarLeido(app: string, c: Conversacion) {
+    if (!c.leyo && c.sesion && leyoCorreo(this.t.raiz, app)) c.leyo = true
+  }
   private vivoPara(app: string, c: Conversacion): Vivo {
     const v = this.vivos.get(app)
     const reglas = this.reglasDe(app)
+    // también cuando la app ya lo leyó y se le quitó el acceso: se abre con cuidado (puente-servicios.ts)
+    const correo = cuentasDe(this.t.raiz).usadas(app)[CORREO]?.id || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
     const paquetes = esLocal(c.modelo) && iaLocalDe(this.t.raiz).conPaquetes
-    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes) return v
+    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes && v.correo === correo) return v
     if (v) this.cerrarVivo(app)
-    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, paquetes, prog: null, abriendo: null, turno: null }
+    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, paquetes, correo, prog: null, abriendo: null, turno: null }
     this.vivos.set(app, nuevo)
     return nuevo
   }
@@ -849,7 +886,9 @@ export class Chats {
       let mcpConfig: string | undefined
       // las cuentas de servicios llegan por el puente de Puzel (sin encierro no hay red propia: no van)
       // y a una IA de este computador no se le dan: serían una salida a internet
-      const servicios = process.env.PUZEL_SIN_ENCIERRO || esLocal(v.modelo) ? null : await import('./puente-servicios').then((p) => p.paraEncierro(this.t.raiz, app)).catch(() => null)
+      const p0 = process.env.PUZEL_SIN_ENCIERRO ? null : await import('./puente-servicios')
+      const cuidado = p0?.cuidadoDelCorreo(this.t.raiz, app, c.id, v.agente) ?? null
+      const servicios = (esLocal(v.modelo) ? null : await p0?.paraEncierro(this.t.raiz, app, { conv: c.id, gratis: cobroDe(v.agente, v.modelo) === 'gratis' ? 'si' : 'no', ia: v.agente === 'opencode' ? v.modelo : v.agente, vigilada: !!cuidado }).catch(() => null)) ?? null
       if (this.g.mcp || servicios) {
         const [command, ...args] = this.g.mcp ?? []
         mcpConfig = join(this.dirChats(app), 'mcp.json')
@@ -860,7 +899,7 @@ export class Chats {
       const guardada = conversacionDe(this.t.raiz, app, v.agente, !!local)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}), ...(local ? { local } : {}),
+        dir, app: { raiz: this.t.raiz, id: app }, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}), ...(local ? { local } : {}), cuidado,
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }
@@ -895,6 +934,7 @@ export class Chats {
       t.insiste = false
       this.emitir(app, c, { tipo: 'paso', id: `insiste-${c.turno}`, frase: tr('chat.insistio'), estado: s.error ? 'fallo' : 'listo' })
     }
+    if (s.ev?.tipo === 'paso') this.anotarLeido(app, c)
     if (s.ev) this.emitir(app, c, s.ev)
     if (s.cambio) this.cambio(app, c, t, s.cambio)
     if (s.toca) t.archivos.add(s.toca)

@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { safeTarget } from './add'
 import { cambioTranquilo } from './delicados'
 import { corto, frase, lanzar, largos, matar, muestra, nuevoId, pregunta, recorte, relDe, vigilar, type Abrir, type Programa, type Salida } from './chat'
-import { CAJA, ClienteCodex, clavesCodex, entradaCodex, fallaCodex, type Pedido } from './codex'
+import { CAJA, ClienteCodex, clavesCodex, entradaCodex, entradaDeMentira, fallaCodex, type Entrada, type Pedido } from './codex'
 import { elFinal, explicarFalla } from './falla-asistente'
 import { t as tr } from './idioma'
 import { SALTAR } from './perfiles/detectar'
@@ -306,6 +306,8 @@ export interface SalidaCodex extends Salida {
   /** algo terminó y pudo cambiar archivos: hay que mirarlos. Con `cambios`, solo esos */
   mira?: { id: string; desde?: number; cambios?: CambioCodex[] }
 }
+/** Lo que contestó una herramienta de un servicio; '' si todavía no termina. */
+const dichoMcp = (i: any): string => (Array.isArray(i.result?.content) ? i.result.content.map((x: any) => x?.text ?? '').join('\n') : '')
 /** Avisos de `codex app-server`. Uno por programa: se acuerda de lo que está en marcha. */
 export class LectorCodex {
   sesion = ''
@@ -322,13 +324,13 @@ export class LectorCodex {
   }
   private paso(i: any): string {
     if (i.type === 'commandExecution') return frase('bash', { command: sinCarpeta(this.dir, deAdentro(String(i.command ?? ''))) }, this.dir)
-    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, {}, this.dir)
+    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, i.arguments && typeof i.arguments === 'object' ? i.arguments : {}, this.dir, dichoMcp(i))
     if (i.type === 'webSearch') return i.action?.type === 'openPage' && i.action.url ? frase('webfetch', { url: i.action.url }, this.dir) : frase('websearch', { query: i.query }, this.dir)
     const cs = cambiosDe(i)
     return frase(cs.length === 1 && cs[0]!.kind?.type === 'add' ? 'write' : 'edit', cs.length === 1 ? { file_path: cs[0]!.path } : {}, this.dir)
   }
   private detalle(i: any): string | undefined {
-    const t = i.type === 'commandExecution' ? i.aggregatedOutput : i.type === 'mcpToolCall' ? (i.error?.message ?? (Array.isArray(i.result?.content) ? i.result.content.map((x: any) => x?.text ?? '').join('\n') : '')) : ''
+    const t = i.type === 'commandExecution' ? i.aggregatedOutput : i.type === 'mcpToolCall' ? (i.error?.message ?? dichoMcp(i)) : ''
     return recorte(sinCarpeta(this.dir, String(t ?? '')), 2000) || undefined
   }
   leer(metodo: string, p: any): SalidaCodex[] {
@@ -415,7 +417,10 @@ const sinRuido = (x: string) =>
 
 export async function abrirCodex(o: Abrir): Promise<Programa> {
   // antes de abrir: si hubo que renovar el pase, lo que se oculta de los mensajes es el nuevo
-  const entrada = await entradaCodex()
+  const suya = await entradaCodex()
+  // con acceso al correo el pase de verdad se queda afuera: lo pone el filtro
+  const paraAdentro = (x: Entrada) => (o.cuidado ? entradaDeMentira(x, o.cuidado.pase) : x)
+  const entrada = paraAdentro(suya)
   // sin encierro lee la configuración de la persona: que igual no obedezca lo que trae la carpeta
   const suelto = process.env.PUZEL_SIN_ENCIERRO ? ['-c', 'project_doc_max_bytes=0', '-c', 'skills.include_instructions=false', '-c', `projects={${JSON.stringify(o.dir)}={trust_level="untrusted"}}`] : []
   const { h, e } = await lanzar(o, [...suelto, 'app-server'], {})
@@ -485,7 +490,7 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
   }
   const renueva = async (q: Pedido) => {
     try {
-      const x = await entradaCodex(true)
+      const x = paraAdentro(await entradaCodex(true))
       if (x.type !== 'chatgptAuthTokens') throw new Error()
       claves.push(...clavesCodex())
       cliente.contesta(q.id, { accessToken: x.accessToken, chatgptAccountId: x.chatgptAccountId, chatgptPlanType: x.chatgptPlanType })
@@ -512,8 +517,9 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
 
   const politica = { approvalPolicy: o.permisos === 'todo' ? 'never' : 'untrusted', approvalsReviewer: 'user' }
   const mcp = (x: { command: string; args: string[] }) => ({ ...x, tool_timeout_sec: 600, default_tools_approval_mode: 'approve', env_vars: ['PUZEL_ROOT', 'PLAYWRIGHT_BROWSERS_PATH', 'npm_config_cache', 'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy', 'NODE_USE_ENV_PROXY'] })
+  // con el correo a mano, sin su búsqueda web: abre páginas desde los servidores de OpenAI, donde Puzel no puede preguntar
   const servidores = { ...(o.mcp?.length && o.permisos === 'todo' ? { puzel: mcp({ command: o.mcp[0]!, args: o.mcp.slice(1) }) } : {}), ...(o.servicios ? { servicios: mcp(o.servicios.mcp) } : {}) }
-  const hilo = { cwd: o.dir, model: o.modelo, ...politica, developerInstructions: o.instruye, ...(Object.keys(servidores).length ? { config: { mcp_servers: servidores } } : {}) }
+  const hilo = { cwd: o.dir, model: o.modelo, ...politica, developerInstructions: o.instruye, ...(Object.keys(servidores).length || o.cuidado ? { config: { ...(Object.keys(servidores).length ? { mcp_servers: servidores } : {}), ...(o.cuidado ? { web_search: 'disabled' } : {}) } } : {}) }
   try {
     await bien(async () => {
       await cliente.saluda()

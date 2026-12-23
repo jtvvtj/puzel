@@ -44,7 +44,7 @@ export async function rutasMisReglas(t: Taller, id: string, que: string, x: Reco
         proponiendo.add(clave)
         try {
           const local = esLocal(ia.modelo) ? await iaLocalDe(raiz).preparar(ia.modelo) : undefined
-          const d = await pedirPropuesta({ dir, ...ia, local, texto: r.texto, abierta, gasto: (usd, tokens) => t.gastar(id, usd, tokens) })
+          const d = await pedirPropuesta({ dir, ...ia, local, texto: r.texto, abierta, app: { raiz, id }, gasto: (usd, tokens) => t.gastar(id, usd, tokens) })
           // la IA no pudo contestar: no se sabe si hay prueba, y se dice como la falla que es
           if ('fallo' in d) throw new Aviso(d.fallo)
           // si no encontró otra, la que había se queda

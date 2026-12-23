@@ -8,13 +8,15 @@ import { pathToFileURL } from 'node:url'
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, nativeTheme, net, powerSaveBlocker, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
 import { rutaParaLinux } from './rutas'
-import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
+import { abrirSalida, esPublica, type Salida } from '../../../packages/puzel/src/salida-red'
 import { detenerCopia, distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar, usarLima } from './inicio'
 import { apagar, compartible, compartidas, compartir, encender, estado } from './maquina'
 import { Encendido, faltaMotor, leerDonde, type Motor } from './motor'
 import { PuenteIa } from './puente-ia'
 import { enLinux, limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
+import { CorreoLeido } from './correo-leido'
+import { direccion, OFICIALES } from './enlaces'
 import { idiomaDe, texto, TEXTOS } from './textos'
 import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
 import { Reencendido } from './reencendido'
@@ -37,6 +39,9 @@ const ICONO = join(AQUI, S === 'windows' ? 'puzel.ico' : 'puzel.png')
 /** Abierto sin el aislamiento de Chromium (ver AppRun del AppImage): dentro de Puzel solo se muestra lo que es de Puzel. */
 const SIN = sinAislamiento(process.argv, process.env, app.commandLine.hasSwitch('no-sandbox'))
 protocol.registerSchemesAsPrivileged([{ scheme: 'puzel', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }])
+// a internet se llega solo por el proxy de Puzel, que busca los nombres él mismo: la ventana no pregunta por ninguno. Si no,
+// «dns-prefetch» sacaría datos en el nombre de un servidor, sin pasar por ningún filtro
+app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost')
 if (!PRUEBA && !app.requestSingleInstanceLock()) app.quit()
 
 let principal: BrowserWindow | null = null
@@ -67,9 +72,11 @@ function ventana(pagina: string | null, o: Electron.BrowserWindowConstructorOpti
     webPreferences: { preload: join(AQUI, 'puente.cjs'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false },
   })
   w.once('ready-to-show', () => (PRUEBA ? w.showInactive() : w.show()))
+  // las llamadas entre computadores (WebRTC) nunca van por fuera del proxy; con una app marcada, el proxy tampoco las deja
+  w.webContents.setWebRTCIPHandlingPolicy('disable_non_proxied_udp')
   // nada de afuera se abre dentro de Puzel
-  w.webContents.setWindowOpenHandler(({ url }) => (enlace(url), { action: 'deny' }))
-  w.webContents.on('will-navigate', (e, url) => !suya(url) && (e.preventDefault(), enlace(url)))
+  w.webContents.setWindowOpenHandler(({ url }) => (void enlaceAjeno(w, url), { action: 'deny' }))
+  w.webContents.on('will-navigate', (e, url) => !suya(url) && (e.preventDefault(), void enlaceAjeno(w, url)))
   w.webContents.on('will-frame-navigate', (e) => {
     if (e.isMainFrame || marcoPermitido(e.url, SIN)) return
     e.preventDefault()
@@ -81,11 +88,32 @@ function ventana(pagina: string | null, o: Electron.BrowserWindowConstructorOpti
   if (pagina) void w.loadURL(`${ORIGEN}/${pagina}`)
   return w
 }
-const enlace = (u: unknown) => {
+/** Las páginas para entrar a un servicio, que acaba de dar el motor: se abren una vez, sin preguntar. */
+const entradas = new Set<string>()
+/**
+ * Todo enlace se abre por aquí: los de las páginas, los de la terminal y lo que escribió la IA. Si alguna app leyó el
+ * correo, puede llevar datos en la dirección (y una app lo puede abrir sola): se muestra entero, con su servidor aparte,
+ * y se abre exactamente eso. Uno a la vez. Las páginas oficiales, de una lista fija, no preguntan.
+ */
+let preguntando = false
+async function enlaceAjeno(w: BrowserWindow, u: unknown) {
+  if (typeof u !== 'string') return
+  if (OFICIALES.has(u) || entradas.delete(u)) return void shell.openExternal(new URL(u).href)
+  const x = direccion(u)
+  if (!cuidadas.hay) {
+    // sin nada que cuidar, una dirección larga se abre igual
+    if ('href' in x || x.mal === 'larga') void shell.openExternal(new URL(u).href)
+    return
+  }
+  if (preguntando || ('mal' in x && x.mal === 'rara')) return
+  preguntando = true
   try {
-    const x = new URL(String(u))
-    if (x.protocol === 'https:' || x.protocol === 'http:') void shell.openExternal(x.href)
-  } catch {}
+    if ('mal' in x) return void (await dialog.showMessageBox(w, { type: 'warning', message: texto(idioma, 'enlace.larga'), buttons: [texto(idioma, 'enlace.no')], noLink: true }))
+    const r = await dialog.showMessageBox(w, { type: 'question', message: texto(idioma, 'enlace.titulo'), detail: `${texto(idioma, 'enlace.servidor')}\n${x.servidor}\n\n${x.href}\n\n${texto(idioma, 'enlace.detalle')}`, buttons: [texto(idioma, 'enlace.no'), texto(idioma, 'enlace.si')], defaultId: 0, cancelId: 0, noLink: true })
+    if (r.response === 1) void shell.openExternal(x.href)
+  } finally {
+    preguntando = false
+  }
 }
 
 ipcMain.on('lista', (e) => esPuzel(e) && conecta(de(e)!))
@@ -216,7 +244,7 @@ ipcMain.handle('elegir-carpeta', async (e): Promise<string | null> => {
   if (!p) return null
   return LIMA ? abrirEnMac(v, p) : rutaParaLinux(S, p, homedir())
 })
-ipcMain.on('enlace', (e, u) => esPuzel(e) && enlace(u))
+ipcMain.on('enlace', (e, u) => esPuzel(e) && void enlaceAjeno(de(e)!, u))
 ipcMain.on('compartir', (e, p) => esPuzel(e) && typeof p === 'string' && void abrirEnMac(de(e), p))
 /**
  * En Mac la máquina Linux solo ve las carpetas que abres en Puzel. Una nueva se comparte (con escritura, solo esa) y
@@ -287,6 +315,8 @@ async function sirve(q: Request): Promise<Response> {
     const t = await r.text()
     for (const x of t.matchAll(/"vista":\{"url":"(http:\/\/127\.0\.0\.1:\d{2,5})"/g)) abiertas.add(x[1]!)
     if (r.ok && u.pathname.startsWith('/__puzel/taller/ia-local')) cuidaPuente(t)
+    if (cuidadas.aprende(t)) aprieta()
+    if (u.pathname === '/__puzel/taller/servicios/conectar') entradaNueva(t)
     return new Response(t, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   }
   if (u.pathname.startsWith('/__puzel/')) return no(404, texto(idioma, 'error.no_existe'))
@@ -299,6 +329,27 @@ async function sirve(q: Request): Promise<Response> {
 }
 /** La app de la persona se ve en un marco dentro de Puzel. Ella misma lo prohíbe (para que no la copien): aquí se permite solo para Puzel. */
 const abiertas = new Set<string>()
+/** De esas, en cuáles leyó la IA el correo de la persona. */
+const cuidadas = new CorreoLeido()
+let salida: Salida | null = null
+/** Al partir se le pregunta al motor qué apps están marcadas. Si no contesta, se sigue cuidando todo. */
+const preguntaMarcas = (m: Motor) =>
+  fetch(`${m.taller.url}/servicios/pendientes`, { headers: { 'x-puzel-llave': m.taller.llave }, signal: AbortSignal.timeout(3000) })
+    .then((r) => r.text())
+    .then((t) => void (sabe === m && cuidadas.aprende(t) && aprieta()), () => {})
+/** Recién se marcó una app: se corta lo que tenía abierto y su vista se carga de nuevo, ya con el freno puesto. */
+function aprieta() {
+  // todo, no solo lo de esa app: el proxy no sabe de quién es cada conexión, y Puzel vuelve a pedir lo suyo
+  salida?.cortarTodo()
+  for (const w of BrowserWindow.getAllWindows()) for (const f of w.webContents.mainFrame.frames) if (/^http:/.test(f.url) && cuidadas.frena(f)) f.reload()
+}
+function entradaNueva(json: string) {
+  try {
+    const { url } = JSON.parse(json) as { url?: unknown }
+    if (entradas.size > 20) entradas.clear()
+    if (typeof url === 'string' && /^https:\/\//.test(url)) entradas.add(url)
+  } catch {}
+}
 const origen = (u: string) => {
   try {
     return new URL(u).origin
@@ -325,7 +376,11 @@ function dejaVer() {
     // a internet salen todos por el filtro de abajo, que mira la dirección a la que se conecta de verdad
     // sin aislamiento, ningún marco carga una app ni una página de afuera (además de lo que ya frena la ventana)
     if (SIN && d.resourceType === 'subFrame' && d.webContentsId !== undefined) return ok({ cancel: true })
-    if (!esLocal(d.url)) return ok({ cancel: d.webContentsId === undefined })
+    if (!esLocal(d.url)) {
+      const corta = d.webContentsId === undefined || cuidadas.frena(d.frame)
+      if (!corta) cuidadas.permite(d.url)
+      return ok({ cancel: corta })
+    }
     // el propio programa, y solo hacia su motor, que además pide llave
     if (d.webContentsId === undefined) return ok({ cancel: !sabe || ![origen(sabe.studio.url), origen(sabe.taller.url)].includes(a) })
     const bien = abiertas.has(a) && (d.resourceType === 'subFrame' ? !!d.frame?.parent && d.frame.parent === d.webContents?.mainFrame && suya(d.frame.parent.url) : !!d.frame && origen(d.frame.url) === a)
@@ -340,6 +395,8 @@ function dejaVer() {
       h[k] = n === 'content-security-policy' ? v.map((x) => x.replace(/frame-ancestors [^;]+/, `frame-ancestors ${ORIGEN}`)) : n === 'set-cookie' ? v.map((x) => `${x.replace(/;\s*SameSite=\w+/i, '').replace(/;\s*Secure/i, '')}; SameSite=None; Secure`) : v
     }
     if (d.resourceType === 'subFrame' && !Object.entries(h).some(([k, v]) => k.toLowerCase() === 'content-security-policy' && v.some((x) => x.includes('frame-ancestors')))) h['Content-Security-Policy'] = [...(h['Content-Security-Policy'] ?? []), `frame-ancestors ${ORIGEN}`]
+    // en una app marcada, tampoco se buscan nombres por adelantado
+    if (cuidadas.frena(d.frame) || cuidadas.frena({ url: d.url })) h['x-dns-prefetch-control'] = ['off']
     ok({ responseHeaders: h })
   })
 }
@@ -370,6 +427,7 @@ function apagaMotor(): Promise<unknown> {
   motor = sabe = null
   abiertas.clear()
   vela.poner(false)
+  cuidadas.olvida()
   return (apagado = Promise.all([apagado, viejo?.apaga()]))
 }
 /** En Mac: cómo se arma la máquina Linux (la escribe el programa la primera vez). */
@@ -505,6 +563,8 @@ async function parte(ia = '', solo = false): Promise<boolean> {
     const m = await mio.enciende(idioma, (q) => a.empieza(q))
     if (yo !== turno) return true
     sabe = m
+    await preguntaMarcas(m)
+    if (yo !== turno) return true
     if (puenteIa) void alMotor(m, '/ia-local').then((r) => r.text()).then((t) => yo === turno && cuidaPuente(t)).catch(() => {})
     a.termina('esperar')
     a.empieza('abrir')
@@ -581,9 +641,10 @@ void app.whenReady().then(async () => {
   protocol.handle('puzel', (q) => sirve(q).catch((e: unknown) => (PRUEBA && console.error('ERROR', q.url, e), no(502, texto(idioma, 'error.motor_no_responde')))))
   dejaVer()
   // el mismo filtro de la IA encerrada: solo https, a direcciones públicas, y a la que se revisó (no a otra que responda después)
-  const salida = await abrirSalida({ enPuerto: true })
-  await session.defaultSession.setProxy({ proxyRules: `http=127.0.0.1:${salida.puerto};https=127.0.0.1:${salida.puerto}`, proxyBypassRules: '127.0.0.1;localhost' })
-  app.on('quit', salida.cerrar)
+  // con una app marcada, además, solo a donde ya iba un pedido permitido: lo demás se niega antes de buscar su nombre
+  const s = (salida = await abrirSalida({ enPuerto: true, vigila: async (x) => cuidadas.salida(x) }))
+  await session.defaultSession.setProxy({ proxyRules: `http=127.0.0.1:${s.puerto};https=127.0.0.1:${s.puerto}`, proxyBypassRules: '127.0.0.1;localhost' })
+  app.on('quit', s.cerrar)
   terminales()
   // el fondo de la página de arranque, para que no se vea otro color antes de que se pinte
   principal = ventana(null, { width: 1440, height: 900, backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1f22' : '#f7f8fa' })

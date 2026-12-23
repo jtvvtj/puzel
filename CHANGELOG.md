@@ -2,6 +2,14 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.8
+
+- **Tu correo, a mano de la IA.** En «Conectar», «Tus cuentas», conectas tu Gmail, iCloud, Yahoo o el correo de tu dominio, y eliges qué apps lo pueden usar. La IA del chat y de la terminal (Claude Code y OpenCode) busca, lee, guarda adjuntos en tu app, deja borradores y envía. Outlook y Hotmail todavía no se pueden. [Cómo se conecta y qué riesgos tiene](docs/correo.md).
+- **Tú decides cada vez.** Leer pide permiso en cada conversación. Enviar pregunta siempre, con el mensaje entero a la vista, y avisa si un destinatario se parece a otro conocido o no estaba en el correo que contestas. La IA no puede borrar, mover ni marcar correos.
+- **Freno a los correos tramposos.** Un correo puede traer órdenes escondidas para la IA. Desde que ella lee uno, toda esa app queda con cuidado, también al cerrar y abrir Puzel: el chat, la terminal, «Crear» y «Seguir» te preguntan antes de conectarse a cada sitio nuevo, y se cortan las conexiones que ya estaban abiertas. Dentro de Puzel, la vista de esa app no carga nada de internet. El cuidado se quita en «Tus cuentas».
+- **La clave de tu IA no entra** al lugar donde ella trabaja en las apps con acceso a tu correo: la pone Puzel desde afuera, y no deja pasar otra clave ni las búsquedas web que hacen los servidores del modelo.
+- **Enlaces del chat a la vista.** Al lado de cada enlace que escribe la IA sale a qué sitio va.
+
 ## 0.7.7
 
 Incluye lo de la 0.7.6, que no se publicó: al probarla apareció la falla de Git de más abajo.

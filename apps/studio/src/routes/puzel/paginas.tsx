@@ -9,6 +9,7 @@ import { Link } from '@tanstack/react-router'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 import { t as tr, useT } from '@/lib/idioma'
 import { IaLocalConectar } from './IaLocalConectar'
+import { TusCuentas } from '@/routes/conexiones/TusCuentas'
 import { ServiciosConectar } from './ServiciosConectar'
 import { SIMPLE } from '@/lib/computador'
 
@@ -93,6 +94,7 @@ export function ConectarPage() {
             </Lista>
           </Caja>
           <IaLocalConectar />
+          <TusCuentas />
           <ServiciosConectar servicios={datos.servicios} para={PARA} />
           <p className="text-muted-foreground">{tr('tienda.conectar.ir_tienda')} <Link to="/conexiones" className="text-enlace underline-offset-2 hover:underline">{tr('tienda.menu')}</Link></p>
           <p className="text-sm text-muted-foreground">{tr('pantalla-conectar-hechas.conectar.nota_marcas')}</p>
