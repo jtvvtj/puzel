@@ -21,6 +21,13 @@ const crudo = (x: string) => Buffer.from(x).toString('latin1')
 const texto = (x: string) => B(x).toString('utf8')
 const estado = (f: string) => lstatSync(B(f), { throwIfNoEntry: false })
 const raizDe = (dir: string) => crudo(realpathSync(dir))
+/** Permiso para la persona, y para nadie más que antes: una carpeta privada sigue privada. */
+function abrir(f: Buffer) {
+  const s = lstatSync(f)
+  const modo = s.mode & 0o777
+  const con = modo | (s.isDirectory() ? 0o700 : 0o600)
+  if (!s.isSymbolicLink() && con !== modo) chmodSync(f, con)
+}
 const hijos = (f: string) => readdirSync(B(f), { encoding: 'latin1' as BufferEncoding })
 
 /** Git toma por repositorio cualquier carpeta con esto, aunque no se llame .git. En Windows y Mac da igual la mayúscula. */
@@ -43,7 +50,7 @@ function buscar(raiz: string, o: Busca, paquetes: boolean): string[] {
         xs = lista(d)
       } catch (e) {
         if (!o.abre) throw e
-        chmodSync(B(`${raiz}/${d}`), 0o755)
+        abrir(B(`${raiz}/${d}`))
         xs = lista(d)
       }
     } catch (e) {
@@ -96,7 +103,7 @@ function repos(raiz: string, o: Busca): Repos {
       if (!s) continue
       r.set(x, s.isDirectory() ? `carpeta:${s.ino}` : s.isSymbolicLink() ? `enlace:${readlinkSync(B(`${raiz}/${x}`), 'latin1' as BufferEncoding)}` : `archivo:${s.ino}`)
       if (!s.isDirectory() || !/(^|\/)\.git$/i.test(x)) continue
-      if (o.abre) chmodSync(B(`${raiz}/${x}`), 0o755)
+      if (o.abre) abrir(B(`${raiz}/${x}`))
       const suyos = enlazados(`${raiz}/${x}`)
       if (suyos) quedan.push(...suyos.filter((y) => adentro(raiz, x.slice(0, -4) + y)).map((y) => `${x.slice(0, -4)}${y}/.git`))
       else if (!o.abre) throw new Error('índice')
@@ -151,16 +158,16 @@ function sanar(git: string): boolean {
   try {
     // un .git que es un archivo o un enlace manda a otra parte, con otra configuración
     if (!estado(git)!.isDirectory()) return retira(git), habia
-    chmodSync(B(git), 0o755)
+    abrir(B(git))
     const s = estado(`${git}/hooks`)
-    if (s?.isDirectory()) chmodSync(B(`${git}/hooks`), 0o755)
+    if (s?.isDirectory()) abrir(B(`${git}/hooks`))
     if (s && (!s.isDirectory() || hijos(`${git}/hooks`).some((x) => !x.endsWith('.sample')))) retira(`${git}/hooks`)
     for (const x of ['config.worktree', 'modules', 'worktrees']) retira(`${git}/${x}`)
     quitarDesvio(git, retira)
     const conf = `${git}/config`
     const c = estado(conf)
     if (!c) return habia
-    if (c.isFile()) chmodSync(B(conf), 0o644)
+    if (c.isFile()) abrir(B(conf))
     const dice = c.isFile() ? readFileSync(B(conf), 'utf8') : ''
     const sana = configSana(dice)
     const junto = (x: string) => x.replace(/\s+/g, '')
@@ -170,7 +177,7 @@ function sanar(git: string): boolean {
     }
     return habia
   } catch {
-    chmodSync(B(git.slice(0, git.lastIndexOf('/'))), 0o755)
+    abrir(B(git.slice(0, git.lastIndexOf('/'))))
     retira(git)
     return true
   }
@@ -251,7 +258,7 @@ function revisar(raiz: string, antes: [string, string][]): string[] {
   }
   // la carpeta de la app convertida ella misma en repositorio: sin HEAD deja de serlo
   try {
-    chmodSync(B(raiz), 0o755)
+    abrir(B(raiz))
     const xs = hijos(raiz)
     if (esPelado(nombres(xs)))
       for (const x of xs.filter((y) => y.toLowerCase() === 'head')) {

@@ -16,15 +16,59 @@ const masClaves = (s: string) =>
     .replace(/(["'`])([A-Za-z0-9/+=_-]{32,})\1/g, (todo, c: string, x: string) => (/\d/.test(x) && /[a-z]/.test(x) && /[A-Z]/.test(x) ? `${c}${TAPADO}${c}` : todo))
 
 // Terraform, CloudFormation y ECS escriben el nombre y el valor aparte: variable "db_password" { default = "…" },
-// { "name": "DB_PASSWORD", "value": "…" }. Si cerca hay un nombre de clave, el valor se tapa, aunque alguno sobre.
-const NOMBRE = /pass|secret|token|clave|contrasena|credential|api_?key|access_?key|private_?key|connection_?string|database_?url/i
-const VALOR = /((?:^|[\s{,"'-])(?:default|default_?value|parameter_?value|value|valor)["']?\s{0,20}[:=]\s{0,20})("[^"\n]{1,2000}"|'[^'\n]{1,2000}'|[^\s"'{[,}][^\s,}]{0,2000})/gi
-const valoresAparte = (ls: string[]) =>
-  ls.map((l, i) => {
-    if (l.length > 4000 || !/default|value|valor/i.test(l) || !NOMBRE.test(ls.slice(Math.max(0, i - 4), i + 3).join('\n').slice(0, 20_000))) return l
-    // una referencia (var.x, ${…}, !Ref) no es una clave, y true, false o un número chico tampoco
-    return l.replace(VALOR, (todo, antes: string, v: string) => (/^["']?(\$\{|!|(var|local|data|module|aws_\w+|each|self|process\.env)\.|(true|false|null|\d{1,5})["']?$)/.test(v) ? todo : `${antes}${/^["']/.test(v) ? v[0] + TAPADO + v[0] : TAPADO}`))
-  })
+// { "name": "DB_PASSWORD", "value": "…" }. Si el bloque habla de una clave, se tapa desde el valor hasta el final del
+// renglón, y los que siguen si el valor ocupa varios. Puede tapar de más: es preferible a mandar una clave.
+const NOMBRE = /pass|secret|token|clave|contrasena|credential|api_?key|access_?key|private_?key|connection_?string|database_?url|sensitive["']?\s*[:=]\s*["']?true|noecho["']?\s*[:=]\s*["']?true/i
+const VALOR = /(?:^|[\s{,"'-])(?:default|default_?value|parameter_?value|value|valor)["']?\s{0,20}[:=]/i
+/** Una clave con su nombre cuyo valor sigue en los renglones de abajo. */
+const ABRE_VARIOS = /^[\s"'-]*[\w.-]{0,80}["']?\s{0,20}[:=]\s{0,20}(?:<<|[|>][-+\d]{0,3}\s*$)/
+/** Todo el valor es una referencia, un sí o no, o un número chico: ahí no hay una clave. */
+const NO_ES_CLAVE = /^\s*(?:"\$\{[^{}"]*\}"|!(?:Ref|GetAtt|ImportValue)\s+[\w.:-]+|(?:var|local|data|module|each|self)\.[\w.[\]"]+|["']?(?:true|false|null|\d{1,5})["']?)[\s,;}\]]*$/
+const ALCANCE = 200
+const sangria = (l: string) => /^[\s-]*/.exec(l)![0].length
+const saldo = (l: string) => (l.match(/[{[]/g)?.length ?? 0) - (l.match(/[}\]]/g)?.length ?? 0)
+
+/** El bloque donde está el renglón, por llaves (Terraform, JSON) y por sangría (YAML), con el renglón que lo abre. */
+function bloque(ls: string[], i: number): string {
+  const mia = sangria(ls[i]!)
+  const r = [ls[i]!]
+  let porLlaves = true
+  let porSangria = true
+  for (let k = i - 1, d = 0; k >= 0 && i - k < ALCANCE && (porLlaves || porSangria); k--) {
+    const l = ls[k]!.slice(0, 4000)
+    r.push(l)
+    if ((d += saldo(l)) > 0) porLlaves = false
+    if (l.trim() && sangria(l) < mia) porSangria = false
+  }
+  for (let k = i + 1, d = 0; k < ls.length && k - i < ALCANCE; k++) {
+    const l = ls[k]!.slice(0, 4000)
+    if ((d += saldo(l)) < 0 || (l.trim() && sangria(l) < mia)) break
+    r.push(l)
+  }
+  return r.join('\n')
+}
+function valoresAparte(ls: string[]): string[] {
+  const r = [...ls]
+  for (let i = 0; i < ls.length; i++) {
+    const l = ls[i]!
+    if (l.length > 4000) continue
+    const m = VALOR.exec(l) ?? (NOMBRE.test(l) ? ABRE_VARIOS.exec(l) : null)
+    if (!m) continue
+    const fin = l.slice(0, m.index + m[0].length).search(/[:=][^:=]*$/) + 1
+    const valor = l.slice(fin)
+    if (NO_ES_CLAVE.test(valor) || !NOMBRE.test(bloque(ls, i))) continue
+    if (valor.trim()) r[i] = `${l.slice(0, fin)} ${TAPADO}`
+    // lo que sigue del mismo valor: un texto de varios renglones, una lista o un mapa
+    const marca = /<<[-~]?\s*["']?(\w+)/.exec(valor)?.[1]
+    let k = i + 1
+    if (marca) for (; k < ls.length && ls[k]!.trim() !== marca; k++) r[k] = TAPADO
+    else if (/^\s*[[{]/.test(valor) && saldo(valor) > 0) for (let d = saldo(valor); k < ls.length && d > 0; k++) (d += saldo(ls[k]!)), d > 0 && (r[k] = TAPADO)
+    else if (/^\s*(?:[|>][-+\d]{0,3})?\s*$/.test(valor)) for (; k < ls.length && (!ls[k]!.trim() || sangria(ls[k]!) > sangria(l) || /^\s*- /.test(ls[k]!) && !/^\s*- /.test(l) && sangria(ls[k]!) - 2 >= sangria(l)); k++) r[k] = ls[k]!.trim() ? TAPADO : ls[k]!
+    else continue
+    i = k - 1
+  }
+  return r
+}
 
 /** El mismo texto, con los mismos renglones, sin valores secretos. */
 export function sinClaves(texto: string): string {
