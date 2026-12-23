@@ -113,7 +113,7 @@ export function ServiciosConectar({ servicios, para }: { servicios: Servicio[]; 
           <p>{t('pantalla-conectar-hechas.servicios.desconectar_explica')}</p>
           <div className="flex justify-end gap-2">
             <Button size="md" onClick={() => setSalir(null)}>{t('pantalla-conectar-hechas.comun.dejarla')}</Button>
-            <Button size="md" variant="danger" onClick={() => (salir && void pedir('/servicios/desconectar', { cuenta: salir.id }).then(otraVez, (e) => setMal(textoDe(e))), setSalir(null))}>{t('pantalla-conectar-hechas.comun.desconectar')}</Button>
+            <Button size="md" variant="danger" onClick={() => (salir && void pedir<{ confirmado: boolean }>('/servicios/desconectar', { cuenta: salir.id }).then((r) => (otraVez(), r.confirmado || setMal(t('cuentas.salir.sin_confirmar', { nombre: servicios.find((s) => s.id === salir.servicio)?.nombre ?? salir.servicio }))), (e) => setMal(textoDe(e))), setSalir(null))}>{t('pantalla-conectar-hechas.comun.desconectar')}</Button>
           </div>
         </div>
       </Dialog>

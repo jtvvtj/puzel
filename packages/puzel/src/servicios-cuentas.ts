@@ -16,7 +16,7 @@ import type { AddressInfo } from 'node:net'
 import { dirname, join } from 'node:path'
 import { datosCorreo, FallaCorreo, probarCorreo, type DatosCorreo, type OpcionesCorreo } from './correo'
 import { t as tr } from './idioma'
-import { auth, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
+import { auth, discoverOAuthServerInfo, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
 
 export interface Servidor { nombre: string; url: string }
@@ -367,10 +367,14 @@ export class CuentasServicios {
       const el = this.elegidas(app)
       if (el[c.servicio] === id) this.elegir(app, c.servicio, null)
     }
-    const fin = (c.descubrimiento?.authorizationServerMetadata as { revocation_endpoint?: string } | undefined)?.revocation_endpoint
-    if (!fin || !c.tokens) return true
-    let bien = true
+    // sin sesión guardada (el correo) no hay nada que anular
+    if (!c.tokens) return true
     const pedir = this.o.fetchFn ?? fetch
+    const deDonde = (x: unknown) => (x as { revocation_endpoint?: string } | undefined)?.revocation_endpoint
+    // si no se guardó dónde se anula, se pregunta otra vez. Sin eso la sesión puede seguir viva: no se da por anulada
+    const fin = deDonde(c.descubrimiento?.authorizationServerMetadata) ?? deDonde((await discoverOAuthServerInfo(c.url, { fetchFn: (u, x) => pedir(u, { ...x, signal: AbortSignal.timeout(5000) }) }).catch(() => undefined))?.authorizationServerMetadata)
+    if (!fin) return false
+    let bien = true
     const cliente = c.cliente?.client_id ?? ''
     for (const [token, tipo] of [[c.tokens.refresh_token, 'refresh_token'], [c.tokens.access_token, 'access_token']] as const) {
       if (!token) continue

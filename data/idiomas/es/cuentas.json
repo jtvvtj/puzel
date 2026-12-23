@@ -19,5 +19,6 @@
   "cuentas.puede.notion": "Podrá buscar y leer tus páginas de Notion.",
   "cuentas.salir.explica": "Puzel borra la sesión de este computador y ninguna app podrá usar esta cuenta. No se borra nada de ella.",
   "cuentas.salir.notion": "También le avisa a Notion que esa sesión ya no vale.",
+  "cuentas.salir.sin_confirmar": "La borré de este computador, pero {nombre} no confirmó que cerró la sesión. Quita el acceso de Puzel en la página de {nombre}.",
   "cuentas.salir.sin_confirmar_notion": "La borré de este computador, pero Notion no confirmó que cerró la sesión. Quítala tú en Notion, en Configuración, «Conexiones»."
 }

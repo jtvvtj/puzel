@@ -19,5 +19,6 @@
   "cuentas.puede.notion": "It will be able to search and read your Notion pages.",
   "cuentas.salir.explica": "Puzel deletes the session from this computer and no app will be able to use this account. Nothing in it is deleted.",
   "cuentas.salir.notion": "It also tells Notion that the session is no longer valid.",
+  "cuentas.salir.sin_confirmar": "I deleted it from this computer, but {nombre} didn’t confirm that it closed the session. Remove Puzel’s access on the {nombre} page.",
   "cuentas.salir.sin_confirmar_notion": "I deleted it from this computer, but Notion didn’t confirm that it closed the session. Remove it yourself in Notion, under Settings, “Connections”."
 }
