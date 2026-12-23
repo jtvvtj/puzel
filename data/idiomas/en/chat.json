@@ -38,6 +38,7 @@
   "chat.opencode.respondio": "OpenCode responded {status}",
   "chat.opencode.se_cerro": "OpenCode closed.",
   "chat.opencode.sin_conversacion": "OpenCode didn't open the conversation.",
+  "chat.otra_ia_sin_lo_leido": "You switched AI. The new one starts fresh: it doesn't get what the previous one read from your accounts.",
   "chat.permiso.ya_no_espera": "That question is no longer waiting for an answer.",
   "chat.programa.conversacion_cerrada": "The conversation was closed.",
   "chat.rutas.algo_fallo": "Something went wrong. Try again.",

@@ -147,6 +147,8 @@ describe.skipIf(!puedeEncerrar())('una app que puede leer el correo', () => {
       const mira = (await turno(true)).filter((l) => l.includes('"base"')).map((l) => JSON.parse(l))
       expect(mira).toHaveLength(1)
       expect(mira[0]).toMatchObject(cuidada)
+      // cada turno parte de cero y sin las cuentas de la persona: a la otra IA no le llega nada de lo que leyó un chat
+      for (const x of [visto()[0], mira[0]]) expect(x.args.join(' ')).not.toMatch(/--(resume|continue|session)|servicios/)
       expect(visto()).toHaveLength(1)
     } finally {
       await t.cerrarTodo()

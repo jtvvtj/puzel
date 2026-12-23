@@ -55,6 +55,8 @@ export interface Conversacion {
   cambiado: string
   /** id de la conversación dentro del programa (para seguirla, también desde la terminal) */
   sesion: string
+  /** aquí la IA pudo leer una cuenta de la persona: aunque se quite la marca de la app, lo leído sigue en la conversación */
+  leyo?: boolean
   costo: number
   turno: number
   n: number
@@ -781,11 +783,15 @@ export class Chats {
     if (fase === 'trabajando' || fase === 'probando') throw new Aviso(tr('chat.enviar.trabajando'))
     const otra = this.ocupado(app)
     if (otra) throw new Aviso(otra === conv ? tr('chat.enviar.respondiendo_mismo') : tr('chat.enviar.respondiendo_otra'))
+    let sinLoLeido = false
     // cambiar de IA en medio de una conversación: el programa nuevo no sabe lo anterior, así que se parte de nuevo
     if (x.agente !== undefined || x.modelo !== undefined) {
       const q = this.elegido(x)
-      // y lo dicho a la IA de este computador no se le manda después a una de internet
-      if (q.agente !== c.agente || esLocal(q.modelo) !== esLocal(c.modelo)) c.sesion = ''
+      this.anotarLeido(app, c)
+      const otroModelo = q.agente !== c.agente || q.modelo !== c.modelo
+      sinLoLeido = otroModelo && !!c.leyo && !!c.sesion
+      // y lo dicho a la IA de este computador no se le manda después a una de internet; lo leído de una cuenta, a ninguna otra
+      if (q.agente !== c.agente || esLocal(q.modelo) !== esLocal(c.modelo) || sinLoLeido) c.sesion = ''
       Object.assign(c, q)
     }
     if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
@@ -798,6 +804,7 @@ export class Chats {
     const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
     v.turno = t
     this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta, ...(a.tipo === 'imagen' && a.mini ? { mini: a.mini } : {}) })) })
+    if (sinLoLeido) this.emitir(app, c, { tipo: 'paso', id: `otra-ia-${c.turno}`, frase: tr('chat.otra_ia_sin_lo_leido'), estado: 'listo' })
     this.guardar(app, c)
     clearTimeout(v.reposo)
     v.latido = setInterval(() => {
@@ -841,6 +848,9 @@ export class Chats {
       // el archivo de reglas está dañado: seguir sin ellas sería romperlas callado
       throw e instanceof NoSeGuarda ? new Aviso(e.message) : e
     }
+  }
+  private anotarLeido(app: string, c: Conversacion) {
+    if (!c.leyo && c.sesion && leyoCorreo(this.t.raiz, app)) c.leyo = true
   }
   private vivoPara(app: string, c: Conversacion): Vivo {
     const v = this.vivos.get(app)
@@ -912,6 +922,7 @@ export class Chats {
       t.insiste = false
       this.emitir(app, c, { tipo: 'paso', id: `insiste-${c.turno}`, frase: tr('chat.insistio'), estado: s.error ? 'fallo' : 'listo' })
     }
+    if (s.ev?.tipo === 'paso') this.anotarLeido(app, c)
     if (s.ev) this.emitir(app, c, s.ev)
     if (s.cambio) this.cambio(app, c, t, s.cambio)
     if (s.toca) t.archivos.add(s.toca)
