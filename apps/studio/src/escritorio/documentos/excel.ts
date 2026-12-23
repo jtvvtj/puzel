@@ -24,8 +24,15 @@ function leerXml(texto: string | null) {
 }
 
 /** Los textos de una celda, sin las guías de pronunciación (rPh) del japonés y el chino. */
-const textoDe = (e: Element) =>
-  todos(e, 't').filter((t) => padre(t) !== 'rPh').map((t) => t.textContent ?? '').join('').replace(/_x([0-9A-F]{4})_/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
+function textoDe(e: Element): string {
+  let s = ''
+  for (const t of todos(e, 't')) {
+    if (padre(t) !== 'rPh') s += (t.textContent ?? '').slice(0, LETRAS)
+    // no sigue juntando: unas dentro de otras repetirían el mismo texto miles de veces
+    if (s.length >= LETRAS) break
+  }
+  return s.replace(/_x([0-9A-F]{4})_/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
+}
 
 export async function leerExcel(datos: Uint8Array, tope?: number): Promise<Hoja[]> {
   if (datos[0] === 0xd0 && datos[1] === 0xcf && datos[2] === 0x11 && datos[3] === 0xe0) throw new ConClave()
@@ -48,7 +55,7 @@ export async function leerExcel(datos: Uint8Array, tope?: number): Promise<Hoja[
     return xml === null ? null : leerXml(xml)
   }
   const textos = await opcional('sharedStrings')
-  const compartidos = textos ? todos(textos, 'si').map((e) => textoDe(e).slice(0, LETRAS)) : []
+  const compartidos = textos ? Array.from(textos.documentElement.children).filter((e) => e.localName === 'si').map(textoDe) : []
   const estilos = formatos(await opcional('styles'), todos(libro, 'workbookPr').some((p) => si(p.getAttribute('date1904'))))
 
   const hojas: Hoja[] = []

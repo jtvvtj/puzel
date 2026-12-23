@@ -105,6 +105,11 @@ describe('leerExcel', () => {
     expect(h.filas[0]!.map((x) => x.length)).toEqual([2000, 2000])
   })
 
+  it('textos metidos unos dentro de otros no se repiten', async () => {
+    const h = await una('<row><c t="s"><v>0</v></c><c t="s"><v>1</v></c></row>', { 'xl/sharedStrings.xml': `<sst ${NS}><si><t>a</t><si><t>b</t></si></si></sst>` })
+    expect(h.filas).toEqual([['ab']])
+  })
+
   it('dañado, con contraseña y bomba dan errores distintos', async () => {
     const bueno = await libro({ 'xl/worksheets/sheet1.xml': hoja(`<row><c t="str"><v>${'a'.repeat(200_000)}</v></c></row>`) })
     await expect(leerExcel(new TextEncoder().encode('no soy un zip'))).rejects.toThrow()

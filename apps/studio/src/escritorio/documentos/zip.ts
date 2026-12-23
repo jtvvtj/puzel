@@ -4,9 +4,10 @@ import JSZip from 'jszip'
 export class MuyGrande extends Error {}
 const TOPE = 60_000_000
 /** Un XML chico puede traer millones de etiquetas vacías, y cada una ocupa mucho más ya abierta. */
-export function pocasEtiquetas(xml: string, tope: number) {
+export function pocasEtiquetas<T extends string | Uint8Array>(xml: T, tope: number): T {
+  const buscar = (desde: number) => (typeof xml === 'string' ? xml.indexOf('<', desde) : xml.indexOf(0x3c, desde))
   let n = 0
-  for (let i = xml.indexOf('<'); i >= 0; i = xml.indexOf('<', i + 1)) if (++n > tope) throw new MuyGrande()
+  for (let i = buscar(0); i >= 0; i = buscar(i + 1)) if (++n > tope) throw new MuyGrande()
   return xml
 }
 

@@ -15,7 +15,8 @@ const TOPE = 60_000_000
 async function abrir(datos: Uint8Array): Promise<DocumentFragment> {
   // mammoth descomprime sin límite: antes se cuenta cuánto sale
   const zip = await abrirZip(datos)
-  for (const r of zip.rutas) /\.(xml|rels)$/i.test(r) ? pocasEtiquetas((await zip.texto(r)) ?? '', 500_000) : await zip.leer(r)
+  // en todas las partes, se llamen como se llamen: el nombre lo elige quien hizo el archivo
+  for (const r of zip.rutas) pocasEtiquetas((await zip.leer(r))!, 500_000)
   const mammoth = (await import('mammoth')).default
   // su propia copia y nada más: con esto no busca archivos ni imágenes de afuera
   let van = 0
