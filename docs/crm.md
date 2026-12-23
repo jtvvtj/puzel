@@ -45,6 +45,6 @@ En **Tus cuentas**, toca **Desconectar**. Puzel borra la sesión o la clave de e
 
 ## Qué está probado
 
-La conexión de tu app con Odoo se probó con un Odoo 19 real. Las consultas del chat, y HubSpot y Salesforce, se probaron con servidores que los imitan según su documentación. Si algo no te funciona, [cuéntanos](https://github.com/jtvvtj/puzel/issues).
+Odoo se probó con un Odoo 19 real, en tu app y en el chat. HubSpot y Salesforce, con servidores que los imitan según su documentación. Si algo no te funciona, [cuéntanos](https://github.com/jtvvtj/puzel/issues).
 
 *Páginas de los tres servicios revisadas el 23 de diciembre de 2026.*

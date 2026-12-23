@@ -7,7 +7,7 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 - **Conecta tu app con tu CRM o tu ERP.** En la Tienda de conexiones hay un tipo nuevo, «Clientes y gestión». Con un clic, tu app puede guardar en HubSpot o Salesforce a quien llena un formulario, o crear pedidos y ver el stock en Odoo. [Guía](docs/conexiones.md#tus-clientes-y-tu-gestión-crm-y-erp).
 - **Sin clientes repetidos ni datos pisados.** Si el correo ya existe, se usa ese cliente y solo se completa lo que faltaba.
 - **Pregúntale a la IA por tus clientes.** En «Conectar», «Tus cuentas», conecta tu HubSpot, Salesforce u Odoo y consúltalos desde el chat. La IA solo lee, y te pide permiso en cada conversación. [Guía y riesgos](docs/crm.md).
-- **Qué falta probar.** Tu app con Odoo se probó con un Odoo 19 real. HubSpot, Salesforce y las consultas del chat, con servidores que los imitan: si los usas, [cuéntanos cómo te fue](docs/crm.md#qué-está-probado).
+- **Qué falta probar.** Odoo se probó con un Odoo 19 real. HubSpot y Salesforce, con servidores que los imitan: si los usas, [cuéntanos cómo te fue](docs/crm.md#qué-está-probado).
 
 ## 0.7.9
 
