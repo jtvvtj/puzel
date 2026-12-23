@@ -21,12 +21,16 @@ const masClaves = (s: string) =>
 const NOMBRE = /pass|secret|token|clave|contrasena|credential|api_?key|access_?key|private_?key|connection_?string|database_?url|sensitive["']?\s*[:=]\s*["']?true|noecho["']?\s*[:=]\s*["']?true/i
 const VALOR = /(?:^|[\s{,"'-])(?:default|default_?value|parameter_?value|value|valor)["']?\s{0,20}[:=]/i
 /** Una clave con su nombre cuyo valor sigue en los renglones de abajo. */
-const ABRE_VARIOS = /^[\s"'-]*[\w.-]{0,80}["']?\s{0,20}[:=]\s{0,20}(?:<<|[|>][-+\d]{0,3}\s*$)/
+const ABRE_VARIOS = /^[\s"'-]*[\w.-]{0,80}["']?\s{0,20}[:=]\s{0,20}(?:<<|(?:![\w!]{1,40}\s+)?[|>][-+\d]{0,3}\s*(?:#.*)?$)/
 /** Todo el valor es una referencia, un sí o no, o un número chico: ahí no hay una clave. */
 const NO_ES_CLAVE = /^\s*(?:"\$\{[^{}"]*\}"|!(?:Ref|GetAtt|ImportValue)\s+[\w.:-]+|(?:var|local|data|module|each|self)\.[\w.[\]"]+|["']?(?:true|false|null|\d{1,5})["']?)[\s,;}\]]*$/
 const ALCANCE = 200
 const sangria = (l: string) => /^[\s-]*/.exec(l)![0].length
-const saldo = (l: string) => (l.match(/[{[]/g)?.length ?? 0) - (l.match(/[}\]]/g)?.length ?? 0)
+/** Cuántas llaves, corchetes y paréntesis quedan abiertos, sin contar los que van dentro de un texto. */
+function saldo(l: string): number {
+  const x = l.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '')
+  return (x.match(/[{[(]/g)?.length ?? 0) - (x.match(/[}\])]/g)?.length ?? 0)
+}
 
 /** El bloque donde está el renglón, por llaves (Terraform, JSON) y por sangría (YAML), con el renglón que lo abre. */
 function bloque(ls: string[], i: number): string {
@@ -58,13 +62,16 @@ function valoresAparte(ls: string[]): string[] {
     const valor = l.slice(fin)
     if (NO_ES_CLAVE.test(valor) || !NOMBRE.test(bloque(ls, i))) continue
     if (valor.trim()) r[i] = `${l.slice(0, fin)} ${TAPADO}`
-    // lo que sigue del mismo valor: un texto de varios renglones, una lista o un mapa
+    // lo que sigue del mismo valor: hasta la marca de cierre, mientras quede algo abierto, o con más sangría
     const marca = /<<[-~]?\s*["']?(\w+)/.exec(valor)?.[1]
+    let abierto = saldo(valor)
     let k = i + 1
-    if (marca) for (; k < ls.length && ls[k]!.trim() !== marca; k++) r[k] = TAPADO
-    else if (/^\s*[[{]/.test(valor) && saldo(valor) > 0) for (let d = saldo(valor); k < ls.length && d > 0; k++) (d += saldo(ls[k]!)), d > 0 && (r[k] = TAPADO)
-    else if (/^\s*(?:[|>][-+\d]{0,3})?\s*$/.test(valor)) for (; k < ls.length && (!ls[k]!.trim() || sangria(ls[k]!) > sangria(l) || /^\s*- /.test(ls[k]!) && !/^\s*- /.test(l) && sangria(ls[k]!) - 2 >= sangria(l)); k++) r[k] = ls[k]!.trim() ? TAPADO : ls[k]!
-    else continue
+    for (; k < ls.length; k++) {
+      const x = ls[k]!
+      if (marca ? x.trim() === marca : abierto <= 0 && x.trim() && sangria(x) <= sangria(l)) break
+      abierto += saldo(x)
+      if (x.trim() && !/^[\s\]}),;]*$/.test(x)) r[k] = TAPADO
+    }
     i = k - 1
   }
   return r
@@ -76,9 +83,9 @@ export function sinClaves(texto: string): string {
     // una llave privada ocupa varios renglones: se tapan todos y se conservan los saltos
     .replace(/-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}[\s\S]*?(?:-{5}END [A-Z ]*PRIVATE KEY-{5}|$)/g, (x) => x.split('\n').map(() => TAPADO).join('\n'))
     .split('\n')
-    // un renglón enorme es código armado, y buscar claves en él puede tardar minutos
-    .map((l) => (l.length > 4000 ? TAPADO : masClaves(tapar(l))))
-  return valoresAparte(ls).join('\n')
+  // primero los de varios renglones, con el texto tal cual; después, renglón por renglón. Uno enorme es código armado, y
+  // buscar claves en él puede tardar minutos
+  return valoresAparte(ls).map((l) => (l.length > 4000 ? TAPADO : masClaves(tapar(l)))).join('\n')
 }
 
 export interface Mirada { archivos: Map<string, Archivo>; huella: string; cortado: boolean; letras: number }
