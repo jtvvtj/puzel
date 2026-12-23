@@ -165,5 +165,6 @@
   "motor-barrido.terminal.python": "it is a Python program that runs with «python -m»",
   "motor-barrido.terminal.rust": "it is a Rust program (src/main.rs) with no web or window parts",
   "motor-barrido.terminal.scripts": "it declares a command-line program (scripts / console_scripts)",
-  "motor-barrido.terminal.web": "it looks like a web app or a server"
+  "motor-barrido.terminal.web": "it looks like a web app or a server",
+  "motor-barrido.encierro.git_raro": "Your app's folder has Git repositories Puzel can't protect while the AI works: there are too many, or one points to another folder. To stay safe, it won't start."
 }

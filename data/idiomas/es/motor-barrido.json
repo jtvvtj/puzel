@@ -165,5 +165,6 @@
   "motor-barrido.terminal.python": "es un programa de Python que se corre con «python -m»",
   "motor-barrido.terminal.rust": "es un programa de Rust (src/main.rs) sin partes web ni de ventanas",
   "motor-barrido.terminal.scripts": "declara un programa para la terminal (scripts / console_scripts)",
-  "motor-barrido.terminal.web": "parece una app web o un servidor"
+  "motor-barrido.terminal.web": "parece una app web o un servidor",
+  "motor-barrido.encierro.git_raro": "La carpeta de tu app tiene repositorios de Git que Puzel no puede proteger mientras trabaja la IA: son demasiados, o alguno apunta a otra carpeta. Por seguridad, no parte."
 }

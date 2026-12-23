@@ -165,5 +165,6 @@
   "motor-barrido.terminal.python": "它是用「python -m」运行的 Python 程序",
   "motor-barrido.terminal.rust": "它是 Rust 程序（src/main.rs），没有网页或窗口部分",
   "motor-barrido.terminal.scripts": "它声明了一个命令行程序（scripts / console_scripts）",
-  "motor-barrido.terminal.web": "看起来是网页应用或服务器"
+  "motor-barrido.terminal.web": "看起来是网页应用或服务器",
+  "motor-barrido.encierro.git_raro": "你的应用文件夹中有 Puzel 无法在 AI 工作时保护的 Git 仓库：数量过多，或其中某个指向了其他文件夹。为安全起见，未启动。"
 }

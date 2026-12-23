@@ -135,7 +135,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const red = await abrirSalida({ solo: o.solo, alCortar: o.alCortar })
   // otros sockets en su carpeta de red (el puente de servicios): adentro se ven en /tmp/red
   let cerrarExtra = () => {}
-  const git = o.soloLeer ? null : cuidarGit(dir)
+  let git: Awaited<ReturnType<typeof cuidarGit>> | null = null
   const limpiar = () => {
     cerrarExtra()
     red.cerrar()
@@ -144,6 +144,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
     casas.delete(casa)
   }
   try {
+    if (!o.soloLeer) git = await cuidarGit(dir)
     if (o.enRed) cerrarExtra = await o.enRed(red.carpeta)
     for (const [f, t] of Object.entries({ ...cred.archivos, ...o.archivos })) {
       mkdirSync(dirname(join(casa, f)), { recursive: true })
