@@ -64,6 +64,7 @@ En una app que puede leer el correo de la persona, o que ya lo leyó, los tres p
 - OpenCode: el catálogo de modelos que se le presta trae las direcciones del filtro. Sin catálogo lo pide al filtro (`OPENCODE_MODELS_URL`).
 - Codex: `openai_base_url` y un pase inventado con forma de JWT. Prueba primero con un WebSocket, el filtro contesta 426 y sigue por HTTP.
 - La lista de herramientas permitidas es cerrada: si un programa nuevo manda un tipo que el filtro no conoce, el pedido se rechaza y el mensaje de error lo nombra. Se agrega en `HACE_EL_PROGRAMA` solo si esa herramienta corre en el programa y no en el servidor.
+- Lo mismo con los campos de la raíz del pedido (`RAIZ`): si un programa actualizado manda uno nuevo, el error dice «campo», que Puzel no conoce. Se agrega solo si no hace que el servidor salga a internet ni lea algo guardado allá. Comprobado el 2026-12-23 con esas mismas versiones: un comando de ida y vuelta, imagen, compactar y pensar más.
 
 ## Carpetas de la persona («abiertas») y configuración que trae la app
 

@@ -56,15 +56,31 @@ const VUELVEN = /^(content-type|content-encoding|cache-control|retry-after|retry
 /** El catálogo de OpenCode dice a qué dirección va cada modelo: las del servidor de OpenCode pasan a ser las del filtro. */
 export const catalogoAlFiltro = (texto: string) => texto.replaceAll('https://opencode.ai/', `${DIRECCION_MODELO}/opencode/`)
 
+type Forma = 'messages' | 'chat' | 'responses' | 'google'
+/**
+ * Lo que puede traer la raíz de un pedido, según a quién se le habla. Lo que no está aquí se rechaza: un campo nuevo puede
+ * ser otra forma de que el servidor salga a internet, o de leer algo guardado allá (una conversación o un pedido de otra
+ * cuenta). Salió de lo que mandan de verdad los tres programas y de los ajustes que saben poner.
+ */
+const RAIZ: Record<Forma, ReadonlySet<string>> = {
+  messages: new Set('model messages system tools tool_choice max_tokens stream temperature top_p top_k stop_sequences metadata thinking context_management output_config cache_control service_tier speed fallbacks'.split(' ')),
+  chat: new Set('model messages tools tool_choice parallel_tool_calls max_tokens max_completion_tokens stream stream_options temperature top_p top_k min_p frequency_penalty presence_penalty stop seed response_format reasoning reasoning_effort reasoning_split verbosity thinking enable_thinking thinking_budget chat_template_args chat_template_kwargs prompt_cache_key usage'.split(' ')),
+  responses: new Set('model input instructions tools tool_choice parallel_tool_calls max_output_tokens stream stream_options temperature top_p store include reasoning text truncation service_tier metadata client_metadata prompt_cache_key prompt_cache_options prompt_cache_retention safety_identifier'.split(' ')),
+  google: new Set('contents systemInstruction tools toolConfig generationConfig safetySettings serviceTier'.split(' ')),
+}
+const formaDe = (ruta: string): Forma => (ruta.includes('/responses') ? 'responses' : ruta.endsWith('/chat/completions') ? 'chat' : ruta.endsWith('enerateContent') ? 'google' : 'messages')
+
 /** Las herramientas que hace el programa, aquí. Las que haría el servidor (buscar, abrir páginas, correr programas) no. */
 const HACE_EL_PROGRAMA = /^(function|custom|local_shell|apply_patch|namespace|tool_search|((bash|text_editor|memory)|tool_search_tool_(bm25|regex))_\d{8})$/
 /** Lo que un modelo escribe o recibe de una herramienta son datos suyos, no órdenes para el servidor. */
 const SON_DATOS = new Set(['input_schema', 'parameters', 'arguments', 'args', 'schema'])
-const DE_HERRAMIENTA = /^(tool_use|server_tool_use|mcp_tool_use|custom_tool_call|tool_search_call|web_search_call)$/
 const esDato = (x: unknown) => typeof x === 'string' && /^data:/i.test(x)
 
 /** Por qué no puede salir este pedido, o null si solo le habla al modelo. */
-export function saleAInternet(cuerpo: unknown): string | null {
+export function saleAInternet(cuerpo: unknown, forma: Forma): string | null {
+  if (!cuerpo || typeof cuerpo !== 'object' || Array.isArray(cuerpo)) return 'algo que Puzel no entiende'
+  const rara = Object.keys(cuerpo).find((k) => !RAIZ[forma].has(k))
+  if (rara !== undefined) return `«${rara.replace(/[^\w.-]/g, '?').slice(0, 40)}», que Puzel no conoce`
   const herramientas = (x: unknown): string | null => {
     if (!Array.isArray(x)) return x === undefined || x === null ? null : 'herramientas que Puzel no entiende'
     for (const t of x as Record<string, unknown>[]) {
@@ -102,7 +118,6 @@ export function saleAInternet(cuerpo: unknown): string | null {
         if (!esDato(u)) return 'un archivo por dirección'
         continue
       }
-      if (k === 'input' && DE_HERRAMIENTA.test(String(o.type))) continue
       // de lo que contestó una herramienta (Google) solo `response` es libre: al lado puede venir un archivo por dirección
       const suelto = (k === 'functionResponse' || k === 'function_response') && !Array.isArray(v) && typeof v === 'object' ? { ...v, response: undefined } : v
       const r = ver(suelto)
@@ -110,7 +125,16 @@ export function saleAInternet(cuerpo: unknown): string | null {
     }
     return null
   }
-  return ver(cuerpo)
+  // lo que el modelo escribió para una herramienta es libre solo donde de verdad va: en un bloque de un mensaje suyo
+  const { messages, ...resto } = cuerpo as Record<string, unknown>
+  return ver(resto) ?? ver(forma === 'messages' && Array.isArray(messages) ? messages.map(sinPedidos) : messages)
+}
+/** Un mensaje, sin lo que el modelo le pidió a sus herramientas. */
+function sinPedidos(m: unknown): unknown {
+  const { role, content } = (m ?? {}) as { role?: unknown; content?: unknown }
+  if (role !== 'assistant' || !Array.isArray(content)) return m
+  const esPedido = (b: Record<string, unknown> | null) => (b?.type === 'tool_use' || b?.type === 'server_tool_use') && typeof b.id === 'string' && typeof b.name === 'string'
+  return { ...(m as object), content: content.map((b) => (esPedido(b) ? { ...b, input: undefined } : b)) }
 }
 
 async function leer(q: IncomingMessage): Promise<Buffer | null> {
@@ -153,9 +177,9 @@ export async function abrirModelo(carpeta: string, o: OpcionesModelo): Promise<(
       let sale: string | null
       try {
         cuerpo = JSON.parse(crudo.toString('utf8'))
-        sale = cuerpo && typeof cuerpo === 'object' && !Array.isArray(cuerpo) ? saleAInternet(cuerpo) : 'no se entiende'
+        sale = saleAInternet(cuerpo, formaDe(camino))
       } catch {
-        sale = 'no se entiende'
+        sale = 'algo que Puzel no entiende'
       }
       if (sale) return no(r, 400, `pedía ${sale}, y desde esta app el servidor no puede salir a internet`)
       datos = Buffer.from(JSON.stringify(cuerpo))
