@@ -1,12 +1,14 @@
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs'
-import { createConnection } from 'node:net'
+import { spawn } from 'node:child_process'
+import { createConnection, createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ajeno } from '../src/correo-herramientas'
-import { datosCorreo, deHtml, destinoAdjunto, esDireccion, limpio, MAX_ADJUNTO, mensajeDe } from '../src/correo'
+import { datosCorreo, deHtml, destinoAdjunto, esDireccion, guardarSinEnlaces, limpio, MAX_ADJUNTO, mensajeDe, parecidas } from '../src/correo'
+import { atenderCorte } from '../src/correo-leido'
 import { cuidadoDelCorreo, PuenteServicios, relevo, type Pendiente, type Sesion } from '../src/puente-servicios'
 import { abrirSalida } from '../src/salida-red'
 import { CuentasServicios } from '../src/servicios-cuentas'
@@ -63,7 +65,43 @@ describe('el correo, sin conectarse', () => {
     expect(m).toMatchObject({ para: ['luis@taller.cl'], asunto: 'Hola Bcc: malo@malo.example', texto: 'hola' })
     for (const x of [{ para: [] }, { para: ['Luis <l@t.cl>'] }, { para: [{ address: 'l@t.cl' }] }, { texto: { path: '/etc/passwd' } }, { texto: ' ' }, { cco: Array.from({ length: 21 }, (_, k) => `a${k}@t.cl`) }, { texto: 'a'.repeat(20_001) }])
       expect(() => mensajeDe('ana@gmail.com', { para: ['l@t.cl'], asunto: '', texto: 'hola', ...x }), JSON.stringify(x).slice(0, 60)).toThrow()
-    expect(limpio('👩‍👧 ❤️')).toBe('👩‍👧 ❤️')
+    expect(limpio('👩‍👧 ❤️‍🔥')).toBe('👩‍👧 ❤️‍🔥')
+    // uniones que no se ven entre letras latinas, y un hueco enorme que deja el resto fuera de la vista
+    expect(limpio('cl\u200Dave\u200C1\u200D2')).toBe('clave12')
+    expect(mensajeDe('ana@gmail.com', { para: ['l@t.cl'], asunto: '', texto: `hola${'\n  \t'.repeat(500)}\nclave 1234` }).texto).toBe('hola\n\n\nclave 1234')
+  })
+  it('avisa de una dirección que se parece a una conocida y no es la misma', () => {
+    const conocidas = ['luis@taller.cl', 'marta.perez@empresa.com', 'ana@gmail.com']
+    for (const x of ['luis@ta1ler.cl', 'luis@taller.com', 'luis@tallerr.cl', 'Luis@talelr.cl', 'marta.peres@empresa.com', 'martaperez@empresa.com', 'marta.perez@ernpresa.com']) expect(parecidas([x], conocidas), x).toHaveLength(1)
+    for (const x of ['luis@taller.cl', 'LUIS@taller.cl', 'eva@gmail.com', 'pedro@otro.cl', 'ventas@taller.cl']) expect(parecidas([x], conocidas), x).toEqual([])
+  })
+  it('un adjunto no sale de la app aunque cambien una carpeta por un enlace justo al guardar', async () => {
+    const t = mkdtempSync(join(tmpdir(), 'puzel-carrera-'))
+    const [app, afuera] = [join(t, 'app'), join(t, 'afuera')]
+    mkdirSync(app)
+    mkdirSync(afuera)
+    symlinkSync(afuera, join(app, 'enlace'))
+    symlinkSync(join(afuera, 'x.pdf'), join(app, 'x.pdf'))
+    // ya se había revisado la ruta: el enlace apareció después
+    expect(() => guardarSinEnlaces(app, 'enlace/x.pdf', PDF)).toThrow(/dentro de la app/)
+    expect(() => guardarSinEnlaces(app, 'x.pdf', PDF)).toThrow(/no se escribe encima/)
+    guardarSinEnlaces(app, 'a/b/x.pdf', PDF)
+    expect(readFileSync(join(app, 'a', 'b', 'x.pdf'))).toEqual(PDF)
+    // y otro programa cambiándola sin parar
+    const h = spawn(process.execPath, ['-e', `const fs=require('fs');for(;;){try{fs.rmSync('c',{recursive:true,force:true});fs.symlinkSync(${JSON.stringify(afuera)},'c');fs.unlinkSync('c');fs.mkdirSync('c')}catch{}}`], { cwd: app, stdio: 'ignore' })
+    try {
+      let n = 0
+      for (const fin = Date.now() + 1500; Date.now() < fin; await new Promise((ok) => setImmediate(ok)))
+        try {
+          guardarSinEnlaces(app, `c/${++n}.pdf`, PDF)
+        } catch {}
+      expect(n).toBeGreaterThan(50)
+      expect(readdirSync(afuera)).toEqual([])
+    } finally {
+      h.kill('SIGKILL')
+      await new Promise((ok) => h.on('close', ok))
+      rmSync(t, { recursive: true, force: true })
+    }
   })
   it('un adjunto queda dentro de la app, visible, sin correr y sin pisar nada', () => {
     const dir = mkdtempSync(join(tmpdir(), 'puzel-adj-'))
@@ -179,7 +217,7 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     const usar = await ia('mia')
     expect((await usar('leer', { correo: 'entrada.77.5' })).dice).toMatch(/no lo permitió/)
     expect(falso.st.ordenes).toEqual([])
-    expect(puente.leyoCorreo('mia', 'c1')).toBe(false)
+    expect(puente.leyoCorreo('mia')).toBe(false)
     no.soltar()
     const { vio, soltar } = persona(() => true)
     // dos a la vez: una sola pregunta
@@ -189,6 +227,9 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     await (await ia('mia', sesion({ conv: 'c2' })))('buscar')
     await (await ia('mia', sesion({ gratis: 'si' })))('buscar')
     expect(vio.map((p) => p.gratis)).toEqual(['no', 'no', 'si'])
+    // cambiar de IA manda el correo a otra empresa: también pregunta
+    await (await ia('mia', sesion({ ia: 'opencode-go/glm-5.3' })))('buscar')
+    expect(vio).toHaveLength(4)
     soltar()
     // si nadie contesta, es no
     expect((await (await ia('mia', sesion({ conv: 'c3' })))('buscar')).mal).toBe(true)
@@ -290,7 +331,7 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     soltar()
   }, 30_000)
 
-  it('después de leer, cada sitio nuevo pregunta; antes, y en otra conversación, no', async () => {
+  it('después de leer, cada sitio nuevo pregunta en toda la app; antes, y en otra app, no', async () => {
     expect(await puente.salir('mia', 'c1', 'malo.example')).toBe('libre')
     const { vio, soltar } = persona((p) => p.tipo === 'leer' || p.sitio === 'registry.npmjs.org')
     await (await ia('mia'))('buscar')
@@ -300,10 +341,76 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     expect(await puente.salir('mia', 'c1', 'datos-robados.malo.example')).toBe('no')
     expect(await puente.salir('mia', 'c1', '')).toBe('no')
     expect(vio.filter((p) => p.tipo === 'salida').map((p) => p.sitio)).toEqual(['registry.npmjs.org', 'datos-robados.malo.example'])
-    expect(await puente.salir('mia', 'c9', 'malo.example')).toBe('libre')
-    // la terminal puede retomar la del chat; y al abrir Puzel de nuevo se recuerda
-    expect(new PuenteServicios(cuentas).leyoCorreo('mia', 'terminal-1')).toBe(true)
-    expect(new PuenteServicios(cuentas).leyoCorreo('mia', 'c1')).toBe(true)
+    // otra conversación, la terminal, «Crear» y «Seguir» comparten la carpeta: también preguntan
+    for (const conv of ['c9', 'terminal-1', 'crear']) expect(await puente.salir('mia', conv, 'malo.example'), conv).toBe('no')
+    expect(await puente.salir('otra', 'c1', 'malo.example')).toBe('libre')
+    // al abrir Puzel de nuevo se recuerda
+    expect(new PuenteServicios(cuentas).leyoCorreo('mia')).toBe(true)
+    // tras varios «no», ya no se le insiste a la persona
+    const antes = vio.length
+    for (let n = 0; n < 12; n++) expect(await puente.salir('mia', 'c9', `x${n}.malo.example`)).toBe('no')
+    expect(vio.length - antes).toBe(4)
+    soltar()
+  })
+
+  it('la persona quita la marca: se olvida todo permiso, y un archivo dañado cuenta como leído', async () => {
+    const { vio, soltar } = persona((p) => p.tipo === 'leer')
+    const usar = await ia('mia')
+    await usar('buscar')
+    puente.olvidarLectura('mia')
+    expect(puente.leyoCorreo('mia')).toBe(false)
+    expect(await puente.salir('mia', 'c1', 'malo.example')).toBe('libre')
+    // la misma conversación: para leer otra vez pregunta de nuevo, y la marca vuelve
+    await usar('buscar')
+    expect(vio.filter((p) => p.tipo === 'leer')).toHaveLength(2)
+    expect(puente.leyoCorreo('mia')).toBe(true)
+    const f = join(raiz, '.puzel', 'servicios', 'correo-leido.json')
+    for (const x of ['', '{', '[]', 'null']) {
+      writeFileSync(f, x)
+      expect(puente.leyoCorreo('otra'), x).toBe(true)
+    }
+    // quitarla de una arregla el archivo sin soltar a las demás
+    puente.olvidarLectura('mia')
+    expect([puente.leyoCorreo('mia'), puente.leyoCorreo('otra')]).toEqual([false, true])
+    rmSync(f)
+    symlinkSync('/dev/null', f)
+    expect(puente.leyoCorreo('otra')).toBe(true)
+    rmSync(f)
+    soltar()
+  })
+
+  it('antes de entregar un correo, cada asistente abierto de la app corta lo suyo; si uno no contesta, no se entrega', async () => {
+    const { soltar } = persona((p) => p.tipo === 'leer')
+    const cortes: string[] = []
+    const dejar = [await atenderCorte(raiz, 'mia', () => cortes.push(`mia ${puente.leyoCorreo('mia')}`)), await atenderCorte(raiz, 'mia', () => cortes.push('terminal')), await atenderCorte(raiz, 'otra', () => cortes.push('otra'))]
+    const usar = await ia('mia')
+    expect((await usar('buscar')).mal).toBe(false)
+    // la marca ya estaba puesta al cortar: nada alcanza a abrirse entre medio
+    expect(cortes.slice(0, 2).sort()).toEqual(['mia true', 'terminal'])
+    expect(cortes).not.toContain('otra')
+    dejar.forEach((f) => f())
+    // uno colgado: acepta y no dice nada
+    const d = join(raiz, '.puzel', 'servicios')
+    const quita = await atenderCorte(raiz, 'mia', () => {})
+    const nombre = readdirSync(d).find((x) => /^s[0-9a-f]{10}$/.test(x))!
+    quita()
+    const colgado = createServer(() => {}).listen(join(d, nombre))
+    await new Promise((ok) => colgado.once('listening', ok))
+    const r = await usar('buscar')
+    expect(r.mal).toBe(true)
+    expect(r.dice).toMatch(/no pudo cerrar las conexiones/)
+    expect(r.dice).not.toContain('Luis')
+    await new Promise((ok) => (colgado.close(ok), rmSync(join(d, nombre), { force: true })))
+    soltar()
+  }, 20_000)
+
+  it('al enviar, avisa si un destinatario se parece a otro que venía en un correo', async () => {
+    const { vio, soltar } = persona((p) => p.tipo === 'leer')
+    const usar = await ia('mia')
+    await usar('leer', { correo: 'entrada.77.5' })
+    await usar('enviar', { para: ['luis@ta1ler.cl', 'otra@persona.cl'], asunto: 'Re', texto: 'ok', responde_a: 'entrada.77.5' })
+    expect(vio.at(-1)!.ojo).toEqual([{ es: 'luis@ta1ler.cl', parece: 'luis@taller.cl' }])
+    expect(vio.at(-1)!.mensaje!.responde!.de).toContain('luis@taller.cl')
     soltar()
   })
 
@@ -327,8 +434,10 @@ describe('el correo por el puente, con un servidor de mentira', () => {
       expect(dice).toContain('CORREO AJENO')
       expect(vio.map((p) => [p.app, p.tipo])).toEqual([['mia', 'leer']])
       expect(await vigila('malo.example')).toBe('no')
-      expect(await vigila('api.anthropic.com')).toBe('si')
-      expect(puente.leyoCorreo('mia', 'c7')).toBe(true)
+      // al modelo se llega por el filtro, nunca derecho: por ahí cabría otra clave
+      expect(await vigila('api.anthropic.com')).toBe('no')
+      expect(vio.some((p) => p.sitio === 'api.anthropic.com')).toBe(false)
+      expect(puente.leyoCorreo('mia')).toBe(true)
       // sin acceso ya, la conversación que leyó sigue cuidada; y sin puente no sale
       cuentas.elegir('mia', 'correo', null)
       expect(cuidadoDelCorreo(raiz, 'mia', 'c7', 'claude')).not.toBeNull()

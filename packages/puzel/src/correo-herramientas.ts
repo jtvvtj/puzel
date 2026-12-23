@@ -9,7 +9,7 @@
  */
 import { randomBytes } from 'node:crypto'
 import type { CallToolResult, Tool } from '@modelcontextprotocol/sdk/types.js'
-import { buscarCorreos, dejarBorrador, DONDE, enviarCorreo, FallaCorreo, guardarAdjunto, hiloDe, leerCorreo, limpio, mensajeDe, NoSirve, renglon, type DatosCorreo, type Donde, type Mensaje, type OpcionesCorreo } from './correo'
+import { buscarCorreos, dejarBorrador, direccionesDe, DONDE, enviarCorreo, FallaCorreo, guardarAdjunto, hiloDe, leerCorreo, limpio, mensajeDe, NoSirve, renglon, type DatosCorreo, type Donde, type Mensaje, type OpcionesCorreo } from './correo'
 
 const PARA = { type: 'array', items: { type: 'string' }, description: 'Direcciones simples: ["ana@ejemplo.com"]' }
 const MENSAJE = {
@@ -37,7 +37,7 @@ export function ajeno(texto: string): string {
 }
 
 export interface Permisos {
-  /** leer el correo en esta conversación: se pregunta una vez */
+  /** leer el correo en esta conversación: se pregunta una vez. Al volver, la app ya quedó marcada y sus conexiones cortadas */
   leer: () => Promise<boolean>
   /** enviar este mensaje: se pregunta siempre */
   enviar: (m: Mensaje) => Promise<boolean>
@@ -45,6 +45,8 @@ export interface Permisos {
   datos: () => DatosCorreo | null
   /** la carpeta de la app */
   dir: () => string
+  /** las direcciones que trae un correo, para reconocer después una parecida */
+  vio?: (direcciones: string[]) => void
 }
 const bien = (text: string): CallToolResult => ({ content: [{ type: 'text', text }] })
 const mal = (text: string): CallToolResult => ({ isError: true, content: [{ type: 'text', text }] })
@@ -84,10 +86,12 @@ export async function usarCorreo(que: string, x: Record<string, unknown>, p: Per
     if (que === 'buscar') {
       const r = await buscarCorreos(cuenta(), { texto: palabras(x.texto), de: palabras(x.de), asunto: palabras(x.asunto), desde: dia(x.desde), hasta: dia(x.hasta), sinLeer: x.sin_leer === true, donde: DONDE.includes(x.donde as Donde) ? (x.donde as Donde) : 'entrada', cuantos: Number(x.cuantos) || 10 }, o)
       if (!r.correos.length) return bien('No hay correos así.')
+      p.vio?.(r.correos.flatMap((m) => direccionesDe(m.de)))
       return bien(`Hay ${r.total}; estos son los ${r.correos.length} más nuevos.\n${ajeno(r.correos.map((m) => `id ${m.id} · ${m.fecha}${m.sinLeer ? ' · sin leer' : ''}${m.adjuntos ? ` · adjuntos: ${m.adjuntos}` : ''}\n  De: ${m.de}\n  Asunto: ${m.asunto}`).join('\n'))}`)
     }
     if (que === 'leer') {
       const m = await leerCorreo(cuenta(), x.correo, o)
+      p.vio?.(direccionesDe(`${m.de}, ${m.responderA}, ${m.para}, ${m.cc}`))
       const cabeza = [['De', m.de], ['Responder a', m.responderA === m.de ? '' : m.responderA], ['Para', m.para], ['Copia', m.cc], ['Fecha', m.fecha], ['Asunto', m.asunto]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)
       const adjuntos = m.adjuntos.length ? `\n\nAdjuntos:\n${m.adjuntos.slice(0, 50).map((a) => `${a.n}. ${a.nombre} (${a.tipo}, ${tamano(a.tamano)})`).join('\n')}` : ''
       return bien(`${ajeno(`${cabeza.join('\n')}\n\n${m.texto || '(sin texto)'}${adjuntos}`)}${m.recortado ? '\nEl texto era muy largo y se cortó.' : ''}`)

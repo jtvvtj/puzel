@@ -21,7 +21,8 @@ import { abrirPuente, ADMIN, App, cerradas, comando, entornoLimpio, puedeEncerra
 import { codigoDe, enlacesDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
-import { entradaCodex, fallaCodex, modelosCodex, RED_CODEX } from './codex'
+import { entradaCodex, entradaDeMentira, fallaCodex, modelosCodex, RED_CODEX } from './codex'
+import { quitarMarca } from './correo-leido'
 import { configDe, encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
 import { conGit } from './git-encierro'
 import { readEstado, updateEstado } from './estado'
@@ -1537,6 +1538,7 @@ export class Taller {
       borrarVersiones(this.raiz, id)
       quitar(this.raiz, id)
       olvidarApp(this.raiz, id)
+      quitarMarca(this.raiz, id)
       const guarda = join(this.raiz, '.puzel')
       for (const f of [join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
@@ -1549,6 +1551,7 @@ export class Taller {
     await rm(join(this.raiz, id), { recursive: true, force: true })
     // sus reglas propias se van con ella; las de su tipo y las de siempre quedan
     olvidarApp(this.raiz, id)
+    quitarMarca(this.raiz, id)
     for (const f of [this.aparte(id), join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
     return this.lista()
   }
@@ -1796,11 +1799,15 @@ export class Taller {
     const sigueEnPie = () => (JSON.parse(readFileSync(this.ficha(id), 'utf8')) as Proyecto).fase === 'trabajando'
     this.ocupados.add(id)
     try {
+      // si la app puede leer el correo de la persona, o ya lo leyó: la misma red cuidada que en el chat
+      const cuidado = process.env.PUZEL_SIN_ENCIERRO ? null : (await import('./puente-servicios')).cuidadoDelCorreo(this.raiz, id, 'crear', agente)
+      if (cuidado && agente === 'claude') args.push('--disallowedTools', 'WebSearch')
       // primero la sesión: si falta no se arma nada, y si se renovó, el encierro ya conoce el pase nuevo para ocultarlo
-      if (agente === 'codex') entrega = `${JSON.stringify({ entrada: await entradaCodex(), modelo, pedido, ...(soloLeer ? {} : { instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) }) })}\n`
+      const pase = agente === 'codex' ? await entradaCodex() : null
+      if (pase) entrega = `${JSON.stringify({ entrada: cuidado ? entradaDeMentira(pase, cuidado.pase) : pase, modelo, pedido, ...(soloLeer ? {} : { instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) }) })}\n`
       if (esLocal(modelo) && !existsSync(join(d, 'node_modules'))) this.exigePaquetes()
       const local = esLocal(modelo) ? await iaLocalDe(this.raiz).preparar(modelo) : undefined
-      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, soloLeer ? { local, soloLeer, ...(agente === 'codex' ? { solo: RED_CODEX } : {}) } : { local, noTocar: turno?.noTocar })
+      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, { app: { raiz: this.raiz, id }, cuidado, local, ...(soloLeer ? { soloLeer, ...(agente === 'codex' ? { solo: cuidado ? [] : RED_CODEX } : {}) } : { noTocar: turno?.noTocar }) })
     } catch (x) {
       if (!sigueEnPie()) return
       return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })

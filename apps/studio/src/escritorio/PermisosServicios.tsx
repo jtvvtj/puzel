@@ -2,7 +2,7 @@
  * Cuando la IA quiere hacer algo con un servicio conectado que borra, cuesta plata o publica, el puente de Puzel la
  * hace esperar y aquí se pregunta. Vale aunque la IA esté en «no preguntes nada». Con el correo de la persona se pregunta
  * antes de leer (una vez por conversación), antes de cada envío con el mensaje entero, y antes de salir a un sitio nuevo
- * después de leer.
+ * después de leer (en toda la app).
  */
 import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Dialog } from '@/components/ui'
@@ -10,7 +10,7 @@ import { Dicho } from '@/components/piezas-ui'
 import { pedir } from '@/lib/taller'
 import { useT } from '@/lib/idioma'
 
-interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; responde?: { asunto: string } }
+interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; responde?: { asunto: string; de?: string[] } }
 interface Pendiente {
   id: string
   app: string
@@ -22,6 +22,8 @@ interface Pendiente {
   tipo?: 'leer' | 'enviar' | 'salida'
   mensaje?: Mensaje
   sitio?: string
+  ojo?: { es: string; parece: string }[]
+  leyo?: boolean
   gratis?: 'si' | 'quizas' | 'no'
 }
 
@@ -56,13 +58,14 @@ export function PermisosServicios() {
   return (
     <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' ? 'max-w-2xl' : 'max-w-lg'}>
       <div key={p.id} className="space-y-4 px-6 pb-6">
-        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
+        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} ojo={p.ojo ?? []} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
           <>
             <p>
               {t('pantalla-chat.permisos.en_tu_app')} <strong>{p.app}</strong>{t('pantalla-chat.permisos.con_la_cuenta')} <strong>{t('pantalla-chat.permisos.apodo', { apodo: p.apodo })}</strong>{t('pantalla-chat.permisos.quiere_hacer')} <strong>{p.herramienta}</strong>{t('pantalla-chat.permisos.esto', { motivo: p.motivo })}
             </p>
+            {p.leyo && <Dicho tono="aviso">{t('correo.permiso.leyo')}</Dicho>}
             {p.detalle && p.detalle !== '{}' && (
-              <details className="text-sm text-muted-foreground">
+              <details open={p.leyo} className="text-sm text-muted-foreground">
                 <summary className="cursor-pointer">{t('pantalla-chat.permisos.detalle')}</summary>
                 <pre className="mt-2 max-h-40 overflow-auto rounded-lg bg-muted p-3 whitespace-pre-wrap break-all">{p.detalle}</pre>
               </details>
@@ -104,11 +107,19 @@ function Dato({ nombre, children }: { nombre: string; children: ReactNode }) {
   )
 }
 /** El mensaje tal como se va a enviar, como texto simple: nada de lo que trae se interpreta. */
-function Enviar({ app, m }: { app: string; m: Mensaje }) {
+function Enviar({ app, m, ojo }: { app: string; m: Mensaje; ojo: { es: string; parece: string }[] }) {
   const t = useT()
+  // al contestar, quien no estaba en ese correo se nombra: es el truco más común para desviar una respuesta
+  const nuevos = m.responde?.de?.length ? [...m.para, ...m.cc, ...m.cco].filter((d) => !m.responde!.de!.includes(d.toLowerCase()) && !ojo.some((o) => o.es === d)) : []
   return (
     <>
       <p className="text-muted-foreground">{t('correo.permiso.enviar', { app })}</p>
+      {(ojo.length > 0 || nuevos.length > 0) && (
+        <Dicho tono="aviso">
+          {ojo.map((o) => <span key={o.es} className="block break-words">{t('correo.permiso.ojo_parecida', { es: o.es, parece: o.parece })}</span>)}
+          {nuevos.map((d) => <span key={d} className="block break-words">{t('correo.permiso.ojo_nueva', { es: d })}</span>)}
+        </Dicho>
+      )}
       <dl className="space-y-1.5">
         <Dato nombre={t('correo.permiso.de')}>{m.de}</Dato>
         {([['para', m.para], ['cc', m.cc], ['cco', m.cco]] as const).filter(([, l]) => l.length).map(([k, l]) => <Dato key={k} nombre={t(`correo.permiso.${k}`)}>{l.map((d) => <span key={d} className="block font-semibold">{d}</span>)}</Dato>)}

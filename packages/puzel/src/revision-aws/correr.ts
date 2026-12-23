@@ -63,11 +63,13 @@ export const permisos = (conPaginas: boolean) => ({
   skill: 'deny',
 })
 
-export function lanzarOpencode(modelo: string): Lanzador {
+export function lanzarOpencode(modelo: string, de?: { raiz: string; id: string }): Lanzador {
   const red = redDelModelo(modelo)
   return async (pedido, lugar) => {
     const args = ['run', '--auto', '-m', modelo, '--format', 'json', '--title', 'revision aws', pedido]
-    const e = await encerrarAgente(lugar.app, 'opencode', modelo, args, { soloLeer: true, solo: [...red.solo, ...(lugar.conPaginas ? [DOCS] : [])], archivos: red.archivos, conserva: { de: lugar.trabajo, en: 'trabajo' } })
+    // si esta app leyó el correo de la persona, a su modelo se llega por el filtro (salida-modelo.ts) y no derecho
+    const cuidado = de ? (await import('../puente-servicios')).cuidadoDelCorreo(de.raiz, de.id, 'revision', 'opencode') : null
+    const e = await encerrarAgente(lugar.app, 'opencode', modelo, args, { app: de, cuidado, soloLeer: true, solo: [...(cuidado ? [] : red.solo), ...(lugar.conPaginas ? [DOCS] : [])], archivos: red.archivos, conserva: { de: lugar.trabajo, en: 'trabajo' } })
     const h = spawn('prlimit', [`--fsize=${TOPE_DISCO}`, '--', e.cmd, ...e.args], {
       cwd: lugar.app,
       detached: true,
@@ -119,6 +121,8 @@ export function lanzarOpencode(modelo: string): Lanzador {
 
 export interface OpcionesRevision {
   lanzador?: Lanzador
+  /** de qué app es la copia que se revisa */
+  app?: { raiz: string; id: string }
   indice?: () => Promise<Pilar[]>
   /** milisegundos entre revisadas */
   cada?: number
@@ -137,7 +141,7 @@ const guia = () => {
 
 /** Parte sin bloquear. Si no se sabe a qué servidor va el modelo, lanza un error antes de empezar. */
 export function lanzarRevision(dir: string, plan: PlanRevision, o: OpcionesRevision = {}): RevisionViva {
-  const lanzar = o.lanzador ?? lanzarOpencode(plan.modelo)
+  const lanzar = o.lanzador ?? lanzarOpencode(plan.modelo, o.app)
   const empezo = Date.now()
   const practicas: Practica[] = []
   const puntos: Punto[] = []
