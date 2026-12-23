@@ -189,7 +189,7 @@ describe.skipIf(!puedeEncerrar())('una app que puede leer el correo', () => {
       const { raiz, d } = taller('aws', false)
       marcarLeido(raiz, 'velas')
       const trabajo = mkdtempSync(join(tmp, 'trabajo-'))
-      await (await lanzarOpencode('opencode-go/hy4-flash', { raiz, id: 'velas' })('x', { app: d, trabajo, conPaginas: false })).espera
+      await (await lanzarOpencode('opencode-go/hy4-flash')('x', { app: d, trabajo, conPaginas: false, de: { raiz, id: 'velas' } })).espera
       const visto = readFileSync(join(trabajo, 'visto'), 'utf8')
       expect(visto).toContain('derecho=403')
       expect(visto).toContain('http://127.0.0.1:47199/opencode/zen/go/v1')

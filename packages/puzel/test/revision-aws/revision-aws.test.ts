@@ -311,10 +311,13 @@ describe('las rutas', () => {
     for (const x of [{ modelo: 'openai/gpt' }, { modelo: '--help' }, { forma: 'otra' }, { forma: 'tema' }, { forma: 'tema', tema: '../x' }]) await expect(hacer('con-aws', { ...empezar, ...x }, mentira(() => {}))).rejects.toThrow()
   })
   it('una a la vez; se guarda fuera de la app, se vuelve a ver, y avisa si la app cambió', async () => {
-    const ia = mentira((l) => todoRapido(l), true)
+    // la IA sabe de qué app es la copia: si esa app leyó el correo, va con la red cuidada
+    let de: unknown
+    const ia = mentira((l) => ((de = l.de), todoRapido(l)), true)
     await hacer('con-aws', empezar, ia)
     await expect(hacer('con-aws', empezar, ia)).rejects.toThrow()
     await vi.waitFor(async () => expect((await ver('con-aws', { avance: '1' })).revision.practicas).toHaveLength(4))
+    expect(de).toEqual({ raiz, id: 'con-aws' })
     expect((await hacer('con-aws', { accion: 'parar' })).revision.estado).toBe('termino')
     expect(existsSync(join(raiz, 'con-aws', '.puzel', 'revision-aws'))).toBe(false)
     expect(statSync(archivoRevision(raiz, 'con-aws')).mode & 0o077).toBe(0)
