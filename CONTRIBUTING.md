@@ -70,10 +70,29 @@ pnpm --filter @puzel/studio smoke -- --lib <librería>     # abre cada pieza y a
 ## Proponer el cambio
 
 1. Haz una copia del repo en tu cuenta (**Fork**) y crea una rama.
-2. Haz un cambio por tema, con commits pequeños que digan qué cambia. Si arreglas una falla, agrega una prueba que la detecte.
+2. Haz un cambio por tema, con commits pequeños y con [este formato](#mensajes-de-commit). Si arreglas una falla, agrega una prueba que la detecte.
 3. Corre `pnpm typecheck && pnpm test`.
 4. Abre un pull request contra `main`. Cuenta qué cambia, por qué y cómo lo probaste. Si cambia algo que se ve, agrega una captura.
 5. GitHub corre las pruebas de las partes que tocaste. Tiene que quedar en verde el resultado `todo-paso`. Si es tu primera vez, alguien del proyecto tiene que autorizar esa corrida.
+
+### Mensajes de commit
+
+Van en inglés y con este formato, igual que el título del pull request:
+
+```
+type(context): description
+```
+
+- **type:** `feat` (algo nuevo), `fix` (corrige una falla), `docs`, `style`, `refactor`, `perf`, `test` o `chore`.
+- **context:** la parte que cambia, en minúsculas y con guiones: `chat`, `create`, `rules`, `registry`… Si ayuda, con el componente: `fix(canvas/BlockPreview): …`.
+- **description:** un verbo en imperativo («add», no «added»), sin mayúscula al comienzo, sin punto final y de hasta 100 caracteres en toda la línea.
+
+```
+feat(chat): talk to Codex with permissions, diffs and undo
+fix(connect): detect the Codex session
+```
+
+El porqué, si hace falta, va en el cuerpo. El formato viene de la [guía de Platanus](https://github.com/platanus/la-guia/blob/HEAD/setup/configuracion_de_proyectos/git.md). Si no te manejas en inglés, escríbelo como puedas y lo ajustamos contigo.
 
 Si usaste IA para escribirlo, está bien: revísalo tú antes y asegúrate de entenderlo.
 
