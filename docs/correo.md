@@ -2,9 +2,11 @@
 
 Conecta tu correo y la IA del chat podrá buscar un mensaje, leerlo, guardar un adjunto en tu app o prepararte una respuesta cuando se lo pidas. Es distinto del «Gmail» de la Tienda, que sirve para que tu app les mande correos a sus clientes.
 
+También puedes conectar [tu Notion](notion.md).
+
 ## Conectarlo
 
-Entra a **Conectar**, busca **Tus cuentas** y toca **Conectar mi correo**. Necesitas una **contraseña de aplicación**: una clave aparte, solo para Puzel, que creas en el sitio de tu correo y puedes borrar cuando quieras. No es la contraseña de tu cuenta.
+Entra a **Conectar**, busca **Tus cuentas** y toca **Conectar una cuenta**. Necesitas una **contraseña de aplicación**: una clave aparte, solo para Puzel, que creas en el sitio de tu correo y puedes borrar cuando quieras. No es la contraseña de tu cuenta.
 
 | Tu correo | Dónde se crea |
 |---|---|
@@ -15,7 +17,7 @@ Entra a **Conectar**, busca **Tus cuentas** y toca **Conectar mi correo**. Neces
 
 Si Google dice que no está disponible, puede ser por tu trabajo o colegio, por la Protección Avanzada o porque usas solo llaves de seguridad.
 
-**Outlook, Hotmail y Microsoft 365 todavía no se pueden conectar.** Microsoft pide otra forma de entrar.
+**Outlook, Hotmail y Microsoft 365 todavía no se pueden conectar.** Microsoft pide registrar una aplicación, y para eso su guía exige una cuenta de Azure con suscripción activa. Es gratis, pero no es un camino fácil.
 
 Puzel prueba la clave y la guarda solo si funciona. Después elige **qué apps** pueden usar ese correo: todas parten sin acceso.
 
@@ -43,7 +45,7 @@ Desde que lee un correo, **toda esa app queda con cuidado**:
 - Si había una terminal abierta desde antes de darle acceso al correo, se queda sin conexión: ciérrala y ábrela de nuevo.
 - La IA no usa su búsqueda web.
 
-Sigue así aunque cierres Puzel. Para quitarlo, entra a **Tus cuentas**, «Apps donde la IA leyó tu correo». Hazlo solo si revisaste los cambios, y después empieza una conversación nueva: la anterior todavía recuerda lo que leyó.
+Sigue así aunque cierres Puzel. Para quitarlo, entra a **Tus cuentas**, «Apps donde la IA leyó algo tuyo». Hazlo solo si revisaste los cambios, y después empieza una conversación nueva: la anterior todavía recuerda lo que leyó.
 
 **Lo que Puzel no puede evitar:**
 

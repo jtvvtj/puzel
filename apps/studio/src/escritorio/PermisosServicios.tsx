@@ -1,7 +1,7 @@
 /**
  * Cuando la IA quiere hacer algo con un servicio conectado que borra, cuesta plata o publica, el puente de Puzel la
- * hace esperar y aquí se pregunta. Vale aunque la IA esté en «no preguntes nada». Con el correo de la persona se pregunta
- * antes de leer (una vez por conversación), antes de cada envío con el mensaje entero, y antes de salir a un sitio nuevo
+ * hace esperar y aquí se pregunta. Vale aunque la IA esté en «no preguntes nada». Con sus cuentas personales se pregunta
+ * antes de leer (una vez por conversación), antes de cada envío o cambio con todo a la vista, y antes de salir a un sitio nuevo
  * después de leer (en toda la app).
  */
 import { useEffect, useState, type ReactNode } from 'react'
@@ -20,6 +20,7 @@ interface Pendiente {
   motivo: string
   detalle: string
   tipo?: 'leer' | 'enviar' | 'salida'
+  tema?: 'correo' | 'notion'
   mensaje?: Mensaje
   borrador?: boolean
   sitio?: string
@@ -55,7 +56,7 @@ export function PermisosServicios() {
     setEnviando(true)
     void pedir('/servicios/permiso', { id: p.id, si }).finally(() => (setLista((l) => l.filter((x) => x.id !== p.id)), setEnviando(false)))
   }
-  const titulo = p.tipo === 'leer' ? t('correo.permiso.leer_titulo') : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
+  const titulo = p.tipo === 'leer' ? t(`cuentas.leer.${p.tema ?? 'correo'}`) : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
   return (
     <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' ? 'max-w-2xl' : 'max-w-lg'}>
       <div key={p.id} className="space-y-4 px-6 pb-6">
@@ -90,8 +91,8 @@ function Leer({ p }: { p: Pendiente }) {
       <p>{t('correo.permiso.leer', { app: p.app, cuenta: p.apodo })}</p>
       {(p.gratis === 'si' || p.gratis === 'quizas') && <Dicho tono="aviso">{t(`correo.permiso.gratis_${p.gratis}`)}</Dicho>}
       <ul className="list-disc space-y-1.5 pl-5">
-        <li>{t('correo.permiso.leer_puede')}</li>
-        <li>{t('correo.permiso.leer_no_puede')}</li>
+        <li>{t(`cuentas.puede.${p.tema ?? 'correo'}`)}</li>
+        <li>{t(p.servicio === 'correo' ? 'correo.permiso.leer_no_puede' : 'cuentas.no_borra')}</li>
         <li>{t('correo.permiso.leer_despues')}</li>
         <li>{t('correo.permiso.leer_ia')}</li>
       </ul>
