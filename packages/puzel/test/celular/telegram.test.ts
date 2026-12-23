@@ -129,6 +129,8 @@ async function armar(o: ConstructorParameters<typeof Telegram>[1] = {}, empareja
   return { ...a, raiz, d, tg, abrir }
 }
 const dichos = (tg: Falso) => tg.st.enviados.map((e) => e.text).join('\n---\n')
+/** Cuántas veces se dijo algo. Las respuestas a los botones (`contestados`) no van en fila: pueden llegar en otro orden. */
+const veces = (tg: Falso, x: string) => dichos(tg).split(x).length - 1
 const ia = () => readFileSync(registro, 'utf8')
 const pagina = (d: string) => readFileSync(join(d, 'src', 'page.tsx'), 'utf8')
 const conBoton = (tg: Falso, x: string) => tg.st.enviados.filter((e) => e.reply_markup?.inline_keyboard.flat().some((b) => b.text.includes(x)))
@@ -305,7 +307,7 @@ describe('conversar y dar permisos', () => {
     tg.boton('Permitir', { en: p })
     tg.boton('No', { en: p })
     await esperar(() => tg.st.contestados.length === 3)
-    expect(tg.st.contestados.map((c) => c.text)).toEqual([undefined, 'Ese botón ya no sirve.', 'Ese botón ya no sirve.'])
+    expect(tg.st.contestados.map((c) => c.text ?? '').sort()).toEqual(['', 'Ese botón ya no sirve.', 'Ese botón ya no sirve.'])
     await esperar(() => dichos(tg).includes('Listo en Velas'))
     expect(ia().match(/permiso allow/g)).toHaveLength(1)
     // el pedido siguiente se llama igual por dentro (p1): el botón viejo no lo aprueba
@@ -351,7 +353,7 @@ describe('conversar y dar permisos', () => {
       expect([i, e.reply_markup!.inline_keyboard.flat().map((b) => b.text), e.entities]).toEqual([i, ['No'], undefined])
       expect(e.text).not.toContain('abcdef123456')
       tg.boton('No')
-      await esperar(() => dichos(tg).split('Listo en Velas').length === i + 2)
+      await esperar(() => veces(tg, 'Listo en Velas') >= i + 1)
     }
     expect(ia()).not.toContain('allow')
   }, 40_000)
@@ -509,7 +511,7 @@ describe('lo que sale hacia Telegram', () => {
     await esperar(() => dichos(tg).includes('Listo en Velas'))
     // ni lo que diga la IA, ni sus errores, ni los nombres de archivos: un aviso fijo
     tg.escribe('dice:la base es secreto-que-no-se-ve')
-    await esperar(() => dichos(tg).split('no te muestro nada de ella').length === 3)
+    await esperar(() => veces(tg, 'no te muestro nada de ella') >= 2)
     tg.escribe('falla:secreto-que-no-se-ve')
     await esperar(() => dichos(tg).includes('La IA no pudo terminar'))
     expect(JSON.stringify([tg.st.enviados, tg.st.editados])).not.toMatch(/secreto-que|Lo hago/)
@@ -613,9 +615,10 @@ describe('lo que sale hacia Telegram', () => {
     tg.escribe('corre:echo perroGatoLuna')
     await esperar(() => conBoton(tg, 'No').length)
     tg.escribe('/estado')
-    await esperar(() => /trabajando\n.*echo \[oculto\]/.test(dichos(tg)))
+    // el estado sale primero, y después el permiso con botones nuevos: los de antes ya no sirven
+    await esperar(() => /trabajando\n.*echo \[oculto\]/.test(dichos(tg)) && conBoton(tg, 'No').length === 2)
     tg.boton('No')
-    await esperar(() => dichos(tg).split('Listo en Velas').length === 4)
+    await esperar(() => veces(tg, 'Listo en Velas') >= 3)
     tg.escribe('Cambia')
     await esperar(() => conBoton(tg, 'Permitir').length)
     tg.boton('Permitir')
@@ -669,7 +672,7 @@ describe('apps con tu correo, tu Google, tu Notion o una IA de tu computador', (
     tg.escribe('/estado')
     await esperar(() => dichos(tg).includes('Velas: trabajando\nesta app puede usar tu correo'))
     chats.permiso('velas', chats.ocupado('velas')!, { permiso: 'p1', si: true })
-    await esperar(() => dichos(tg).split('la IA terminó').length === 3)
+    await esperar(() => veces(tg, 'la IA terminó') >= 2)
     expect(pagina(d)).toBe('nuevo\n')
     const van = tg.st.enviados.length
     tg.escribe('/cambios')
@@ -681,7 +684,7 @@ describe('apps con tu correo, tu Google, tu Notion o una IA de tu computador', (
     // sin la marca, la conversación que lo leyó sigue sin mostrarse: hay que empezar otra
     quitarMarca(raiz, 'velas')
     tg.escribe('dice:correo-secreto')
-    await esperar(() => dichos(tg).split('la IA terminó').length === 4)
+    await esperar(() => veces(tg, 'la IA terminó') >= 3)
     nada(tg)
     tg.escribe('/nueva')
     tg.escribe('dice:ya se ve')
@@ -748,7 +751,7 @@ describe('apps con tu correo, tu Google, tu Notion o una IA de tu computador', (
     const { tg, raiz } = await armar()
     // sin marca ni cuenta: vale por el tipo de pedido, aunque la app todavía no figure como reservada
     tg.escribe('espera')
-    await esperar(() => ia().includes('mensaje'))
+    await esperar(() => ia().includes('mensaje') && dichos(tg).includes('Trabajando en Velas'))
     const p = puenteDe(raiz)
     const pedir = (x: object) => (p as unknown as { pedirPermiso: (x: object) => Promise<boolean | null> }).pedirPermiso({ app: 'velas', servicio: 'correo-secreto', apodo: 'correo-secreto', herramienta: 'correo-secreto', motivo: 'correo-secreto', detalle: 'correo-secreto', ...x })
     for (const x of [{ tipo: 'leer', tema: 'google' }, { tipo: 'enviar', mensaje: { texto: 'correo-secreto' } }, { tipo: 'escribir', accion: { que: 'evento', titulo: 'correo-secreto' } }, { tipo: 'google', google: { texto: 'correo-secreto' } }, { tipo: 'salida', servicio: 'correo-secreto.cl', sitio: 'correo-secreto.cl' }]) {
@@ -832,7 +835,7 @@ describe('otras partes de Puzel', () => {
     writeFileSync(registro, '')
     tg.escribe('dice:hola')
     tg.boton('Deshacer 1')
-    await esperar(() => dichos(tg).split('Dos IA están trabajando en Velas').length === 3)
+    await esperar(() => veces(tg, 'Dos IA están trabajando en Velas') >= 2)
     expect([ia(), pagina(d)]).toEqual(['', 'nuevo\n'])
     // entre un turno y otro del equipo tampoco
     t.equipo = null
@@ -879,10 +882,10 @@ describe('órdenes', () => {
     tg.escribe('/nueva')
     await esperar(() => dichos(tg).includes('conversación nueva en Flores'))
     tg.escribe('dice:otra vez')
-    await esperar(() => dichos(tg).split('Listo en Flores').length === 3)
+    await esperar(() => veces(tg, 'Listo en Flores') >= 2)
     expect(chats.lista('flores').conversaciones).toHaveLength(2)
     for (const o of ['/publicar', '/borrar', '/conectar x', '/constructor', '/texto x', '/cerrar']) tg.escribe(o)
-    await esperar(() => dichos(tg).split('No conozco esa orden').length === 7)
+    await esperar(() => veces(tg, 'No conozco esa orden') >= 6)
     expect(tg.st.ordenes[0]).toMatchObject({ scope: { type: 'chat', chat_id: ANA.id } })
     expect(existsSync(join(raiz, 'flores'))).toBe(true)
   }, 20_000)
@@ -940,7 +943,7 @@ describe('caídas y cortes', () => {
     tg.boton('Hacerlo ahora')
     tg.boton('Hacerlo ahora')
     await esperar(() => tg.st.contestados.length === 2)
-    expect(tg.st.contestados.map((c) => c.text)).toEqual([undefined, 'Ese botón ya no sirve.'])
+    expect(tg.st.contestados.map((c) => c.text ?? '').sort()).toEqual(['', 'Ese botón ya no sirve.'])
     await esperar(() => ia().includes('mensaje "dice:dos"'))
     expect(ia()).not.toContain('dice:uno')
     // el reloj del computador quedó diez minutos atrás: lo recién escrito igual es nuevo
