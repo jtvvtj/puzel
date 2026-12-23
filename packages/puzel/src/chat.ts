@@ -91,7 +91,7 @@ export function menuParaIa(suya = false): string {
     `${M('ajustes')}`,
   ].filter(Boolean).join('; ')}. Si te preguntan dónde se hace algo, o conviene hacerlo ahí, nombra la sección. Tú no puedes abrirlas ni ver lo que muestran: no digas que lo hiciste. Lo que puedas resolver aquí, resuélvelo aquí.`
 }
-const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
+export const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
 const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode', codex: '.codex/sessions' } as const
 export const corto = (s: unknown, n: number) => {
   const t = String(s ?? '').replace(/\s+/g, ' ').trim()
