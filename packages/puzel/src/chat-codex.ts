@@ -72,7 +72,8 @@ export function soloMira(comando: string): boolean {
     } else if (x === '|' || x === ';' || (x === '&' && c[i + 1] === '&')) {
       if (c[i + 1] === x && x !== ';') i++
       partes.push('')
-    } else if (/[\w ./,:@%+=~^*?[\]-]/.test(x)) suma(x)
+    // sin comodines: un archivo que se llame «--pre=./x» pasaría a ser una opción
+    } else if (/[\w ./,:@%+=-]/.test(x)) suma(x)
     else return false
   }
   return partes.every((p) => {
@@ -85,10 +86,10 @@ export function soloMira(comando: string): boolean {
     return true
   })
 }
-/** `/bin/bash -lc 'npm test'` → `npm test` */
+/** `/bin/bash -lc 'npm test'` → `npm test`. Solo la shell del sistema: un «./bash» puede ser cualquier programa de la carpeta. */
 export function deAdentro(comando: string): string {
   const p = palabras(comando)
-  return p?.length === 3 && /(^|\/)(ba|z|da)?sh$/.test(p[0]!) && /^-l?c$/.test(p[1]!) ? p[2]! : comando
+  return p?.length === 3 && /^(\/usr)?\/bin\/(ba|z|da)?sh$/.test(p[0]!) && /^-l?c$/.test(p[1]!) ? p[2]! : comando
 }
 
 /** Codex nombra los archivos con su ruta completa, que lleva el nombre de la persona: se muestran desde la app. */

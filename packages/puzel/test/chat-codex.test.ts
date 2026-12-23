@@ -314,10 +314,11 @@ it('arma parches como los de git, saca el comando de adentro y corta las rutas a
 
 it('leer no se pregunta; con cualquier otra cosa, sí', () => {
   for (const c of [
-    'cat src/page.tsx', 'ls -la src && cat package.json', "rg -n 'foo(bar)|x$' src | head -40", 'sed -n 1,80p src/a.ts', "sed -n '1,$p' a.ts", 'cd src; pwd; wc -l *.tsx', 'grep -rn "hola mundo" .', `/bin/bash -lc "cat a.txt"`, `/bin/bash -lc 'nl -ba "mi archivo.ts"'`,
+    'cat src/page.tsx', 'ls -la src && cat package.json', "rg -n 'foo(bar)|x$' src | head -40", 'sed -n 1,80p src/a.ts', "sed -n '1,$p' a.ts", 'cd src; pwd; wc -l a.tsx b.tsx', "rg -n x -g '*.tsx'", 'grep -rn "hola mundo" .', `/bin/bash -lc "cat a.txt"`, `/bin/bash -lc 'nl -ba "mi archivo.ts"'`,
   ]) expect(soloMira(c), c).toBe(true)
   for (const c of [
     '', 'npm test', 'cat a > b', 'cat a >> b', 'cat <<EOF > a\nx\nEOF', 'cat a\nrm b', 'cat a & rm b', 'cat a; rm b', 'cat a | tee b', 'cat $(rm b)', 'cat `rm b`', 'cat "$(rm b)"', 'cat "`rm b`"', 'cat <(rm b)', 'X=1 cat a', './cat a', '/tmp/cat a',
     'sed -i s/a/b/ c', "sed -n '1w b' a", "sed -n '1e rm b' a", 'sed -n 1p a -i', 'sed -n 1p -e 1e a', 'rg --pre ./malo x', 'rg --pre=./malo x', 'rg -nz x', 'find . -delete', 'find . -exec rm {} +', 'git status', 'cat a \\\n; rm b', "cat 'a", 'cat a;', `/bin/bash -lc 'cat a' && rm b`, `/bin/bash -lc 'cat a; rm b'`, 'cat {a,b}', 'ls !!',
+    'rg x *', 'rg x */malo', 'sed -n 1p *', 'cat a?b', 'cat [a]', 'cat ~/x', "./bash -lc 'cat a'", "/tmp/sh -c 'ls'", "bash -lc 'cat a'", 'rg x "--pre=./malo"',
   ]) expect(soloMira(c), c).toBe(false)
 })
