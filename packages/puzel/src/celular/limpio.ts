@@ -210,7 +210,8 @@ export function limpiador(dir: string, vistos = new Set<string>()) {
     const n = comienzoAlFinal(x.slice(Math.max(0, x.length - largo)), claves)
     // si lo que termina ahí es una clave entera, no se le quita un pedazo
     const entera = claves.some((c) => c.length > n && x.endsWith(c))
-    return sinUltima(sinConocidas(entera ? x : x.slice(0, x.length - n)))
+    // las cortadas por «…» también se tapan antes: botar la última palabra puede llevarse el «…» que las delata
+    return sinUltima(taparCortado(sinConocidas(entera ? x : x.slice(0, x.length - n)), claves))
   }
   // se tapa con margen y después se corta a lo que se manda: al revés, un corte a media clave la dejaría a la vista
   const tapa = (x: string) => sinSecretos(cortarEn(taparCortado(sinConocidas(x), claves), TOPE_TEXTO))

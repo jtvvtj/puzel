@@ -444,7 +444,11 @@ describe('lo que sale hacia Telegram', () => {
     const empezo = Date.now()
     expect(l.texto('a'.repeat(3_000_000)).length).toBeLessThanOrEqual(39_000)
     expect(l.texto('a…'.repeat(1_000_000)).length).toBeLessThanOrEqual(39_000)
-    expect(l.texto(`${larga.slice(0, -1)}…`.repeat(20))).not.toContain('zq')
+    // cortada antes de «…» y además en el borde: con cada largo, para que el corte caiga en cualquier parte
+    for (const n of [4999, 3500, 2100, 1999, 700]) {
+      const r = l.texto(`${larga.slice(0, n)}…`.repeat(60))
+      expect([n, r.replaceAll('[oculto]', '').replaceAll('…', '')]).toEqual([n, ''])
+    }
     expect(l.codigo('+a = 1\n'.repeat(400_000))!.length).toBeLessThanOrEqual(39_000)
     expect(Date.now() - empezo).toBeLessThan(10_000)
     // la clave cae en cada lugar alrededor de los dos cortes. Tapar las largas acorta el texto y deja el borde a la vista
