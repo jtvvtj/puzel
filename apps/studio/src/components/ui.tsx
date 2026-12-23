@@ -263,10 +263,13 @@ export function EmptyState({ icon, title, children, action, className }: { icon?
 type Toast = { id: number; message: ReactNode; action?: { label: string; onClick: () => void } }
 const useToasts = create<{ list: Toast[] }>(() => ({ list: [] }))
 let tid = 0
-export function toast(message: ReactNode, action?: Toast['action'], ms = 3200) {
+/** Devuelve cómo quitarlo antes de tiempo, para lo que deja de ser cierto. */
+export function toast(message: ReactNode, action?: Toast['action'], ms = 3200): () => void {
   const id = ++tid
   useToasts.setState((s) => ({ list: [...s.list.slice(-2), { id, message, action }] }))
-  setTimeout(() => useToasts.setState((s) => ({ list: s.list.filter((t) => t.id !== id) })), ms)
+  const quitar = () => useToasts.setState((s) => ({ list: s.list.filter((t) => t.id !== id) }))
+  setTimeout(quitar, ms)
+  return quitar
 }
 
 export function Toaster() {

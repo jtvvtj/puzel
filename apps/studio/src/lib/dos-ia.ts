@@ -115,6 +115,9 @@ export function avisoEquipo(a: Pick<Resumen, 'nombre' | 'equipo'>, ahora: number
   return t('pantalla-equipo.aviso.te_necesita', { nombre, porque: e.porque })
 }
 
+/** El aviso sobra si la persona ya mira esa app en «Dos IA», o si lo que decía cambió: aprobó, descartó, siguió. */
+export const sobraAviso = (e: Pick<ResumenEquipo, 'estado'> | null | undefined, decia: EstadoEquipo | undefined, laMira: boolean): boolean => laMira || e?.estado !== decia
+
 /** Quién reemplaza a quién ahora mismo, para decirlo. En «se turnan» ya lo dice cada tarjeta. */
 export const reemplazo = (e: Pick<Equipo, 'forma' | 'estado' | 'a' | 'b'>): 'escribe_a' | 'sin_revisar' | null =>
   e.forma !== 'orquestacion' || e.estado !== 'trabajando' || e.a.disponible === e.b.disponible ? null : e.a.disponible ? 'escribe_a' : 'sin_revisar'

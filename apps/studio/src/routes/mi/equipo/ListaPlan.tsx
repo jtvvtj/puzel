@@ -74,7 +74,6 @@ export function ListaPlan({ lista, alCambiar }: { lista: Borrador[]; alCambiar: 
               <span className="w-6 shrink-0 pt-0.5 text-muted-foreground tabular-nums">{i + 1}</span>
               <div className="min-w-0 flex-[1_1_170px]">
                 <div className="flex flex-wrap items-center gap-2"><strong className="break-words">{b.titulo || t('pantalla-equipo.tarea.nueva')}</strong>{b.delicada && <Etiqueta>{t('pantalla-equipo.tarea.delicada')}</Etiqueta>}</div>
-                {abierta !== b.clave && <Encargo b={b} />}
                 {!!b.necesita.length && <p className="mt-0.5 text-sm text-muted-foreground">{t('pantalla-equipo.tarea.despues_de', { lista: b.necesita.map((n) => lista.findIndex((x) => x.clave === n) + 1).join(', ') })}</p>}
                 {!completa(b) && <p className="mt-0.5 text-sm text-aviso">{t('pantalla-equipo.tarea.falta')}</p>}
               </div>
@@ -84,6 +83,7 @@ export function ListaPlan({ lista, alCambiar }: { lista: Borrador[]; alCambiar: 
                 <Button variant="ghost" size="icon-sm" disabled={lista.length < 2} aria-label={t('pantalla-equipo.tarea.quitar', { n: i + 1 })} title={t('pantalla-equipo.tarea.quitar', { n: i + 1 })} onClick={() => alCambiar(quitar(lista, b.clave))}><Trash2 /></Button>
               </div>
             </div>
+            {abierta !== b.clave && <div className="mt-1 sm:pl-9"><Encargo b={b} /></div>}
             {abierta === b.clave && <div className="mt-3 sm:pl-9"><CamposTarea b={b} alCambiar={una} /><Button className="mt-3" onClick={() => abrir(null)}>{t('pantalla-equipo.tarea.listo')}</Button></div>}
           </li>
         ))}

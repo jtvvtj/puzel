@@ -81,7 +81,7 @@ export function calza(ruta: string, patron: string): boolean {
 export const prohibidos = (archivos: string[], noTocar: string[]): string[] => archivos.filter((a) => noTocar.some((r) => calza(a, r)))
 
 /** Las tareas de un plan, o null si algo no calza. `persona`: las edita ella, y lo que diga de delicada vale. */
-export function leerTareas(x: unknown, persona = false, existe: Existe = () => false, /** solo lo pide la orquestación */ conResumen = persona): Tarea[] | null {
+export function leerTareas(x: unknown, persona = false, existe: Existe = () => false): Tarea[] | null {
   if (!Array.isArray(x) || !x.length || x.length > MAX_TAREAS) return null
   const ts: Tarea[] = []
   for (const [i, t] of x.entries()) {
@@ -91,13 +91,14 @@ export function leerTareas(x: unknown, persona = false, existe: Existe = () => f
     // solo tareas de más arriba: así nunca se esperan en círculo
     if (!titulo || !que || !comoSeSabe || !noTocar || !Array.isArray(necesita) || !necesita.every((n) => Number.isInteger(n) && n >= 1 && n <= i)) return null
     // la IA puede marcarla delicada, pero no quitarle la marca que pone Puzel
-    const resumen = conResumen ? texto(t.resumen, 400) : ''
+    // la frase para la persona. Lo delicado se decide con las instrucciones enteras: la frase no lo puede suavizar
+    const resumen = texto(t.resumen, 400)
     const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || esDelicada(`${titulo} ${resumen} ${que} ${comoSeSabe}`.replace(DE_PASADA, ' '))
     ts.push({ id: i + 1, titulo, que, ...(resumen ? { resumen } : {}), noTocar, comoSeSabe, delicada, necesita: [...new Set(necesita as number[])], estado: 'por_hacer', intentos: [], perdonados: 0, devoluciones: 0, empezada: false })
   }
   return ts
 }
-export const leerPlan = (dijo: string, existe?: Existe, conResumen = false): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas, false, existe, conResumen)
+export const leerPlan = (dijo: string, existe?: Existe): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas, false, existe)
 
 export interface Veredicto { veredicto: 'aprueba' | 'corrige' | 'devuelve'; porque: string }
 export const leerVeredicto = (dijo: string): Veredicto | null => unVeredicto(json(dijo))
@@ -119,18 +120,19 @@ ${cita(c.pedido)}
 
 Reglas:
 - De 1 a ${MAX_TAREAS} tareas, en orden. Al terminar cada una la app tiene que compilar y funcionar.
+- "resumen": una frase simple para la persona dueña, que no programa: qué va a notar distinto en su app. Sin nombres de archivos ni de código. Si toca cuentas, pagos, permisos o datos guardados, dilo.
 - "que": qué hacer, concreto, con los archivos o las partes de la app.
 - "noTocar": rutas (desde esta carpeta) que esa tarea no debe cambiar, tal como se llaman. Como comodines sirven solo * y **. [] si no hay.
 - "comoSeSabe": algo que se pueda ver o probar.
 - "delicada": true si toca cuentas, pagos, permisos o datos guardados.
 - "necesita": los números de las tareas anteriores sin las que no se puede hacer. La primera es la 1.
 - No agregues nada que no se pidió.${c.forma === 'orquestacion' ? `
-- Las tareas las escribe otra IA que sabe menos que tú, y tú solo revisas al final. En "que" déjale las instrucciones completas: qué archivos crear o cambiar, qué nombres y textos usar, qué datos recibe y entrega cada parte, y qué hacer si algo falla o viene vacío. No se las cuentes a la persona: para ella va "resumen", una frase simple con lo que va a notar distinto en su app.` : ''}${c.nueva ? `
+- Las tareas las escribe otra IA que sabe menos que tú, y tú solo revisas al final. En "que" déjale las instrucciones completas: qué archivos crear o cambiar, qué nombres y textos usar, qué datos recibe y entrega cada parte, y qué hacer si algo falla o viene vacío.` : ''}${c.nueva ? `
 - La primera tarea arma la base del proyecto con package.json y deja algo que ya compila con \`npm run build\`, que es como Puzel comprueba cada tarea. Si el pedido no dice con qué hacerla: Vite, React, TypeScript y Tailwind CSS v4, también para una sola página. Después, una parte de la app por tarea.
 - Quien las haga tiene las herramientas de Puzel (puzel_plan, puzel_add, puzel_reglas). Si la app tiene servidor, la última tarea es comprobarla con puzel_reglas y corregir lo que falle.` : ''}
 ${error ? `\nTu respuesta anterior no sirvió: ${error}\n` : ''}
 Responde solo con este JSON:
-{"tareas":[{"titulo":"…",${c.forma === 'orquestacion' ? '"resumen":"…",' : ''}"que":"…","noTocar":["…"],"comoSeSabe":"…","delicada":false,"necesita":[]}]}`
+{"tareas":[{"titulo":"…","resumen":"…","que":"…","noTocar":["…"],"comoSeSabe":"…","delicada":false,"necesita":[]}]}`
 
 /** Lo que la otra IA necesita saber del trabajo entero: el cuaderno, sin la conversación. */
 function resumen(c: Cuaderno, actual: Tarea): string {

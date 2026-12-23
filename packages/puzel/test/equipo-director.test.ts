@@ -8,7 +8,7 @@ import { archivoDe, CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno
 import { cuidar, retomarCuidado } from '../src/equipo/cuidado'
 import { deGo, delAvisoClaude, delCodex, delUsoClaude, leerCupo } from '../src/equipo/cupo'
 import { aplicar, decidir, type Evento } from '../src/equipo/director'
-import { calza, esDelicada, leerPlan, leerTareas, leerVeredicto, leerVeredictos, prohibidos } from '../src/equipo/pedidos'
+import { calza, esDelicada, leerPlan, leerTareas, leerVeredicto, leerVeredictos, pedidoPlan, prohibidos } from '../src/equipo/pedidos'
 
 afterEach(() => (vi.unstubAllEnvs(), vi.unstubAllGlobals()))
 const V = (n: number) => n.toString(16).padStart(40, '0')
@@ -471,14 +471,22 @@ describe('una piensa y la otra escribe', () => {
 })
 
 it('el resumen de la IA no le quita lo delicado a sus instrucciones: solo se perdona lo que se nombra de paso', () => {
-  const una = (x: object, conResumen = true) => leerPlan(JSON.stringify({ tareas: [{ titulo: 'Frase al pie', que: 'En src/page.tsx, con el esquema de colores de siempre, agrega el <p>.', comoSeSabe: 'se ve', noTocar: [], ...x }] }), undefined, conResumen)![0]!
+  const una = (x: object) => leerPlan(JSON.stringify({ tareas: [{ titulo: 'Frase al pie', que: 'En src/page.tsx, con el esquema de colores de siempre, agrega el <p>.', comoSeSabe: 'se ve', noTocar: [], ...x }] }))![0]!
   const resumen = 'Tu página de inicio dirá «Hecho con cariño»'
   expect(una({ resumen })).toMatchObject({ delicada: false, resumen })
-  // si no se pidió resumen, no se toma
-  expect(una({ resumen }, false).resumen).toBeUndefined()
+  // si la IA no la escribió, la tarea vale igual
+  expect(una({}).resumen).toBeUndefined()
   expect(una({ resumen, comoSeSabe: 'se entra sin contraseña' }).delicada).toBe(true)
   for (const que of ['Agrega el login', 'Si no hay sesión, muestra los pedidos', 'Guarda la sesión en una cookie', 'Cambia los roles', 'Pon la clave', 'Cobrará al enviar', 'Agrega una tabla al esquema', 'Lee las cuentas'])
     expect([que, una({ resumen, que }).delicada]).toEqual([que, true])
   expect(una({ resumen: 'Se podrá entrar con una cuenta' }).delicada).toBe(true)
   expect(una({ resumen, delicada: true }).delicada).toBe(true)
+})
+
+it('en las dos formas se pide la frase para la persona, y sin ella la lista vale igual', () => {
+  const c = trabajo([{}])
+  for (const forma of ['rotacion', 'orquestacion'] as const) expect(pedidoPlan({ ...c, forma })).toMatch(/"resumen": una frase simple[\s\S]*\{"tareas":\[\{"titulo":"…","resumen":"…","que"/)
+  const plan = (x: object) => leerPlan(JSON.stringify({ tareas: [{ titulo: 'Pie', que: 'Agrega un <p>', comoSeSabe: 'se ve', noTocar: [], ...x }] }))
+  expect(plan({ resumen: 'Tu portada dirá hola' })![0]).toMatchObject({ resumen: 'Tu portada dirá hola', que: 'Agrega un <p>' })
+  expect(plan({})).toHaveLength(1)
 })

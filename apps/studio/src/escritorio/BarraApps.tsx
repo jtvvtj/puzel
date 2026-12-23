@@ -3,12 +3,12 @@
  * y lleva a «Tu app»; con varias, abre la lista. Y el aviso dentro de Puzel cuando una termina o queda esperando.
  */
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from '@tanstack/react-router'
+import { useLocation, useNavigate } from '@tanstack/react-router'
 import { Loader2 } from '@/components/icons'
 import { dichoAvance, esperaRevision } from '@/components/EstadoApp'
 import { toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { avisoEquipo, teNecesita, vivo } from '@/lib/dos-ia'
+import { avisoEquipo, sobraAviso, teNecesita, vivo, type EstadoEquipo } from '@/lib/dos-ia'
 import { locale, t as tr, useT } from '@/lib/idioma'
 import { andando, useMia, type Resumen } from '@/lib/taller'
 
@@ -79,16 +79,28 @@ export function BarraApps() {
 /** Aviso dentro de Puzel cuando una app deja de trabajar: terminó, espera que la revises o no resultó. */
 export function useAvisoTermino() {
   const apps = useMia((s) => s.apps)
+  const elegida = useMia((s) => s.id)
+  const enDosIa = useLocation({ select: (l) => l.pathname === '/mi/equipo' })
   const irA = useIrA()
   const antes = useRef(new Map<string, boolean>())
   const entreDos = useRef(new Set<string>())
+  // los de «Dos IA» que siguen a la vista: qué estado contaban y cómo quitarlos
+  const dichos = useRef(new Map<string, { decia: EstadoEquipo | undefined; quitar: () => void }>())
   useEffect(() => {
+    const laMira = (id: string) => enDosIa && elegida === id
+    for (const [id, x] of dichos.current)
+      if (sobraAviso(apps?.find((a) => a.id === id)?.equipo, x.decia, laMira(id))) {
+        x.quitar()
+        dichos.current.delete(id)
+      }
     for (const a of apps ?? []) {
       const ahora = andando(a.fase)
       if (antes.current.get(a.id) && !ahora) {
         const ver = (label: string) => ({ label, onClick: () => irA(a.id) })
         const dice = entreDos.current.has(a.id) ? avisoEquipo(a, Date.now(), tr, locale()) : null
-        if (entreDos.current.has(a.id)) dice && toast(dice, ver(tr('pantalla-marco.aviso.ir')), 12_000)
+        if (entreDos.current.has(a.id)) {
+          if (dice && !laMira(a.id)) dichos.current.set(a.id, { decia: a.equipo?.estado, quitar: toast(dice, ver(tr('pantalla-marco.aviso.ir')), 12_000) })
+        }
         else if (esperaRevision(a)) toast(tr('pantalla-marco.aviso.espera', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.ir')), 12_000)
         else if (a.fase === 'lista' || a.fase === 'con_pendientes') toast(tr('pantalla-marco.aviso.termino', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.verla')), 12_000)
         else if (a.fase === 'fallo') toast(tr('pantalla-marco.aviso.fallo', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.ver_que_paso')), 12_000)
@@ -98,5 +110,5 @@ export function useAvisoTermino() {
       else entreDos.current.delete(a.id)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [apps])
+  }, [apps, enDosIa, elegida])
 }

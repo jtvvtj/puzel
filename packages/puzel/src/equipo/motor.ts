@@ -574,7 +574,7 @@ export class MotorEquipo {
         if (corte) return listo(corte)
         if (i.archivos.length) return listo('toco_prohibido', i.archivos.join('\n'))
         if (e.que === 'planificar') {
-          const tareas = leerPlan(f.dijo, (r) => this.m.existe(id, r), c.forma === 'orquestacion')
+          const tareas = leerPlan(f.dijo, (r) => this.m.existe(id, r))
           return tareas ? { ...listo('bien'), tareas } : listo('respuesta_mala')
         }
         if (e.tareas) {

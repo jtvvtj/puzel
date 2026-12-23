@@ -2,6 +2,11 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.8
+
+- **«Dos IA» se lee más fácil.** Cada tarea dice primero, en una frase simple, qué vas a notar en tu app. Las instrucciones completas quedan a un clic y usan todo el ancho.
+- **El aviso de la lista ya no estorba.** No sale si ya estás en «Dos IA», y se quita apenas apruebas o descartas.
+
 ## 0.7.7
 
 Incluye lo de la 0.7.6, que no se publicó: al probarla apareció la falla de Git de más abajo.

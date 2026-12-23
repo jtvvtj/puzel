@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agregar, avisoEquipo, borrador, completa, deOtroCupo, dichoCupo, propuesta, enDias, enVela, hora, linea, MAX_VELA, paraMotor, queda, quitar, reemplazo, subir, teNecesita, topes, type Equipo, type IaEquipo, type ResumenEquipo, type Tarea } from './dos-ia'
+import { agregar, avisoEquipo, borrador, completa, deOtroCupo, dichoCupo, propuesta, enDias, enVela, hora, linea, MAX_VELA, paraMotor, queda, quitar, reemplazo, sobraAviso, subir, teNecesita, topes, type Equipo, type IaEquipo, type ResumenEquipo, type Tarea } from './dos-ia'
 import { t } from './idioma'
 
 const AHORA = new Date(2026, 11, 23, 14, 0).getTime()
@@ -73,6 +73,13 @@ it('avisa al terminar o si necesita a la persona, y se calla si lo pausó ella',
   expect(dice({ estado: 'pausada', motivo: 'gasto', porque: 'Llegué al tope.' })).toBe('Café te necesita. Llegué al tope.')
   expect([dice({ estado: 'pausada', motivo: 'persona' }), dice({ estado: 'detenida' }), avisoEquipo({ nombre: 'x' }, AHORA, t, 'es')]).toEqual([null, null, null])
   expect([resumen({ estado: 'por_aprobar' }), resumen({ estado: 'pausada', motivo: 'persona' }), resumen({ estado: 'esperando', espera: AHORA }), resumen({ estado: 'esperando' }), resumen({ estado: 'pausada', motivo: 'gasto', andando: true })].map(teNecesita)).toEqual([true, false, false, true, false])
+})
+it('el aviso se quita si ya mira esa app, o si lo que decía dejó de ser cierto', () => {
+  const lista = resumen({ estado: 'por_aprobar' })
+  expect(sobraAviso(lista, 'por_aprobar', false)).toBe(false)
+  expect(sobraAviso(lista, 'por_aprobar', true)).toBe(true)
+  // la aprobó, la descartó o borró la app
+  expect([resumen({ estado: 'trabajando' }), resumen({ estado: 'detenida' }), null].map((e) => sobraAviso(e, 'por_aprobar', false))).toEqual([true, true, true])
 })
 it('una revisión de varias tareas es un solo renglón, con lo que dijo de cada una', () => {
   const i = (nota: string) => ({ que: 'revisar' as const, quien: 'a' as const, empezo: 7, termino: 8, archivos: [], compila: null, costo: 0, final: 'bien', nota, resultado: '', grupo: [1, 2] })
