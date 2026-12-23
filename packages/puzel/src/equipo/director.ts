@@ -55,6 +55,12 @@ const cuenta = (xs: Intento[], quien: Papel) => xs.filter((i) => i.quien === qui
 /** Las fallas de una IA en una tarea desde que la persona dijo que siguiera. Revisar y hacer se cuentan aparte. */
 const fallos = (t: Tarea, quien: Papel, que: Que) => cuenta(t.intentos.slice(t.perdonados).filter((i) => i.que === que), quien)
 
+/** Las últimas veces que la principal fue a corregirla no cambió nada. Otra clase de falla no cuenta. */
+const nadaQueCambiar = (t: Tarea) => {
+  const xs = t.intentos.slice(t.perdonados).filter((i) => i.que === 'corregir' && i.quien === 'a').slice(-MAX_FALLOS)
+  return xs.length === MAX_FALLOS && xs.every((i) => i.final === 'sin_cambios')
+}
+
 export function disponible(c: Cuaderno, quien: Papel, ahora: number): boolean {
   const q = c.cupo[quien]
   if (!q || (q.vuelve !== undefined && q.vuelve + MARGEN <= ahora)) return true
@@ -155,7 +161,7 @@ function terminaTarea(c: Cuaderno, t: Tarea, i: Intento, v?: Veredicto) {
   }
   // la principal pidió corregir algo y, al mirarlo dos veces, no halló qué cambiar: lo que hay ya compilaba y vale. Lo delicado
   // lo decide la persona
-  if (corrige && i.quien === 'a' && i.final === 'sin_cambios' && !t.delicada && !t.rota && fallos(t, 'a', 'corregir') >= MAX_FALLOS) {
+  if (corrige && i.quien === 'a' && i.final === 'sin_cambios' && !t.delicada && !t.rota && !t.devuelta && nadaQueCambiar(t)) {
     delete t.corregir
     t.estado = 'aprobada'
     return

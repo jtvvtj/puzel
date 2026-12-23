@@ -367,4 +367,9 @@ it('mandó a corregir y dos veces no halló qué cambiar: la da por buena y sigu
   expect(c.tareas[0]!.estado).toBe('aprobada')
   expect(sigue(c, T0 + 2 * H)).toMatchObject({ hacer: 'lanzar', tarea: 2 })
   expect(sigue(hastaCorregir(true), T0 + 2 * H)).toMatchObject({ hacer: 'parar', motivo: 'trabada' })
+  // si una de las dos veces fue otra falla, no se sabe: se detiene
+  let d = turno(turno(sinA(trabajo([{}, {}])), 'bien'), 'bien', { veredicto: 'corrige' }, T0 + 2 * H)
+  d = turno(turno(d, 'falla', { archivos: [], compila: null }, T0 + 2 * H), 'sin_cambios', {}, T0 + 2 * H)
+  expect(d.tareas[0]!.estado).toBe('sin_revisar')
+  expect(sigue(d, T0 + 2 * H)).toMatchObject({ hacer: 'parar', motivo: 'trabada' })
 })

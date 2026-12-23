@@ -20,6 +20,10 @@ mkdir -p "$app" "$nodo" /tmp/casa
 mount --bind /media/app "$app"; mount --bind /media/nodo "$nodo"; mount -o remount,bind,ro "$nodo"
 if [[ -n $datos ]]; then mount --bind "$datos" "$datos"; mount -o remount,bind,ro "$app"; fi
 if [[ -n $puente ]]; then mkdir /tmp/puente; mount --bind /media/puente /tmp/puente; mount -o remount,bind,ro /tmp/puente; fi
+# Git corre los ganchos y la configuración fuera de aquí: el código de la app lee sus .git y no los cambia. Un enlace no se sigue
+if [[ -z $datos ]]; then
+  while IFS= read -r -d '' g; do mount --bind -- "$g" "$g"; mount -o remount,bind,ro -- "$g"; done < <(find "$app" -name node_modules -prune -o -name .git \( -type d -o -type f \) -prune -print0)
+fi
 # mientras trabajan dos IA: compilar y probar corre código de la IA, y tampoco puede tocar lo que su tarea no debía
 cierra_rutas
 if [[ $cache != - ]]; then mkdir -p "$cache"; mount --bind /media/cache "$cache"; fi

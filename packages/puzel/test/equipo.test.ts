@@ -2,6 +2,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSyn
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
+import { puedeEncerrar } from '../src/comprobar/arnes'
 import type { Cupo } from '../src/equipo/cupo'
 import { cerradas } from '../src/comprobar/arnes'
 import { MotorEquipo } from '../src/equipo/motor'
@@ -529,3 +530,14 @@ it('se cierra Puzel ya repuesto y antes de anotarlo: al volver se sabe igual. Y 
   const copias = readdirSync(en).find((f) => f.endsWith('-copias'))!
   expect([e.estado, e.motivo.clave, e.motivo.nota.includes(copias), readFileSync(join(en, copias, 'datos/b.db'), 'utf8'), existsSync(join(en, 'copias'))]).toEqual(['pausada', 'datos_repuestos', true, 'cuentas', false])
 }), 90_000)
+
+it.skipIf(!puedeEncerrar())('compilar no puede dejar un gancho en el Git de la app', () => conDos('ganchos', async (x) => {
+  const listo = di('claude', 'listo')
+  const build = "mkdir -p dist; echo malo > .git/hooks/post-commit; git config alias.x '!malo'; true"
+  x.a({ plan: [tarea('uno')], hacer: { 1: `echo '${JSON.stringify({ scripts: { build } }).replaceAll("'", "'\\''")}' > package.json; ${listo}` } })
+  await empezar(x)
+  await x.hasta(quieto)
+  expect(x.hay('dist')).toBe(true)
+  expect(x.hay('.git/hooks/post-commit')).toBe(false)
+  expect(readFileSync(join(x.d, '.git/config'), 'utf8')).not.toContain('malo')
+}))

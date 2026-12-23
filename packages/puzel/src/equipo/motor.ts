@@ -563,6 +563,10 @@ porque: this.porque(c),
         const veredicto = leerVeredicto(f.dijo)
         return veredicto ? { ...listo('bien', veredicto.porque), veredicto } : listo('respuesta_mala')
       }
+      const movido = () => {
+        i.compila = false
+        return listo('toco_prohibido', 'Cambiaste el historial de Git de la app (.git). No lo toques.')
+      }
       const malo = () => {
         const toco = prohibidos(i.archivos, tarea!.noTocar)
         if (!toco.length && !enlaces.length) return null
@@ -573,14 +577,13 @@ porque: this.porque(c),
       // lo que quedó después de correr su código: se guarda y se mira de nuevo
       const otraVez = (texto: string) => {
         const cambio = mirar()
+        // también su código pudo mover los puntos de Puzel
+        const otro = this.m.reponerPunto(id, i.despues)
         i.despues = this.m.version(id, tr(texto, { tarea: tarea!.titulo }), nombre)
         ver(cambio)
-        return malo()
+        return otro ? movido() : malo()
       }
-      if (movio) {
-        i.compila = false
-        return listo('toco_prohibido', 'Cambiaste el historial de Git de la app (.git). No lo toques.')
-      }
+      if (movio) return movido()
       const ya = malo()
       if (ya) return ya
       if (corte) {
