@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { carpetaDe } from './abiertas'
 import { estado, revisarSubida, subir } from './cambios'
-import { correr, gitDirDe } from './git'
+import { correr, gitDirDe, INTERNOS } from './git'
 import { t as tr } from './idioma'
 import { guardarVersion } from './versiones'
 
@@ -59,7 +59,7 @@ export function copiarAGitHub(raiz: string, id: string, o: { usuario: string; no
   }
   try {
     git(['read-tree', v.id])
-    git(['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', '.puzel', '.opencode', '.claude', '.mcp.json', 'opencode.json'])
+    git(['rm', '-r', '-q', '--cached', '--ignore-unmatch', '--', ...INTERNOS])
     const arbol = git(['write-tree'])
     for (const [re, que] of claves()) {
       const r = spawnSync('git', ['grep', '-a', '-l', '-E', '-e', re.source.replace(/\\d/g, '[0-9]').replace(/\\b/g, ''), arbol], { env, cwd: tmp, encoding: 'utf8' })

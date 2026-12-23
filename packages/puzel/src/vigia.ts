@@ -7,7 +7,7 @@ import { watch, type FSWatcher } from 'node:fs'
 
 const IGNORA = /(^|[\\/])(node_modules|\.git|dist|\.next|\.turbo|\.puzel|\.venv|venv|__pycache__|datos)([\\/]|$)/
 /** Lo de Puzel y de las IA en la raíz (no es de la app: no entra en los puntos de regreso). */
-const INTERNO = /^(\.opencode|\.claude)([\\/]|$)|^(opencode\.json|\.mcp\.json)$/
+const INTERNO = /^(\.opencode|\.claude|\.codex)([\\/]|$)|^(opencode\.json|\.mcp\.json)$/
 export interface Turno { quien: string; desde: number; hasta: number | null }
 
 export class Vigia {

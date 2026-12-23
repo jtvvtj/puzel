@@ -2022,7 +2022,7 @@ function marca(dir: string): string {
       for (const e of readdirSync(d, { withFileTypes: true })) {
         // lo que escribe Puzel al abrir al asistente
         // y el Git de la app: los puntos de regreso escriben ahí
-        if (raiz && /^(\.puzel|\.git|\.opencode|opencode\.json|\.claude|\.mcp\.json)$/.test(e.name)) continue
+        if (raiz && /^(\.puzel|\.git|\.opencode|opencode\.json|\.claude|\.codex|\.mcp\.json)$/.test(e.name)) continue
         const p = join(d, e.name)
         if (e.isDirectory()) {
           h.update(`${p}/\n`)

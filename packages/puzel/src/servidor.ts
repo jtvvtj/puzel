@@ -61,5 +61,5 @@ export function apartarPlantilla(dir: string): void {
   let antes = safeTarget(dir, '.puzel/antes')
   for (let i = 2; existsSync(antes); i++) antes = safeTarget(dir, `.puzel/antes-${i}`)
   mkdirSync(antes, { recursive: true })
-  for (const f of readdirSync(dir)) if (!/^(\.git|\.puzel|\.env.*|\.claude|\.opencode|\.mcp\.json|opencode\.json|puzel\.json|AGENTS\.md|CLAUDE\.md)$/.test(f)) renameSync(join(dir, f), join(antes, f))
+  for (const f of readdirSync(dir)) if (!/^(\.git|\.puzel|\.env.*|\.claude|\.codex|\.opencode|\.mcp\.json|opencode\.json|puzel\.json|AGENTS\.md|CLAUDE\.md)$/.test(f)) renameSync(join(dir, f), join(antes, f))
 }

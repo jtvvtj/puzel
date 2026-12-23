@@ -14,8 +14,8 @@ export class GitError extends Error {}
  * Lo de Puzel y de las IA que no es de la app (en la raíz de la carpeta): el panel de Git los marca «internos» y los
  * oculta por defecto, nunca entran en «todo» (almacenar, confirmar, descartar, stash) ni en los puntos de regreso.
  */
-export const INTERNOS = ['.puzel', '.opencode', '.claude', 'opencode.json', '.mcp.json'] as const
-export const esInterno = (r: string) => /^(\.puzel|\.opencode|\.claude)(\/|$)|^(opencode\.json|\.mcp\.json)$/.test(r)
+export const INTERNOS = ['.puzel', '.opencode', '.claude', '.codex', 'opencode.json', '.mcp.json'] as const
+export const esInterno = (r: string) => /^(\.puzel|\.opencode|\.claude|\.codex)(\/|$)|^(opencode\.json|\.mcp\.json)$/.test(r)
 /** Para pathspecs de git: todo menos los internos. */
 export const SIN_INTERNOS = INTERNOS.map((x) => `:(exclude,literal)${x}`)
 export const ARBOL_VACIO = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
