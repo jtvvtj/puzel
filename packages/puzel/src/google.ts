@@ -93,7 +93,7 @@ export interface Pedido {
   /** lo más grande que se recibe */
   tope?: number
   /** lo que se está por hacer, para mostrarlo junto a lo que pregunta Google */
-  muestra?: { mensaje?: Mensaje; accion?: Accion }
+  muestra?: { mensaje?: Mensaje; /** ese mensaje queda en los borradores */ borrador?: boolean; accion?: Accion }
 }
 /** Le pide algo a una herramienta de Google con el pase puesto (servicios-cuentas.ts lo pone y lo renueva). */
 export type Api = (s: ServicioGoogle, que: string, args: Record<string, unknown>, o?: Pedido) => Promise<any>
@@ -252,7 +252,7 @@ export function gmail(api: Api, direccion: string): Buzon {
       throw new NoSirve(SIN_ADJUNTOS)
     },
     async borrador(m) {
-      await api('correo', 'create_draft', sale(m), { muestra: { mensaje: m } })
+      await api('correo', 'create_draft', sale(m), { muestra: { mensaje: m, borrador: true } })
     },
     async enviar(m) {
       await api('correo', 'send_message', sale(m), { muestra: { mensaje: m } })

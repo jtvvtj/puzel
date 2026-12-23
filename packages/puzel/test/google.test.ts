@@ -331,6 +331,11 @@ describe('la cuenta de Google por el puente, con un Google de mentira', () => {
       expect([b!.params.requestState, b!.params.inputResponses]).toEqual([APROBACION('').requestState, { approval_choice: { action: 'accept', content: { approval_choice: 'ALLOW_ONCE' } } }])
       expect(g.st.eventos).toHaveLength(1)
     }
+    // un borrador puede no haberse preguntado antes: se dice que lo es
+    g.st.pregunta = () => APROBACION('Draft')
+    await usar('correo_borrador', { para: ['luis@taller.cl'], asunto: 'x', texto: 'y' })
+    expect(vio.at(-1)).toMatchObject({ tipo: 'google', borrador: true, mensaje: { para: ['luis@taller.cl'] } })
+    g.st.pregunta = (que) => (que === 'create_event' ? APROBACION('hola') : null)
     // si le quitan el acceso mientras contesta, no se hace
     soltar()
     g.st.eventos = []

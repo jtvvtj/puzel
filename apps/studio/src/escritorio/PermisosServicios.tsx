@@ -6,7 +6,7 @@
  */
 import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Dialog } from '@/components/ui'
-import { Dicho } from '@/components/piezas-ui'
+import { Dicho, useMiApp } from '@/components/piezas-ui'
 import { pedir } from '@/lib/taller'
 import { locale, useT } from '@/lib/idioma'
 
@@ -35,6 +35,7 @@ interface Pendiente {
 
 export function PermisosServicios() {
   const t = useT()
+  const { apps } = useMiApp()
   const [lista, setLista] = useState<Pendiente[]>([])
   const [enviando, setEnviando] = useState(false)
   /** la pregunta que ya lleva un momento a la vista: un clic que iba para la anterior no contesta la nueva */
@@ -46,7 +47,8 @@ export function PermisosServicios() {
     const r = setInterval(mirar, 2000)
     return () => ((vivo = false), clearInterval(r))
   }, [])
-  const p = lista[0]
+  // se muestra con el nombre que le puso la persona, no con el de su carpeta
+  const p = lista[0] && { ...lista[0], app: apps?.find((a) => a.id === lista[0]!.app)?.nombre ?? lista[0].app }
   const id = p?.id ?? ''
   useEffect(() => {
     if (!id) return
@@ -81,7 +83,7 @@ export function PermisosServicios() {
         )}
         <p className="text-sm text-muted-foreground">{t('pantalla-chat.permisos.espera')}</p>
         <div className="flex flex-wrap justify-end gap-2">
-          <Button size="md" disabled={quieta} onClick={() => responder(false)}>{t(p.borrador ? 'correo.permiso.borrador_no' : p.tipo === 'enviar' ? 'correo.permiso.enviar_no' : 'pantalla-chat.comun.no')}</Button>
+          <Button size="md" disabled={quieta} onClick={() => responder(false)}>{t(p.google ? 'pantalla-chat.comun.no' : p.borrador ? 'correo.permiso.borrador_no' : p.tipo === 'enviar' ? 'correo.permiso.enviar_no' : 'pantalla-chat.comun.no')}</Button>
           <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.google ? 'google.aprobar.si' : p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.borrador ? 'correo.permiso.borrador_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : escribe ? (escribe.que === 'evento' ? (escribe.invitados.length ? 'google.evento.si_invita' : 'google.evento.si') : 'google.planilla.si') : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
         </div>
       </div>
@@ -178,14 +180,24 @@ function Evento({ app, cuenta, e, ojo }: { app: string; cuenta: string; e: Event
     </>
   )
 }
-/** Lo que pregunta Google antes de hacerlo, con sus palabras y como texto simple; abajo, lo mismo que la persona ya vio. */
+/**
+ * Lo que pregunta Google antes de hacerlo, con sus palabras y como texto simple. Lo que la persona ya permitió en Puzel va
+ * plegado; un borrador no siempre se pregunta, así que va abierto.
+ */
 function DeGoogle({ p, g }: { p: Pendiente; g: { dice: string; pregunta: string } }) {
   const t = useT()
   return (
     <>
       <p>{t('google.aprobar.explica', { cuenta: p.apodo })}</p>
       <Entero nombre={t('google.aprobar.dice')}>{[g.dice, g.pregunta].filter(Boolean).join('\n\n')}</Entero>
-      {p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : p.accion?.que === 'evento' ? <Evento app={p.app} cuenta={p.apodo} e={p.accion} ojo={p.ojo ?? []} /> : p.accion ? <Planilla app={p.app} cuenta={p.apodo} x={p.accion} /> : null}
+      {(p.mensaje || p.accion) && (
+        <details open={p.borrador}>
+          <summary className="cursor-pointer text-sm text-muted-foreground">{t('google.aprobar.entero')}</summary>
+          <div className="mt-3 space-y-4">
+            {p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : p.accion?.que === 'evento' ? <Evento app={p.app} cuenta={p.apodo} e={p.accion} ojo={p.ojo ?? []} /> : p.accion ? <Planilla app={p.app} cuenta={p.apodo} x={p.accion} /> : null}
+          </div>
+        </details>
+      )}
     </>
   )
 }

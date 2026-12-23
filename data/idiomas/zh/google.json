@@ -1,5 +1,6 @@
 {
   "google.aprobar.dice": "Google 的说明",
+  "google.aprobar.entero": "查看将要执行的完整内容",
   "google.aprobar.explica": "在用 {cuenta} 执行之前，Google 会这样询问。你只允许这一次。",
   "google.aprobar.si": "允许这一次",
   "google.aprobar.titulo": "Google 也需要你的许可",

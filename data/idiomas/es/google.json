@@ -1,5 +1,6 @@
 {
   "google.aprobar.dice": "Lo que dice Google",
+  "google.aprobar.entero": "Ver entero lo que se va a hacer",
   "google.aprobar.explica": "Antes de hacerlo con {cuenta}, Google pregunta esto. Se lo permites solo por esta vez.",
   "google.aprobar.si": "Permitir esta vez",
   "google.aprobar.titulo": "Google también pide tu permiso",
