@@ -457,11 +457,13 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
     pendientes.set(id, responde)
     o.alSalir({ ev: { tipo: 'permiso', id, frase, detalle: muestra(id, detalle) } })
   }
+  // lo de estas carpetas puede correr solo después, en la terminal de la persona o al abrir la app (un gancho de Git, una tarea del editor): se pregunta
+  const DELICADA = /(^|[\\/])(\.git|\.puzel|\.claude|\.codex|\.opencode|\.mcp\.json|\.vscode|\.husky|\.githooks)([\\/]|$)/i
   const adentro = (c: CambioCodex) =>
     [c.path, c.kind?.move_path].filter((x) => x).every((x) => {
       const rel = relDe(o.dir, x)
       try {
-        return !!rel && !!safeTarget(o.dir, rel) // ni a través de un enlace
+        return !!rel && !DELICADA.test(rel) && !!safeTarget(o.dir, rel) // ni a través de un enlace
       } catch {
         return false
       }

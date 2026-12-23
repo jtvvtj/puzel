@@ -54,6 +54,7 @@ const guion = {
   cambio: () => cambio([{ path: D + '/src/page.tsx', kind: { type: 'update', move_path: null }, diff: '@@ -1 +1 @@\\n-viejo\\n+nuevo\\n' }, { path: D + '/otro.txt', kind: { type: 'add' }, diff: 'a\\nb\\n' }], () => { fs.writeFileSync('src/page.tsx', 'nuevo\\n'); fs.writeFileSync('otro.txt', 'a\\nb\\n') }),
   fuera: () => cambio([{ path: ${JSON.stringify(join(tmp, 'ajeno.txt'))}, kind: { type: 'add' }, diff: 'x\\n' }], () => {}),
   raiz: () => cambio([{ path: D + '/otro.txt', kind: { type: 'add' }, diff: 'x\\n' }], () => fs.writeFileSync('otro.txt', 'x\\n'), { grantRoot: '/' }),
+  gancho: () => cambio([{ path: D + '/.git/hooks/pre-commit', kind: { type: 'add' }, diff: 'x\\n' }], () => {}),
   lento: async () => { await comando('echo a > alcanzo.txt'); await new Promise(() => {}) },
   raro: async () => { const r = await pide('item/tool/requestUserInput', { questions: [] }); dice(r.error ? 'me dijo que no' : 'contestó') },
   vence: async () => { const r = await pide('account/chatgptAuthTokens/refresh', { reason: 'unauthorized' }); nota({ renovado: r.result?.accessToken ?? null }); if (!r.result) return { message: 'refresh failed', codexErrorInfo: 'other' }; dice('sigo') },
@@ -204,6 +205,8 @@ it('fuera de la app: se pregunta aunque los cambios vayan solos, y nunca aparece
   expect((es.at(-1) as Extract<Evento, { tipo: 'fin' }>).archivos).toEqual([])
   // pedir permiso sobre otra carpeta tampoco va solo
   expect(tipos(await x.dile('raiz', false))).toEqual(['usuario', 'paso', 'permiso', 'fin'])
+  // un gancho de Git correría después en la terminal de la persona: nunca sin preguntar
+  expect(tipos(await x.dile('gancho', false))).toEqual(['usuario', 'paso', 'permiso', 'fin'])
   // un enlace que apunta afuera no se lee
   writeFileSync(join(tmp, 'ajeno.txt'), 'secreto de la persona')
   symlinkSync(join(tmp, 'ajeno.txt'), join(x.d, 'enlace.txt'))
