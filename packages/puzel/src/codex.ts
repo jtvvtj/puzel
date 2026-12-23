@@ -56,6 +56,9 @@ export function configCodex(dir: string): string {
     '[analytics]', 'enabled = false',
     '[history]', 'persistence = "none"',
     '[features]', ...fuera.map((f) => `${f} = false`),
+    // las habilidades que trae la carpeta se ofrecían igual, aunque no sea de confianza; y cada ayudante gasta cupo aparte
+    '[skills]', 'include_instructions = false',
+    '[agents]', 'enabled = false',
     `[projects.${JSON.stringify(dir)}]`, 'trust_level = "untrusted"', '',
   ].join('\n')
 }

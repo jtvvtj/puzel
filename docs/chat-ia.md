@@ -30,8 +30,13 @@ Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una c
 
 - `codex app-server`: JSON por stdin/stdout, la misma conexión que usa su extensión de VS Code.
 - Encierro: es el de Puzel, igual que con los otros dos. A Codex se le dice que ya está encerrado (`sandboxPolicy: externalSandbox`). Solo ve la carpeta de la app.
-- Permisos: con `approvalPolicy: untrusted` pide permiso **antes** de cada comando y de cada cambio, y un «no» se respeta. Con `on-request` y `externalSandbox` no pregunta nada.
+- Permisos: con `approvalPolicy: untrusted` pide permiso **antes** de cada comando y de cada cambio, y un «no» se respeta. Codex lee los archivos con comandos: los que solo miran (`cat`, `ls`, `rg`…) pasan sin preguntar, con una lista corta y estricta (`soloMira` en `chat-codex.ts`). Con `on-request` y `externalSandbox` no pregunta nada.
 - Cambios: a veces escribe un archivo con un comando (`cat > …`) en vez de avisar con `fileChange`. Un archivo nuevo trae en `diff` su contenido, no un parche.
+- Cómo se arman los cambios (`chat-codex.ts`): antes de cada mensaje Puzel guarda cómo están los archivos de texto de la app, y los compara cuando termina un comando, una herramienta o un `fileChange`. Así cada cambio se cuenta una vez y se puede deshacer. No entra a `node_modules`, `.git`, `dist`, `datos` ni otras carpetas generadas, no sigue enlaces, y con más de 20.000 archivos o 60 MB de texto muestra el paso sin el cambio.
+- Con `approvalsReviewer: user` pregunta Puzel. Sin eso, en algunas cuentas Codex deja que otro asistente apruebe por la persona.
+- Turno: `turn/start` → `item/started` · `item/agentMessage/delta` · `item/completed` → `turn/completed`. Un `error` con `willRetry` no se muestra. Los ayudantes de Codex usan otro `threadId`: su texto y su fin no son los de la conversación.
+- Seguir otro día: `thread/resume` con `.codex/sessions` conservada. Si falla, conversación nueva.
+- La sesión entra por `account/login/start` y se queda en memoria. Si vence a la mitad, Codex pide `account/chatgptAuthTokens/refresh` y la renueva el Codex de la persona, afuera del encierro.
 - Uso: entrega tokens y porcentaje del cupo, no dólares.
 - En la terminal es distinto: ahí Codex no va encerrado y guarda sus conversaciones en la carpeta de la persona. Por eso el chat no muestra «Abrir en la terminal» cuando la conversación es de Codex.
 
@@ -45,4 +50,5 @@ Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una c
 
 - En apps de Puzel se borra antes de cada conversación lo que la app pudo dejar para el asistente (opencode.json, .mcp.json, .claude, AGENTS.md…), igual que en «Crear». En las abiertas no se toca nada.
 - En ninguna se obedece: Claude Code va con `--strict-mcp-config --setting-sources user`, sin `--agent`, y el MCP de Puzel (si se da) en un archivo fuera de la carpeta. OpenCode va con `OPENCODE_DISABLE_PROJECT_CONFIG=1` (probado con `opencode debug config`: deja fuera los permisos y MCP del opencode.json de la carpeta) y la configuración de Puzel en `OPENCODE_CONFIG_CONTENT`.
-- Sigue leyendo CLAUDE.md/AGENTS.md como texto (instrucciones del proyecto), pero eso no le da permisos.
+- Codex va con la carpeta como `untrusted`, `project_doc_max_bytes = 0` y sin lista de habilidades (`configCodex`): no usa el `.codex/config.toml`, los permisos, los MCP, las habilidades ni el AGENTS.md de la carpeta, tampoco al retomar. Probado con el programa real y un modelo de mentira.
+- Los otros dos siguen leyendo CLAUDE.md/AGENTS.md como texto (instrucciones del proyecto), pero eso no le da permisos.
