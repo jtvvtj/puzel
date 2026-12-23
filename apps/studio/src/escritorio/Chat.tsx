@@ -80,6 +80,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const abajo = useRef<HTMLDivElement>(null)
   const caja = useRef<HTMLDivElement>(null)
   const pegado = useRef(true)
+  const altura = useRef(0)
   // la recién creada todavía no sale en la lista: no se toma por borrada
   const creadas = useRef(new Set<string>())
 
@@ -117,6 +118,17 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   }, [ultimoFin, cargar, onCambios])
 
   // se baja solo mientras la persona esté mirando lo último
+  // al adjuntar, el pie crece y la conversación se achica; al abrirla, el texto termina de acomodarse: lo último que se leía sigue a la vista
+  useEffect(() => {
+    const d = caja.current
+    if (!d) return
+    const o = new ResizeObserver(() => {
+      if (pegado.current) d.scrollTop = d.scrollHeight
+    })
+    o.observe(d)
+    if (d.firstElementChild) o.observe(d.firstElementChild)
+    return () => o.disconnect()
+  }, [])
   useEffect(() => {
     if (pegado.current) abajo.current?.scrollIntoView({ block: 'end' })
   }, [c?.eventos])
@@ -297,9 +309,13 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         className="min-h-0 flex-1 overflow-y-auto px-3 py-3"
         onScroll={(e) => {
           const d = e.currentTarget
-          pegado.current = d.scrollHeight - d.scrollTop - d.clientHeight < 60
+          // solo se suelta si la persona sube: que el texto crezca o el pie empuje no cuenta
+          if (d.scrollHeight - d.scrollTop - d.clientHeight < 60) pegado.current = true
+          else if (d.scrollTop < altura.current - 1) pegado.current = false
+          altura.current = d.scrollTop
         }}
       >
+        <div>
         {!c?.eventos.length && (
           <div className="mt-10 px-4 text-center text-muted-foreground">
             <L.Sparkles className="mx-auto mb-3 size-6" aria-hidden />
@@ -309,6 +325,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         )}
         {c && <Mensajes eventos={c.eventos} trabajando={trabajando} onVer={onVerEnArchivos} onDeshacer={deshacer} onResponder={responder} onAgrandar={setGrande} />}
         <div ref={abajo} />
+        </div>
       </div>
 
       <div className="bg-card p-2">
@@ -319,7 +336,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         )}
         {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">{t('pantalla-chat.chat.otra_respondiendo')}</p>}
         {(adjuntos.length > 0 || archivoActual || renglones) && (
-          <div className="mb-2 flex flex-wrap items-end gap-1.5">
+          <div className="mb-2 flex max-h-34 flex-wrap items-end gap-1.5 overflow-y-auto">
             {adjuntos.map((a, i) => a.tipo === 'imagen' && a.mini ? (
               <span key={i} className="relative">
                 <button type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => setGrande({ nombre: a.nombre, src: `data:${a.mime};base64,${a.datos}` })} className="block size-16 cursor-zoom-in overflow-hidden rounded-md bg-[var(--boton-gris)]">
