@@ -145,7 +145,12 @@ function Etiquetas({ c, completa = false }: { c: Conexion; completa?: boolean })
   return (
     <span className="flex flex-wrap gap-1.5">
       {c.adaptador && <Etiqueta azul>{t('tienda.etiqueta.se_agrega')}</Etiqueta>}
-      <Etiqueta>{c.paises.length > 3 && !completa ? t('tienda.etiqueta.paises', { n: c.paises.length }) : enumerar(c.paises.map(pais))}</Etiqueta>
+      {completa ? (
+        // la lista entera de países se parte en renglones: en una ventana angosta no cabe en uno
+        <span className="rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-[13px] text-muted-foreground">{enumerar(c.paises.map(pais))}</span>
+      ) : (
+        <Etiqueta>{c.paises.length > 3 ? t('tienda.etiqueta.paises', { n: c.paises.length }) : enumerar(c.paises.map(pais))}</Etiqueta>
+      )}
       {c.gratis === 'si' && <Etiqueta>{t('tienda.etiqueta.gratis')}</Etiqueta>}
       {conContrato(c) && <Etiqueta>{t('tienda.etiqueta.contrato_empresa')}</Etiqueta>}
     </span>
@@ -271,7 +276,7 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
   return (
     <Dialog open={!!c} onClose={() => (setMal(''), alCerrar())} title={c?.nombre ?? ''} className="max-w-2xl" footer={pie || undefined}>
       {c && (
-        <div ref={cuerpo} className="space-y-5 px-6 pb-6">
+        <div ref={cuerpo} className="space-y-5 px-6 pb-6 [overflow-wrap:anywhere]">
           <div className="flex items-start gap-3">
             <IconoConexion c={c} tam="lg" />
             <div className="min-w-0 space-y-2">
