@@ -1,5 +1,6 @@
 /** Las rutas de «Mis reglas» del taller (contrato en tipos.ts). */
 import { t as tr } from '../idioma'
+import { esLocal, iaLocalDe, NoDisponible } from '../ia-local'
 import { Aviso, type Taller } from '../taller'
 import { comprobando, comprobarMias, verMias } from './correr'
 import { aprobar, crear, editar, NoSeGuarda, proponerPrueba, quienEs, quitar, unaRegla } from './datos'
@@ -42,7 +43,8 @@ export async function rutasMisReglas(t: Taller, id: string, que: string, x: Reco
         const ia = t.iaPara(id)
         proponiendo.add(clave)
         try {
-          const d = await pedirPropuesta({ dir, ...ia, texto: r.texto, abierta, gasto: (usd, tokens) => t.gastar(id, usd, tokens) })
+          const local = esLocal(ia.modelo) ? await iaLocalDe(raiz).preparar(ia.modelo) : undefined
+          const d = await pedirPropuesta({ dir, ...ia, local, texto: r.texto, abierta, gasto: (usd, tokens) => t.gastar(id, usd, tokens) })
           // la IA no pudo contestar: no se sabe si hay prueba, y se dice como la falla que es
           if ('fallo' in d) throw new Aviso(d.fallo)
           // si no encontró otra, la que había se queda
@@ -57,7 +59,7 @@ export async function rutasMisReglas(t: Taller, id: string, que: string, x: Reco
         throw new Aviso(tr('taller.aviso.no_existe'))
     }
   } catch (e) {
-    if (e instanceof NoSeGuarda) throw new Aviso(e.message)
+    if (e instanceof NoSeGuarda || e instanceof NoDisponible) throw new Aviso(e.message)
     throw e
   }
 }

@@ -15,6 +15,14 @@ const SERVIDORES = new Map<string, string[]>([
   ['opencode-go', ['opencode.ai']],
 ])
 
+const PAQUETE = { dependencies: { '@opencode-ai/plugin': '*' } }
+/** OpenCode instala su paquete de complementos solo si falta node_modules o no figura en el candado: así ni lo pide. */
+export const SIN_COMPLEMENTOS: Record<string, string> = {
+  '.config/opencode/package.json': JSON.stringify(PAQUETE),
+  '.config/opencode/package-lock.json': JSON.stringify({ lockfileVersion: 3, packages: { '': PAQUETE } }),
+  '.config/opencode/node_modules/.package-lock.json': '{}',
+}
+
 export interface RedModelo {
   /** los únicos servidores a los que puede llegar */
   solo: string[]
@@ -45,15 +53,11 @@ export function redDelModelo(modelo: string, env: NodeJS.ProcessEnv = process.en
     if (u.protocol === 'https:' && !u.port) servidor = nombreServidor(u.hostname)
   } catch {}
   if (!servidor || !solo.includes(servidor)) throw new Error(tr('ciber.red.sin_servidor', { modelo }))
-  const paquete = { dependencies: { '@opencode-ai/plugin': '*' } }
   return {
     solo: [...solo],
     archivos: {
       '.cache/opencode/models.json': JSON.stringify({ [servicio]: { ...p, models: { [nombre]: m } } }),
-      // OpenCode instala su paquete de complementos solo si falta node_modules o no figura en el candado
-      '.config/opencode/package.json': JSON.stringify(paquete),
-      '.config/opencode/package-lock.json': JSON.stringify({ lockfileVersion: 3, packages: { '': paquete } }),
-      '.config/opencode/node_modules/.package-lock.json': '{}',
+      ...SIN_COMPLEMENTOS,
     },
     env: { OPENCODE_DISABLE_MODELS_FETCH: '1', OPENCODE_DISABLE_LSP_DOWNLOAD: '1', OPENCODE_DISABLE_SHARE: '1' },
   }

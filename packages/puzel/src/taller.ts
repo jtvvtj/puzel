@@ -22,12 +22,13 @@ import { codigoDe, enlacesDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
 import { entradaCodex, fallaCodex, modelosCodex, RED_CODEX } from './codex'
-import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
+import { configDe, encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
 import { conGit } from './git-encierro'
 import { readEstado, updateEstado } from './estado'
 import { explicarFalla, sinSecretos, sumarRegistro } from './falla-asistente'
 import { fold } from './lexicon'
 import { CLAUDE, modelosOpencode, type Modelo } from './modelos'
+import { esLocal, iaLocalDe, modelosLocales } from './ia-local'
 import { AGENT_LABEL, AGENTS, detectAgents, prepareProject, type AgentName } from './open'
 import { diagnosticar, enSimple, presupuestar, soloRasgos, type Diagnostico } from './diagnostico'
 import { anotarMedida, arreglos, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, pagaPorUso, preguntaTope, QUE_ES_EL_COBRO, resumen, TOPE, type Gasto } from './gasto'
@@ -80,11 +81,11 @@ export const ESTILOS = {
 
 /**
  * Modelos que se ofrecen: gratis primero, después los del plan OpenCode Go, los de Claude (src/modelos.ts) y los de la
- * cuenta de ChatGPT (codex.ts). La lista de OpenCode sale del propio programa y se recuerda unos minutos; solo se acepta un modelo que esté en ella.
+ * cuenta de ChatGPT (codex.ts). Los de este computador (ia-local) van por OpenCode, al final de los suyos. La lista de OpenCode sale del propio programa y se recuerda unos minutos; solo se acepta un modelo que esté en ella.
  */
 const MODELOS: Partial<Record<AgentName, Modelo[]>> = {
   get opencode() {
-    return modelosOpencode(() => entornoAgente())
+    return [...modelosOpencode(() => entornoAgente()), ...modelosLocales()]
   },
   claude: CLAUDE,
   get codex() {
@@ -334,6 +335,7 @@ export class Taller {
     private readonly espera = { avisa: 5 * 60_000, corta: 10 * 60_000, cada: 5000 },
   ) {
     this.raiz = resolve(raiz)
+    iaLocalDe(this.raiz)
     // la lista de modelos de OpenCode se pide al partir, para que esté lista cuando se abra «Crear» o el chat
     void MODELOS.opencode
     if (this.ofrecidas().includes('codex')) void MODELOS.codex
@@ -344,8 +346,21 @@ export class Taller {
     const hay = detectAgents()
     return ORDEN.filter((a) => hay.includes(a) && !apagadas.includes(a))
   }
+  /** Una app nueva se arma con paquetes de npm, y la IA de este computador trabaja sin internet salvo que se le permita eso. */
+  private exigePaquetes() {
+    if (!iaLocalDe(this.raiz).conPaquetes) throw new Aviso(tr('ia-local.falla.sin_paquetes'))
+  }
   private exige(a: AgentName) {
     if (!this.ofrecidas().includes(a)) throw new Aviso(tr(detectAgents().includes(a) ? 'taller.aviso.apagada' : 'taller.aviso.no_instalado', { agente: AGENT_LABEL[a] }))
+  }
+
+  /** Un modelo de este computador trabaja por OpenCode: tiene que estar instalado y encendido en Puzel. */
+  hayOpencode() {
+    return this.ofrecidas().includes('opencode')
+  }
+  exigeOpencode() {
+    this.exige('opencode')
+    if (!sePuedeAislar()) throw new Aviso(noAisla())
   }
 
   opciones() {
@@ -505,7 +520,7 @@ export class Taller {
     const hechos = arreglos(this.raiz)
     const ias = ORDEN.filter((a) => a !== 'codex' || this.ofrecidas().includes(a))
     // Codex informa lo que usó, no dinero: se dice de dónde se descuenta y cuánto tardaría
-    return { enSimple: enSimple(d), presupuestos: Object.fromEntries(ias.flatMap((a) => MODELOS[a]!.map((m) => [m.id, presupuestar(d, m.id, hechos, cobroDe(a, m.id) === 'gratis', a === 'codex' ? QUE_ES_EL_COBRO.cuenta : '')]))) }
+    return { enSimple: enSimple(d), presupuestos: Object.fromEntries(ias.flatMap((a) => MODELOS[a]!.map((m) => [m.id, presupuestar(d, m.id, hechos, ['gratis', 'local'].includes(cobroDe(a, m.id)), a === 'codex' ? QUE_ES_EL_COBRO.cuenta : '')]))) }
   }
 
   // ---- lo que muestran las pantallas de «Mi app» y de «Puzel»
@@ -1130,6 +1145,7 @@ export class Taller {
     if (!sePuedeAislar()) throw new Aviso(noAisla())
     this.exige(n.agente)
     if (!lanzar && this.trabajos.size >= 2) throw new Aviso(tr('taller.aviso.dos_apps'))
+    if (esLocal(n.modelo)) this.exigePaquetes()
     const p = this.nueva(n, n.tipo)
     const pedido = armarPedido(n)
     updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = [pedido]))
@@ -1317,7 +1333,8 @@ export class Taller {
     if (g.modo !== 'arreglar') throw new Aviso(tr('taller.aviso.primero_avisa_arregla'))
     if (this.leer(id).abierta) throw new Aviso(tr('taller.aviso.carpeta_tuya_no_arreglo'))
     const p = this.leer(id)
-    const todas = this.ofrecidas().flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, modelo: m.id })))
+    // a la app que hizo una IA de este computador no se le manda el código a una de internet sin que la persona lo pida (ni al revés)
+    const todas = this.ofrecidas().flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, modelo: m.id }))).filter((m) => esLocal(m.modelo) === esLocal(p.modelo))
     // aquí la IA la elige Puzel: Codex, solo si no hay otra distinta de la que hizo la app
     const sinCodex = todas.filter((m) => m.agente !== 'codex')
     const disponibles = sinCodex.some((m) => m.modelo !== p.modelo) ? sinCodex : todas
@@ -1779,7 +1796,9 @@ export class Taller {
     try {
       // primero la sesión: si falta no se arma nada, y si se renovó, el encierro ya conoce el pase nuevo para ocultarlo
       if (agente === 'codex') entrega = `${JSON.stringify({ entrada: await entradaCodex(), modelo, pedido, ...(soloLeer ? {} : { instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) }) })}\n`
-      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, soloLeer ? { soloLeer, ...(agente === 'codex' ? { solo: RED_CODEX } : {}) } : { noTocar: turno?.noTocar })
+      if (esLocal(modelo) && !existsSync(join(d, 'node_modules'))) this.exigePaquetes()
+      const local = esLocal(modelo) ? await iaLocalDe(this.raiz).preparar(modelo) : undefined
+      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, soloLeer ? { local, soloLeer, ...(agente === 'codex' ? { solo: RED_CODEX } : {}) } : { local, noTocar: turno?.noTocar })
     } catch (x) {
       if (!sigueEnPie()) return
       return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })
@@ -1793,7 +1812,7 @@ export class Taller {
       cwd: d,
       detached: true,
       stdio: [entrega ? 'pipe' : 'ignore', 'pipe', 'pipe'],
-      env: { ...e.env, PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny', ...(soloLeer ? { bash: 'deny', edit: 'deny', webfetch: 'deny', websearch: 'deny', task: 'deny' } : {}) } }), ...(soloLeer ? { OPENCODE_DISABLE_PROJECT_CONFIG: '1' } : {}) },
+      env: { ...e.env, PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: configDe(e, { permission: { external_directory: 'deny', ...(soloLeer ? { bash: 'deny', edit: 'deny', webfetch: 'deny', websearch: 'deny', task: 'deny' } : {}) } }), ...(soloLeer ? { OPENCODE_DISABLE_PROJECT_CONFIG: '1' } : {}) },
     })
     this.trabajos.set(id, h)
     if (turno && h.pid) turno.alPartir(h.pid)
@@ -1812,14 +1831,16 @@ export class Taller {
       razon ||= por
       matar(h)
     }
-    const tope = setTimeout(() => cortar(tr('taller.aviso.tardo_demasiado')), 75 * 60_000)
+    // una IA en el propio computador trabaja más lento y no gasta: se le da el triple de tiempo
+    const calma = esLocal(modelo) ? 3 : 1
+    const tope = setTimeout(() => cortar(tr('taller.aviso.tardo_demasiado')), 75 * 60_000 * calma)
     // se cuenta de a pasos y no con la hora: si el computador se suspende, ese rato no es silencio
     let quieto = 0
     const reloj = setInterval(() => {
       if (this.trabajos.get(id) !== h) return
       quieto += this.espera.cada
-      if (quieto >= this.espera.corta) cortar(tr('taller.aviso.dejo_responder'))
-      else if (quieto >= this.espera.avisa && !this.leer(id).lento) this.guardar(id, { lento: true })
+      if (quieto >= this.espera.corta * calma) cortar(tr('taller.aviso.dejo_responder'))
+      else if (quieto >= this.espera.avisa * calma && !this.leer(id).lento) this.guardar(id, { lento: true })
     }, this.espera.cada)
     const lineas = (f: (l: string) => void) => {
       let resto = ''
@@ -2129,6 +2150,7 @@ export class Taller {
     this.vivo = null
     vivo?.parar()
     this.equipo?.cerrar()
+    iaLocalDe(this.raiz).pararPrueba()
     for (const h of this.trabajos.values()) matar(h)
     this.trabajos.clear()
     void import('./mis-reglas/proponer').then((p) => p.pararPropuestas())
@@ -2401,6 +2423,12 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (scm && (GET || req.method === 'POST')) return json(200, await t.scm(scm[1]!, scm[2]!, GET, GET ? Object.fromEntries(q) : await cuerpo(req)))
       // el panel «Cambios» (Git como en VS Code)
       if (m?.[2] && (GET ? ['cambios', 'diferencia', 'historial', 'commit-archivos', 'git-salida', 'ultimo-commit'] : ['commit', 'rama', 'subir', 'bajar', 'github', 'preparar', 'quitar', 'descartar', 'resolver', 'sincronizar', 'traer', 'remoto', 'stash', 'borrar-rama', 'deshacer-commit']).includes(m[2])) return json(200, await t.git(m[1]!, m[2], GET ? Object.fromEntries(q) : await cuerpo(req)))
+      // la IA de este computador (ia-local/rutas.ts)
+      const local = /^\/ia-local(?:\/([a-z]+))?$/.exec(ruta)
+      if (local && (local[1] ? req.method === 'POST' : GET)) {
+        const { rutasIaLocal } = await import('./ia-local/rutas')
+        return json(200, await rutasIaLocal(t, local[1] ?? '', GET ? {} : await cuerpo(req)))
+      }
       // ciberseguridad (contrato docs/ciber/CONTRATO.md §4): las reglas, el ataque y el informe
       const ciber = /^\/apps\/([a-z0-9-]+)\/ciber\/(reglas|ataque|informe|atacar|parar|repetir|arreglar|descartar)$/.exec(ruta)
       if (ciber && (GET === ['reglas', 'ataque', 'informe'].includes(ciber[2]!)) && (GET || req.method === 'POST')) {

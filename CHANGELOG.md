@@ -2,6 +2,11 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.5
+
+- **La IA de tu propio computador.** Si ya tienes Ollama, LM Studio, llama.cpp, LocalAI, vLLM, Jan u otro programa compatible con OpenAI, actívala en «Conectar» y elígela en el chat, en «Crear» y en «Seguir». Es gratis y lo que escribes no sale de tu equipo: trabaja sin internet, y los modelos de nube que algunos programas mezclan en su lista no se muestran. El botón «Probar» dice si de verdad sabe cambiar archivos. Puzel no instala ni baja modelos. [Guía](docs/ia-local.md).
+- **Lo que falta probar.** La comprobamos con OpenCode de verdad y servidores de mentira, también cruzando de Windows a Linux. Falta probarla con modelos reales y en Mac: si tienes una, [cuéntanos cómo te fue](docs/ia-local.md#compruébalo-y-cuéntanos).
+
 ## 0.7.4
 
 - **Dos IA para trabajos largos.** Elige una principal y una de repuesto. La principal divide tu pedido en tareas, tú apruebas la lista, y si se le acaba el cupo sigue la otra. Cuando vuelve, revisa lo que se hizo sin ella. Está al crear una app, al pedir un cambio, en «Seguir» y en el menú, en «Dos IA». Viene apagada.

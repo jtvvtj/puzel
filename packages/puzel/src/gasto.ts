@@ -11,12 +11,13 @@ export const GASTO_CERO: Gasto = { armar: 0, conservar: 0, reglas: 0 }
 /** Hasta dónde se llega sin preguntar, en dólares de uso. */
 export const TOPE = 0.5
 
-export type Cobro = 'gratis' | 'plan' | 'cuenta' | 'uso'
-export const cobroDe = (agente: string, modelo: string): Cobro => (modelo.endsWith('-free') ? 'gratis' : modelo.startsWith('opencode-go/') ? 'plan' : agente === 'claude' || agente === 'codex' ? 'cuenta' : 'uso')
+export type Cobro = 'gratis' | 'local' | 'plan' | 'cuenta' | 'uso'
+export const cobroDe = (agente: string, modelo: string): Cobro => (modelo.startsWith('local/') ? 'local' : modelo.endsWith('-free') ? 'gratis' : modelo.startsWith('opencode-go/') ? 'plan' : agente === 'claude' || agente === 'codex' ? 'cuenta' : 'uso')
 /** ¿Se puede medir en dinero? Lo gratis no se paga, y Codex informa lo que usó pero no un costo: ahí el tope no corta. */
-export const pagaPorUso = (agente: string, modelo: string): boolean => agente !== 'codex' && cobroDe(agente, modelo) !== 'gratis'
+export const pagaPorUso = (agente: string, modelo: string): boolean => agente !== 'codex' && !['gratis', 'local'].includes(cobroDe(agente, modelo))
 export const QUE_ES_EL_COBRO: Record<Cobro, string> = {
   get gratis() { return tr('servicios-gasto.gasto.cobro_gratis') },
+  get local() { return tr('ia-local.cobro') },
   get plan() { return tr('servicios-gasto.gasto.cobro_plan') },
   get cuenta() { return tr('servicios-gasto.gasto.cobro_cuenta') },
   get uso() { return tr('servicios-gasto.gasto.cobro_uso') },

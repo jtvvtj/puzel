@@ -32,7 +32,7 @@ export function usePanelIa(donde: string, abiertoAlPrincipio: boolean) {
 /** Seguir en la terminal la misma conversación: Claude con --resume; OpenCode escribiendo su comando en una terminal nueva.
  *  Codex no la encontraría (ver sigueEnTerminal): el chat no muestra el botón. */
 export async function abrirEnTerminal(x: { agente: string; modelo: string; sesion: string }) {
-  if (!hayEscritorio() || !sigueEnTerminal(x.agente) || !/^[\w-]{1,80}$/.test(x.sesion)) return
+  if (!hayEscritorio() || !sigueEnTerminal(x.agente, x.modelo) || !/^[\w-]{1,80}$/.test(x.sesion)) return
   const v = useVentanas.getState()
   if (x.agente === 'claude') {
     const id = await v.abrir('seguir', { conversacion: x.sesion })

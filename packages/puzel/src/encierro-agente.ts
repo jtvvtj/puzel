@@ -14,6 +14,7 @@ import { PUZEL_ROOT } from './paths'
 import { cuidarGit } from './git-encierro'
 import { abrirSalida } from './salida-red'
 import { clavesCodex, configCodex, programaCodex } from './codex'
+import { esLocal, type IaPreparada } from './ia-local'
 import { t as tr } from './idioma'
 
 const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
@@ -113,15 +114,23 @@ export interface Encerrado {
   cmd: string
   args: string[]
   env: Record<string, string>
+  /** con una IA de este computador: la configuración de OpenCode que hay que sumar a la propia (ver `configDe`) */
+  config?: Record<string, unknown>
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; /** partes de la carpeta en las que no puede escribir (rutas desde ella; las que no existan se saltan) */ noTocar?: string[]; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
+/** La configuración de OpenCode de quien lo lanza, más la que pide el encierro. */
+export const configDe = (e: Encerrado, suya: Record<string, unknown>) => JSON.stringify({ ...suya, ...e.config })
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; local?: IaPreparada ; /** partes de la carpeta en las que no puede escribir (rutas desde ella; las que no existan se saltan) */ noTocar?: string[]; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(noAisla())
+  // una IA de este computador no lleva claves de nadie y su única puerta es la del filtro; sin eso no se lanza
+  const local = o.local
+  if (!local && (esLocal(modelo) || esLocal(o.elegido ?? ''))) throw new Error(tr('ia-local.falla.desactivada'))
+  const solo = local ? local.solo : o.solo
   // la sesión de Codex no va en archivos ni variables: se le entrega por su entrada (codex.ts)
   const codex = agente === 'codex' ? programaCodex() : null
   if (agente === 'codex' && !codex) throw new Error(tr('motor-barrido.encierro.sin_programa', { nombre: 'codex' }))
-  const cred = codex ? { archivos: { '.codex/config.toml': configCodex(dir) }, env: { CODEX_HOME: '/tmp/casa/.codex' } } : credencial(agente, modelo)
+  const cred = codex ? { archivos: { '.codex/config.toml': configCodex(dir) }, env: { CODEX_HOME: '/tmp/casa/.codex' } } : local ? { archivos: {}, env: {} } : credencial(agente, modelo)
   const exe = codex?.exe ?? programa(agente)
   const nodo = carpetaDeNode(dirname(dirname(realpathSync(process.execPath))))
   const navegadores = process.env.PLAYWRIGHT_BROWSERS_PATH ?? join(homedir(), '.cache', 'ms-playwright')
@@ -130,27 +139,27 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
   casas.add(casa)
   // la caché de npm la comparten los demás asistentes: a uno con la red cerrada le serviría para dejarles algo
-  const cache = o.solo ? join(casa, '.npm') : join(homedir(), '.cache', 'puzel', 'npm')
+  const cache = solo ? join(casa, '.npm') : join(homedir(), '.cache', 'puzel', 'npm')
   mkdirSync(cache, { recursive: true })
-  const red = await abrirSalida({ solo: o.solo, alCortar: o.alCortar })
+  const red = await abrirSalida({ solo, alCortar: o.alCortar })
   // otros sockets en su carpeta de red (el puente de servicios): adentro se ven en /tmp/red
-  let cerrarExtra = () => {}
+  const extras: (() => void)[] = []
   let git: ReturnType<typeof cuidarGit> | null = null
   const limpiar = () => {
     // cada paso por su cuenta: que uno falle no deja sin hacer los demás
-    for (const paso of [() => git?.soltar(), () => cerrarExtra(), () => red.cerrar(), () => (rmSync(casa, { recursive: true, force: true }), casas.delete(casa))])
+    for (const paso of [() => git?.soltar(), ...extras, () => red.cerrar(), () => (rmSync(casa, { recursive: true, force: true }), casas.delete(casa))])
       try {
         paso()
       } catch {}
   }
   try {
     if (!o.soloLeer) git = cuidarGit(dir)
-    if (o.enRed) cerrarExtra = await o.enRed(red.carpeta)
-    for (const [f, t] of Object.entries({ ...cred.archivos, ...o.archivos })) {
+    for (const f of [o.enRed, local?.enRed]) if (f) extras.push(await f(red.carpeta))
+    for (const [f, t] of Object.entries({ ...cred.archivos, ...local?.archivos, ...o.archivos })) {
       mkdirSync(dirname(join(casa, f)), { recursive: true })
       writeFileSync(join(casa, f), t, { mode: 0o600 })
     }
-    const lista = agente === 'opencode' && !o.archivos?.[CATALOGO] ? catalogo(modelo, process.env, o.elegido ?? modelo) : null
+    const lista = agente === 'opencode' && !local && !o.archivos?.[CATALOGO] ? catalogo(modelo, process.env, o.elegido ?? modelo) : null
     if (lista) {
       mkdirSync(dirname(join(casa, CATALOGO)), { recursive: true })
       writeFileSync(join(casa, CATALOGO), lista.texto)
@@ -163,7 +172,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const pasa = Object.fromEntries(Object.entries(process.env).filter((x): x is [string, string] => x[1] !== undefined && /^(LANG|LC_\w+|TZ)$/.test(x[0])))
   return {
     cmd: 'unshare',
-    args: ['-Urmpin', '--fork', '--kill-child', '--mount-proc', join(RECURSOS, 'encierro-agente.sh'), dir, casa, cache, red.carpeta, String(process.getuid!()), String(process.getgid!()), ...prestado, '--', join(nodo, 'bin', 'node'), join(RECURSOS, 'salida.mjs'), ...(codex && args[0] === UNA_VEZ ? [join(nodo, 'bin', 'node'), join(RECURSOS, 'codex-una-vez.mjs'), exe, ...args.slice(1)] : [exe, ...args])],
+    args: ['-Urmpin', '--fork', '--kill-child', '--mount-proc', join(RECURSOS, 'encierro-agente.sh'), dir, casa, cache, red.carpeta, String(process.getuid!()), String(process.getgid!()), ...prestado, '--', join(nodo, 'bin', 'node'), join(RECURSOS, 'salida.mjs'), ...(local ? [join(nodo, 'bin', 'node'), ...local.antes] : []), ...(codex && args[0] === UNA_VEZ ? [join(nodo, 'bin', 'node'), join(RECURSOS, 'codex-una-vez.mjs'), exe, ...args.slice(1)] : [exe, ...args])],
     env: {
       ...pasa,
       PATH: `${join(nodo, 'bin')}:${codex && codex.carpeta !== codex.exe ? `${join(codex.carpeta, 'codex-path')}:` : ''}/usr/local/bin:/usr/bin:/bin`,
@@ -180,7 +189,9 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       OPENCODE_DISABLE_AUTOUPDATE: '1',
       DISABLE_AUTOUPDATER: '1',
       ...cred.env,
+      ...local?.env,
     },
+    ...(local ? { config: local.config } : {}),
     casa,
     claves: codex ? clavesCodex() : secretosDe(cred),
     limpiar,

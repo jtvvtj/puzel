@@ -11,11 +11,11 @@ import { useT } from '@/lib/idioma'
 import { Selector, type OpcionSelector } from '@/components/Selector'
 
 export interface OpcionIA { agente: string; modelo: string; titulo: string; programa?: string }
-type Grupo = 'gratis' | 'claude' | 'codex' | 'plan' | 'uso'
+type Grupo = 'gratis' | 'local' | 'claude' | 'codex' | 'plan' | 'uso'
 /** Un grupo por programa; el de OpenCode va en dos, porque unos modelos son gratis y otros piden su plan. */
-export const grupoDe = (o: OpcionIA): Grupo => (o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' || o.agente === 'codex' ? o.agente : 'uso')
+export const grupoDe = (o: OpcionIA): Grupo => (o.modelo.startsWith('local/') ? 'local' : o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' || o.agente === 'codex' ? o.agente : 'uso')
 /** La lista del plan es la más larga: va después, para que Claude y Codex no queden al fondo. */
-const ORDEN: Grupo[] = ['gratis', 'claude', 'codex', 'plan', 'uso']
+const ORDEN: Grupo[] = ['gratis', 'local', 'claude', 'codex', 'plan', 'uso']
 /** «DeepSeek V4.1 Flash, gratis» → «DeepSeek V4.1 Flash»: dentro de la lista, el encabezado ya dice cómo se paga. */
 const nombre = (o: OpcionIA) => o.titulo.split(/[,，]/)[0]!.trim()
 
@@ -68,7 +68,8 @@ export function ElegirModelo({
       ),
     [opciones, chico, t],
   )
-  const actual = opciones.find((o) => o.modelo === valor) ?? opciones[0]
+  // si la de tu computador ya no está, no se muestra otra en su lugar: esa sería de internet
+  const actual = opciones.find((o) => o.modelo === valor) ?? (valor.startsWith('local/') ? undefined : opciones[0])
   return (
     <Selector
       id={id}
@@ -82,7 +83,7 @@ export function ElegirModelo({
       tamano={chico ? 'compacto' : 'grande'}
       estilo={chico ? 'plano' : 'campo'}
       textoBoton={actual?.titulo}
-      vacio={t('pantalla-barrido.ia.falta')}
+      vacio={t(opciones.length ? 'ia-local.lista.elige' : 'pantalla-barrido.ia.falta')}
       anchoMenu={300}
       buscador={false}
       disabled={disabled || !opciones.length}

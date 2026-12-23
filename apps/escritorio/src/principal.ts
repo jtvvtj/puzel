@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, realpathSync } from 'node:fs'
 import { isIP } from 'node:net'
 import { homedir } from 'node:os'
-import { join } from 'node:path'
+import { join, posix } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, nativeTheme, net, powerSaveBlocker, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
@@ -12,7 +12,8 @@ import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
 import { detenerCopia, distros, iasPuestas, instalarMotor, navegador, paqueteDe, ponerOpencode, prepararWsl, revisar, usarLima } from './inicio'
 import { apagar, compartible, compartidas, compartir, encender, estado } from './maquina'
 import { Encendido, faltaMotor, leerDonde, type Motor } from './motor'
-import { limaDe, sistema } from './sistema'
+import { PuenteIa } from './puente-ia'
+import { enLinux, limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
 import { idiomaDe, texto, TEXTOS } from './textos'
 import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
@@ -276,6 +277,8 @@ async function sirve(q: Request): Promise<Response> {
   }
   if (u.host !== 'app') return no(404, texto(idioma, 'error.no_existe'))
   if (u.pathname.startsWith('/__puzel/taller/')) {
+    // la llave del puente la entrega el programa: la página no la pone
+    if (u.pathname.startsWith('/__puzel/taller/ia-local/puente')) return no(404, texto(idioma, 'error.no_existe'))
     if (q.headers.get('x-puzel-action') !== 'taller') return no(403, texto(idioma, 'error.solo_puzel'))
     const cuerpo = q.method === 'POST' ? await q.arrayBuffer() : undefined
     const r = await net.fetch(m.taller.url + u.pathname.slice('/__puzel/taller'.length) + u.search, { method: q.method, headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json', ...cabeceraIdioma(q.headers.get('x-puzel-idioma')) }, ...(cuerpo ? { body: cuerpo } : {}) })
@@ -283,6 +286,7 @@ async function sirve(q: Request): Promise<Response> {
     // qué apps encendió el motor: solo a esas se les permite verse dentro de Puzel (lo que escribe la app va entre comillas escapadas)
     const t = await r.text()
     for (const x of t.matchAll(/"vista":\{"url":"(http:\/\/127\.0\.0\.1:\d{2,5})"/g)) abiertas.add(x[1]!)
+    if (r.ok && u.pathname.startsWith('/__puzel/taller/ia-local')) cuidaPuente(t)
     return new Response(t, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   }
   if (u.pathname.startsWith('/__puzel/')) return no(404, texto(idioma, 'error.no_existe'))
@@ -343,9 +347,26 @@ const DATOS = process.env.PUZEL_DATOS ?? app.getPath('userData')
 let motor: Encendido | null = null
 let sabe: Motor | null = null
 let apagado: Promise<unknown> = Promise.resolve()
+const alMotor = (m: Motor, ruta: string, cuerpo?: object) => fetch(m.taller.url + ruta, { method: cuerpo ? 'POST' : 'GET', headers: { 'x-puzel-llave': m.taller.llave, 'content-type': 'application/json' }, ...(cuerpo ? { body: JSON.stringify(cuerpo) } : {}), signal: AbortSignal.timeout(20_000) })
+/** El puente a la IA de este computador (ver puente-ia.ts). En Linux no hace falta: el motor llega directo. */
+const puenteIa = S === 'linux' ? null : new PuenteIa({
+  comando: () => enLinux(S, [sabe!.nodo, posix.join(posix.dirname(sabe!.bin), '..', 'comprobar', 'puente-ia.mjs')], { distro: sabe!.distro, ...(LIMA ? { lima: LIMA } : {}) }),
+  carpeta: () => sabe?.carpeta ?? '',
+  avisa: async (llave) => {
+    if (sabe && !(await alMotor(sabe, '/ia-local/puente', { llave })).ok) throw new Error('el motor no tomó el puente')
+  },
+})
+/** Con lo que contesta el motor: el puente existe solo mientras la persona tiene activada la IA de su computador. */
+function cuidaPuente(estado: string) {
+  try {
+    if ((JSON.parse(estado) as { activa?: boolean }).activa === true && sabe) puenteIa?.enciende()
+    else puenteIa?.apaga()
+  } catch {}
+}
 /** Olvida el motor y todo lo suyo (direcciones, llaves, apps que encendió) y lo apaga. Termina cuando salió de verdad. */
 function apagaMotor(): Promise<unknown> {
   const viejo = motor
+  puenteIa?.apaga()
   motor = sabe = null
   abiertas.clear()
   vela.poner(false)
@@ -484,6 +505,7 @@ async function parte(ia = '', solo = false): Promise<boolean> {
     const m = await mio.enciende(idioma, (q) => a.empieza(q))
     if (yo !== turno) return true
     sabe = m
+    if (puenteIa) void alMotor(m, '/ia-local').then((r) => r.text()).then((t) => yo === turno && cuidaPuente(t)).catch(() => {})
     a.termina('esperar')
     a.empieza('abrir')
     await frena('abrir')

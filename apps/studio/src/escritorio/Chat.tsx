@@ -106,7 +106,8 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   useEffect(() => {
     if (c) (setElegido(`${c.agente}|${c.modelo}`), setPermisos(c.permisos))
   }, [c?.id]) // eslint-disable-line react-hooks/exhaustive-deps
-  const programa: Programa | undefined = l?.programas.find((p) => `${p.agente}|${p.modelo}` === elegido) ?? l?.programas[0]
+  // si la IA de este computador que usaba ya no está, no se cambia sola por una de internet: la elige la persona
+  const programa: Programa | undefined = l?.programas.find((p) => `${p.agente}|${p.modelo}` === elegido) ?? (elegido.includes('|local/') ? undefined : l?.programas[0])
 
   // al terminar una respuesta: la lista se ordena de nuevo y las pestañas se refrescan
   const ultimoFin = c?.eventos.findLast((e) => e.tipo === 'fin') as Ev<'fin'> | undefined
@@ -298,7 +299,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.nueva_conversacion')} aria-label={t('pantalla-chat.chat.nueva_conversacion')} onClick={() => elegir(null)}>
           <L.Plus className="size-4" />
         </Button>
-        {onAbrirEnTerminal && sigueEnTerminal(c?.agente ?? programa?.agente) && (
+        {onAbrirEnTerminal && sigueEnTerminal(c?.agente ?? programa?.agente, c?.modelo ?? programa?.modelo) && (
           <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.abrir_terminal')} aria-label={t('pantalla-chat.chat.abrir_terminal')} disabled={!c?.sesion} onClick={() => c && onAbrirEnTerminal({ agente: c.agente, modelo: c.modelo, sesion: c.sesion, conversacion: c.id })}>
             <L.Terminal className="size-4" />
           </Button>
@@ -417,7 +418,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             <button type="button" title={t('pantalla-chat.chat.mencionar')} aria-label={t('pantalla-chat.chat.mencionar')} onMouseDown={(e) => e.preventDefault()} onClick={ponerArroba} className="cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-[var(--boton-gris)] hover:text-foreground">
               <L.AtSign className="size-4" aria-hidden />
             </button>
-            <ElegirModelo chico etiqueta={t('pantalla-chat.chat.que_ia')} opciones={l?.programas ?? []} valor={programa?.modelo ?? ''} alElegir={(p) => setElegido(`${p.agente}|${p.modelo}`)} disabled={trabajando} />
+            <ElegirModelo chico etiqueta={t('pantalla-chat.chat.que_ia')} opciones={l?.programas ?? []} valor={programa?.modelo ?? elegido.split('|')[1] ?? ''} alElegir={(p) => setElegido(`${p.agente}|${p.modelo}`)} disabled={trabajando} />
             <Selector tamano="compacto" etiqueta={t('pantalla-chat.chat.cuando_permiso')} className="max-w-48" anchoMenu={220} valor={permisos} onCambio={(v) => setPermisos(v as Permisos)} opciones={PERMISOS.map((p) => ({ valor: p.id, texto: p.titulo }))} disabled={trabajando} />
             <span className="flex-1" />
             {trabajando ? (
@@ -431,6 +432,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             )}
           </div>
         </div>
+        {l && !programa && elegido && <p role="status" className="mt-1.5 px-1 text-xs text-muted-foreground">{t('ia-local.chat.falta')}</p>}
         {programa && <p className="mt-1.5 px-1 text-xs text-muted-foreground">{programa.queEs}{c && c.costo > 0 ? ` ${t('pantalla-chat.chat.en_esta_conversacion', { costo: plata(c.costo) })}` : ''}</p>}
       </div>
       <Dialog open={!!grande} onClose={() => setGrande(null)} title={grande?.nombre ?? ''} className="max-w-4xl">

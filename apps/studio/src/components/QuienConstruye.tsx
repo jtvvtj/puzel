@@ -4,7 +4,7 @@ import { t as tr, useT } from '@/lib/idioma'
 import type { Opciones } from '@/lib/taller'
 
 export type Quien = Opciones['constructores'][number]
-export const COBRO = (q: Quien) => (q.modelo.endsWith('-free') ? tr('pantalla-resto-2.quien.cobro.gratis') : q.modelo.startsWith('opencode-go/') ? tr('pantalla-resto-2.quien.cobro.opencode_go') : q.agente === 'codex' ? tr('pantalla-resto-2.quien.cobro.codex') : tr('pantalla-resto-2.quien.cobro.claude'))
+export const COBRO = (q: Quien) => (q.modelo.startsWith('local/') ? tr('ia-local.cobro') : q.modelo.endsWith('-free') ? tr('pantalla-resto-2.quien.cobro.gratis') : q.modelo.startsWith('opencode-go/') ? tr('pantalla-resto-2.quien.cobro.opencode_go') : q.agente === 'codex' ? tr('pantalla-resto-2.quien.cobro.codex') : tr('pantalla-resto-2.quien.cobro.claude'))
 export function QuienConstruye({ quienes, valor, alElegir, leyenda = tr('pantalla-resto-2.quien.leyenda') }: { quienes: Quien[]; valor: string; alElegir: (modelo: string) => void; leyenda?: string }) {
   const q = quienes.find((x) => x.modelo === valor)
   return (

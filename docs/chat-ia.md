@@ -24,6 +24,10 @@ Medido el 2026-12-20 en este Linux: Claude Code 2.1.353 y OpenCode 1.18.35. Cost
 - El encierro tiene su propia red: desde afuera no se llega al puerto de `serve`. Por eso adentro corre un puente chico (`node -e`, en `chat.ts`) que habla con `serve` y pasa pedidos y eventos por stdin/stdout.
 - Ojo: un comando que la persona permitió podría llamar al mismo `serve` y darse permisos. El límite de verdad es el encierro; los permisos son para que la persona vea y decida.
 
+## Una IA de este computador
+
+Va por OpenCode, con su propia configuración y sin internet: ver [ia-local.md](ia-local.md). Sus conversaciones se guardan aparte (`<app>-opencode-local`), y al cambiar entre ella y una de internet se parte una conversación nueva del programa.
+
 ## Codex
 
 Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una cuenta de ChatGPT, también la gratis, que tiene un cupo limitado.

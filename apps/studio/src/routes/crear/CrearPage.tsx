@@ -179,7 +179,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
             <>
               <QuienConstruye quienes={op.constructores} valor={d.modelo} alElegir={(modelo) => setD({ ...d, modelo })} leyenda={dos.si ? tr('pantalla-equipo.elegir.a') : undefined} />
               <OpcionDosIa d={dos} />
-              <p className="pt-4 text-sm text-muted-foreground">{tr('pantalla-crear.formulario.aviso')}</p>
+              <p className="pt-4 text-sm text-muted-foreground">{tr(d.modelo.startsWith('local/') ? 'ia-local.crear.aviso' : 'pantalla-crear.formulario.aviso')}</p>
               {error && <Dicho>{error}</Dicho>}
               <Button type="submit" variant="primary" size="lg" className="w-full" disabled={enviando || !d.nombre.trim() || (dos.si && !dos.cuerpo)}>
                 <span className="truncate">{enviando ? tr('pantalla-crear.formulario.empezando') : tr('pantalla-crear.formulario.crear', { nombre: d.nombre.trim() || tr('pantalla-crear.mi_app') })}</span>

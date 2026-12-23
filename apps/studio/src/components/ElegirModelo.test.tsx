@@ -13,7 +13,7 @@ afterEach(() => useIdioma.getState().poner('es'))
 
 describe('cada IA en su grupo', () => {
   it('Claude y Codex tienen el suyo; las de OpenCode, según el modelo', () => {
-    expect([codex, claude, ia('opencode', 'opencode/x-free'), ia('opencode', 'opencode-go/x'), ia('opencode', 'otro/x')].map(grupoDe)).toEqual(['codex', 'claude', 'gratis', 'plan', 'uso'])
+    expect([codex, claude, ia('opencode', 'opencode/x-free'), ia('opencode', 'opencode-go/x'), ia('opencode', 'otro/x'), ia('opencode', 'local/ollama-11434/x-free')].map(grupoDe)).toEqual(['codex', 'claude', 'gratis', 'plan', 'uso', 'local'])
   })
   it('el nombre del grupo dice qué programa es, en los tres idiomas', () => {
     for (const x of Object.values(TEXTOS)) for (const [g, n] of [['claude', /^Claude/], ['codex', /^Codex.*ChatGPT/], ['gratis', /^OpenCode/], ['plan', /^OpenCode Go/]] as const) expect(x[`pantalla-barrido.ia.${g}`]).toMatch(n)
@@ -28,6 +28,14 @@ describe('cada IA en su grupo', () => {
   })
 })
 
+it('una IA de este computador dice que es gratis y que nada sale, y no se sigue en la terminal', () => {
+  for (const i of ['es', 'en', 'zh'] as const) {
+    useIdioma.getState().poner(i)
+    expect(COBRO(ia('opencode', 'local/ollama-11434/qwen3:8b'))).toBe(TEXTOS[i]['ia-local.cobro'])
+  }
+  expect(sigueEnTerminal('opencode', 'local/ollama-11434/qwen3:8b')).toBe(false)
+})
+
 it('«Abrir en la terminal» no se ofrece con Codex: la terminal no encontraría esa conversación', () => {
-  expect(['claude', 'opencode', 'codex'].map(sigueEnTerminal)).toEqual([true, true, false])
+  expect(['claude', 'opencode', 'codex'].map((x) => sigueEnTerminal(x))).toEqual([true, true, false])
 })

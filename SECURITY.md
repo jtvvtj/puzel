@@ -24,6 +24,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - Sale a internet solo por https y a direcciones públicas. No llega a los programas de tu computador (una base de datos local, por ejemplo) ni a tu red.
 - Recibe únicamente la clave del servicio que elegiste. De Claude Code y de Codex recibe solo un pase temporal, no el que renueva la sesión.
 - Si trabajan dos IA ([guía](docs/dos-ia.md)), lo que una tarea no debe tocar queda cerrado para escribir, y la que planifica o revisa no puede escribir en la app.
+- Con una [IA de tu propio computador](docs/ia-local.md) no hay internet, salvo `registry.npmjs.org` si dejas que baje paquetes. La única puerta a tu computador es conversar con el modelo elegido: el pedido se arma de nuevo afuera del encierro, sin direcciones que el servidor pueda abrir. No recibe claves de ningún servicio.
 - Si el sistema no permite aislarlo, no arranca. `PUZEL_SIN_ENCIERRO=1` lo salta bajo tu responsabilidad.
 
 **En la terminal del programa de escritorio,** Claude Code y OpenCode abren con ese mismo encierro, viendo solo la carpeta de tu app. Se puede apagar. Ahí Codex y la terminal vacía no van encerrados: ven todo tu computador, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.
@@ -39,6 +40,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 ## Qué no cubre
 
 - El asistente puede leer la clave del servicio que elegiste y lo que le escribas: los necesita para trabajar. Como tiene internet, un asistente malicioso podría enviarlos a otro lado.
+- Puzel deja fuera los modelos de internet que Ollama y Jan muestran en su lista, pero no puede saber si otro programa tuyo reenvía los pedidos, ni si LM Studio usa un modelo de otro equipo tuyo (LM Link).
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.
 - Que Ciberseguridad no encuentre nada no significa que no haya fallas.

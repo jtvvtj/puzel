@@ -16,6 +16,7 @@ import { abiertaDe, carpetaDe } from './abiertas'
 import { safeTarget } from './add'
 import { cambioTranquilo } from './delicados'
 import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
+import { esLocal, iaLocalDe, type IaPreparada } from './ia-local'
 import { misReglasPara, NoSeGuarda } from './mis-reglas/datos'
 import { abrirCodex } from './chat-codex'
 import { cobroDe, pagaPorUso, QUE_ES_EL_COBRO } from './gasto'
@@ -444,6 +445,8 @@ export interface Abrir {
   mcpConfig?: string
   /** el puente de servicios (cuentas de Vercel, Supabase…), si la app usa alguna: el MCP y su relevo en la red del encierro */
   servicios?: { mcp: { command: string; args: string[] }; enRed: (carpeta: string) => Promise<() => void> }
+  /** con una IA de este computador: por dónde llega a ella */
+  local?: IaPreparada
   /** cada salida traducida; `cerrado` cuando el programa termina */
   alSalir: (s: Salida) => void
   alCerrar: (problema: string) => void
@@ -463,7 +466,7 @@ const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_S
 export async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
   const e0 = process.env.PUZEL_SIN_ENCIERRO
     ? sinEncerrar(o.agente, args, entornoAgente())
-    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, ...(o.local ? { local: o.local } : {}), conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
   const e = o.agente === 'opencode' ? conPuente(e0) : e0
   const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
   return { h, e }
@@ -544,7 +547,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
   const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0', '--print-logs', '--log-level', 'ERROR'], {
     // el opencode.json de la carpeta no se lee: la configuración es solo la de Puzel
     OPENCODE_DISABLE_PROJECT_CONFIG: '1',
-    OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission, mcp: { ...(o.mcp && o.permisos === 'todo' ? { puzel: { type: 'local', command: o.mcp, enabled: true, timeout: 600_000 } } : {}), ...(o.servicios ? { servicios: { type: 'local', command: [o.servicios.mcp.command, ...o.servicios.mcp.args], enabled: true, timeout: 600_000 } } : {}) } }),
+    OPENCODE_CONFIG_CONTENT: JSON.stringify({ ...o.local?.config, permission, mcp: { ...(o.mcp && o.permisos === 'todo' ? { puzel: { type: 'local', command: o.mcp, enabled: true, timeout: 600_000 } } : {}), ...(o.servicios ? { servicios: { type: 'local', command: [o.servicios.mcp.command, ...o.servicios.mcp.args], enabled: true, timeout: 600_000 } } : {}) } }),
   })
   const espera = new Map<number, (x: { s: number; b: any }) => void>()
   let n = 0
@@ -615,6 +618,8 @@ interface Vivo {
   permisos: Permisos
   /** las reglas de la persona con que se abrió: si cambian, se abre de nuevo y la conversación sigue */
   reglas: string
+  /** con una IA de este computador: si puede bajar paquetes. Si la persona lo cambia, se abre de nuevo */
+  paquetes: boolean
   prog: Programa | null
   abriendo: Promise<Programa> | null
   turno: Turno | null
@@ -753,7 +758,8 @@ export class Chats {
     // cambiar de IA en medio de una conversación: el programa nuevo no sabe lo anterior, así que se parte de nuevo
     if (x.agente !== undefined || x.modelo !== undefined) {
       const q = this.elegido(x)
-      if (q.agente !== c.agente) c.sesion = ''
+      // y lo dicho a la IA de este computador no se le manda después a una de internet
+      if (q.agente !== c.agente || esLocal(q.modelo) !== esLocal(c.modelo)) c.sesion = ''
       Object.assign(c, q)
     }
     if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
@@ -770,7 +776,8 @@ export class Chats {
     clearTimeout(v.reposo)
     v.latido = setInterval(() => {
       t.silencio += 5000
-      if (t.silencio >= (this.g.silencio ?? 10 * 60_000)) this.cortar(app, tr('chat.error.silencio'))
+      // una IA en el propio computador puede tardar mucho en decir la primera palabra
+      if (t.silencio >= (this.g.silencio ?? (esLocal(c.modelo) ? 30 : 10) * 60_000)) this.cortar(app, tr('chat.error.silencio'))
     }, Math.min(5000, this.g.silencio ?? 5000))
     try {
       const prog = await this.programa(app, v, dir)
@@ -812,9 +819,10 @@ export class Chats {
   private vivoPara(app: string, c: Conversacion): Vivo {
     const v = this.vivos.get(app)
     const reglas = this.reglasDe(app)
-    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas) return v
+    const paquetes = esLocal(c.modelo) && iaLocalDe(this.t.raiz).conPaquetes
+    if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes) return v
     if (v) this.cerrarVivo(app)
-    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, prog: null, abriendo: null, turno: null }
+    const nuevo: Vivo = { app, conv: c.id, agente: c.agente, modelo: c.modelo, permisos: c.permisos, reglas, paquetes, prog: null, abriendo: null, turno: null }
     this.vivos.set(app, nuevo)
     return nuevo
   }
@@ -833,10 +841,12 @@ export class Chats {
         mcpConfig = join(this.dirChats(app), 'mcp.json')
         writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { ...(command ? { puzel: { command, args } } : {}), ...(servicios ? { servicios: servicios.mcp } : {}) } }), { mode: 0o600 })
       }
-      const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}`)
+      // lo conversado con la IA de este computador se guarda aparte: las otras, que son de internet, no lo ven
+      const local = esLocal(v.modelo) ? await iaLocalDe(this.t.raiz).preparar(v.modelo) : undefined
+      const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}${local ? '-local' : ''}`)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}),
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}), ...(local ? { local } : {}),
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }

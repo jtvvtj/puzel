@@ -8,7 +8,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { entradaCodex, RED_CODEX } from '../codex'
-import { encerrarAgente, sinEncerrar, UNA_VEZ } from '../encierro-agente'
+import type { IaPreparada } from '../ia-local'
+import { configDe, encerrarAgente, sinEncerrar, UNA_VEZ } from '../encierro-agente'
 import { t as tr } from '../idioma'
 import type { AgentName } from '../open'
 import { entornoAgente, limiteAgotado, traducir } from '../taller'
@@ -66,6 +67,8 @@ export interface Pedida {
   modelo: string
   texto: string
   abierta: boolean
+  /** si es una IA de este computador: por dónde llega a ella */
+  local?: IaPreparada
   /** cada vez que suma uso. false: llegó al tope y se corta */
   gasto: (usd: number, tokens: number) => boolean
 }
@@ -95,13 +98,13 @@ export async function pedirPropuesta(o: Pedida): Promise<Propuesta> {
         : ['run', p, '--format', 'json', '--model', o.modelo, '--dir', copia, '--print-logs', '--log-level', 'ERROR']
     // la sesión va por la entrada del programa, y antes que el encierro: si falta, no hay nada que limpiar
     const entrega = o.agente === 'codex' ? `${JSON.stringify({ entrada: await entradaCodex(), modelo: o.modelo, pedido: p })}\n` : ''
-    const e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(o.agente, args, entornoAgente()) : await encerrarAgente(copia, o.agente, o.modelo, args, o.agente === 'codex' ? { soloLeer: true, solo: RED_CODEX } : {})
+    const e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(o.agente, args, entornoAgente()) : await encerrarAgente(copia, o.agente, o.modelo, args, o.agente === 'codex' ? { soloLeer: true, solo: RED_CODEX } : { local: o.local })
     return await new Promise<Propuesta>((ok) => {
       const h = spawn(e.cmd, e.args, {
         cwd: copia,
         detached: true,
         stdio: [entrega ? 'pipe' : 'ignore', 'pipe', 'pipe'],
-        env: { ...e.env, PWD: copia, OPENCODE_DISABLE_PROJECT_CONFIG: '1', OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny', bash: 'deny', edit: 'deny', webfetch: 'deny', websearch: 'deny', task: 'deny' } }) },
+        env: { ...e.env, PWD: copia, OPENCODE_DISABLE_PROJECT_CONFIG: '1', OPENCODE_CONFIG_CONTENT: configDe(e, { permission: { external_directory: 'deny', bash: 'deny', edit: 'deny', webfetch: 'deny', websearch: 'deny', task: 'deny' } }) },
       })
       vivos.add(h)
       h.stdin?.on('error', () => {}) // se cerró antes de leer: lo cuenta su salida
@@ -112,7 +115,7 @@ export async function pedirPropuesta(o: Pedida): Promise<Propuesta> {
         fallo ||= por
         matar(h)
       }
-      const reloj = setTimeout(() => cortar(f('tardo')), PLAZO)
+      const reloj = setTimeout(() => cortar(f('tardo')), PLAZO * (o.local ? 3 : 1))
       const lineas = (g: (l: string) => void) => {
         let resto = ''
         return (x: Buffer) => {
