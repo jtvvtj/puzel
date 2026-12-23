@@ -14,7 +14,7 @@ import { chat, sigueEnTerminal, tituloDeChat, useConversacion, useListaChat, typ
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
-import { arrobaEn, ListaArchivos, ponMencion, type Arroba } from './chat/Mencion'
+import { arrobaEn, ID_LISTA, ListaArchivos, ponMencion, type Arroba } from './chat/Mencion'
 import { miniatura } from './chat/miniatura'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
@@ -65,12 +65,16 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const [permisos, setPermisos] = useState<Permisos>('cambios')
   const [texto, setTexto] = useState('')
   const [adjuntos, setAdjuntos] = useState<AdjuntoChat[]>([])
+  const ultimos = useRef(adjuntos)
+  ultimos.current = adjuntos
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [verLista, setVerLista] = useState(false)
   const [arroba, setArroba] = useState<Arroba | null>(null)
   const [grande, setGrande] = useState<{ nombre: string; src: string } | null>(null)
   const [encima, setEncima] = useState(false)
+  const [marcada, setMarcada] = useState<string>()
+  const [cargando, setCargando] = useState(0)
   const cuadro = useRef<HTMLTextAreaElement>(null)
   const teclas = useRef<((e: KeyboardEvent) => boolean) | null>(null)
   const abajo = useRef<HTMLDivElement>(null)
@@ -125,7 +129,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   }
   const enviar = async () => {
     const t = texto.trim()
-    if ((!t && !adjuntos.length) || enviando || !programa) return
+    if ((!t && !adjuntos.length) || enviando || cargando || !programa) return
     setEnviando(true)
     setError('')
     try {
@@ -146,37 +150,60 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
       setEnviando(false)
     }
   }
-  const agregar = (a: AdjuntoChat) => setAdjuntos((xs) => (xs.some((x) => JSON.stringify(x) === JSON.stringify(a)) ? xs : [...xs, a]))
-  const imagenes = (fs: FileList | File[]) => {
-    for (const f of Array.from(fs)) {
-      if (!/^image\/(png|jpeg|webp|gif)$/.test(f.type)) continue
-      if (f.size > 5_000_000) {
-        setError(t('pantalla-chat.chat.imagen_grande'))
-        continue
+  // lo mismo que revisa el motor, dicho antes de enviar: 8 adjuntos, y que todo quepa en un pedido
+  const agregar = (...nuevos: AdjuntoChat[]) => {
+    const xs = [...ultimos.current]
+    for (const a of nuevos) {
+      if (xs.some((x) => JSON.stringify(x) === JSON.stringify(a))) continue
+      if (xs.length >= 8 || [...xs, a].reduce((n, x) => n + (x.tipo === 'imagen' ? x.datos.length : 0), 0) > 26_000_000) {
+        setError(t('pantalla-chat.chat.muchos_adjuntos'))
+        break
       }
-      const r = new FileReader()
-      r.onload = async () => {
-        const entera = String(r.result)
+      xs.push(a)
+    }
+    ultimos.current = xs
+    setAdjuntos(xs)
+  }
+  const imagenes = async (fs: FileList | File[]) => {
+    const todas = Array.from(fs).filter((f) => /^image\/(png|jpeg|webp|gif)$/.test(f.type))
+    const buenas = todas.filter((f) => f.size <= 5_000_000)
+    if (buenas.length < todas.length) setError(t('pantalla-chat.chat.imagen_grande'))
+    if (!buenas.length) return
+    // juntas y en el orden en que se eligieron; mientras cargan no se envía
+    setCargando((n) => n + 1)
+    try {
+      const xs = await Promise.all(buenas.map(async (f): Promise<AdjuntoChat> => {
+        const entera = await new Promise<string>((ok, no) => {
+          const r = new FileReader()
+          r.onload = () => ok(String(r.result))
+          r.onerror = () => no(r.error)
+          r.readAsDataURL(f)
+        })
         const mini = await miniatura(entera)
-        agregar({ tipo: 'imagen', nombre: f.name || t('pantalla-chat.chat.imagen_pegada'), mime: f.type, datos: entera.split(',')[1] ?? '', ...(mini ? { mini } : {}) })
-      }
-      r.readAsDataURL(f)
+        return { tipo: 'imagen', nombre: f.name || t('pantalla-chat.chat.imagen_pegada'), mime: f.type, datos: entera.split(',')[1] ?? '', ...(mini ? { mini } : {}) }
+      }))
+      agregar(...xs)
+    } catch (e) {
+      setError(textoDe(e))
+    } finally {
+      setCargando((n) => n - 1)
     }
   }
   const alPegar = (e: ClipboardEvent) => {
     const fs = Array.from(e.clipboardData.files).filter((f) => f.type.startsWith('image/'))
-    if (fs.length) (e.preventDefault(), imagenes(fs))
+    if (fs.length) (e.preventDefault(), void imagenes(fs))
   }
   // arrastrar una imagen hasta el chat
   const alSoltar = (e: DragEvent) => {
     setEncima(false)
+    setError('')
     // una carpeta sigue de largo: soltarla en Puzel la abre
     if (!e.dataTransfer.types.includes('Files') || e.dataTransfer.items[0]?.webkitGetAsEntry()?.isDirectory) return
     e.preventDefault()
     e.stopPropagation()
     const fs = Array.from(e.dataTransfer.files)
     if (fs.some((f) => !/^image\/(png|jpeg|webp|gif)$/.test(f.type))) setError(t('pantalla-chat.chat.solo_imagenes'))
-    imagenes(fs)
+    void imagenes(fs)
   }
   const mirarArroba = () => {
     const c = cuadro.current
@@ -296,7 +323,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             {adjuntos.map((a, i) => a.tipo === 'imagen' && a.mini ? (
               <span key={i} className="relative">
                 <button type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => setGrande({ nombre: a.nombre, src: `data:${a.mime};base64,${a.datos}` })} className="block size-16 cursor-zoom-in overflow-hidden rounded-md bg-[var(--boton-gris)]">
-                  <img src={a.mini} alt="" className="size-full object-cover" />
+                  <img src={a.mini} alt="" draggable={false} className="size-full object-cover" />
                 </button>
                 <button type="button" className="absolute top-0.5 right-0.5 rounded bg-black/70 p-0.5 text-white hover:bg-black" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
                   <L.X className="size-3" />
@@ -324,7 +351,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
           </div>
         )}
         <div className="relative rounded-lg bg-[var(--campo)] focus-within:ring-2 focus-within:ring-ring">
-          {arroba && <ListaArchivos app={app} busca={arroba.busca} actual={archivoActual} alElegir={mencionar} alCerrar={() => setArroba(null)} teclas={teclas} />}
+          {arroba && <ListaArchivos app={app} busca={arroba.busca} actual={archivoActual} alElegir={mencionar} alCerrar={() => setArroba(null)} alMarcar={setMarcada} teclas={teclas} />}
           <label htmlFor={`chat-${app}`} className="sr-only">
             {t('pantalla-chat.chat.escribele')}
           </label>
@@ -337,6 +364,12 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             value={texto}
             onChange={(e) => (setTexto(e.target.value), mirarArroba())}
             onClick={mirarArroba}
+            onKeyUp={(e) => ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key) && mirarArroba()}
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded={!!arroba}
+            aria-controls={arroba ? ID_LISTA : undefined}
+            aria-activedescendant={arroba ? marcada : undefined}
             onBlur={() => setArroba(null)}
             onPaste={alPegar}
             onKeyDown={(e) => {
@@ -346,7 +379,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
           />
           <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1.5">
             <label className="relative cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-[var(--boton-gris)] hover:text-foreground" title={t('pantalla-chat.chat.adjuntar_imagen')}>
-              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only" onChange={(e) => (e.target.files && imagenes(e.target.files), (e.target.value = ''))} />
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple className="sr-only" onChange={(e) => (e.target.files && void imagenes([...e.target.files]), (e.target.value = ''))} />
               <L.ImagePlus className="size-4" aria-hidden />
               <span className="sr-only">{t('pantalla-chat.chat.adjuntar_imagen')}</span>
             </label>
@@ -361,7 +394,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
                 <L.Square className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.detener')}
               </Button>
             ) : (
-              <Button size="sm" variant="primary" disabled={enviando || otraTrabajando || !programa || (!texto.trim() && !adjuntos.length)} onClick={() => void enviar()}>
+              <Button size="sm" variant="primary" disabled={enviando || !!cargando || otraTrabajando || !programa || (!texto.trim() && !adjuntos.length)} onClick={() => void enviar()}>
                 <L.Send className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.enviar')}
               </Button>
             )}
@@ -404,7 +437,7 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder, onAgran
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {e.adjuntos.map((a, i) => a.mini && (
                       <button key={i} type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => onAgrandar({ nombre: a.nombre, src: a.mini! })} className="block cursor-zoom-in overflow-hidden rounded-md">
-                        <img src={a.mini} alt="" className="max-h-32 max-w-full object-contain" />
+                        <img src={a.mini} alt="" draggable={false} className="max-h-32 max-w-full object-contain" />
                       </button>
                     ))}
                   </div>

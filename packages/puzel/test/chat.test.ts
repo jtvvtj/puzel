@@ -331,6 +331,8 @@ it('la IA conoce el menú de Puzel con los nombres que ve la persona', () => {
       expect(menuParaIa()).toContain(`«${t('pantalla-marco.menu.ciberseguridad')}»`)
       expect(menuParaIa()).not.toMatch(/pantalla-marco|tienda\.menu/)
     }
+    ponerIdioma('es')
+    expect([menuParaIa(), menuParaIa(true)].map((x) => /«Terminar»|«Mapa de piezas»/.test(x))).toEqual([true, false])
   } finally {
     ponerIdioma('es')
   }

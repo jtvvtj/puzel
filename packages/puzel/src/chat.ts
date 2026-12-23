@@ -72,23 +72,24 @@ export interface Ganchos {
 }
 
 const PIDE = 'Responde en el idioma en que te escriben, con palabras simples y sin jerga: la persona no programa. Explica en una o dos frases qué cambiaste y por qué.'
-/** Qué hay en el menú de Puzel, con los nombres que ve la persona en su idioma: la IA puede mandarla al lugar correcto. */
-export function menuParaIa(): string {
+/** Qué hay en el menú de Puzel, con los nombres que ve la persona en su idioma: la IA puede mandarla al lugar correcto.
+ *  `suya`: una carpeta que ella abrió; su menú trae menos secciones (Marco.tsx). */
+export function menuParaIa(suya = false): string {
   const m = (k: string) => `«${tr(k)}»`
   const M = (k: string) => m(`pantalla-marco.menu.${k}`)
   return `Conversas dentro de Puzel, al lado de la app de la persona. Puzel tiene además estas secciones en su menú: ${[
-    `${M('terminar')} (lo que le falta a la app y cómo ponerla en internet)`,
+    !suya && `${M('terminar')} (lo que le falta a la app y cómo ponerla en internet)`,
     `${M('revisar')} (comprueba reglas de calidad y las reglas propias de la persona)`,
     `${M('ciberseguridad')} (busca fallas de seguridad en una copia)`,
     `${M('notas')} (recordatorios de la persona)`,
-    `${M('mapa_piezas')} y ${M('arquitectura')} (cómo está armada la app)`,
+    `${suya ? '' : `${M('mapa_piezas')} y `}${M('arquitectura')} (cómo está armada la app)`,
     `${m('pantalla-marco.riel.piezas')} (biblioteca de componentes)`,
     `${M('disenar')} (armar una página arrastrando)`,
     `${M('hechas')} (partir de una app que ya existe)`,
     `${m('tienda.menu')} (pagos, correos, envíos y otros servicios)`,
     `${M('conectar')} (cuentas de las IA y de los servicios para publicar)`,
     `${M('ajustes')}`,
-  ].join('; ')}. Si te preguntan dónde se hace algo, o conviene hacerlo ahí, nombra la sección. Tú no puedes abrirlas ni ver lo que muestran: no digas que lo hiciste. Lo que puedas resolver aquí, resuélvelo aquí.`
+  ].filter(Boolean).join('; ')}. Si te preguntan dónde se hace algo, o conviene hacerlo ahí, nombra la sección. Tú no puedes abrirlas ni ver lo que muestran: no digas que lo hiciste. Lo que puedas resolver aquí, resuélvelo aquí.`
 }
 const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
 const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode', codex: '.codex/sessions' } as const
@@ -817,7 +818,7 @@ export class Chats {
       const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}`)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}),
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}),
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }

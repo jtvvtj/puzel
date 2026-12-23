@@ -47,11 +47,11 @@ export async function abrirEnTerminal(x: { agente: string; modelo: string; sesio
   setTimeout(() => pe().enviar({ t: 'escribir', id, d: `opencode -s ${x.sesion}${modelo}\r` }), 900)
 }
 
-export function LadoIa({ ancho, ponerAncho, ...chat }: ChatProps & { ancho: number; ponerAncho: (n: number) => void }) {
+export function LadoIa({ ancho, ponerAncho, ...chat }: ChatProps & { /** sin él, todo el ancho que haya */ ancho?: number; ponerAncho: (n: number) => void }) {
   const t = useT()
   return (
-    <div className="relative flex h-full min-h-0 max-w-full min-w-0 @max-[560px]/archivos:w-full!" style={{ width: ancho }}>
-      <Divisor ancho={ancho} ponerAncho={ponerAncho} min={MIN} max={MAX} inicial={INICIAL} etiqueta={t('pantalla-chat.lado.achicar')} lado="derecha" />
+    <div className="relative flex h-full min-h-0 max-w-full min-w-0" style={{ width: ancho ?? '100%' }}>
+      {ancho !== undefined && <Divisor ancho={ancho} ponerAncho={ponerAncho} min={MIN} max={MAX} inicial={INICIAL} etiqueta={t('pantalla-chat.lado.achicar')} lado="derecha" />}
       <Chat {...chat} onAbrirEnTerminal={chat.onAbrirEnTerminal ?? ((x) => void abrirEnTerminal(x))} className="w-full" />
     </div>
   )

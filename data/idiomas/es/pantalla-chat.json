@@ -30,6 +30,7 @@
   "pantalla-chat.chat.mencionar": "Mencionar un archivo (@)",
   "pantalla-chat.chat.menos_centavo": "menos de 1 centavo de dólar",
   "pantalla-chat.chat.minutos": "{n} min",
+  "pantalla-chat.chat.muchos_adjuntos": "No caben más adjuntos en este mensaje: son 8 como máximo, y las imágenes no pueden pesar tanto juntas.",
   "pantalla-chat.chat.no_resulto": "No resultó",
   "pantalla-chat.chat.nueva_conversacion": "Nueva conversación",
   "pantalla-chat.chat.nuevo": "nuevo",

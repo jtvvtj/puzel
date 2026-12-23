@@ -30,6 +30,7 @@
   "pantalla-chat.chat.mencionar": "提及文件 (@)",
   "pantalla-chat.chat.menos_centavo": "不到 1 美分",
   "pantalla-chat.chat.minutos": "{n} 分钟",
+  "pantalla-chat.chat.muchos_adjuntos": "此消息无法再添加附件：最多 8 个，且图片总大小不能过大。",
   "pantalla-chat.chat.no_resulto": "失败",
   "pantalla-chat.chat.nueva_conversacion": "新对话",
   "pantalla-chat.chat.nuevo": "新建",
