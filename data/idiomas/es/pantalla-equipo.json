@@ -59,6 +59,7 @@
   "pantalla-equipo.tarea.cambiar_n": "Cambiar la tarea {n}",
   "pantalla-equipo.tarea.quitar": "Quitar la tarea {n}",
   "pantalla-equipo.tarea.agregar": "Agregar una tarea",
+  "pantalla-equipo.tarea.instrucciones": "Lo que se le pedirá a la IA, completo",
   "pantalla-equipo.tarea.listo": "Listo",
   "pantalla-equipo.tarea.estado.por_hacer": "Por hacer",
   "pantalla-equipo.tarea.estado.en_curso": "Haciéndose ahora",

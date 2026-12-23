@@ -7,8 +7,8 @@ import type { Cuaderno, Tarea } from './cuaderno'
 /** Aunque la IA no la marque: cuentas, pagos, permisos y datos esperan a la principal. */
 const DELICADO = /\b(cuentas?|contrase[ñn]as?|sesi[oó]n(es)?|login|auth\w*|pagos?|pagar|cobr\w+|reembols\w+|tarjetas? de (cr[eé]dito|d[eé]bito)|permisos?|roles?|admin\w*|migraci[oó]n(es)?|bases? de datos|esquema|datos (de|personales)|borrar (datos|cuentas?)|claves?|secretos?|password|payments?|permissions?)\b/i
 export const esDelicada = (texto: string) => DELICADO.test(texto)
-/** En instrucciones largas, nombrar la «sesión» o un «esquema» de colores es de paso. Esto otro no. */
-const MUY_DELICADO = /\b(contrase[ñn]as?|auth\w*|pagos?|pagar|cobr(o|ar|os)|reembols\w+|tarjetas? de (cr[eé]dito|d[eé]bito)|permisos?|migraci[oó]n(es)?|bases? de datos|datos personales|borrar (datos|cuentas?)|secretos?|password|payments?|permissions?)\b/i
+/** En instrucciones largas hay dos palabras que se nombran de paso: «si no hay sesión» y un «esquema» de colores. Solo esas se perdonan. */
+const DE_PASADA = /\b((si|cuando|haya|sin|con|no|hay|tiene) (hay |haya )?(una )?sesi[oó]n(es)?|esquemas? de colou?r(es)?)\b/gi
 
 export const MAX_TAREAS = 20
 /** Un argumento de un programa tiene un largo máximo, y leer de más gasta cupo. */
@@ -81,7 +81,7 @@ export function calza(ruta: string, patron: string): boolean {
 export const prohibidos = (archivos: string[], noTocar: string[]): string[] => archivos.filter((a) => noTocar.some((r) => calza(a, r)))
 
 /** Las tareas de un plan, o null si algo no calza. `persona`: las edita ella, y lo que diga de delicada vale. */
-export function leerTareas(x: unknown, persona = false, existe: Existe = () => false): Tarea[] | null {
+export function leerTareas(x: unknown, persona = false, existe: Existe = () => false, /** solo lo pide la orquestación */ conResumen = persona): Tarea[] | null {
   if (!Array.isArray(x) || !x.length || x.length > MAX_TAREAS) return null
   const ts: Tarea[] = []
   for (const [i, t] of x.entries()) {
@@ -91,13 +91,13 @@ export function leerTareas(x: unknown, persona = false, existe: Existe = () => f
     // solo tareas de más arriba: así nunca se esperan en círculo
     if (!titulo || !que || !comoSeSabe || !noTocar || !Array.isArray(necesita) || !necesita.every((n) => Number.isInteger(n) && n >= 1 && n <= i)) return null
     // la IA puede marcarla delicada, pero no quitarle la marca que pone Puzel
-    const resumen = texto(t.resumen, 400)
-    const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || (resumen ? esDelicada(`${titulo} ${resumen}`) || MUY_DELICADO.test(que) : esDelicada(`${titulo} ${que}`))
+    const resumen = conResumen ? texto(t.resumen, 400) : ''
+    const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || esDelicada(`${titulo} ${resumen} ${resumen ? que.replace(DE_PASADA, ' ') : que}`)
     ts.push({ id: i + 1, titulo, que, ...(resumen ? { resumen } : {}), noTocar, comoSeSabe, delicada, necesita: [...new Set(necesita as number[])], estado: 'por_hacer', intentos: [], perdonados: 0, devoluciones: 0, empezada: false })
   }
   return ts
 }
-export const leerPlan = (dijo: string, existe?: Existe): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas, false, existe)
+export const leerPlan = (dijo: string, existe?: Existe, conResumen = false): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas, false, existe, conResumen)
 
 export interface Veredicto { veredicto: 'aprueba' | 'corrige' | 'devuelve'; porque: string }
 export const leerVeredicto = (dijo: string): Veredicto | null => unVeredicto(json(dijo))

@@ -59,6 +59,7 @@
   "pantalla-equipo.tarea.cambiar_n": "Change task {n}",
   "pantalla-equipo.tarea.quitar": "Remove task {n}",
   "pantalla-equipo.tarea.agregar": "Add a task",
+  "pantalla-equipo.tarea.instrucciones": "Exactly what the AI will be asked to do",
   "pantalla-equipo.tarea.listo": "Done",
   "pantalla-equipo.tarea.estado.por_hacer": "To do",
   "pantalla-equipo.tarea.estado.en_curso": "In progress",

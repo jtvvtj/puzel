@@ -59,6 +59,7 @@
   "pantalla-equipo.tarea.cambiar_n": "修改任务 {n}",
   "pantalla-equipo.tarea.quitar": "删除任务 {n}",
   "pantalla-equipo.tarea.agregar": "添加任务",
+  "pantalla-equipo.tarea.instrucciones": "将发给 AI 的完整指令",
   "pantalla-equipo.tarea.listo": "完成",
   "pantalla-equipo.tarea.estado.por_hacer": "待做",
   "pantalla-equipo.tarea.estado.en_curso": "进行中",
