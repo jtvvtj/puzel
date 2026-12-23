@@ -64,6 +64,9 @@ export interface Conversacion {
   turno: number
   n: number
   eventos: Evento[]
+  /** alguna vez habló aquí una IA de este computador, o una con acceso al correo o Notion: el celular no muestra nada (celular/reservada.ts) */
+  local?: true
+  cuentas?: true
 }
 export interface Ganchos {
   /** antes de cada mensaje (puntos de regreso, vigía). Si lanza un Aviso, el mensaje no se envía */
@@ -750,7 +753,7 @@ export class Chats {
       .map((f) => {
         try {
           const c = this.leer(app, f.slice(0, -5))
-          return { id: c.id, titulo: c.titulo, cambiado: c.cambiado, agente: c.agente, modelo: c.modelo, costo: c.costo }
+          return { id: c.id, titulo: c.titulo, cambiado: c.cambiado, agente: c.agente, modelo: c.modelo, costo: c.costo, ...(c.local ? { local: c.local } : {}), ...(c.cuentas ? { cuentas: c.cuentas } : {}) }
         } catch {
           return null
         }
@@ -887,6 +890,8 @@ export class Chats {
     const v = this.vivoPara(app, c)
     const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
     v.turno = t
+    if (esLocal(c.modelo)) c.local = true
+    if (v.correo) c.cuentas = true
     this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta, ...(a.tipo === 'imagen' && a.mini ? { mini: a.mini } : {}) })) })
     if (sinLoLeido) this.emitir(app, c, { tipo: 'paso', id: `otra-ia-${c.turno}`, frase: tr('chat.otra_ia_sin_lo_leido'), estado: 'listo' })
     this.guardar(app, c)

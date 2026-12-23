@@ -44,9 +44,12 @@ Cualquier otro se permite en Puzel, en tu computador. También si trae comillas,
 
 ## Tu privacidad
 
+- **Tu correo, tu Notion y la IA de tu computador no salen por aquí.** Si una app puede usar tu correo o tu Notion, ya los leyó, o trabaja con una [IA de tu computador](ia-local.md), puedes pedirle cosas, pero de vuelta llega solo un aviso fijo: terminó, o espera tu respuesta. Lo demás se ve y se contesta en Puzel. Lo que tú escribes sí pasa por Telegram.
+  - Con el correo y Notion se acaba al quitarle el acceso y la marca a la app en «Tus cuentas», y empezar otra conversación con `/nueva`.
+  - Con una IA de tu computador, al borrar sus conversaciones en esa app. Si la app se hizo con ella, queda así.
 - **Lo que escribas y lo que te responda pasa por los servidores de Telegram, y con los bots no va cifrado de punta a punta.** Tampoco escribas claves ahí.
 - Puzel tapa lo que reconoce como clave, correo o ruta de tu computador, y los valores de los `.env` de tu app. Reconoce mucho, no todo. Si no puede revisar todos los `.env` (por una carpeta sin permiso, por ejemplo), no manda nada de la app ni lo que diga la IA: solo te avisa que lo mires en Puzel.
-- Un archivo sale solo si lo pides. Los `.env`, las claves, las bases de datos, las planillas y los archivos ocultos no salen.
+- Un archivo sale solo si lo pides. Los `.env` y parecidos (`prod.env`, `env.local`, `.dev.vars`), las claves, las bases de datos, las planillas y los archivos ocultos no salen.
 - Si un permiso es muy largo, toca un archivo delicado o habría que tapar algo, desde el celular solo puedes decir que no. Se permite en Puzel.
 
 ## Si pierdes el teléfono
@@ -57,6 +60,7 @@ Si crees que alguien vio la clave del bot, cámbiala en @BotFather con `/revoke`
 
 ## Cuando algo no resulta
 
+- **«Dos IA están trabajando».** Mientras [dos IA](dos-ia.md) llevan una app, desde el celular solo puedes ver cómo va o pausarlas.
 - **«Otro programa está usando este bot».** Telegram le entrega los mensajes a un solo programa. Usa un bot solo para Puzel.
 - **El computador estaba apagado.** Lo que llegó hace más de 3 minutos no se hace solo: el bot te pregunta. Telegram guarda los mensajes 24 horas.
 - **Puzel se cerró a la mitad.** Al volver te avisa. No retoma solo, porque gasta.

@@ -5,13 +5,17 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { archivoLimpio, limpiador, reservado, valoresEnv } from '../../src/celular/limpio'
+import { appReservada } from '../../src/celular/reservada'
+import { archivoLimpio, esEnv, limpiador, reservado, valoresEnv } from '../../src/celular/limpio'
 import { partir } from '../../src/celular/mesa'
 import { rutasCelular } from '../../src/celular/rutas'
 import { Telegram, telegramDe } from '../../src/celular/telegram'
 import { ApiTelegram } from '../../src/celular/telegram-api'
 import { chatsDe } from '../../src/chat'
+import { marcarLeido, quitarMarca } from '../../src/correo-leido'
 import { ponerIdioma } from '../../src/idioma'
+import { puenteDe } from '../../src/puente-servicios'
+import { cuentasDe } from '../../src/servicios-cuentas'
 import { Taller } from '../../src/taller'
 import { ANA, CLAVE, INTRUSO, telegramFalso } from './telegram-falso'
 
@@ -409,7 +413,7 @@ describe('lo que sale hacia Telegram', () => {
     // varios archivos: basta uno delicado, o uno de fuera
     for (const r of [['src/a.ts', 'config/credentials.yml'], [`${d}/src/a.ts`, `${d}/.envrc`], ['/x/otra/a.ts'], ['../a.ts'], ['src/../.npmrc'], []]) expect([r, va(r)]).toEqual([r, false])
     expect(va([`${d}/src/a.ts`, 'src/b.ts'], "+import a from '../lib/a'\n+lista.map((x) => console.log(x))\n+.titulo { color: red }")).toBe(true)
-    for (const x of ["+leer('claves.json')", '+// ver config/credentials.yml', '+dotenv .env']) expect([x, va(['src/a.ts'], x)]).toEqual([x, false])
+    for (const x of ["+leer('claves.json')", '+// ver config/credentials.yml', '+dotenv .env', "+leer('a.example/id_rsa')"]) expect([x, va(['src/a.ts'], x)]).toEqual([x, false])
     expect(l.permitible({ rutas: ['src/a.ts'], detalle: '', incierto: true })).toBe(false)
     // con nombre de clave, aunque el valor no lo parezca
     expect(l.exacto('const clave = "hola-que-tal"')).toBeNull()
@@ -422,6 +426,26 @@ describe('lo que sale hacia Telegram', () => {
     expect(l.texto('usa perro ga… y sigue')).toBe('usa [oculto]… y sigue')
     expect(l.texto('un perro… y sigue')).toBe('un [oculto]… y sigue')
     expect(l.texto('nada que ver…')).toBe('nada que ver…')
+  })
+  it('un solo criterio dice qué es un .env: ni se manda, ni se nombra en un permiso, y sus valores se tapan', () => {
+    const d = unaApp(join(tmp, `r${++k}`))
+    const claves = ['.env', '.env.local', '.envrc', 'prod.env', 'prod.env.local', 'env.local', 'env.production', '.dev.vars', '.dev.vars.staging', 'PROD.ENV']
+    const ejemplos = ['.env.example', 'prod.env.example', 'env.local.example', '.dev.vars.example', 'sample.env']
+    const codigo = ['env.ts', 'env.d.ts', 'vite-env.d.ts', 'config.env.ts', 'app.env.d.ts', 'env.js', 'environment.json', 'enviar.local', 'env.test.ts']
+    mkdirSync(join(d, 'conf'))
+    for (const [i, n] of [...claves, ...ejemplos].entries()) writeFileSync(join(d, 'conf', n), `X=valor-numero-${i}-${n.length}\n`)
+    for (const n of codigo) writeFileSync(join(d, 'src', n), 'export const x = "valor-de-codigo-1"\n')
+    const l = limpiador(d)
+    const va = (detalle: string) => l.permitible({ rutas: ['src/a.ts'], detalle })
+    for (const [i, n] of claves.entries()) {
+      expect([n, esEnv(n), archivoLimpio(d, `conf/${n}`), l.permitible({ rutas: [`conf/${n}`], detalle: '' }), l.permitible({ comando: `ls conf/${n}`, detalle: '' })]).toEqual([n, true, 'reservado', false, false])
+      for (const x of [`+env_file: ${n}`, `+leer('${n}')`, `+cp conf/${n} x`, `-${n}`]) expect([x, va(x)]).toEqual([x, false])
+      expect([n, l.texto(`es valor-numero-${i}-${n.length}`)]).toEqual([n, 'es [oculto]'])
+    }
+    // los de ejemplo no se leen (sus valores no son claves) y se pueden nombrar, pero tampoco se mandan
+    for (const [i, n] of ejemplos.entries()) expect([n, archivoLimpio(d, `conf/${n}`), va(`+cp ${n} x`), va(`+leer('conf/${n}')`), l.texto(`es valor-numero-${i + claves.length}-${n.length}`)]).toEqual([n, 'reservado', true, true, `es valor-numero-${i + claves.length}-${n.length}`])
+    for (const n of codigo) expect([n, esEnv(n), typeof archivoLimpio(d, `src/${n}`), l.permitible({ rutas: [`src/${n}`], detalle: '' }), va(`+import x from './${n}'`)]).toEqual([n, false, 'object', true, true])
+    for (const x of ['+const a = process.env.PORT', '+if (!process.env.X_Y) {}', '+import.meta.env.VITE_URL', "+  'process.env.NODE_ENV': 1", '+c.env.DB.prepare(x)', '+Deno.env.get(x)']) expect([x, va(x)]).toEqual([x, true])
   })
   it('un comando largo con una clave: ni en el permiso ni en el avance sale un pedazo', async () => {
     const { tg, d } = await armar()
@@ -617,6 +641,169 @@ describe('lo que sale hacia Telegram', () => {
     expect(r.every((p) => p.length <= 101 && !/^[\uDC00-\uDFFF]|[\uD800-\uDBFF]$/.test(p))).toBe(true)
     expect(r.join('').replace(/\s/g, '')).toBe(x.replace(/\s/g, ''))
   })
+})
+
+describe('apps con tu correo, tu Notion o una IA de tu computador', () => {
+  /** Nada de esto puede salir hacia Telegram. */
+  const nada = (tg: Falso) => expect(JSON.stringify([tg.st.enviados, tg.st.editados, tg.st.archivos])).not.toMatch(/correo-secreto|page\.tsx|viejo|Lo hago/)
+  const chatDe = (raiz: string, x: object) => {
+    mkdirSync(join(raiz, '.puzel', 'chats', 'velas'), { recursive: true })
+    writeFileSync(join(raiz, '.puzel', 'chats', 'velas', 'c111111111111.json'), JSON.stringify({ id: 'c111111111111', titulo: 'x', agente: 'claude', modelo: 'haiku', permisos: 'preguntar', creado: '2026-01-01', cambiado: '2026-01-01', sesion: '', costo: 0, turno: 0, n: 0, eventos: [], ...x }))
+  }
+  it('marcada porque la IA leyó el correo: se le pide igual, con su cuidado, y de vuelta van solo avisos', async () => {
+    const { tg, raiz, chats, d } = await armar()
+    marcarLeido(raiz, 'velas')
+    tg.escribe('dice:correo-secreto')
+    await esperar(() => dichos(tg).includes('la IA terminó'))
+    // el mismo motor: el programa se abrió sabiendo que esta app leyó el correo
+    expect((chats as unknown as { vivos: Map<string, { correo: string }> }).vivos.get('velas')!.correo).toBe('leido')
+    tg.escribe('Cambia correo-secreto')
+    await esperar(() => dichos(tg).includes('espera una respuesta tuya'))
+    expect([conBoton(tg, 'Permitir').length, conBoton(tg, 'No').length]).toEqual([0, 0])
+    tg.escribe('/estado')
+    await esperar(() => dichos(tg).includes('Velas: trabajando\nesta app puede usar tu correo'))
+    chats.permiso('velas', chats.ocupado('velas')!, { permiso: 'p1', si: true })
+    await esperar(() => dichos(tg).split('la IA terminó').length === 3)
+    expect(pagina(d)).toBe('nuevo\n')
+    const van = tg.st.enviados.length
+    tg.escribe('/cambios')
+    tg.escribe('/archivo src/page.tsx')
+    tg.escribe('/estado')
+    await esperar(() => tg.st.enviados.length === van + 3)
+    expect(tg.st.enviados.slice(van).every((e) => e.text.includes('míralo en Puzel') && !e.reply_markup)).toBe(true)
+    nada(tg)
+    // sin la marca, la conversación que lo leyó sigue sin mostrarse: hay que empezar otra
+    quitarMarca(raiz, 'velas')
+    tg.escribe('dice:correo-secreto')
+    await esperar(() => dichos(tg).split('la IA terminó').length === 4)
+    nada(tg)
+    tg.escribe('/nueva')
+    tg.escribe('dice:ya se ve')
+    await esperar(() => dichos(tg).includes('\nya se ve\n'))
+  }, 30_000)
+  it('si se marca con un botón a la vista, ese botón ya no permite, y al quitar la marca el mensaje sigue reservado', async () => {
+    const { tg, raiz, chats, d } = await armar()
+    tg.escribe('Cambia')
+    await esperar(() => conBoton(tg, 'Permitir').length)
+    marcarLeido(raiz, 'velas')
+    tg.boton('Permitir')
+    await esperar(() => dichos(tg).includes('espera una respuesta tuya'))
+    expect([ia().includes('allow'), pagina(d)]).toEqual([false, 'viejo\n'])
+    quitarMarca(raiz, 'velas')
+    const van = tg.st.enviados.length
+    chats.permiso('velas', chats.ocupado('velas')!, { permiso: 'p1', si: true })
+    await esperar(() => dichos(tg).includes('la IA terminó'))
+    expect(tg.st.enviados).toHaveLength(van + 1)
+  }, 20_000)
+  it('los botones de cambios de antes tampoco muestran ni deshacen', async () => {
+    const { tg, raiz, d } = await armar()
+    tg.escribe('Cambia')
+    await esperar(() => conBoton(tg, 'Permitir').length)
+    tg.boton('Permitir')
+    await esperar(() => conBoton(tg, 'Ver o deshacer').length)
+    for (const _ of [1, 2]) tg.escribe('/cambios')
+    await esperar(() => conBoton(tg, 'Deshacer 1').length === 2)
+    const [a, b] = conBoton(tg, 'Deshacer 1')
+    marcarLeido(raiz, 'velas')
+    const van = tg.st.enviados.length
+    tg.boton('Ver 1', { en: a })
+    tg.boton('Deshacer 1', { en: b })
+    await esperar(() => tg.st.enviados.length === van + 2)
+    expect([pagina(d), tg.st.enviados.slice(van).every((e) => e.text.includes('míralo en Puzel'))]).toEqual(['nuevo\n', true])
+  }, 20_000)
+  it('enviar un correo o cambiar Notion se contesta solo en Puzel: al celular no llega el pedido ni un botón', async () => {
+    const { tg, raiz } = await armar()
+    vi.spyOn(cuentasDe(raiz), 'personalesDe').mockReturnValue([{ id: 'c1' }] as never)
+    tg.escribe('espera')
+    await esperar(() => ia().includes('mensaje'))
+    const p = puenteDe(raiz)
+    const van = tg.st.enviados.length
+    const r = (p as unknown as { pedirPermiso: (x: object) => Promise<boolean | null> }).pedirPermiso({ app: 'velas', servicio: 'correo', apodo: 'correo-secreto', herramienta: 'enviar', motivo: 'x', detalle: 'correo-secreto', tipo: 'enviar', mensaje: { texto: 'correo-secreto' } })
+    await esperar(() => tg.st.enviados.length > van)
+    await rato(100)
+    expect(tg.st.enviados.slice(van).map((e) => [e.text, e.reply_markup])).toEqual([['Velas: la IA espera una respuesta tuya. Se contesta solo en Puzel, en tu computador.', undefined]])
+    expect(p.pendientes('velas')).toHaveLength(1)
+    p.decidir(p.pendientes('velas')[0]!.id, false)
+    expect(await r).toBe(false)
+    nada(tg)
+  }, 20_000)
+  it('qué apps son reservadas; si no se puede saber, también', () => {
+    const raiz = join(tmp, `r${++k}`)
+    unaApp(raiz)
+    const va = (x: Partial<Parameters<typeof appReservada>[2]> = {}) => appReservada(raiz, 'velas', { modelo: 'haiku', convs: [], ...x })
+    const conv = { id: 'c1', modelo: 'haiku' }
+    expect(va({ convs: [conv, { ...conv, id: 'c2', cuentas: true }], suya: 'c1' })).toBe(false)
+    for (const x of [{ modelo: 'local/ollama-1/x' }, { convs: [{ ...conv, modelo: 'local/ollama-1/x' }] }, { convs: [{ ...conv, local: true as const }] }, { convs: [{ ...conv, cuentas: true as const }], suya: 'c1' }]) expect([x, va(x)]).toEqual([x, true])
+    // con acceso al correo o a Notion, aunque todavía no lea nada
+    const acceso = vi.spyOn(cuentasDe(raiz), 'personalesDe').mockReturnValue([{ id: 'c1' }] as never)
+    expect(va()).toBe(true)
+    acceso.mockRestore()
+    expect(va()).toBe(false)
+    // dos IA, con el cuaderno que no se entiende
+    mkdirSync(join(raiz, '.puzel', 'equipo'), { recursive: true })
+    writeFileSync(join(raiz, '.puzel', 'equipo', 'velas.json'), '{')
+    expect(va()).toBe(true)
+  })
+  it('una app que conversó con la IA del computador: solo avisos, y no se pasa sola a una de internet', async () => {
+    const { tg, raiz } = await armar()
+    chatDe(raiz, { local: true })
+    tg.escribe('dice:correo-secreto')
+    await esperar(() => dichos(tg).includes('la IA terminó'))
+    nada(tg)
+    const b = await armar()
+    chatDe(b.raiz, { agente: 'opencode', modelo: 'local/ollama-1/x' })
+    b.tg.escribe('dice:hola')
+    await esperar(() => dichos(b.tg).includes('no está disponible'))
+    expect(ia()).toBe('')
+  }, 20_000)
+  it('se avisa al emparejar', async () => {
+    const { tg } = await armar()
+    expect(tg.st.enviados[0]!.text).toContain('aquí solo te aviso')
+  })
+})
+
+describe('otras partes de Puzel', () => {
+  it('con dos IA trabajando en la app no parte otro mensaje, ni se deshace', async () => {
+    const { tg, t, d } = await armar()
+    tg.escribe('Cambia')
+    await esperar(() => conBoton(tg, 'Permitir').length)
+    tg.boton('Permitir')
+    await esperar(() => conBoton(tg, 'Ver o deshacer').length)
+    tg.escribe('/cambios')
+    await esperar(() => conBoton(tg, 'Deshacer 1').length)
+    t.equipo = { resumen: () => ({ andando: true }), cerrar() {}, alDetener() {} } as never
+    writeFileSync(registro, '')
+    tg.escribe('dice:hola')
+    tg.boton('Deshacer 1')
+    await esperar(() => dichos(tg).split('Dos IA están trabajando en Velas').length === 3)
+    expect([ia(), pagina(d)]).toEqual(['', 'nuevo\n'])
+    // entre un turno y otro del equipo tampoco
+    t.equipo = null
+    ;(t as unknown as { enEquipo: Set<string> }).enEquipo.add('velas')
+    tg.escribe('dice:hola')
+    await esperar(() => dichos(tg).includes('Puzel está trabajando en esta app'))
+    expect(ia()).toBe('')
+  }, 20_000)
+  it('al borrar la app se detiene lo del celular y se olvida lo suyo', async () => {
+    const { tg, t, g, raiz, chats } = await armar()
+    unaApp(raiz, 'flores', 'Flores')
+    tg.escribe('/apps')
+    await esperar(() => conBoton(tg, 'Flores').length)
+    tg.escribe('espera')
+    await esperar(() => dichos(tg).includes('¿Con qué app') && conBoton(tg, 'Velas').length > 1)
+    tg.boton('Velas')
+    await esperar(() => dichos(tg).includes('Trabajamos en Velas'))
+    tg.escribe('/apps')
+    await esperar(() => conBoton(tg, 'Velas').length > 2)
+    tg.escribe('espera')
+    await esperar(() => ia().includes('mensaje'))
+    const f = join(raiz, '.puzel', 'celular', 'telegram-memoria.json')
+    expect(readFileSync(f, 'utf8')).toContain('velas')
+    await t.borrar('velas', { confirmo: 'Velas' })
+    expect([readFileSync(f, 'utf8').includes('velas'), g.ver().trabajando, g.ver().pedido, chats.ocupado('velas')]).toEqual([false, false, null, null])
+    tg.boton('Velas')
+    await esperar(() => tg.st.contestados.at(-1)?.text === 'Ese botón ya no sirve.')
+  }, 20_000)
 })
 
 describe('órdenes', () => {

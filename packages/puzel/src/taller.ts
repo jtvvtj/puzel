@@ -1531,6 +1531,7 @@ export class Taller {
     await (await import('./revision-aws/rutas')).olvidarRevision(this.raiz, id)
     await (await this.conEquipo()).olvidar(id)
     // el chat se cierra antes: si no, volvería a escribir lo que se va a borrar
+    await (await import('./celular/telegram')).telegramDe(this).olvidar(id)
     ;(await import('./chat')).chatsDe(this).olvidar(id)
     // una carpeta tuya: solo sale de la lista. La carpeta no se toca
     if (p.abierta) {

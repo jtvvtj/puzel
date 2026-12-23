@@ -222,6 +222,18 @@ export class Telegram implements Canal {
     }
     return this.ver()
   }
+  /** Se borró una app: se detiene lo que hacía para el celular y se olvida lo que se recordaba de ella. */
+  async olvidar(app: string) {
+    await this.mesa?.olvidar(app)
+    const m = this.memoria.leer()
+    if (m.app !== app && m.enCurso !== app && !m.convs?.[app]) return
+    const { [app]: _, ...convs } = m.convs ?? {}
+    try {
+      this.memoria.guardar({ ...m, convs, app: m.app === app ? undefined : m.app, enCurso: m.enCurso === app ? undefined : m.enCurso })
+    } catch {
+      // sin poder escribir queda solo un número de conversación que ya no existe
+    }
+  }
   /** Olvida el bot y su clave. */
   async quitar() {
     rmSync(this.f('telegram.json'), { force: true })

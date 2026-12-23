@@ -9,8 +9,10 @@ import { sinSecretos } from '../falla-asistente'
 import { plata } from '../gasto'
 import { idiomaActual, t as tr } from '../idioma'
 import { Aviso, type Taller } from '../taller'
+import { esLocal } from '../ia-local'
 import type { Boton, Canal, Carta, Memoria, Pedido } from './canal'
 import { archivoLimpio, limpiador, reservado, type Limpiador } from './limpio'
+import { appReservada } from './reservada'
 
 const VENCE_PERMISO = 5 * 60_000
 const VENCE_BOTON = 15 * 60_000
@@ -43,6 +45,8 @@ interface Turno {
   permisos: Map<string, Grupo>
   avance: { id: number | null; dicho: string; cuando: number; enviando: boolean }
   soltar: Hacer[]
+  /** la app es de las reservadas: vale hasta el final del mensaje, aunque entretanto deje de serlo */
+  reservada: boolean
 }
 
 /** La frase de un paso o permiso: primero se tapa entera y después se acorta. A ciegas no se dice. */
@@ -78,6 +82,32 @@ export class Mesa {
   }
   /** Se pide cada vez: la IA pudo crear o cambiar un .env recién. */
   private limpiador = (app: string) => limpiador(this.t.ver(app).carpeta, this.vistosDe(app))
+
+  /** De esta app no sale nada: ni lo que dice la IA, ni archivos, ni cambios (reservada.ts). */
+  private reservada(app: string): boolean {
+    try {
+      const suya = this.memoria.leer().convs?.[app]
+      if (appReservada(this.t.raiz, app, { modelo: this.t.ver(app).modelo, convs: this.chats.lista(app).conversaciones, suya })) {
+        if (this.turno?.app === app) this.turno.reservada = true
+        return true
+      }
+      return this.turno?.app === app && this.turno.reservada
+    } catch {
+      return true
+    }
+  }
+  /** Si es reservada, lo dice y no hay más que hacer. */
+  private avisoReservada(app: string): boolean {
+    if (!this.reservada(app)) return false
+    this.decir(`${this.nombre(app)}: ${T('reservada.aviso')}`)
+    return true
+  }
+  /** Mientras Puzel (o dos IA) trabaja en la app, el celular no la toca. */
+  private exigeLibre(app: string) {
+    const p = this.t.ver(app)
+    if (p.equipo?.andando) throw new Aviso(T('equipo', { app: this.nombre(app), detener: `/${nombreDe('detener')}` }))
+    if (p.fase === 'trabajando' || p.fase === 'probando') throw new Aviso(tr('chat.enviar.trabajando'))
+  }
 
   // ---------- mandar ----------
 
@@ -162,7 +192,7 @@ export class Mesa {
 
   // ---------- órdenes ----------
 
-  private textoAyuda = () => [T('ayuda'), ...listaOrdenes().map((o) => `/${o.command}: ${o.description}`), '', T('privacidad')].join('\n')
+  private textoAyuda = () => [T('ayuda'), ...listaOrdenes().map((o) => `/${o.command}: ${o.description}`), '', T('privacidad'), '', T('reservada.saber')].join('\n')
   private ayuda(_: string) {
     this.decir(this.textoAyuda())
   }
@@ -197,14 +227,16 @@ export class Mesa {
     const app = this.turno?.app ?? this.app()
     if (!app) return this.apps('')
     const p = this.t.ver(app)
+    const reservada = this.reservada(app)
+    const como = `${this.nombre(app)}: ${T(this.chats.ocupado(app) || p.fase === 'trabajando' || p.fase === 'probando' ? 'estado.trabajando' : 'estado.quieta')}`
+    if (reservada) return void this.decir(`${como}\n${T('reservada.aviso')}`)
     const conv = this.turno?.conv ?? this.conversacion(app)
     const c = conv ? this.chats.ver(app, conv) : null
     const q = this.chats.programas().find((x) => (c ? x.agente === c.agente && x.modelo === c.modelo : true))
     const l = this.limpiador(app)
     const ultimo = c?.eventos.findLast((e): e is Ev<'paso'> => e.tipo === 'paso')
-    const andando = p.fase === 'trabajando' || p.fase === 'probando'
     this.decir([
-      `${this.nombre(app)}: ${T(this.chats.ocupado(app) || andando ? 'estado.trabajando' : 'estado.quieta')}`,
+      como,
       this.turno && ultimo ? enCorto(l, ultimo) : '',
       q ? T('estado.ia', { ia: q.titulo }) : '',
       // solo se sabe lo que cuesta: ningún programa informa aquí cuánto cupo queda
@@ -231,6 +263,7 @@ export class Mesa {
     const app = this.app()
     if (!app) return this.apps('')
     if (!ruta) return void this.decir(T('archivo.cual', { orden: `/${nombreDe('archivo')}` }))
+    if (this.avisoReservada(app)) return
     const r = archivoLimpio(this.t.ver(app).carpeta, ruta, this.vistosDe(app))
     if (typeof r === 'string') return void this.decir(T(`archivo.${r}`))
     this.aviso('archivo', app, '', r.rel)
@@ -245,6 +278,7 @@ export class Mesa {
     const app = this.app()
     const conv = app && this.conversacion(app)
     if (!app) return this.apps('')
+    if (this.avisoReservada(app)) return
     const evs = conv ? this.chats.ver(app, conv).eventos : []
     const turno = evs.findLast((e) => e.tipo === 'cambio')?.turno
     // del último al primero: así se deshacen
@@ -260,6 +294,8 @@ export class Mesa {
     ]))
   }
   private verCambio(app: string, c: Ev<'cambio'>) {
+    // pudo pasar a reservada después de mandar el botón
+    if (this.avisoReservada(app)) return
     const l = this.limpiador(app)
     const nombre = l.texto(c.archivo)
     if (reservado(c.archivo)) return void this.decir(T('archivo.reservado'))
@@ -270,6 +306,8 @@ export class Mesa {
     this.decir(nombre, undefined, { codigo: d.slice(0, cabe), ...(d.length > cabe ? { pie: T('sigue_en_puzel') } : {}) })
   }
   private deshacer(app: string, conv: string, c: Ev<'cambio'>) {
+    if (this.avisoReservada(app)) return
+    this.exigeLibre(app)
     const l = this.limpiador(app)
     try {
       this.chats.deshacer(app, conv, { cambio: c.id })
@@ -287,7 +325,8 @@ export class Mesa {
     const app = this.app()
     if (!app) return this.apps('')
     if (this.turno) return void this.decir(T('ocupado', { app: this.turno.nombre, detener: `/${nombreDe('detener')}` }))
-    const t: Turno = { app, conv: '', nombre: this.nombre(app), limpio: () => this.limpiador(app), turno: 0, textos: new Map(), errores: [], cambios: new Map(), permisos: new Map(), avance: { id: null, dicho: '', cuando: 0, enviando: false }, soltar: [] }
+    this.exigeLibre(app)
+    const t: Turno = { app, conv: '', nombre: this.nombre(app), limpio: () => this.limpiador(app), turno: 0, textos: new Map(), errores: [], cambios: new Map(), permisos: new Map(), avance: { id: null, dicho: '', cuando: 0, enviando: false }, soltar: [], reservada: false }
     // lo que hay en los .env antes de que la IA los toque
     t.limpio()
     // desde aquí, otro mensaje encuentra ocupado
@@ -320,7 +359,11 @@ export class Mesa {
   /** Una conversación propia, con la IA que la persona usó por última vez en esa app. En Puzel sale en la lista del chat. */
   private abrirConversacion(app: string): string {
     const l = this.chats.lista(app)
-    const u = l.conversaciones.find((c) => l.programas.some((p) => p.agente === c.agente && p.modelo === c.modelo))
+    const hay = (c: { agente: string; modelo: string }) => l.programas.some((p) => p.agente === c.agente && p.modelo === c.modelo)
+    // la última fue de este computador y ahora no está: no se manda la app a una de internet sin que la persona lo elija
+    const ultima = l.conversaciones[0] ?? this.t.ver(app)
+    if (esLocal(ultima.modelo) && !hay(ultima)) throw new Aviso(T('reservada.sin_local'))
+    const u = l.conversaciones.find(hay) ?? (hay(ultima) ? ultima : undefined)
     return this.chats.nueva(app, { ...(u ? { agente: u.agente, modelo: u.modelo } : {}), permisos: 'preguntar' }).id
   }
   /** Lo que la IA quiera hacer con tus servicios (publicar, pagar, borrar) se contesta solo en Puzel: aquí se avisa. */
@@ -328,7 +371,7 @@ export class Mesa {
     const { puenteDe } = await import('../puente-servicios')
     const vistos = new Set<string>()
     t.soltar.push(puenteDe(this.t.raiz).escuchar((ps) => {
-      for (const p of ps) if (p.app === t.app && !vistos.has(p.id)) (vistos.add(p.id), this.decir(T('servicio', { servicio: corto(t.limpio().texto(p.servicio), 60) })))
+      for (const p of ps) if (p.app === t.app && !vistos.has(p.id)) (vistos.add(p.id), this.decir(this.reservada(t.app) ? T('reservada.pide', { app: t.nombre }) : T('servicio', { servicio: corto(t.limpio().texto(p.servicio), 60) })))
     }))
   }
   private soltar(t: Turno) {
@@ -344,6 +387,7 @@ export class Mesa {
     if (e.tipo === 'todo' || this.turno !== t) return
     if (e.tipo === 'usuario' && !t.turno) t.turno = e.turno
     if (e.turno !== t.turno) return
+    if (e.tipo !== 'texto' && !t.reservada) this.reservada(t.app)
     if (e.tipo === 'texto') t.textos.set(e.id, (t.textos.get(e.id) ?? '') + e.texto)
     if (e.tipo === 'error') t.errores.push(e.texto)
     if (e.tipo === 'cambio') t.cambios.set(e.id, e)
@@ -360,6 +404,7 @@ export class Mesa {
   }
   /** Un solo mensaje que se va actualizando, cada 6 segundos como mucho. */
   private avanzar(t: Turno, e: Ev<'paso'>) {
+    if (t.reservada) return
     // si el anterior todavía no sale (sin red), este se salta: no se juntan avances viejos
     if (t.avance.id === null || t.avance.enviando || this.canal.ahora() - t.avance.cuando < 6000) return
     const dicho = `${T('trabajando', { app: t.nombre })}\n${enCorto(t.limpio(), e)}`
@@ -370,6 +415,8 @@ export class Mesa {
   private permiso(t: Turno, e: Ev<'permiso'>) {
     const antes = t.permisos.get(e.id)
     if (antes) this.gastar(antes)
+    // sin botones: se contesta en Puzel
+    if (this.reservada(t.app)) return void t.permisos.set(e.id, this.decir(T('reservada.pide', { app: t.nombre })))
     const no: Opcion = [T('permiso.no'), () => this.responder(t, e, false), T('permiso.dijiste_no')]
     const l = t.limpio()
     const frase = enCorto(l, e)
@@ -386,9 +433,16 @@ export class Mesa {
     // el mismo pedido que se mostró: ni otro con el mismo número, ni uno que ya se contestó
     const hoy = this.turno === t ? this.chats.ver(t.app, t.conv).eventos.findLast((x): x is Ev<'permiso'> => x.tipo === 'permiso' && x.id === e.id) : undefined
     if (!hoy || hoy.respuesta || hoy.turno !== e.turno || hoy.frase !== e.frase || hoy.detalle !== e.detalle) throw new Aviso(T('boton.viejo'))
+    // pasó a reservada después de mostrar el botón: decir que no, siempre se puede
+    if (si && this.reservada(t.app)) throw new Aviso(T('reservada.pide', { app: t.nombre }))
     this.chats.permiso(t.app, t.conv, { permiso: e.id, si })
   }
   private fin(t: Turno, e: Ev<'fin'>) {
+    if (this.reservada(t.app)) {
+      // siempre el mismo aviso: ni errores, ni cuántos archivos, ni cuánto demoró
+      this.decir(`${T('reservada.fin', { app: t.nombre })}\n\n${T('reservada.aviso')}`)
+      return this.soltar(t)
+    }
     const titulo = T(e.detenido ? 'detenido' : t.errores.length ? 'fin_con_error' : 'fin', { app: t.nombre, segundos: e.segundos })
     const largo = this.canal.largo
     const l = t.limpio()
@@ -409,6 +463,16 @@ export class Mesa {
     this.soltar(t)
   }
 
+  /** Se borró la app. Los botones de antes podían ser de ella: ninguno sirve ya. */
+  async olvidar(app: string) {
+    for (const g of new Set([...this.fichas.values()].map((f) => f.grupo))) this.gastar(g)
+    this.vistos.delete(app)
+    if (this.pedido?.app === app) this.pedido = null
+    const t = this.turno
+    if (t?.app !== app) return
+    this.soltar(t)
+    await this.chats.detener(app, t.conv).catch(() => {})
+  }
   /** Corta todo en el acto: los botones dejan de servir y la IA que trabajaba para el celular se detiene. */
   async cerrar(detener = true) {
     this.cerrada = true

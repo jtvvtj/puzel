@@ -14,6 +14,15 @@ const INVISIBLES = /[\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}\u115f\u1160\u3164\uffa0]|(?!
 const COMUN = /^(?:development|production|localhost|https?:\/\/(?:localhost|127\.0\.0\.1)\S*)$/i
 const TOPE_TEXTO = 39_000
 
+/** Los que traen el nombre de las claves, sin sus valores. */
+const DE_EJEMPLO = /(^|[._-])(ejemplo|example|sample|template)([._-]|$)/i
+const CODIGO = /\.([cm]?[jt]sx?|py|rb|go|rs|php|java|kt|swift|vue|svelte|css|html?|md)$/i
+/**
+ * El nombre de un archivo de claves, también los de ejemplo: `.env*`, `prod.env`, `prod.env.local`, `env.local`, `.dev.vars*`.
+ * No lo son `env.ts`, `env.d.ts` ni `config.env.ts`. Es el único lugar donde se decide: vale para leerlos, para mandarlos
+ * y para los permisos.
+ */
+export const esEnv = (n: string) => /^\.(env|dev\.vars)/i.test(n) || (/\.env(\.|$)|^env\.(local|dev|development|prod|production|test|testing|stag(e|ing)|preview|live|qa|ci|docker)(\.|$)/i.test(n) && !CODIGO.test(n))
 /** Lo único que no se recorre. `dist`, `build` o `.vercel` también pueden traer un .env. */
 const FUERA = new Set(['node_modules', '.git'])
 /** Una app normal tiene cientos de carpetas. Si pasa de aquí, no se miraron todas y queda a ciegas. */
@@ -91,7 +100,7 @@ export function valoresEnv(dir: string, r = new Set<string>(), tope = TOPE_CARPE
       if ((e as NodeJS.ErrnoException).code !== 'ENOENT') ciego = true
     }
     for (const e of es) {
-      if (/^\.env/i.test(e.name) && !/ejemplo|example|sample/i.test(e.name)) leerEnv(join(faltan[i]!, e.name))
+      if (esEnv(e.name) && !DE_EJEMPLO.test(e.name)) leerEnv(join(faltan[i]!, e.name))
       if ((e.isDirectory() || e.isSymbolicLink()) && !FUERA.has(e.name)) sumar(join(faltan[i]!, e.name))
     }
   }
@@ -157,7 +166,7 @@ export type Limpiador = ReturnType<typeof limpiador>
 
 /** Además de los ocultos (delicados.ts): claves, bases de datos, planillas y registros. */
 const RESERVADO = /(^|\/)(datos|node_modules)\/|\.(pem|key|crt|p12|pfx|jks|keystore|ppk|kdbx|sqlite3?|db|sql|dump|bak|log|csv|xlsx?|tfstate|tfvars)(\.|$)|(^|[\/._-])(secrets?|credentials?|passwords?|claves?|service-?account|id_(rsa|ed25519|ecdsa))([\/._-]|$)/i
-export const reservado = (rel: string) => /(^|\/)\.env/i.test(rel) || delicado(rel) || RESERVADO.test(rel)
+export const reservado = (rel: string) => rel.split('/').some(esEnv) || delicado(rel) || RESERVADO.test(rel)
 
 const reservadoDe = (dir: string, r: string) => {
   const rel = isAbsolute(r) ? relative(dir, r) : normalize(r)
@@ -172,13 +181,16 @@ const reservadoDe = (dir: string, r: string) => {
     return true
   }
 }
+/** `process.env.X`, `import.meta.env`, `c.env.DB`…: así se leen las variables en el código, no es un archivo. */
+const VARIABLE = /^[\w$.?!]*\b(process|meta|Deno|Bun|globalThis|window|this|c|ctx|context|platform)[?!]?\.env([?!]?\.\w+)*[?!]?$/
+const envDeEjemplo = (t: string) => ((n) => esEnv(n) && DE_EJEMPLO.test(n))(t.split('/').pop()!)
 /** El contenido de un cambio nombra un archivo delicado: con «/» o entre comillas (`lista.map` o `.titulo {` no son rutas). */
 function nombraReservado(x: string): boolean {
-  // «.env» en cualquier parte, aunque vaya pegado a otra cosa
-  if (/(^|[^\w])\.env(?!\.(ejemplo|example))\b/i.test(x)) return true
-  const conBarra = x.split(/[\s"'`()<>|;&=,{}[\]:@]+/).filter((t) => t.includes('/'))
+  const trozos = x.split(/[\s"'`()<>|;&=,{}[\]:@#]+/)
+  // los .env, en cualquier parte: en un compose o un script van sin comillas
+  if (trozos.map((t) => t.replace(/^[+\-!$*]+|[.,]+$/g, '')).some((t) => !VARIABLE.test(t) && t.split(/[\\/]/).some((p) => esEnv(p) && !DE_EJEMPLO.test(p)))) return true
   const entreComillas = [...x.matchAll(/(["'`])([^"'`\s]+)\1/g)].map((m) => m[2]!)
-  return [...conBarra, ...entreComillas].map((t) => t.replace(/^(\.{0,2}\/)+/, '')).some((t) => !!t && reservado(t))
+  return [...trozos.filter((t) => t.includes('/')), ...entreComillas].map((t) => t.replace(/^(\.{0,2}\/)+/, '')).some((t) => !!t && !VARIABLE.test(t) && reservado(t) && !envDeEjemplo(t))
 }
 
 export type NoSale = 'no_esta' | 'reservado' | 'no_es_texto' | 'muy_grande' | 'ciego'

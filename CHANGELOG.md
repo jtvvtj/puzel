@@ -4,7 +4,7 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 
 ## 0.7.10
 
-- **Escríbele a Puzel desde tu celular.** Conecta tu propio bot de Telegram en «Conectar» y conversa con la IA de tus apps desde donde estés. Puzel trabaja en tu computador, que debe estar encendido. Solo te hace caso a ti y pregunta antes de cada cambio, con botones que muestran qué va a hacer. Puedes ver cómo va, detenerla, mirar lo que cambió y deshacerlo. Publicar, borrar apps y cambiar cuentas sigue siendo solo en Puzel. Los mensajes pasan por Telegram y no van cifrados de punta a punta. [Cómo funciona](docs/celular.md).
+- **Escríbele a Puzel desde tu celular.** Conecta tu propio bot de Telegram en «Conectar» y conversa con la IA de tus apps desde donde estés. Puzel trabaja en tu computador, que debe estar encendido. Solo te hace caso a ti y pregunta antes de cada cambio, con botones que muestran qué va a hacer. Puedes ver cómo va, detenerla, mirar lo que cambió y deshacerlo. Publicar, borrar apps y cambiar cuentas sigue siendo solo en Puzel. Los mensajes pasan por Telegram y no van cifrados de punta a punta. De las apps que usan tu correo, tu Notion o una IA de tu computador, al celular solo llegan avisos. [Cómo funciona](docs/celular.md).
 - **Arreglo:** si dos mensajes llegaban al mismo tiempo a la misma app, el segundo podía cortar al primero.
 
 ## 0.7.9
