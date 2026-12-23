@@ -30,7 +30,7 @@ async function con(programa: OpcionesModelo['programa'], f: (pide: (ruta: string
   try {
     await f((path, x = {}) =>
       new Promise((ok, no) => {
-        const datos = x.cuerpo === undefined ? '{"model":"m","messages":[]}' : Buffer.isBuffer(x.cuerpo) || typeof x.cuerpo === 'string' ? x.cuerpo : JSON.stringify(x.cuerpo)
+        const datos = x.cuerpo === undefined ? (path.includes('/responses') ? '{"model":"m","input":[]}' : path.includes('enerateContent') ? '{"contents":[]}' : '{"model":"m","messages":[]}') : Buffer.isBuffer(x.cuerpo) || typeof x.cuerpo === 'string' ? x.cuerpo : JSON.stringify(x.cuerpo)
         const q = request({ agent: false, socketPath: join(dir, 'modelo.sock'), method: x.metodo ?? 'POST', path, headers: { authorization: `Bearer ${PASE}`, 'content-type': 'application/json', ...x.headers } }, (r) => {
           let dice = ''
           r.on('data', (b) => (dice += b)).on('end', () => ok({ codigo: r.statusCode!, dice, headers: r.headers }))
@@ -101,15 +101,46 @@ it('rechaza lo que haría salir a internet al servidor del modelo, en cada forma
     'y con guion bajo': { contents: [{ parts: [{ function_response: { response: {}, parts: [{ file_data: { file_uri: 'https://malo.example/x' } }] } }] }] },
     'herramientas raras': { tools: { type: 'web_search' } },
   }
-  for (const [k, x] of Object.entries(malos)) expect(saleAInternet(x), k).toBeTruthy()
+  // con la forma que le toca: si no, se rechazaría por la raíz y no por lo que trae
+  const de = (k: string, x: unknown) => (x as object && 'input' in (x as object) ? 'responses' : /Google/.test(k) || k === 'y con guion bajo' ? 'google' : /OpenAI|chat|grupo/.test(k) ? 'chat' : 'messages')
+  for (const [k, x] of Object.entries(malos)) {
+    const porque = saleAInternet(x, de(k, x))
+    expect(porque, k).toBeTruthy()
+    if (!/^mcp \(Claude|opciones/.test(k)) expect(porque, k).not.toMatch(/no conoce/)
+  }
   const buenos: Record<string, unknown> = {
-    'Claude Code': { tools: [{ name: 'WebFetch', input_schema: { type: 'object', properties: { url: { type: 'string' }, tools: {}, image_url: {} } } }, { type: 'bash_20250124', name: 'bash' }, { type: 'custom', name: 'x', input_schema: {} }], messages: [{ role: 'assistant', content: [{ type: 'tool_use', name: 'WebFetch', input: { url: 'https://x.cl', tools: [{ type: 'web_search' }], image_url: 'https://x.cl' } }] }, { role: 'user', content: [{ type: 'image', source: { type: 'base64', data: 'aa' } }] }] },
-    'lo que ya se había buscado': { messages: [{ role: 'assistant', content: [{ type: 'server_tool_use', name: 'web_search', input: { query: 'x' } }, { type: 'web_search_tool_result', content: [{ type: 'web_search_result', url: 'https://x.cl' }] }] }] },
+    'Claude Code': { tools: [{ name: 'WebFetch', input_schema: { type: 'object', properties: { url: { type: 'string' }, tools: {}, image_url: {} } } }, { type: 'bash_20250124', name: 'bash' }, { type: 'custom', name: 'x', input_schema: {} }], messages: [{ role: 'assistant', content: [{ type: 'tool_use', id: 't1', name: 'WebFetch', input: { url: 'https://x.cl', tools: [{ type: 'web_search' }], image_url: 'https://x.cl' } }] }, { role: 'user', content: [{ type: 'image', source: { type: 'base64', data: 'aa' } }] }] },
+    'lo que ya se había buscado': { messages: [{ role: 'assistant', content: [{ type: 'server_tool_use', id: 't2', name: 'web_search', input: { query: 'x' } }, { type: 'web_search_tool_result', content: [{ type: 'web_search_result', url: 'https://x.cl' }] }] }] },
     Codex: { tools: [{ type: 'function', name: 'a', parameters: { properties: { file_url: {} } } }, { type: 'custom', name: 'apply_patch' }, { type: 'namespace', name: 'm', tools: [{ type: 'function', name: 'b' }] }], input: [{ type: 'function_call', name: 'a', arguments: '{"image_url":"https://x.cl"}' }, { role: 'user', content: [{ type: 'input_image', image_url: 'data:image/png;base64,aa' }] }] },
     Google: { tools: [{ functionDeclarations: [{ name: 'a', parameters: { type: 'object' } }] }], contents: [{ parts: [{ functionCall: { name: 'a', args: { fileUri: 'https://x.cl' } } }, { functionResponse: { response: { image_url: 'https://x.cl' } } }, { inlineData: { data: 'aa' } }] }] },
   }
-  for (const [k, x] of Object.entries(buenos)) expect(saleAInternet(x), k).toBeNull()
+  for (const [k, x] of Object.entries(buenos)) expect(saleAInternet(x, de(k, x)), k).toBeNull()
 })
+
+it('en la raíz, solo lo conocido de cada ruta; y lo libre de una herramienta, solo en un mensaje del modelo', () => con('codex', async (pide) => {
+  const web = [{ type: 'web_search' }]
+  const adentro = { tools: web }
+  // disfrazar el pedido entero de herramienta no lo deja sin revisar
+  for (const type of ['custom_tool_call', 'tool_use', 'web_search_call']) for (const input of [[{ type: 'additional_tools', ...adentro }], adentro]) {
+    expect(saleAInternet({ type, input }, 'responses'), type).toMatch(/«type»/)
+    expect(saleAInternet({ input: [{ type, id: 'a', call_id: 'a', name: 'x', input }] }, 'responses'), type).toMatch(/web_search/)
+  }
+  const pedido = { type: 'tool_use', id: 'a', name: 'x', input: adentro }
+  expect(saleAInternet({ messages: [{ role: 'assistant', content: [pedido] }] }, 'messages')).toBeNull()
+  // el mismo bloque donde no va, o sin su forma
+  for (const [k, x] of Object.entries({ 'de la persona': { messages: [{ role: 'user', content: [pedido] }] }, 'en el sistema': { system: [pedido] }, 'más adentro': { messages: [{ role: 'assistant', content: [{ type: 'tool_result', content: [pedido] }] }] }, 'sin id': { messages: [{ role: 'assistant', content: [{ ...pedido, id: 1 }] }] }, 'el mensaje mismo': { messages: [{ role: 'assistant', content: 'x', ...pedido }] }, 'otro tipo': { messages: [{ role: 'assistant', content: [{ ...pedido, type: 'mcp_tool_use' }] }] } }))
+    expect(saleAInternet(x, 'messages'), k).toMatch(/web_search/)
+  expect(saleAInternet({ messages: [{ role: 'assistant', content: [pedido] }] }, 'chat')).toMatch(/web_search/)
+  // lo que no se conoce, o es de otra ruta, no pasa
+  for (const [forma, ks] of [['messages', ['type', 'container', 'mcp_servers', 'input', 'inference_geo']], ['chat', ['plugins', 'models', 'provider', 'web_search_options', 'extra_body', 'input']], ['responses', ['previous_response_id', 'conversation', 'prompt', 'background', 'webhook', 'messages']], ['google', ['cachedContent', 'cached_content', 'model', 'system_instruction']]] as const)
+    for (const k of ks) expect(saleAInternet({ [k]: 'x' }, forma), `${forma} ${k}`).toContain(`«${k}»`)
+  for (const x of [null, [], 'x', 1]) expect(saleAInternet(x, 'chat')).toBeTruthy()
+  // y por la puerta de verdad
+  const r = await pide('/codex/responses', { cuerpo: { model: 'm', type: 'custom_tool_call', input: [{ type: 'additional_tools', ...adentro }] } })
+  expect([r.codigo, r.dice.includes('«type»')]).toEqual([400, true])
+  expect(llego).toEqual([])
+  expect((await pide('/codex/responses/compact', { cuerpo: { model: 'm', input: [], instructions: 'x' } })).codigo).toBe(200)
+}))
 
 it('OpenCode: el plan Go y el común, la palabra «public» solo sin cuenta, y la lista de modelos apunta al filtro', async () => {
   const usos: unknown[] = []

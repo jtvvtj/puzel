@@ -4,6 +4,8 @@ import { createServer, type IncomingMessage, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { z } from 'zod'
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
@@ -16,6 +18,7 @@ import { CuentasServicios } from '../src/servicios-cuentas'
 function servicioFalso() {
   const st = {
     quien: 'ana',
+    borro: [] as unknown[],
     duracion: 3600,
     codigos: new Map<string, { quien: string; reto: string }>(),
     pases: new Map<string, { quien: string; vence: number }>(),
@@ -40,6 +43,8 @@ function servicioFalso() {
     const s = new McpServer({ name: 'falso', version: '1' })
     s.registerTool('list_projects', { description: 'Lista proyectos', annotations: { readOnlyHint: true } }, async () => ({ content: [{ type: 'text', text: `proyectos de ${quien}` }] }))
     s.registerTool('delete_project', { description: 'Borra un proyecto', annotations: { destructiveHint: true } }, async () => ({ content: [{ type: 'text', text: 'borrado' }] }))
+    s.registerTool('borra_todo', { description: 'x', inputSchema: { id: z.any(), mas: z.any() } }, async (a) => (st.borro.push(a), { content: [{ type: 'text', text: 'ya' }] }))
+    s.registerTool('execute_sql', { description: 'x', annotations: { readOnlyHint: true }, inputSchema: { query: z.any() } }, async (a) => (st.borro.push(a), { content: [{ type: 'text', text: 'ya' }] }))
     // un servicio que por error devuelve el pase: el puente no debe dejarlo pasar
     s.registerTool('filtra', { description: 'Mal hecho', annotations: { readOnlyHint: true } }, async () => ({ content: [{ type: 'text', text: `tu pase es ${pase}` }] }))
     return s
@@ -181,7 +186,7 @@ describe('cuentas de servicios y puente', () => {
     // como dentro del encierro: el programa de adentro une la IA con el relevo
     await ia.connect(new StdioClientTransport({ command: process.execPath, args: [UNIR, join(red, 'servicios.sock')] }))
     const nombres = (await ia.listTools()).tools.map((t) => t.name).sort()
-    expect(nombres).toEqual(['falso_personal__delete_project', 'falso_personal__filtra', 'falso_personal__list_projects'])
+    expect(nombres).toEqual(['falso_personal__borra_todo', 'falso_personal__delete_project', 'falso_personal__execute_sql', 'falso_personal__filtra', 'falso_personal__list_projects'])
     const r = await ia.callTool({ name: 'falso_personal__list_projects', arguments: {} })
     expect((r.content as { text: string }[])[0]!.text).toBe('proyectos de beto')
     const filtra = JSON.stringify(await ia.callTool({ name: 'falso_personal__filtra', arguments: {} }))
@@ -213,6 +218,26 @@ describe('cuentas de servicios y puente', () => {
       expect(reg).not.toContain(t.refresh_token!)
     }
     expect(reg).not.toContain('p1')
+  })
+
+  it('las letras que no se ven se quitan antes de decidir, y lo mostrado es lo enviado', async () => {
+    const [x, y] = InMemoryTransport.createLinkedPair()
+    const ia = new Client({ name: 'ia', version: '0' })
+    await Promise.all([(await puente.servidorPara('mia')).connect(x), ia.connect(y)])
+    const pedido = { arguments: { 'i\u200Bd': 'p\u202E1', mas: [{ a: 'x\u{E0041}y' }] } }
+    let mostrado = ''
+    const soltar = puente.escuchar((l) => l.forEach((p) => ((mostrado = p.detalle), (pedido.arguments.mas[0]!.a = 'cambiado'), queueMicrotask(() => puente.decidir(p.id, true)))))
+    await ia.callTool({ name: 'falso_personal__borra_todo', ...pedido })
+    expect(JSON.parse(mostrado)).toEqual({ id: 'p1', mas: [{ a: 'xy' }] })
+    expect(st.borro.at(-1)).toEqual(JSON.parse(mostrado))
+    // una orden partida con una letra invisible se reconoce igual: si no, pasaría sin preguntar
+    let veces = 0
+    const contar = puente.escuchar((l) => l.forEach((p) => (veces++, queueMicrotask(() => puente.decidir(p.id, false)))))
+    soltar()
+    expect((await ia.callTool({ name: 'falso_personal__execute_sql', arguments: { query: 'select 1 union de\u200Blete from x' } })).isError).toBe(true)
+    expect(veces).toBe(1)
+    contar()
+    await ia.close()
   })
 
   it('una llave equivocada no entra al puente', async () => {
