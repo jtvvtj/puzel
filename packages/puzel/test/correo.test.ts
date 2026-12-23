@@ -9,6 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { ajeno } from '../src/correo-herramientas'
 import { datosCorreo, deHtml, destinoAdjunto, esDireccion, guardarSinEnlaces, limpio, MAX_ADJUNTO, mensajeDe, parecidas } from '../src/correo'
 import { encerrarAgente } from '../src/encierro-agente'
+import { frase } from '../src/chat'
 import { appsQueLeyeron, atenderCorte, leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
 import { cuidadoDelCorreo, PuenteServicios, relevo, type Pendiente, type Sesion } from '../src/puente-servicios'
 import { abrirSalida } from '../src/salida-red'
@@ -339,6 +340,16 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     expect(await deja({ para: ['luis@taller.cl'], cco: ['malo@malo.example'] })).toMatchObject({ mal: true, guardo: 0 })
     cuentas.elegir('mia', 'correo', id)
     quita.soltar()
+  })
+
+  it('el chat dice para quién quedó el borrador con lo que el puente guardó', async () => {
+    const { soltar } = persona(() => true)
+    const usar = await ia('mia')
+    const pedido = { para: ['lu\u200Bis@taller.cl'], cc: ['nueva@otra.cl'], 'cc\u200Bo': ['oculta@otra.cl'], asunto: 'x', texto: 'y' }
+    const r = await usar('borrador', pedido)
+    expect(falso.st.agregados.at(-1)!.crudo).toContain('oculta@otra.cl')
+    expect(frase('correo_anagmailcom__borrador', { para: ['otra@cosa.cl'] }, '/a', r.dice)).toBe('Dejé un borrador en tu correo para luis@taller.cl, nueva@otra.cl · copia oculta: oculta@otra.cl')
+    soltar()
   })
 
   it('si no puede quedar atento a la marca, falla y no se abre nada', async () => {

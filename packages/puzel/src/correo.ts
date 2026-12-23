@@ -146,6 +146,9 @@ const INVISIBLES = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u00AD\u034F\u061C\u
 /** Las que unen letras sirven en árabe, persa, hindi y emojis; entre letras latinas o números no se ven y esconden cosas. */
 const UNIONES = /(?<=^|[\p{Script=Latin}\p{N}\p{P}\s\u200C\u200D])[\u200C\u200D]+/gu
 export const limpio = (x: string) => x.replace(/\r\n?|[\u0085\u2028\u2029]/g, '\n').replace(INVISIBLES, '').replace(UNIONES, '')
+/** Lo mismo en todo un pedido de la IA: también los nombres de sus campos. */
+export const sinOcultas = (x: unknown): unknown =>
+  typeof x === 'string' ? limpio(x) : Array.isArray(x) ? x.map(sinOcultas) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [limpio(k), sinOcultas(v)])) : x
 /** En un solo renglón y corto: asuntos, nombres. */
 export const renglon = (x: unknown, n = 200) => {
   const s = limpio(String(x ?? '')).replace(/\s+/g, ' ').trim()

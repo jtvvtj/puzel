@@ -306,6 +306,8 @@ export interface SalidaCodex extends Salida {
   /** algo terminó y pudo cambiar archivos: hay que mirarlos. Con `cambios`, solo esos */
   mira?: { id: string; desde?: number; cambios?: CambioCodex[] }
 }
+/** Lo que contestó una herramienta de un servicio; '' si todavía no termina. */
+const dichoMcp = (i: any): string => (Array.isArray(i.result?.content) ? i.result.content.map((x: any) => x?.text ?? '').join('\n') : '')
 /** Avisos de `codex app-server`. Uno por programa: se acuerda de lo que está en marcha. */
 export class LectorCodex {
   sesion = ''
@@ -322,13 +324,13 @@ export class LectorCodex {
   }
   private paso(i: any): string {
     if (i.type === 'commandExecution') return frase('bash', { command: sinCarpeta(this.dir, deAdentro(String(i.command ?? ''))) }, this.dir)
-    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, i.arguments && typeof i.arguments === 'object' ? i.arguments : {}, this.dir)
+    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, i.arguments && typeof i.arguments === 'object' ? i.arguments : {}, this.dir, dichoMcp(i))
     if (i.type === 'webSearch') return i.action?.type === 'openPage' && i.action.url ? frase('webfetch', { url: i.action.url }, this.dir) : frase('websearch', { query: i.query }, this.dir)
     const cs = cambiosDe(i)
     return frase(cs.length === 1 && cs[0]!.kind?.type === 'add' ? 'write' : 'edit', cs.length === 1 ? { file_path: cs[0]!.path } : {}, this.dir)
   }
   private detalle(i: any): string | undefined {
-    const t = i.type === 'commandExecution' ? i.aggregatedOutput : i.type === 'mcpToolCall' ? (i.error?.message ?? (Array.isArray(i.result?.content) ? i.result.content.map((x: any) => x?.text ?? '').join('\n') : '')) : ''
+    const t = i.type === 'commandExecution' ? i.aggregatedOutput : i.type === 'mcpToolCall' ? (i.error?.message ?? dichoMcp(i)) : ''
     return recorte(sinCarpeta(this.dir, String(t ?? '')), 2000) || undefined
   }
   leer(metodo: string, p: any): SalidaCodex[] {
