@@ -1,0 +1,6 @@
+{
+  "adaptador.odoo.clave.base": "The database name. You only need it if your Odoo server has several. It is not secret.",
+  "adaptador.odoo.clave.llave": "Odoo API key. Create it in My Preferences → Account Security → “New API Key”. It is best to use a separate user that can only see sales and inventory. It lasts 3 months at most: write down when to renew it. It is secret: it only goes in .env.",
+  "adaptador.odoo.clave.url": "Your Odoo address, with https and nothing after it: https://yourcompany.odoo.com. It is not secret.",
+  "adaptador.odoo.uso": "From your server: guardarCliente({ correo, nombre }), crearPedido({ clienteId, referencia, lineas: [{ codigo, cantidad }], confirmar }) and verStock([codes]). The same referencia is never created twice. When confirmed, Odoo reserves the stock, and it deducts it when you deliver. It needs Odoo 19 or newer; on Odoo's plans, it comes with “Custom”."
+}

@@ -1,0 +1,6 @@
+{
+  "adaptador.odoo.clave.base": "El nombre de la base de datos. Solo hace falta si tu servidor de Odoo tiene varias. No es secreto.",
+  "adaptador.odoo.clave.llave": "Clave API de Odoo. Se crea en Mis preferencias → Seguridad de la cuenta → «Nueva clave API». Conviene hacerla con un usuario aparte que solo vea ventas e inventario. Dura 3 meses como máximo: anota cuándo renovarla. Es secreta: va solo en .env.",
+  "adaptador.odoo.clave.url": "La dirección de tu Odoo, con https y sin nada más: https://tuempresa.odoo.com. No es secreta.",
+  "adaptador.odoo.uso": "Desde tu servidor: guardarCliente({ correo, nombre }), crearPedido({ clienteId, referencia, lineas: [{ codigo, cantidad }], confirmar }) y verStock([codigos]). Con la misma referencia no se crea dos veces. Al confirmar, Odoo reserva el stock, y lo descuenta cuando entregas. Necesita Odoo 19 o más nuevo; en los planes de Odoo, viene en «Custom»."
+}
