@@ -17,10 +17,10 @@ Los invitados de un espacio no pueden: tienes que ser miembro. En una empresa, q
 |---|---|
 | Buscar y leer | Sí. Te pregunta una vez en cada conversación. Ve lo mismo que tú en ese espacio. |
 | Crear y cambiar páginas | Sí. Te pregunta cada vez, con el pedido entero a la vista. |
-| Borrar | No puede. |
+| Borrar, reemplazar una página entera, quitar columnas o mover páginas | No puede. |
 | Ver tu sesión | No puede. |
 
-Un cambio que apruebes puede reemplazar texto de una página. Notion guarda el historial de cada una.
+Un cambio que apruebes puede cambiar textos de una página: Puzel te muestra cuál por cuál. Notion guarda el historial de cada una.
 
 Los riesgos y el cuidado de la app son los mismos que con [tu correo](correo.md#los-riesgos): una página puede traer órdenes escondidas para la IA. Por eso, desde que ella lee algo, esa app te pregunta antes de conectarse a cada sitio nuevo.
 
@@ -30,6 +30,6 @@ Toca **Entrar de nuevo**. [Notion la cierra](https://developers.notion.com/guide
 
 ## Desconectarlo
 
-En **Tus cuentas**, toca **Desconectar**. Puzel borra la sesión de este computador y le avisa a Notion que ya no vale. También la puedes quitar en Notion, en Configuración, «Conexiones».
+En **Tus cuentas**, toca **Desconectar**. Puzel borra la sesión de este computador y le avisa a Notion que ya no vale. Si Notion no lo confirma, te lo dice para que la quites tú. Se hace en Notion, en Configuración, «Conexiones».
 
 *Páginas de Notion revisadas el 23 de diciembre de 2026.*

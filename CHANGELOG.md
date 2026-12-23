@@ -5,7 +5,7 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 ## 0.7.9
 
 - **Tu Notion, con un botón.** En «Conectar», «Tus cuentas», entras en la página de Notion con tu cuenta de siempre y eliges qué apps lo pueden usar. La IA del chat y de la terminal busca y lee tus páginas. [Cómo se hace](docs/notion.md).
-- **Tú decides cada vez.** Leer pide permiso en cada conversación. Crear o cambiar una página pregunta siempre, con el pedido entero a la vista. No puede borrar.
+- **Tú decides cada vez.** Leer pide permiso en cada conversación. Crear o cambiar una página pregunta siempre, con el pedido entero a la vista. No puede borrar ni reemplazar una página entera.
 - **El mismo freno que con el correo.** Desde que la IA lee algo tuyo, esa app queda con cuidado y te pregunta antes de conectarse a cada sitio nuevo.
 - **Sesiones al día.** Puzel renueva el acceso solo. Si venció o lo quitaste, te pide entrar de nuevo, y al desconectar también lo anula en Notion.
 

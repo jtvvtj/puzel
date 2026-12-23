@@ -28,6 +28,7 @@ import { NoSirve, parecidas, porImap, sinOcultas, type Mensaje } from './correo'
 import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
 import { ajeno, HERRAMIENTAS_CORREO, mal, NO, REGLAS_AJENO, usarCorreo, YA_NO, type Permisos, type Tema } from './correo-herramientas'
 import type { Cuidado } from './encierro-agente'
+import { corto, permitidaNotion, rechazoNotion, soloLeeNotion } from './notion'
 import type { AgentName } from './open'
 import { nombreServidor } from './salida-red'
 import { carpetaSegura, CORREO, cuentasDe, NOTION, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
@@ -137,8 +138,6 @@ const MAX_POR_VEZ = 50
 /** Lo más largo que se muestra (y por eso, lo más largo que se deja pasar) de un pedido a un servicio. */
 const MAX_DETALLE = 20_000
 const MAX_NOTION = 60_000
-/** «notion-create-pages» → «create-pages»: el servicio ya va en el prefijo, y el nombre entero tiene tope. */
-const corto = (n: string) => n.replace(/^notion-/, '')
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
 
 interface Conectada { cuenta: CuentaVisible; nombre: string; cliente: Client | null; herramientas: Tool[] | null; error: string }
@@ -319,21 +318,21 @@ export class PuenteServicios {
   }
 
   /**
-   * Notion, por su MCP. Todo lo que contesta va marcado como ajeno. Lo que solo lee (lo dice Notion o, si no, su nombre) va con el permiso
-   * de la conversación; lo demás se muestra entero y se pregunta cada vez. Borrar no se puede.
+   * Notion, por su MCP. Todo lo que contesta va marcado como ajeno. Lo que solo lee va con el permiso de la
+   * conversación; lo demás se muestra entero y se pregunta cada vez. Qué se puede y qué no: notion.ts.
    */
   private conNotion(app: string, s: Sesion, x: Conectada, t: Tool, args: Record<string, unknown>): Promise<CallToolResult> {
     return this.conPersonal(app, s, x.cuenta, t.name, args, async (permisosDe) => {
       const p = permisosDe('notion')
       // ya viene sin letras que no se ven: lo revisado, lo mostrado y lo enviado son este mismo
       const pedido = JSON.stringify(args)
-      if (BORRA.test(t.name) || /"(allow_deleting_content|in_trash|archived)":\s*(true|"true"|1)/i.test(pedido)) return mal('Desde Puzel no se borra nada de Notion. Dile a la persona que lo haga ella.')
+      const rechazo = rechazoNotion(t, args)
+      if (rechazo) return mal(rechazo)
       if (!p.sigue()) return mal(YA_NO)
       try {
         // también al escribir: lo que contesta trae cosas de sus páginas
         if (!(await p.leer())) return mal(NO)
-        const soloLee = t.annotations?.readOnlyHint ?? LEE.test(corto(t.name).replaceAll('-', '_'))
-        if (!soloLee || t.annotations?.destructiveHint === true) {
+        if (!soloLeeNotion(t)) {
           if (pedido.length > MAX_DETALLE) return mal('Ese pedido es muy largo para que la persona lo revise. Hazlo más corto.')
           const si = await this.pedirPermiso({ app, servicio: x.nombre, apodo: x.cuenta.apodo, herramienta: t.annotations?.title ?? t.name, motivo: tr('motor-barrido.permiso.cambia'), detalle: JSON.stringify(args, null, 2), leyo: true })
           this.anotar(app, { servicio: NOTION, cuenta: x.cuenta.apodo, herramienta: t.name, frenada: 'escribir', permitida: !!si })
@@ -429,7 +428,7 @@ export class PuenteServicios {
       const tools: Tool[] = []
       for (const [pre, x] of con) {
         const notion = x.cuenta.servicio === NOTION
-        for (const t of await abrir(x)) if (!notion || !BORRA.test(t.name)) tools.push({ ...t, name: `${pre}${notion ? corto(t.name) : t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
+        for (const t of await abrir(x)) if (!notion || permitidaNotion(t)) tools.push({ ...t, name: `${pre}${notion ? corto(t.name) : t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
       }
       for (const c of propias) for (const t of c.herramientas()) tools.push({ ...t, name: `${c.pre}${t.name}`, description: `[Cuenta personal ${c.apodo}] ${t.description}` })
       return { tools }
