@@ -471,14 +471,13 @@ describe('una piensa y la otra escribe', () => {
 })
 
 it('el resumen de la IA no le quita lo delicado a sus instrucciones: solo se perdona lo que se nombra de paso', () => {
-  const una = (x: object, conResumen = true) => leerPlan(JSON.stringify({ tareas: [{ titulo: 'Frase al pie', que: 'En src/page.tsx, si no hay sesión se ve Portada. Agrega el <p>.', comoSeSabe: 'se ve', noTocar: [], ...x }] }), undefined, conResumen)![0]!
+  const una = (x: object, conResumen = true) => leerPlan(JSON.stringify({ tareas: [{ titulo: 'Frase al pie', que: 'En src/page.tsx, con el esquema de colores de siempre, agrega el <p>.', comoSeSabe: 'se ve', noTocar: [], ...x }] }), undefined, conResumen)![0]!
   const resumen = 'Tu página de inicio dirá «Hecho con cariño»'
-  expect(una({}).delicada).toBe(true)
   expect(una({ resumen })).toMatchObject({ delicada: false, resumen })
   // si no se pidió resumen, no se toma
-  expect(una({ resumen }, false)).toMatchObject({ delicada: true })
   expect(una({ resumen }, false).resumen).toBeUndefined()
-  for (const que of ['Agrega el login', 'Guarda la sesión en una cookie', 'Cambia los roles', 'Pon la clave', 'Cobrará al enviar', 'Agrega una tabla al esquema', 'Lee las cuentas'])
+  expect(una({ resumen, comoSeSabe: 'se entra sin contraseña' }).delicada).toBe(true)
+  for (const que of ['Agrega el login', 'Si no hay sesión, muestra los pedidos', 'Guarda la sesión en una cookie', 'Cambia los roles', 'Pon la clave', 'Cobrará al enviar', 'Agrega una tabla al esquema', 'Lee las cuentas'])
     expect([que, una({ resumen, que }).delicada]).toEqual([que, true])
   expect(una({ resumen: 'Se podrá entrar con una cuenta' }).delicada).toBe(true)
   expect(una({ resumen, delicada: true }).delicada).toBe(true)

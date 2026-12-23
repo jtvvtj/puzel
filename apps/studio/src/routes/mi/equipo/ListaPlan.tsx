@@ -42,13 +42,20 @@ export function CamposTarea({ b, alCambiar }: { b: Borrador; alCambiar: (b: Borr
 /** Con resumen, las instrucciones que de verdad recibe la otra IA quedan a un clic. */
 function Encargo({ b }: { b: Borrador }) {
   const t = useT()
-  if (!b.resumen) return <p className="mt-0.5 text-sm break-words text-muted-foreground">{b.que}</p>
+  const resto = (
+    <>
+      {b.comoSeSabe && <p className="mt-1.5 break-words whitespace-pre-wrap"><span className="font-medium">{t('pantalla-equipo.tarea.comoSeSabe')}:</span> {b.comoSeSabe}</p>}
+      {!!b.noTocar.length && <p className="mt-1.5 break-words"><span className="font-medium">{t('pantalla-equipo.tarea.noTocar')}:</span> {b.noTocar.join(', ')}</p>}
+    </>
+  )
+  if (!b.resumen) return <div className="mt-0.5 text-sm text-muted-foreground"><p className="break-words">{b.que}</p>{resto}</div>
   return (
     <>
       <p className="mt-0.5 text-sm break-words text-muted-foreground">{b.resumen}</p>
       <details className="mt-1 text-sm text-muted-foreground">
         <summary className="cursor-pointer">{t('pantalla-equipo.tarea.instrucciones')}</summary>
         <p className="mt-1.5 break-words whitespace-pre-wrap">{b.que}</p>
+        {resto}
       </details>
     </>
   )

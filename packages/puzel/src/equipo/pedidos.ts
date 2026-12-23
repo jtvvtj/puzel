@@ -7,8 +7,8 @@ import type { Cuaderno, Tarea } from './cuaderno'
 /** Aunque la IA no la marque: cuentas, pagos, permisos y datos esperan a la principal. */
 const DELICADO = /\b(cuentas?|contrase[ñn]as?|sesi[oó]n(es)?|login|auth\w*|pagos?|pagar|cobr\w+|reembols\w+|tarjetas? de (cr[eé]dito|d[eé]bito)|permisos?|roles?|admin\w*|migraci[oó]n(es)?|bases? de datos|esquema|datos (de|personales)|borrar (datos|cuentas?)|claves?|secretos?|password|payments?|permissions?)\b/i
 export const esDelicada = (texto: string) => DELICADO.test(texto)
-/** En instrucciones largas hay dos palabras que se nombran de paso: «si no hay sesión» y un «esquema» de colores. Solo esas se perdonan. */
-const DE_PASADA = /\b((si|cuando|haya|sin|con|no|hay|tiene) (hay |haya )?(una )?sesi[oó]n(es)?|esquemas? de colou?r(es)?)\b/gi
+/** Lo único que se perdona en las instrucciones. «Si no hay sesión, muéstralo» sí puede abrir algo: eso espera a la principal. */
+const DE_PASADA = /\besquemas? de colou?r(es)?\b/gi
 
 export const MAX_TAREAS = 20
 /** Un argumento de un programa tiene un largo máximo, y leer de más gasta cupo. */
@@ -92,7 +92,7 @@ export function leerTareas(x: unknown, persona = false, existe: Existe = () => f
     if (!titulo || !que || !comoSeSabe || !noTocar || !Array.isArray(necesita) || !necesita.every((n) => Number.isInteger(n) && n >= 1 && n <= i)) return null
     // la IA puede marcarla delicada, pero no quitarle la marca que pone Puzel
     const resumen = conResumen ? texto(t.resumen, 400) : ''
-    const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || esDelicada(`${titulo} ${resumen} ${resumen ? que.replace(DE_PASADA, ' ') : que}`)
+    const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || esDelicada(`${titulo} ${resumen} ${que} ${comoSeSabe}`.replace(DE_PASADA, ' '))
     ts.push({ id: i + 1, titulo, que, ...(resumen ? { resumen } : {}), noTocar, comoSeSabe, delicada, necesita: [...new Set(necesita as number[])], estado: 'por_hacer', intentos: [], perdonados: 0, devoluciones: 0, empezada: false })
   }
   return ts
