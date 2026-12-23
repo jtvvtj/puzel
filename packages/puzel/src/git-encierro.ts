@@ -344,3 +344,13 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
   pendientes.add(soltar)
   return { gits, soltar }
 }
+
+/** Corre código de la app (compilar, probar) con sus Git cuidados: `env` se lo dice a encierro.sh, y al salir se sana lo que haya dejado. */
+export async function conGit<T>(dir: string, f: (env: Record<string, string>) => Promise<T>): Promise<T> {
+  const g = cuidarGit(dir)
+  try {
+    return await f(g.gits.length ? { PUZEL_GITS: g.gits.join('\n') } : {})
+  } finally {
+    g.soltar()
+  }
+}

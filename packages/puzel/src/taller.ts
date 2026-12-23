@@ -23,7 +23,7 @@ import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
 import { entradaCodex, fallaCodex, modelosCodex, RED_CODEX } from './codex'
 import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
-import { cuidarGit } from './git-encierro'
+import { conGit } from './git-encierro'
 import { readEstado, updateEstado } from './estado'
 import { explicarFalla, sinSecretos, sumarRegistro } from './falla-asistente'
 import { fold } from './lexicon'
@@ -1614,19 +1614,10 @@ export class Taller {
       } catch {}
       return build ? 'npm run build falló sin decir por qué: córrelo y mira.' : 'Falta un package.json con «npm run build»: así comprueba Puzel la app.'
     }
-    // compilar y probar corren código de la IA: un repositorio que dejen escondido se sana igual que cuando trabaja ella
-    const conGit = async <T>(id: string, f: () => Promise<T>): Promise<T> => {
-      const g = cuidarGit(this.dir(id))
-      try {
-        return await f()
-      } finally {
-        g.soltar()
-      }
-    }
     const compilar = async (id: string) => {
       const d = this.dir(id)
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
-      const b = await conGit(id, () => correr(c, a, d))
+      const b = await correr(c, a, d)
       // con --silent npm no dice nada si no hay qué correr: la otra IA tiene que saber qué falta
       return { compila: b.codigo === 0, error: b.codigo === 0 ? '' : errores(b.salida) || sinSalida(d) }
     }
@@ -1703,7 +1694,7 @@ export class Taller {
         // aMedias: si la tarea pide sacar algo, no cuenta como perdido. vueltas: que no mande a arreglar por su cuenta
         this.guardar(id, { aMedias: tarea, vueltas: 99, antesDe: '', porAceptar: null, arregloDesde: 0 })
         let armo = { compila: false, salida: '' }
-        const p = await conGit(id, () => this.revisar(id, '', (x) => (armo = x)))
+        const p = await conGit(this.dir(id), () => this.revisar(id, '', (x) => (armo = x)))
         // la revisión misma falló: no hay medida, y la de antes no sirve
         if (armo.compila && p.error && p.error !== tr('taller.aviso.sin_pruebas')) throw new Error(p.error)
         const faltan = armo.compila ? this.ver(id).pendientes : []
@@ -2283,9 +2274,13 @@ function matar(h: ChildProcess) {
     process.kill(-h.pid, 'SIGKILL')
   } catch {}
 }
+/** Todo lo que se compila pasa por aquí: es código de la app o de la IA, y sus Git van cuidados. */
 function correr(cmd: string, args: string[], cwd: string): Promise<{ codigo: number; salida: string }> {
+  return conGit(cwd, (env) => correrCon(env, cmd, args, cwd)).catch((e: unknown) => ({ codigo: 1, salida: `error: ${e instanceof Error ? e.message : String(e)}` }))
+}
+function correrCon(env: Record<string, string>, cmd: string, args: string[], cwd: string): Promise<{ codigo: number; salida: string }> {
   return new Promise((ok) => {
-    const h = spawn(cmd, args, { cwd, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoLimpio() })
+    const h = spawn(cmd, args, { cwd, detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: entornoLimpio(env) })
     let salida = ''
     const junta = (x: Buffer) => (salida = (salida + String(x)).slice(-50_000))
     h.stdout!.on('data', junta)

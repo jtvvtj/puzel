@@ -22,8 +22,12 @@ if [[ -n $datos ]]; then mount --bind "$datos" "$datos"; mount -o remount,bind,r
 if [[ -n $puente ]]; then mkdir /tmp/puente; mount --bind /media/puente /tmp/puente; mount -o remount,bind,ro /tmp/puente; fi
 # Git corre los ganchos y la configuración fuera de aquí: el código de la app lee sus .git y no los cambia. Un enlace no se sigue
 if [[ -z $datos ]]; then
-  while IFS= read -r -d '' g; do mount --bind -- "$g" "$g"; mount -o remount,bind,ro -- "$g"; done < <(find "$app" -name node_modules -prune -o -name .git \( -type d -o -type f \) -prune -print0)
+  cierra() { mount --bind -- "$1" "$1"; mount -o remount,bind,ro -- "$1"; }
+  while IFS= read -r -d '' g; do cierra "$g"; done < <(find "$app" -iname .git \( -type d -o -type f \) -prune -print0)
+  # los que git-encierro.ts reconoció, también con otro nombre
+  if [[ -n ${PUZEL_GITS:-} ]]; then while IFS= read -r g; do if [[ -e $app/$g && ! -L $app/$g ]]; then cierra "$app/$g"; fi; done <<< "$PUZEL_GITS"; fi
 fi
+unset PUZEL_GITS
 # mientras trabajan dos IA: compilar y probar corre código de la IA, y tampoco puede tocar lo que su tarea no debía
 cierra_rutas
 if [[ $cache != - ]]; then mkdir -p "$cache"; mount --bind /media/cache "$cache"; fi

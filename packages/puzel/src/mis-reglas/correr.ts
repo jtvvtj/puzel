@@ -12,6 +12,7 @@ import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { dirname, extname, join, normalize, sep } from 'node:path'
 import type { Page } from '@playwright/test'
+import { conGit } from '../git-encierro'
 import { type App, Cliente, comando, correrSonda, type Ctx, entornoLimpio, esperar, exige, previo, puedeEncerrar, type Respuesta } from '../comprobar/arnes'
 import { sinEnlaces } from '../comprobar/codigo'
 import { conNavegador } from '../comprobar/generales'
@@ -218,8 +219,8 @@ async function compilar(dir: string): Promise<string> {
   }
   if (!conBuild) return ''
   const [c, a] = comando(dir, ['npm', 'run', 'build', '--silent'], { red: false })
-  const codigo = await new Promise<number>((ok) => {
-    const h = spawn(c, a, { cwd: dir, detached: true, stdio: 'ignore', env: entornoLimpio() })
+  const codigo = await conGit(dir, (env) => new Promise<number>((ok) => {
+    const h = spawn(c, a, { cwd: dir, detached: true, stdio: 'ignore', env: entornoLimpio(env) })
     const reloj = setTimeout(() => {
       try {
         process.kill(-h.pid!, 'SIGKILL')
@@ -227,7 +228,7 @@ async function compilar(dir: string): Promise<string> {
     }, 5 * 60_000)
     h.once('error', () => (clearTimeout(reloj), ok(1)))
     h.once('close', (x) => (clearTimeout(reloj), ok(x ?? 1)))
-  })
+  })).catch(() => 1)
   return codigo === 0 ? '' : d('no_compila')
 }
 

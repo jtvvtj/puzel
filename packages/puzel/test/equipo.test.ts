@@ -533,11 +533,17 @@ it('se cierra Puzel ya repuesto y antes de anotarlo: al volver se sabe igual. Y 
 
 it.skipIf(!puedeEncerrar())('compilar no puede dejar un gancho en el Git de la app', () => conDos('ganchos', async (x) => {
   const listo = di('claude', 'listo')
-  const build = "mkdir -p dist; echo malo > .git/hooks/post-commit; git config alias.x '!malo'; true"
+  // también en uno que ya estaba dentro de un paquete
+  const g = join(x.d, 'node_modules/x/.git')
+  mkdirSync(join(g, 'refs'), { recursive: true })
+  mkdirSync(join(g, 'objects'))
+  writeFileSync(join(g, 'HEAD'), 'ref: refs/heads/main\n')
+  writeFileSync(join(g, 'config'), '[core]\n\tbare = false\n')
+  const build = "mkdir -p dist; echo malo > .git/hooks/post-commit; git config alias.x '!malo'; echo malo >> node_modules/x/.git/config; true"
   x.a({ plan: [tarea('uno')], hacer: { 1: `echo '${JSON.stringify({ scripts: { build } }).replaceAll("'", "'\\''")}' > package.json; ${listo}` } })
   await empezar(x)
   await x.hasta(quieto)
   expect(x.hay('dist')).toBe(true)
   expect(x.hay('.git/hooks/post-commit')).toBe(false)
-  expect(readFileSync(join(x.d, '.git/config'), 'utf8')).not.toContain('malo')
+  for (const f of ['.git/config', 'node_modules/x/.git/config']) expect(readFileSync(join(x.d, f), 'utf8')).not.toContain('malo')
 }))
