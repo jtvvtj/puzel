@@ -145,6 +145,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo 
   const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
   if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
   if (/(?:^|_)notion_[a-z0-9]+__[\w-]+$/.test(nombre.toLowerCase())) return { que: 'notion', x: '' }
+  const deGoogle = /(?:^|_)google_[a-z0-9]+__(correo_(?:buscar|leer|adjunto|borrador|enviar)|agenda_(?:ver|crear)|drive_(?:buscar|leer|guardar)|planilla_(?:leer|escribir))$/.exec(nombre.toLowerCase())?.[1]
+  if (deGoogle) return { que: deGoogle === 'correo_adjunto' ? 'correo_guardar_adjunto' : deGoogle, x: deGoogle === 'correo_borrador' ? paraQuien(e, dijo) : '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -869,7 +871,7 @@ export class Chats {
     const v = this.vivos.get(app)
     const reglas = this.reglasDe(app)
     // también cuando la app ya lo leyó y se le quitó el acceso: se abre con cuidado (puente-servicios.ts)
-    const correo = cuentasDe(this.t.raiz).personalesDe(app).map((x) => x.id).join() || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
+    const correo = cuentasDe(this.t.raiz).personalesDe(app).map((x) => `${x.id}${JSON.stringify(cuentasDe(this.t.raiz).cuenta(x.id)?.google?.permisos ?? '')}`).join() || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
     const paquetes = esLocal(c.modelo) && iaLocalDe(this.t.raiz).conPaquetes
     if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes && v.correo === correo) return v
     if (v) this.cerrarVivo(app)

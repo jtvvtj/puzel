@@ -8,6 +8,7 @@
 | [dos-ia.md](dos-ia.md) | Trabajos largos entre dos IA: si a una se le acaba el cupo, sigue la otra |
 | [ia-local.md](ia-local.md) | Usar una IA instalada en tu propio computador |
 | [notion.md](notion.md) | Conectar tu Notion |
+| [google.md](google.md) | Conectar tu Google: correo, agenda, Drive y planillas |
 | [correo.md](correo.md) | Conectar tu correo: qué puede hacer la IA y qué riesgos tiene |
 | [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
 | [ciberseguridad.md](ciberseguridad.md) | Probar tu app antes de publicarla, y escribir tus propias reglas |

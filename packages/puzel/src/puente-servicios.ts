@@ -9,8 +9,8 @@
  *   al servidor oficial con el pase de esa cuenta, que se renueva solo cuando vence.
  * - Frenos: lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel, aunque la IA esté en
  *   «no preguntes nada». Todo queda anotado por app (sin pases ni valores).
- * - Las cuentas personales (correo y Notion) tienen permisos propios: leer, una vez por conversación; enviar, crear o
- *   cambiar algo, siempre (correo-herramientas.ts). Desde que la IA leyó algo de ellas, toda la app queda marcada (correo-leido.ts): sus asistentes llegan solo a su
+ * - Las cuentas personales (correo, Google, Notion) tienen permisos propios: leer, una vez por conversación; enviar, crear
+ *   o escribir, siempre (correo-herramientas.ts, google-herramientas.ts). Desde que la IA leyó algo de ellas, toda la app queda marcada (correo-leido.ts): sus asistentes llegan solo a su
  *   modelo, por un filtro (salida-modelo.ts), y a los sitios que la persona permita. Un correo con órdenes escondidas no
  *   puede sacar datos por una dirección web.
  */
@@ -26,12 +26,13 @@ import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, typ
 import { carpetaDe } from './abiertas'
 import { NoSirve, parecidas, porImap, sinOcultas, type Mensaje } from './correo'
 import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
-import { ajeno, HERRAMIENTAS_CORREO, mal, NO, REGLAS_AJENO, usarCorreo, YA_NO, type Permisos, type Tema } from './correo-herramientas'
+import { ajeno, HERRAMIENTAS_CORREO, mal, NO, REGLAS_AJENO, usarCorreo, YA_NO, type Accion, type Permisos, type Tema } from './correo-herramientas'
+import { herramientasGoogle, usarGoogle } from './google-herramientas'
 import type { Cuidado } from './encierro-agente'
 import { corto, permitidaNotion, rechazoNotion, soloLeeNotion } from './notion'
 import type { AgentName } from './open'
 import { nombreServidor } from './salida-red'
-import { carpetaSegura, CORREO, cuentasDe, NOTION, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
+import { carpetaSegura, CORREO, cuentasDe, GOOGLE, NOTION, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 /** Lo que hace el programa de adentro del encierro: une su entrada y salida con el socket del relevo. */
@@ -101,10 +102,12 @@ export interface Pendiente {
   /** qué pidió la IA, en corto, para que la persona decida */
   detalle: string
   cuando: string
-  /** los de las cuentas personales: leer, enviar un mensaje o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
-  tipo?: 'leer' | 'enviar' | 'salida'
+  /** los de las cuentas personales: leer, enviar un mensaje, crear o escribir algo o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
+  tipo?: 'leer' | 'enviar' | 'escribir' | 'salida'
   /** qué se quiere leer */
   tema?: Tema
+  /** lo que se va a crear o escribir, entero */
+  accion?: Accion
   /** el mensaje entero, tal como se va a enviar */
   mensaje?: Mensaje
   /** ese mensaje no se envía: queda en los borradores */
@@ -292,6 +295,7 @@ export class PuenteServicios {
         const nuevos = mensaje.responde ? van.filter((d) => !mensaje.responde!.de?.includes(d.toLowerCase())) : []
         return mensaje.cco.length || dudosas(van).length || nuevos.length ? siempre('borrador', { tipo: 'enviar', mensaje, borrador: true }, van) : true
       },
+      escribir: (accion) => siempre('escribir', { tipo: 'escribir', accion }, accion.que === 'evento' ? accion.invitados : []),
       sigue: () => this.cuentas.usadas(app)[cuenta.servicio]?.id === cuenta.id,
       dir: () => carpetaDe(this.cuentas.raiz, app),
       vio: (d) => this.conocer(`${app}/${cuenta.id}`, d),
@@ -305,7 +309,7 @@ export class PuenteServicios {
     return r
   }
 
-  /** El correo de la persona, como herramientas. null: no es de esas. */
+  /** El correo o Google de la persona, como herramientas. null: no es de esas. */
   private propia(app: string, s: Sesion, c: CuentaVisible) {
     const usar = (hacer: (que: string, args: Record<string, unknown>, permisosDe: (tema: Tema) => Permisos) => Promise<CallToolResult>) => (que: string, args: Record<string, unknown>) => this.conPersonal(app, s, c, que, args, (p) => hacer(que, args, p))
     const base = { pre: prefijo(c), apodo: c.apodo }
@@ -314,6 +318,11 @@ export class PuenteServicios {
         const d = this.cuentas.cuenta(c.id)?.correo
         return d ? porImap(d, this.cuentas.opcionesCorreo) : null
       })) }
+    if (c.servicio === GOOGLE) {
+      // los permisos se miran cada vez: la persona los puede cambiar
+      const permisos = () => this.cuentas.cuenta(c.id)?.google?.permisos ?? {}
+      return { ...base, herramientas: () => herramientasGoogle(permisos()), usar: usar((que, args, p) => usarGoogle(que, args, permisos(), c.apodo, this.cuentas.apiGoogle(c.id), p)) }
+    }
     return null
   }
 
@@ -613,6 +622,6 @@ export async function paraEncierro(raiz: string, app: string, sesion?: Sesion): 
   const personales = sesion?.vigilada ? c.personalesDe(app) : []
   if (!personales.length && !Object.values(usadas).some((x) => x && !x.falta && servidores[x.servicio] && !PERSONALES.has(x.servicio))) return null
   // las de Notion no se saben hasta conectarse: ahí el programa pregunta además por su cuenta
-  const directas = personales.flatMap((x) => (x.servicio === CORREO ? HERRAMIENTAS_CORREO : []).map((t) => `${prefijo(x)}${t.name}`))
+  const directas = personales.flatMap((x) => (x.servicio === CORREO ? HERRAMIENTAS_CORREO : x.servicio === GOOGLE ? herramientasGoogle(c.cuenta(x.id)?.google?.permisos ?? {}) : []).map((t) => `${prefijo(x)}${t.name}`))
   return { mcp: { command: 'node', args: [UNIR, SOCKET_ADENTRO] }, enRed: (carpeta) => relevo(raiz, app, carpeta, sesion), directas }
 }

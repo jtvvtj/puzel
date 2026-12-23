@@ -2,7 +2,7 @@
 
 Conecta tu correo y la IA del chat podrá buscar un mensaje, leerlo, guardar un adjunto en tu app o prepararte una respuesta cuando se lo pidas. Es distinto del «Gmail» de la Tienda, que sirve para que tu app les mande correos a sus clientes.
 
-También puedes conectar [tu Notion](notion.md).
+También puedes conectar [tu Notion](notion.md) y [tu Google](google.md): agenda, Drive y planillas.
 
 ## Conectarlo
 

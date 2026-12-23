@@ -8,9 +8,11 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Dialog } from '@/components/ui'
 import { Dicho } from '@/components/piezas-ui'
 import { pedir } from '@/lib/taller'
-import { useT } from '@/lib/idioma'
+import { locale, useT } from '@/lib/idioma'
 
 interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; responde?: { asunto: string; de?: string[] } }
+interface Evento { que: 'evento'; titulo: string; inicio: string; fin: string; zona: string; lugar: string; descripcion: string; invitados: string[] }
+interface Planilla { que: 'planilla'; id: string; nombre: string; hoja: string; rango: string; filas: (string | number | boolean)[][]; antes: string[][] }
 interface Pendiente {
   id: string
   app: string
@@ -19,8 +21,9 @@ interface Pendiente {
   herramienta: string
   motivo: string
   detalle: string
-  tipo?: 'leer' | 'enviar' | 'salida'
-  tema?: 'correo' | 'notion'
+  tipo?: 'leer' | 'enviar' | 'escribir' | 'salida'
+  tema?: 'correo' | 'agenda' | 'drive' | 'planillas' | 'notion'
+  accion?: Evento | Planilla
   mensaje?: Mensaje
   borrador?: boolean
   sitio?: string
@@ -56,11 +59,12 @@ export function PermisosServicios() {
     setEnviando(true)
     void pedir('/servicios/permiso', { id: p.id, si }).finally(() => (setLista((l) => l.filter((x) => x.id !== p.id)), setEnviando(false)))
   }
-  const titulo = p.tipo === 'leer' ? t(`cuentas.leer.${p.tema ?? 'correo'}`) : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
+  const escribe = p.tipo === 'escribir' ? p.accion : undefined
+  const titulo = p.tipo === 'leer' ? t(`cuentas.leer.${p.tema ?? 'correo'}`) : escribe ? t(escribe.que === 'evento' ? 'google.evento.titulo' : 'google.planilla.titulo') : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
   return (
-    <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' ? 'max-w-2xl' : 'max-w-lg'}>
+    <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' || escribe ? 'max-w-2xl' : 'max-w-lg'}>
       <div key={p.id} className="space-y-4 px-6 pb-6">
-        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
+        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : escribe?.que === 'evento' ? <Evento app={p.app} cuenta={p.apodo} e={escribe} ojo={p.ojo ?? []} /> : escribe ? <Planilla app={p.app} cuenta={p.apodo} x={escribe} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
           <>
             <p>
               {t('pantalla-chat.permisos.en_tu_app')} <strong>{p.app}</strong>{t('pantalla-chat.permisos.con_la_cuenta')} <strong>{t('pantalla-chat.permisos.apodo', { apodo: p.apodo })}</strong>{t('pantalla-chat.permisos.quiere_hacer')} <strong>{p.herramienta}</strong>{t('pantalla-chat.permisos.esto', { motivo: p.motivo })}
@@ -77,7 +81,7 @@ export function PermisosServicios() {
         <p className="text-sm text-muted-foreground">{t('pantalla-chat.permisos.espera')}</p>
         <div className="flex flex-wrap justify-end gap-2">
           <Button size="md" disabled={quieta} onClick={() => responder(false)}>{t(p.borrador ? 'correo.permiso.borrador_no' : p.tipo === 'enviar' ? 'correo.permiso.enviar_no' : 'pantalla-chat.comun.no')}</Button>
-          <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.borrador ? 'correo.permiso.borrador_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
+          <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.borrador ? 'correo.permiso.borrador_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : escribe ? (escribe.que === 'evento' ? (escribe.invitados.length ? 'google.evento.si_invita' : 'google.evento.si') : 'google.planilla.si') : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
         </div>
       </div>
     </Dialog>
@@ -92,7 +96,7 @@ function Leer({ p }: { p: Pendiente }) {
       {(p.gratis === 'si' || p.gratis === 'quizas') && <Dicho tono="aviso">{t(`correo.permiso.gratis_${p.gratis}`)}</Dicho>}
       <ul className="list-disc space-y-1.5 pl-5">
         <li>{t(`cuentas.puede.${p.tema ?? 'correo'}`)}</li>
-        <li>{t(p.servicio === 'correo' ? 'correo.permiso.leer_no_puede' : 'cuentas.no_borra')}</li>
+        <li>{t(p.servicio === 'correo' ? 'correo.permiso.leer_no_puede' : p.servicio === 'google' ? 'google.no_puede' : 'cuentas.no_borra')}</li>
         <li>{t('correo.permiso.leer_despues')}</li>
         <li>{t('correo.permiso.leer_ia')}</li>
       </ul>
@@ -132,6 +136,81 @@ function Enviar({ app, m, ojo, borrador }: { app: string; m: Mensaje; borrador?:
         <p className="text-sm text-muted-foreground">{t('correo.permiso.texto', { n: m.texto.length })}</p>
         <div tabIndex={0} role="group" aria-label={t('correo.permiso.texto', { n: m.texto.length })} className="max-h-[40vh] overflow-auto rounded-lg bg-fondo p-4 whitespace-pre-wrap break-words outline-none focus-visible:ring-2 focus-visible:ring-ring">{m.texto}</div>
       </div>
+    </>
+  )
+}
+
+/** Un texto largo tal como va, sin interpretarlo. */
+function Entero({ nombre, children }: { nombre: string; children: ReactNode }) {
+  return (
+    <div className="space-y-1.5">
+      <p className="text-sm text-muted-foreground">{nombre}</p>
+      <div tabIndex={0} role="group" aria-label={nombre} className="max-h-[40vh] overflow-auto rounded-lg bg-fondo p-4 whitespace-pre-wrap break-words outline-none focus-visible:ring-2 focus-visible:ring-ring">{children}</div>
+    </div>
+  )
+}
+function Evento({ app, cuenta, e, ojo }: { app: string; cuenta: string; e: Evento; ojo: { es: string; parece: string }[] }) {
+  const t = useT()
+  const cuando = (x: string) => {
+    const d = new Date(`${x}${e.zona ? ':00' : 'T00:00:00'}Z`)
+    return d.toLocaleString(locale(), { timeZone: 'UTC', dateStyle: 'full', ...(e.zona ? { timeStyle: 'short' as const } : {}) })
+  }
+  return (
+    <>
+      <p className="text-muted-foreground">{t('google.evento.explica', { app })}</p>
+      {e.invitados.length > 0 && (
+        <Dicho tono="aviso">
+          <span className="block">{t('google.evento.invita')}</span>
+          {ojo.map((o) => <span key={o.es} className="block break-words">{t('correo.permiso.ojo_parecida', { es: o.es, parece: o.parece })}</span>)}
+        </Dicho>
+      )}
+      <dl className="space-y-1.5">
+        <Dato nombre={t('google.evento.agenda')}>{cuenta}</Dato>
+        <Dato nombre={t('google.evento.que')}><span className="font-semibold">{e.titulo}</span></Dato>
+        <Dato nombre={t('google.evento.empieza')}>{cuando(e.inicio)}</Dato>
+        <Dato nombre={t('google.evento.termina')}>{cuando(e.fin)}</Dato>
+        {e.zona && <Dato nombre={t('google.evento.zona')}>{e.zona}</Dato>}
+        {e.lugar && <Dato nombre={t('google.evento.lugar')}>{e.lugar}</Dato>}
+        {e.invitados.length > 0 && <Dato nombre={t('google.evento.invitados')}>{e.invitados.map((d) => <span key={d} className="block font-semibold">{d}</span>)}</Dato>}
+      </dl>
+      {e.descripcion && <Entero nombre={t('google.evento.descripcion', { n: e.descripcion.length })}>{e.descripcion}</Entero>}
+    </>
+  )
+}
+function Tabla({ filas }: { filas: (string | number | boolean)[][] }) {
+  const t = useT()
+  return (
+    <table className="text-sm">
+      <tbody>
+        {filas.map((f, i) => (
+          <tr key={i} className="align-top">
+            <th scope="row" className="pr-3 text-right font-normal text-muted-foreground">{i + 1}</th>
+            {f.map((c, k) => <td key={k} className="max-w-80 min-w-16 px-2 py-0.5">{c === '' ? <span className="text-muted-foreground">{t('google.planilla.vacia')}</span> : String(c)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+function Planilla({ app, cuenta, x }: { app: string; cuenta: string; x: Planilla }) {
+  const t = useT()
+  const tapa = x.antes.some((f) => f.some(Boolean))
+  return (
+    <>
+      <p className="text-muted-foreground">{t('google.planilla.explica', { app })}</p>
+      <dl className="space-y-1.5">
+        <Dato nombre={t('google.planilla.cuenta')}>{cuenta}</Dato>
+        <Dato nombre={t('google.planilla.planilla')}><span className="font-semibold">{x.nombre}</span></Dato>
+        <Dato nombre={t('google.planilla.enlace')}><span className="break-all">docs.google.com/spreadsheets/d/{x.id}</span></Dato>
+        <Dato nombre={t('google.planilla.hoja')}>{x.hoja}</Dato>
+        <Dato nombre={t('google.planilla.donde')}>{x.rango || t('google.planilla.al_final')}</Dato>
+      </dl>
+      <Dicho tono="aviso">
+        {tapa && <span className="block">{t('google.planilla.tapa')}</span>}
+        <span className="block">{t('google.planilla.quien_ve')}</span>
+      </Dicho>
+      {tapa && <Entero nombre={t('google.planilla.antes')}><Tabla filas={x.antes} /></Entero>}
+      <Entero nombre={t('google.planilla.nuevo', { n: x.filas.length })}><Tabla filas={x.filas} /></Entero>
     </>
   )
 }

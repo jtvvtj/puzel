@@ -8,7 +8,8 @@
  *   POST /servicios/desconectar         {cuenta}
  *   GET  /servicios/app?app=            la cuenta que usa esa app en cada servicio
  *   POST /servicios/app                 {app, servicio, cuenta: id | 'ninguna' | null}
- *   GET  /servicios/correo              las cuentas personales (correo y Notion) y qué apps usan cada una
+ *   GET  /servicios/correo              las cuentas personales (correo, Google, Notion), qué se permitió y qué apps usan cada una
+ *   POST /servicios/google/conectar     {cliente: el JSON de Google, permisos: {correo?, agenda?, drive?, planillas?: leer | escribir}, de?} → {espera, url}
  *   POST /servicios/correo/conectar     {proveedor, direccion, secreto, usuario?, imap?, smtp?}: prueba y, si entra, guarda
  *   POST /servicios/correo/probar       {cuenta}
  *   POST /servicios/correo/quitar-marca {app}: la persona quita «aquí se leyó tu correo» (correo-leido.ts)
@@ -51,6 +52,7 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       const x = await leer(req)
       return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined))
     }
+    if (POST && ruta === '/servicios/google/conectar') return json(200, await c.conectarGoogle(await leer(req)))
     if (GET && ruta === '/servicios/espera') return json(200, c.espera(q.get('id') ?? ''))
     if (POST && ruta === '/servicios/desconectar') {
       const confirmado = await c.desconectar(texto((await leer(req)).cuenta))

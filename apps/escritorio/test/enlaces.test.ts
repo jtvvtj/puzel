@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { direccion, OFICIALES } from '../src/enlaces'
+import { direccion, esOficial } from '../src/enlaces'
 
 it('una dirección se muestra entera, con su servidor aparte, y se abre esa misma', () => {
   expect(direccion('HTTPS://Banco.CL/a b?x=ñ')).toEqual({ href: 'https://banco.cl/a%20b?x=%C3%B1', servidor: 'banco.cl' })
@@ -13,8 +13,11 @@ it('una dirección se muestra entera, con su servidor aparte, y se abre esa mism
   expect(direccion(`https://malo.example/?d=${'ñ'.repeat(200)}`)).toEqual({ mal: 'larga' })
 })
 it('las páginas oficiales de «Tus cuentas» están en la lista fija', () => {
-  const s = readFileSync(new URL('../../studio/src/routes/conexiones/TusCuentas.tsx', import.meta.url), 'utf8')
-  const usa = [...s.matchAll(/(?:crear|ayuda): '(https:[^']+)'/g)].map((m) => m[1]!)
-  expect(usa.length).toBeGreaterThan(4)
-  for (const u of usa) expect(OFICIALES.has(u), u).toBe(true)
+  const leer = (f: string) => readFileSync(new URL(`../../studio/src/routes/conexiones/${f}.tsx`, import.meta.url), 'utf8')
+  const usa = [...leer('TusCuentas').matchAll(/(?:crear|ayuda): '(https:[^']+)'/g), ...leer('ConectarGoogle').matchAll(/'(https:[^']+)'/g)].map((m) => m[1]!)
+  expect(usa.length).toBeGreaterThan(10)
+  for (const u of usa) expect(esOficial(u), u).toBe(true)
+  const base = 'https://console.cloud.google.com/flows/enableapi?apiid='
+  for (const x of ['gmail.googleapis.com', 'gmail.googleapis.com,drive.googleapis.com&project=personal-mode-app']) expect(esOficial(base + x), x).toBe(true)
+  for (const x of ['clave.example', 'gmail.googleapis.com&project=x&d=clave', 'gmail.googleapis.com&project=Clave1', 'gmail.googleapis.com#clave']) expect(esOficial(base + x), x).toBe(false)
 })
