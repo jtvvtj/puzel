@@ -16,7 +16,7 @@ it('de la configuración queda solo lo que no corre programas', () => {
 })
 it('un repositorio nuevo y sano no se toca; uno con ganchos se queda sin ellos, y nada se borra', async () => {
   const d = app()
-  const c = await cuidarGit(d)
+  const c = cuidarGit(d)
   expect(c.gits).toEqual([])
   git(d, 'init', '-q')
   mkdirSync(join(d, 'otro'))
@@ -36,7 +36,7 @@ it('lo que ya estaba se deja como estaba, y el lugar ocupado se suelta con la ú
   const d = app()
   git(d, 'init', '-q')
   writeFileSync(join(d, '.git', 'hooks', 'pre-commit'), 'de la persona')
-  const [a, b] = [await cuidarGit(d), await cuidarGit(d)]
+  const [a, b] = [cuidarGit(d), cuidarGit(d)]
   expect(a.gits).toEqual(['.git'])
   writeFileSync(join(d, '.git', 'commondir'), '.\n')
   expect(a.soltar()).toEqual([])
@@ -52,7 +52,7 @@ it('los repositorios que nombra el índice también se cuidan, aunque estén en 
   git(m, 'init', '-q')
   git(m, 'commit', '-q', '--allow-empty', '-m', 'a')
   git(d, 'add', '-f', 'node_modules/x')
-  expect((await cuidarGit(d)).gits.sort()).toEqual(['.git', 'node_modules/x/.git'])
+  expect(cuidarGit(d).gits.sort()).toEqual(['.git', 'node_modules/x/.git'])
 })
 it('no corre nada de la configuración de la app al mirar su índice', async () => {
   const d = app()
@@ -60,7 +60,7 @@ it('no corre nada de la configuración de la app al mirar su índice', async () 
   writeFileSync(join(d, 'a'), '1')
   git(d, 'add', 'a')
   writeFileSync(join(d, '.git', 'config'), `[core]\n\tfsmonitor = touch ${join(d, 'MALO')}\n\tsshCommand = touch ${join(d, 'MALO')}\n[extensions]\n\tpartialClone = x\n`)
-  const c = await cuidarGit(d)
+  const c = cuidarGit(d)
   c.soltar()
   expect(existsSync(join(d, 'MALO'))).toBe(false)
 })
@@ -68,7 +68,7 @@ it('un nombre del índice que sale de la carpeta, o pasa por un enlace, no toca 
   const [d, fuera] = [app(), app()]
   git(fuera, 'init', '-q')
   writeFileSync(join(fuera, '.git', 'hooks', 'pre-commit'), 'de otra carpeta')
-  const c = await cuidarGit(d)
+  const c = cuidarGit(d)
   git(d, 'init', '-q')
   symlinkSync(fuera, join(d, 'atajo'))
   git(d, 'update-index', '--add', '--cacheinfo', `160000,${'1'.repeat(40)},atajo`)
@@ -77,7 +77,7 @@ it('un nombre del índice que sale de la carpeta, o pasa por un enlace, no toca 
 })
 it('si no se deja revisar, se retira entero', async () => {
   const d = app()
-  const c = await cuidarGit(d)
+  const c = cuidarGit(d)
   git(d, 'init', '-q')
   writeFileSync(join(d, '.git', 'hooks', 'pre-commit'), 'x')
   chmodSync(join(d, '.git', 'hooks'), 0)
@@ -87,7 +87,7 @@ it('si no se deja revisar, se retira entero', async () => {
 })
 it('un corte a la mitad se revisa la próxima vez', async () => {
   const d = app()
-  await cuidarGit(d) // nunca se suelta: el programa se cortó
+  cuidarGit(d) // nunca se suelta: el programa se cortó
   const { readdirSync: ver } = await import('node:fs')
   const base = join(process.env.XDG_CACHE_HOME!, 'puzel', 'git-encierro')
   const nota = ver(base).flatMap((x) => ver(join(base, x)).map((y) => join(base, x, y))).find((f) => JSON.parse(readFileSync(f, 'utf8')).antes.length === 0 && f)!
@@ -95,7 +95,7 @@ it('un corte a la mitad se revisa la próxima vez', async () => {
   expect(nota).toBeTruthy()
   git(d, 'init', '-q')
   writeFileSync(join(d, '.git', 'hooks', 'pre-commit'), 'malo')
-  const c = await cuidarGit(d)
+  const c = cuidarGit(d)
   expect(existsSync(join(d, '.git', 'hooks'))).toBe(false)
   c.soltar()
 })
@@ -103,5 +103,37 @@ it('no parte si un .git apunta a otra carpeta de la misma app', async () => {
   const d = app()
   mkdirSync(join(d, 'aparte'))
   symlinkSync('aparte', join(d, '.git'))
-  await expect(cuidarGit(d)).rejects.toThrow(/no puede proteger/)
+  expect(() => cuidarGit(d)).toThrow(/no puede proteger/)
+})
+it('nombres raros, carpetas cerradas y repositorios dentro de repositorios también se revisan', () => {
+  const d = app()
+  const c = cuidarGit(d)
+  const malo = (x: string | Buffer) => {
+    const p = Buffer.concat([Buffer.from(`${d}/`), Buffer.from(x)])
+    for (const y of ['', '/.git', '/.git/hooks']) if (!existsSync(Buffer.concat([p, Buffer.from(y)]))) mkdirSync(Buffer.concat([p, Buffer.from(y)]))
+    writeFileSync(Buffer.concat([p, Buffer.from('/.git/hooks/pre-commit')]), 'x')
+  }
+  malo('..rara')
+  malo(Buffer.from([0x61, 0xff]))
+  mkdirSync(join(d, 'cerrada'))
+  malo('cerrada/sub')
+  chmodSync(join(d, 'cerrada'), 0)
+  mkdirSync(join(d, 'uno'))
+  git(join(d, 'uno'), 'init', '-q')
+  mkdirSync(join(d, 'uno', 'node_modules'))
+  malo('uno/node_modules/dos')
+  git(join(d, 'uno'), 'update-index', '--add', '--cacheinfo', `160000,${'1'.repeat(40)},node_modules/dos`)
+  expect(c.soltar().length).toBe(4)
+})
+it('con dos a la vez, revisa la última, contra lo que había antes de las dos', () => {
+  const d = app()
+  const a = cuidarGit(d)
+  git(d, 'init', '-q')
+  writeFileSync(join(d, '.git', 'hooks', 'pre-commit'), 'x')
+  const b = cuidarGit(d)
+  expect(b.gits).toEqual(['.git'])
+  expect(a.soltar()).toEqual([])
+  expect(existsSync(join(d, '.git', 'hooks', 'pre-commit'))).toBe(true)
+  expect(b.soltar()).toEqual(['.git'])
+  expect(existsSync(join(d, '.git', 'hooks'))).toBe(false)
 })
