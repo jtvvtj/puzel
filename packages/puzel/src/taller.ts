@@ -22,7 +22,7 @@ import { codigoDe, enlacesDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
 import { entradaCodex, entradaDeMentira, fallaCodex, modelosCodex, RED_CODEX } from './codex'
-import { quitarMarca } from './correo-leido'
+import { atenderCorte, leyoCorreo, quitarMarca } from './correo-leido'
 import { configDe, encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
 import { conGit } from './git-encierro'
 import { readEstado, updateEstado } from './estado'
@@ -322,6 +322,8 @@ interface Vista {
 export class Taller {
   private trabajos = new Map<string, ChildProcess>()
   private vistas = new Map<string, Vista>()
+  /** sin el programa de escritorio: cómo dejar de esperar que la app se marque (correo-leido.ts) */
+  private cortes = new Map<string, () => void>()
   private ocupados = new Set<string>()
   /** el ataque de ciberseguridad que corre en segundo plano dentro de este proceso (ciber/rutas.ts), si hay uno */
   vivo: { id: string; parar: () => void; hecho: Promise<unknown> } | null = null
@@ -2057,8 +2059,26 @@ export class Taller {
   abrir(id: string) {
     // dos páginas pueden pedirla a la vez: se enciende una sola
     let p = this.abriendo.get(id)
-    if (!p) this.abriendo.set(id, (p = this.encender(id).finally(() => this.abriendo.delete(id))))
+    if (!p) this.abriendo.set(id, (p = (process.env.PUZEL_ESCRITORIO ? this.encender(id) : this.encenderSinPrograma(id)).finally(() => this.abriendo.delete(id))))
     return p
+  }
+  /**
+   * En un navegador corriente nada impide que la app mande afuera lo que la IA leyó de una cuenta: la vista cuidada es la
+   * del programa de escritorio. Aquí una app marcada no se abre, y se cierra si otro Puzel la marca mientras se mira.
+   */
+  private async encenderSinPrograma(id: string): Promise<ReturnType<Taller['ver']>> {
+    this.dir(id)
+    if (!this.cortes.has(id)) this.cortes.set(id, await atenderCorte(this.raiz, id, () => void this.apagar(id)))
+    const cuidada = async () => {
+      if (!leyoCorreo(this.raiz, id)) return
+      await this.apagar(id)
+      throw new Aviso(tr('taller.aviso.vista_solo_programa'))
+    }
+    await cuidada()
+    const r = await this.encender(id)
+    // se pudo marcar mientras se encendía
+    await cuidada()
+    return r
   }
   private abriendo = new Map<string, Promise<ReturnType<Taller['ver']>>>()
   private async encender(id: string): Promise<ReturnType<Taller['ver']>> {
@@ -2150,6 +2170,8 @@ export class Taller {
   private async apagar(id: string) {
     const v = this.vistas.get(id)
     this.vistas.delete(id)
+    this.cortes.get(id)?.()
+    this.cortes.delete(id)
     await v?.app?.detener()
     if (v?.proceso) matar(v.proceso)
     v?.serv?.cerrar()

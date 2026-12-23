@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { anotar, carpetaValida, conversacionesDe } from '../src/abiertas'
-import { leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
+import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
 import { Taller } from '../src/taller'
 
 const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
@@ -65,6 +65,8 @@ it('abre una carpeta tuya donde está, guarda versiones aparte y al quitarla no 
   // lo que la IA pudo dejar escrito de una cuenta sigue en la carpeta: al abrirla de nuevo sigue con cuidado
   const otra = t.abrirCarpeta({ ruta: mia })
   expect(leyoCorreo(t.raiz, otra.id)).toBe(true)
+  // y sin el programa de escritorio su vista no se abre
+  await expect(t.abrir(otra.id)).rejects.toThrow('programa de escritorio')
   quitarMarca(t.raiz, otra.id)
   await t.borrar(otra.id, { confirmo: otra.nombre })
 })
@@ -73,4 +75,31 @@ it('una app nueva de Puzel no puede tomar el nombre de una carpeta abierta', () 
   const a = anotar(raiz, mia)
   expect(a.id).toBe('mi-tienda')
   expect(existsSync(join(raiz, 'mi-tienda'))).toBe(false)
+})
+
+it('sin el programa de escritorio, la vista se cierra si la app se marca, también mientras abre', async () => {
+  const t = new Taller(raiz, ['node'])
+  mkdirSync(join(raiz, 'velas', '.puzel'), { recursive: true })
+  writeFileSync(join(raiz, 'velas', '.puzel', 'taller.json'), JSON.stringify({ nombre: 'Velas', tipo: 'pagina', agente: 'claude', modelo: 'haiku', fase: 'lista', hecha: true, creado: new Date().toISOString() }))
+  const v = t as unknown as { vistas: Map<string, object>; encender(id: string): Promise<unknown> }
+  let alAbrir = () => {}
+  v.encender = async (id) => (v.vistas.set(id, { url: 'http://127.0.0.1:1' }), alAbrir())
+  await t.abrir('velas')
+  expect(v.vistas.has('velas')).toBe(true)
+  marcarLeido(raiz, 'velas')
+  expect(await cortarSalidas(raiz, 'velas')).toBe(true)
+  expect(v.vistas.has('velas')).toBe(false)
+  await expect(t.abrir('velas')).rejects.toThrow('programa de escritorio')
+  quitarMarca(raiz, 'velas')
+  alAbrir = () => marcarLeido(raiz, 'velas')
+  await expect(t.abrir('velas')).rejects.toThrow('programa de escritorio')
+  expect(v.vistas.has('velas')).toBe(false)
+  // con el programa, que sí cuida la vista, se abre
+  process.env.PUZEL_ESCRITORIO = '1'
+  try {
+    await t.abrir('velas')
+    expect(v.vistas.has('velas')).toBe(true)
+  } finally {
+    delete process.env.PUZEL_ESCRITORIO
+  }
 })

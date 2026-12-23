@@ -75,6 +75,7 @@
   "taller.aviso.tardo_demasiado": "El asistente tardó demasiado y lo detuve. Lo que llevaba hecho quedó guardado.",
   "taller.aviso.termino_sin_crear": "El asistente terminó sin crear nada (código {codigo}).",
   "taller.aviso.trabajando_app": "Todavía estoy trabajando en esa app. Espera a que termine.",
+  "taller.aviso.vista_solo_programa": "La IA leyó una de tus cuentas en esta app. Para mirarla sin que nada salga a internet, ábrela en el programa de escritorio de Puzel. También puedes quitar la marca en Conectar, «Tus cuentas».",
   "taller.aviso.version_no_compila": "Esa versión no compila.",
   "taller.aviso.version_no_existe": "Esa versión no existe.",
   "taller.aviso.ya_tienes_app": "Ya tienes una app que se llama {pid}. Cámbiale el nombre para poder probar aquí.",
