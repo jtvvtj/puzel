@@ -2,6 +2,11 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.10
+
+- **Escríbele a Puzel desde tu celular.** Conecta tu propio bot de Telegram en «Conectar» y conversa con la IA de tus apps desde donde estés. Puzel trabaja en tu computador, que debe estar encendido. Solo te hace caso a ti y pregunta antes de cada cambio, con botones que muestran qué va a hacer. Puedes ver cómo va, detenerla, mirar lo que cambió y deshacerlo. Publicar, borrar apps y cambiar cuentas sigue siendo solo en Puzel. Los mensajes pasan por Telegram y no van cifrados de punta a punta. [Cómo funciona](docs/celular.md).
+- **Arreglo:** si dos mensajes llegaban al mismo tiempo a la misma app, el segundo podía cortar al primero.
+
 ## 0.7.9
 
 - **Tu Notion, con un botón.** En «Conectar», «Tus cuentas», entras en la página de Notion con tu cuenta de siempre y eliges qué apps lo pueden usar. La IA del chat y de la terminal busca y lee tus páginas. [Cómo se hace](docs/notion.md).

@@ -345,6 +345,30 @@ it('traduce eventos sueltos y arma/revierte parches', () => {
   expect(o.leer({ type: 'session.idle', properties: { sessionID: 's' } })).toEqual([]) // todavía no trabajó
   expect(o.leer({ type: 'permission.asked', properties: { id: 'per', sessionID: 's', permission: 'bash', patterns: ['npm run build'], metadata: {} } })[0]!.ev).toMatchObject({ frase: '¿Puedo correr npm run build?' })
   expect(o.leer({ type: 'permission.asked', properties: { id: 'per', sessionID: 'otra', permission: 'bash', patterns: [], metadata: {} } })).toEqual([])
+  // el permiso lleva todas las rutas que toca, y la frase entera si se acortó
+  const largo = `echo ${'x'.repeat(100)}`
+  expect(o.leer({ type: 'permission.asked', properties: { id: 'per', sessionID: 's', permission: 'edit', patterns: ['a.ts'], metadata: { files: [{ filePath: '/app/a.ts', movePath: '/app/.env' }, { filePath: '/app/b.ts' }] } } })[0]!.ev).toMatchObject({ rutas: ['/app/a.ts', '/app/.env', '/app/b.ts', 'a.ts'] })
+  expect(o.leer({ type: 'permission.asked', properties: { id: 'per', sessionID: 's', permission: 'bash', patterns: ['echo *'], metadata: { command: largo } } })[0]!.ev).toMatchObject({ rutas: [], comando: largo, entera: `¿Puedo correr ${largo}?` })
+  const pide = (tool_name: string, input: object) => new LectorClaude('/app').leer(JSON.stringify({ type: 'control_request', request_id: 'r', request: { subtype: 'can_use_tool', tool_name, input } }))[0]!.ev
+  expect(pide('Edit', { file_path: '/app/.env', old_string: 'a', new_string: 'b' })).toMatchObject({ rutas: ['/app/.env'] })
+  expect(pide('Bash', { command: largo })).toMatchObject({ rutas: [], comando: largo, entera: `¿Puedo correr ${largo}?` })
+  expect(pide('Bash', { command: 'ls' })).not.toHaveProperty('entera')
+  // incierto: falta el comando o el cambio, corre en otra carpeta o pide algo más
+  expect(pide('Bash', { command: 'ls', timeout: 5 })).not.toHaveProperty('incierto')
+  for (const x of [{}, { command: 5 }, { command: 'ls', dangerouslyDisableSandbox: true }]) expect(pide('Bash', x)).toHaveProperty('incierto', true)
+  expect(pide('mcp__servicios__x', { path: 'src/a.ts' })).toMatchObject({ rutas: [] })
+  const trasCd = new LectorClaude('/app')
+  trasCd.leer(JSON.stringify({ type: 'assistant', message: { id: 'a', content: [{ type: 'tool_use', id: 't', name: 'Bash', input: { command: 'c"d" src && ls' } }] } }))
+  expect(trasCd.leer(JSON.stringify({ type: 'control_request', request_id: 'r', request: { subtype: 'can_use_tool', tool_name: 'Bash', input: { command: 'ls' } } }))[0]!.ev).toHaveProperty('incierto', true)
+  const pideOc = (permission: string, metadata: object, tool?: object) => o.leer({ type: 'permission.asked', properties: { id: 'per', sessionID: 's', permission, patterns: ['ls'], metadata, tool } })[0]!.ev
+  for (const x of [{ command: 'ls' }, { command: 'ls', workdir: '/app' }, { command: 'ls', cwd: '.' }]) expect([x, pideOc('bash', x)]).toEqual([x, expect.not.objectContaining({ incierto: true })])
+  for (const x of [{}, { command: 'ls', workdir: '/app/otra' }, { command: 'ls', cwd: 'otra' }]) expect([x, pideOc('bash', x)]).toEqual([x, expect.objectContaining({ incierto: true })])
+  expect(pideOc('edit', { filepath: '/app/a.ts' })).toHaveProperty('incierto', true)
+  expect(pideOc('edit', { filepath: '/app/a.ts', diff: '-a' })).not.toHaveProperty('incierto')
+  // la carpeta la dice el paso, no el permiso
+  o.leer({ type: 'message.updated', properties: { sessionID: 's', info: { id: 'ma', role: 'assistant', sessionID: 's' } } })
+  for (const [callID, workdir] of [['c1', undefined], ['c2', '/app/otra']]) o.leer({ type: 'message.part.updated', properties: { sessionID: 's', part: { id: callID, callID, messageID: 'ma', sessionID: 's', type: 'tool', tool: 'bash', state: { status: 'running', input: { command: 'ls', workdir } } } } })
+  expect(['c1', 'c2', 'c3'].map((callID) => 'incierto' in pideOc('bash', { command: 'ls' }, { callID })!)).toEqual([false, true, true])
   const cl = new LectorClaude('/app')
   expect(cl.leer(JSON.stringify({ type: 'result', total_cost_usd: 0.004 }))).toEqual([{ costo: 0.004, fin: true }])
   expect(cl.leer(JSON.stringify({ type: 'result', total_cost_usd: 0.006 }))[0]!.costo).toBeCloseTo(0.002)

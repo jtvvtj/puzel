@@ -33,7 +33,7 @@ const en = <T>(idioma: 'es' | 'en' | 'zh', hacer: () => T): T => {
 }
 
 describe('las secciones nuevas están traducidas, no copiadas del español', () => {
-  const SECCIONES = ['reglas-apps', 'piezas-categorias', 'pantalla-barrido', 'motor-barrido', 'motor-arquitectura', 'motor-empresa', 'chat-pasos', 'correo', 'cuentas', 'google', 'recursos', 'recursos-tema', 'lienzo-editor', 'lienzo-bloques', 'lienzo-ayuda', 'revision-aws', 'pantalla-equipo', 'equipo']
+  const SECCIONES = ['reglas-apps', 'piezas-categorias', 'pantalla-barrido', 'motor-barrido', 'motor-arquitectura', 'motor-empresa', 'chat-pasos', 'correo', 'cuentas', 'google', 'recursos', 'recursos-tema', 'lienzo-editor', 'lienzo-bloques', 'lienzo-ayuda', 'revision-aws', 'pantalla-equipo', 'equipo', 'celular']
   for (const s of SECCIONES)
     it(s, () => {
       const [e, i, z] = (['es', 'en', 'zh'] as const).map((x) => json<Record<string, string>>(`data/idiomas/${x}/${s}.json`))

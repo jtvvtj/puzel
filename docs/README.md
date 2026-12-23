@@ -10,6 +10,7 @@
 | [notion.md](notion.md) | Conectar tu Notion |
 | [google.md](google.md) | Conectar tu Google: correo, agenda, Drive y planillas |
 | [correo.md](correo.md) | Conectar tu correo: qué puede hacer la IA y qué riesgos tiene |
+| [celular.md](celular.md) | Escribirle a Puzel desde el celular, con tu bot de Telegram |
 | [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
 | [ciberseguridad.md](ciberseguridad.md) | Probar tu app antes de publicarla, y escribir tus propias reglas |
 | [resultados.md](resultados.md) | Con y sin Puzel, con sus límites |

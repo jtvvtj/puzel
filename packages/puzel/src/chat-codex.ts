@@ -11,7 +11,7 @@ import { lstat, open, readdir, readlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { safeTarget } from './add'
 import { cambioTranquilo } from './delicados'
-import { corto, frase, lanzar, largos, matar, muestra, nuevoId, pregunta, recorte, relDe, vigilar, type Abrir, type Programa, type Salida } from './chat'
+import { conEntera, corto, frase, frases, lanzar, largos, matar, muestra, nuevoId, pregunta, recorte, relDe, vigilar, type Abrir, type Programa, type Salida } from './chat'
 import { CAJA, ClienteCodex, clavesCodex, entradaCodex, entradaDeMentira, fallaCodex, type Entrada, type Pedido } from './codex'
 import { elFinal, explicarFalla } from './falla-asistente'
 import { t as tr } from './idioma'
@@ -322,12 +322,12 @@ export class LectorCodex {
   propuesta(id: unknown) {
     return this.propone.get(String(id))
   }
-  private paso(i: any): string {
-    if (i.type === 'commandExecution') return frase('bash', { command: sinCarpeta(this.dir, deAdentro(String(i.command ?? ''))) }, this.dir)
-    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, i.arguments && typeof i.arguments === 'object' ? i.arguments : {}, this.dir, dichoMcp(i))
-    if (i.type === 'webSearch') return i.action?.type === 'openPage' && i.action.url ? frase('webfetch', { url: i.action.url }, this.dir) : frase('websearch', { query: i.query }, this.dir)
+  private paso(i: any, entera = false): string {
+    if (i.type === 'commandExecution') return frase('bash', { command: sinCarpeta(this.dir, deAdentro(String(i.command ?? ''))) }, this.dir, { entera })
+    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, i.arguments && typeof i.arguments === 'object' ? i.arguments : {}, this.dir, { entera, dijo: dichoMcp(i) })
+    if (i.type === 'webSearch') return i.action?.type === 'openPage' && i.action.url ? frase('webfetch', { url: i.action.url }, this.dir, { entera }) : frase('websearch', { query: i.query }, this.dir, { entera })
     const cs = cambiosDe(i)
-    return frase(cs.length === 1 && cs[0]!.kind?.type === 'add' ? 'write' : 'edit', cs.length === 1 ? { file_path: cs[0]!.path } : {}, this.dir)
+    return frase(cs.length === 1 && cs[0]!.kind?.type === 'add' ? 'write' : 'edit', cs.length === 1 ? { file_path: cs[0]!.path } : {}, this.dir, { entera })
   }
   private detalle(i: any): string | undefined {
     const t = i.type === 'commandExecution' ? i.aggregatedOutput : i.type === 'mcpToolCall' ? (i.error?.message ?? dichoMcp(i)) : ''
@@ -368,7 +368,7 @@ export class LectorCodex {
       if (i.type === 'fileChange') this.propone.set(id, cambiosDe(i))
       if (empieza) {
         if (i.type !== 'webSearch') this.activos.set(id, Number(i.startedAtMs ?? p.startedAtMs) || Date.now() - 1000)
-        return [{ ev: { tipo: 'paso', id, frase: this.paso(i), estado: 'andando' } }]
+        return [{ ev: { tipo: 'paso', id, frase: this.paso(i), ...conEntera(this.paso(i), this.paso(i, true)), estado: 'andando' } }]
       }
       const mal = i.status === 'failed' || i.status === 'declined'
       const r: SalidaCodex[] = [{ ev: { tipo: 'paso', id, frase: this.paso(i), detalle: this.detalle(i), estado: mal ? 'fallo' : 'listo' } }]
@@ -458,10 +458,10 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
       }
     }
   }
-  const pregunto = (frase: string, detalle: string, responde: (si: boolean) => void) => {
+  const pregunto = (f: { frase: string; entera?: string; comando?: string; incierto?: true }, rutas: string[], detalle: string, responde: (si: boolean) => void) => {
     const id = nuevoId('p')
     pendientes.set(id, responde)
-    o.alSalir({ ev: { tipo: 'permiso', id, frase, detalle: muestra(id, detalle) } })
+    o.alSalir({ ev: { tipo: 'permiso', id, ...f, detalle: muestra(id, detalle), rutas } })
   }
   const adentro = (c: CambioCodex) => cambioTranquilo(o.dir, [c.path, ...(c.kind?.move_path ? [c.kind.move_path] : [])], relDe)
   const pide = (q: Pedido) => {
@@ -474,7 +474,7 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
       if (!comando && !Object.keys(extra).length) return decide(false)
       // (sin encierro no: ahí «leer» alcanza todo el computador)
       if (!Object.keys(extra).length && !process.env.PUZEL_SIN_ENCIERRO && soloMira(comando)) return decide(true)
-      return pregunto(pregunta('bash', { command: sinCarpeta(o.dir, deAdentro(comando)) }, o.dir), [comando, Object.keys(extra).length ? JSON.stringify(extra, null, 2) : ''].filter(Boolean).join('\n\n'), decide)
+      return pregunto({ ...frases(pregunta, 'bash', { command: sinCarpeta(o.dir, deAdentro(comando)) }, o.dir), comando: deAdentro(comando), ...(!comando || Object.keys(extra).length ? { incierto: true as const } : {}) }, [], [comando, Object.keys(extra).length ? JSON.stringify(extra, null, 2) : ''].filter(Boolean).join('\n\n'), decide)
     }
     if (q.method === 'item/fileChange/requestApproval') {
       const cs = lector.propuesta(p.itemId)
@@ -483,7 +483,7 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
       if (o.permisos !== 'preguntar' && !p.grantRoot && cs.every(adentro)) return decide(true)
       const uno = cs.length === 1 ? cs[0]! : null
       const detalle = cs.map((c) => [`${relDe(o.dir, c.path) || c.path}${c.kind?.move_path ? ` → ${relDe(o.dir, c.kind.move_path) || c.kind.move_path}` : ''}`, suParche(c)].filter(Boolean).join('\n')).join('\n\n')
-      return pregunto(pregunta(uno?.kind?.type === 'add' ? 'write' : 'edit', uno ? { file_path: uno.path } : {}, o.dir), detalle + (p.grantRoot ? `\n\ngrantRoot: ${p.grantRoot}` : ''), decide)
+      return pregunto({ ...frases(pregunta, uno?.kind?.type === 'add' ? 'write' : 'edit', uno ? { file_path: uno.path } : {}, o.dir), ...(p.grantRoot ? { incierto: true as const } : {}) }, cs.flatMap((c) => [c.path, ...(c.kind?.move_path ? [c.kind.move_path] : [])]), detalle + (p.grantRoot ? `\n\ngrantRoot: ${p.grantRoot}` : ''), decide)
     }
     if (q.method === 'mcpServer/elicitation/request') return cliente.contesta(q.id, { action: 'decline', content: null, _meta: null })
     cliente.rechaza(q.id)

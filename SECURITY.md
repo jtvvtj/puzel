@@ -60,6 +60,13 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - En una planilla no se escriben fórmulas, porque una podría mandar datos afuera, ni se vacían celdas. Si la planilla cambió mientras decidías, no se escribe. Puzel muestra su enlace, porque un texto tramposo podría pedir que se escriba en una planilla ajena con el mismo nombre.
 - Al desconectar Google, Puzel ofrece borrar las conversaciones que leyeron de ahí ([lecturas.ts](packages/puzel/src/lecturas.ts)). Lo que la IA haya anotado en los archivos de tu app no se borra.
 
+**Desde el celular** (opcional, apagado hasta que conectes tu bot de Telegram; [guía](docs/celular.md)):
+
+- Puzel pregunta por los mensajes; no abre puertos. Solo obedece a una cuenta, emparejada con un código de un solo uso, y en su chat privado con el bot. Lo demás se ignora sin responder.
+- La IA trabaja con el mismo encierro y siempre en el modo que pregunta. Cada botón vale una vez, para ese pedido, y vence. Desde ahí solo se permiten cambios de archivos y una lista corta de comandos conocidos; lo demás, y lo que no se puede mostrar entero, se aprueba en Puzel.
+- La clave del bot queda en un archivo que solo lee tu usuario, y no sale en la pantalla, los registros ni los errores.
+- «Desemparejar» corta todo en el acto.
+
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
 ## Qué no cubre
@@ -73,6 +80,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - Lo leído queda en la conversación guardada en tu computador y pasa por el servicio de la IA que elegiste. Quitar la marca no lo borra.
 - En una app marcada, lo conversado con cada asistente se guarda en una carpeta que ese mismo asistente puede leer, aunque ahora use otro modelo. No se le manda, pero una IA engañada lo podría buscar ahí.
 - En la terminal sin encierro (Codex, o si lo apagas), el asistente ve todo tu computador, también el archivo con la contraseña de aplicación y las sesiones de tus servicios.
+- Los mensajes con el bot de Telegram pasan por sus servidores y no van cifrados de punta a punta. Puzel tapa las claves que reconoce, no todas. Quien tenga tu teléfono desbloqueado puede escribirle al bot hasta que lo desemparejes.
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.
 - Que Ciberseguridad no encuentre nada no significa que no haya fallas.

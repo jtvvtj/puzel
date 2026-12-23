@@ -13,6 +13,7 @@ import { cn } from '@/lib/cn'
 import { chat, sigueEnTerminal, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
+import { claveChat, EVENTO_VER_CHAT } from '@/lib/celular'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { arrobaEn, ID_LISTA, ListaArchivos, ponMencion, type Arroba } from './chat/Mencion'
 import { Ficha, partes } from './chat/Ficha'
@@ -44,7 +45,7 @@ const PERMISOS: { id: Permisos; titulo: string }[] = [
   { id: 'todo', get titulo() { return tr('pantalla-chat.chat.permisos.nada') } },
 ]
 const plata = (d: number) => (d <= 0 ? tr('pantalla-chat.chat.gratis') : d < 0.01 ? tr('pantalla-chat.chat.menos_centavo') : d < 1 ? tr('pantalla-chat.chat.centavos', { n: Math.round(d * 100) }) : tr('pantalla-chat.chat.dolares', { n: d.toLocaleString(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }))
-const clave = (app: string) => `puzel-chat-${app}`
+const clave = claveChat
 const leerUltima = (app: string) => {
   try {
     return localStorage.getItem(clave(app))
@@ -99,6 +100,15 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
     window.addEventListener(EVENTO_BORRADOR, f)
     return () => window.removeEventListener(EVENTO_BORRADOR, f)
   }, [app])
+  // la que se lleva desde el celular: recién creada, todavía no sale en la lista
+  useEffect(() => {
+    const f = (e: Event) => {
+      const x = (e as CustomEvent<{ app: string; conv: string }>).detail
+      if (x.app === app) (creadas.current.add(x.conv), setConv(x.conv), cargar())
+    }
+    window.addEventListener(EVENTO_VER_CHAT, f)
+    return () => window.removeEventListener(EVENTO_VER_CHAT, f)
+  }, [app, cargar])
   // la conversación guardada ya no existe: se parte con una nueva
   useEffect(() => {
     if (l && conv && !creadas.current.has(conv) && !l.conversaciones.some((x) => x.id === conv)) (setConv(null), guardarUltima(app, null))
