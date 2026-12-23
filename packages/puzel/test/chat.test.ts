@@ -69,6 +69,13 @@ const s = http.createServer(async (q, r) => {
     const b = await cuerpo(q)
     r.writeHead(204).end()
     k++
+    // «insiste:<veces>» o «agotado»: lo que dice OpenCode cuando el servicio de la IA falla y él vuelve a pedir
+    const falla = /insiste:(\\d+)|agotado/.exec(b.parts[0].text)
+    if (falla) {
+      const status = (attempt) => ev({ type: 'session.status', properties: { sessionID: 'ses_falsa', status: { type: 'retry', attempt, message: falla[1] ? 'Service Unavailable' : 'Free usage exceeded, subscribe to Go', next: Date.now() + 2000, ...(falla[1] ? {} : { action: { reason: 'free_tier_limit' } }) } } })
+      for (let i = 1; i <= Number(falla[1] || 1); i++) status(i)
+      if (!falla[1] || Number(falla[1]) >= 6) return
+    }
     const S = 'ses_falsa', f = process.cwd() + '/' + (/toca:(\\S+)/.exec(b.parts[0].text)?.[1] ?? 'src/page.tsx')
     ev({ type: 'message.updated', properties: { sessionID: S, info: { id: 'msg_u', role: 'user', sessionID: S } } })
     ev({ type: 'message.part.updated', properties: { sessionID: S, part: { id: 'prt_u', messageID: 'msg_u', sessionID: S, type: 'text', text: b.parts[0].text } } })
@@ -267,6 +274,41 @@ it('lo que la IA dice no saca a Puzel de la app, y los adjuntos tampoco', async 
   const s = l.leer(JSON.stringify({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 't', content: 'ok' }] }, tool_use_result: { filePath: '/etc/passwd', originalFile: null, content: 'x' } }))
   expect(s.find((x) => x.ev)?.ev).toMatchObject({ frase: 'Escribí /etc/passwd' })
   expect(existsSync(join(raiz, '.puzel', 'chats', 'velas'))).toBe(true)
+})
+
+it('OpenCode insiste solo cuando su servicio falla: se ve, se detiene con la causa y el uso agotado se dice al tiro', async () => {
+  const raiz = join(tmp, 'insiste')
+  unaApp(raiz)
+  const c = new Chats(new Taller(raiz), {})
+  const dice = async (texto: string) => {
+    const conv = c.nueva('velas', { agente: 'opencode', modelo: 'opencode/hy4-flash-free' })
+    const vivos: string[] = []
+    c.escuchar('velas', conv.id, (l) => vivos.push(l))
+    await c.enviar('velas', conv.id, { texto })
+    await esperar(() => c.ver('velas', conv.id).eventos.some((e) => e.tipo === 'fin'))
+    return { eventos: c.ver('velas', conv.id).eventos, vivos: vivos.join('\n') }
+  }
+  // dos tropiezos y después contesta: se vio que insistía y quedó como listo
+  const bien = await dice('insiste:2')
+  expect(bien.vivos).toContain('Lo estoy intentando de nuevo (2)')
+  expect(bien.eventos.find((e) => e.tipo === 'paso')).toMatchObject({ frase: 'Lo intenté de nuevo', detalle: 'Service Unavailable', estado: 'listo' })
+  expect(bien.eventos.some((e) => e.tipo === 'error')).toBe(false)
+  expect(bien.eventos.some((e) => e.tipo === 'texto')).toBe(true)
+  // no se recupera: se detiene y dice por qué
+  const mal = await dice('insiste:6')
+  expect(mal.eventos.find((e) => e.tipo === 'error')).toMatchObject({ texto: expect.stringContaining('Service Unavailable') })
+  expect(mal.eventos.find((e) => e.tipo === 'paso')).toMatchObject({ estado: 'fallo' })
+  expect(mal.eventos.at(-1)).toMatchObject({ tipo: 'fin', detenido: true })
+  // se acabó lo gratis: no se espera ni una vez más
+  const nada = await dice('agotado')
+  expect(nada.eventos.map((e) => e.tipo)).toEqual(['usuario', 'error', 'fin'])
+  expect(nada.eventos[1]).toMatchObject({ texto: 'Se acabó el uso de esta IA por ahora. Espera unas horas o elige otra.' })
+  // el servicio pide esperar una hora: tampoco se espera callado
+  const l = new LectorOpencode('/app')
+  l.sesion = 's'
+  const [x] = l.leer({ type: 'session.status', properties: { sessionID: 's', status: { type: 'retry', attempt: 1, message: 'Too Many Requests', next: Date.now() + 3_600_000 } } })
+  expect(x!.insiste).toMatchObject({ veces: 1, agotado: false })
+  expect(x!.insiste!.falta).toBeGreaterThan(3_000_000)
 })
 
 it('traduce eventos sueltos y arma/revierte parches', () => {

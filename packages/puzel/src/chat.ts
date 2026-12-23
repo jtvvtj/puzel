@@ -198,6 +198,8 @@ export interface Salida {
   cambio?: { id: string; archivo: string; patch: string; antes?: string | null; despues?: string | null; sinVuelta?: boolean }
   /** cambió, pero no se puede mostrar (no es texto o es muy grande): igual cuenta */
   toca?: string
+  /** OpenCode va a insistir solo: cuántas veces van, por qué, cuánto falta (ms) y si es porque se acabó el uso */
+  insiste?: { veces: number; dice: string; falta: number; agotado: boolean }
   /** listo para recibir mensajes (OpenCode) */
   listo?: boolean
 }
@@ -282,6 +284,9 @@ export class LectorClaude {
   }
 }
 
+/** Cuántas veces se deja insistir a OpenCode (la sexta llega cerca del minuto), y cuánto puede pedir esperar el servicio. */
+const MAX_INSISTE = 6
+const ESPERA_INSISTE = 2 * 60_000
 /** Eventos de `opencode serve` (los manda el puente). */
 export class LectorOpencode {
   sesion = ''
@@ -315,6 +320,12 @@ export class LectorOpencode {
       }
     }
     if (e.type === 'session.status' && p.status?.type === 'busy') this.ocupado = true
+    if (e.type === 'session.status' && p.status?.type === 'retry') {
+      const s = p.status
+      const dice = corto(s.message, 300)
+      // `action` viene solo cuando se acabó el uso, gratis o del plan
+      r.push({ insiste: { veces: Number(s.attempt) || 1, dice, falta: Math.max(0, (Number(s.next) || 0) - Date.now()), agotado: /_limit$/.test(String(s.action?.reason ?? '')) || limiteAgotado(dice) } })
+    }
     if (e.type === 'message.part.updated') {
       const x = p.part ?? {}
       if (this.roles.get(String(x.messageID)) !== 'assistant') return r
@@ -570,7 +581,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
     // en «cambios» OpenCode pregunta todo, y lo que no es delicado se contesta aquí mismo
     const p = x?.e?.type === 'permission.asked' ? x.e.properties : null
     if (o.permisos === 'cambios' && p?.permission === 'edit' && p.sessionID === lector.sesion && cambioTranquilo(o.dir, rutasDe(p.metadata), relDe)) return contesta(String(p.id), 'once')
-    for (const s of lector.leer(x?.e)) (s.listo ? (clearTimeout(reloj), listo()) : o.alSalir(s.error ? { ...s, error: enClaro(s.error, s.ref) } : s))
+    for (const s of lector.leer(x?.e)) (s.listo ? (clearTimeout(reloj), listo()) : o.alSalir(s.error ? { ...s, error: enClaro(s.error, s.ref) } : s.insiste ? { insiste: { ...s.insiste, dice: enClaro(s.insiste.dice) } } : s))
   })
   const pedir = (m: string, p: string, b?: object) =>
     new Promise<any>((ok, no) => {
@@ -609,6 +620,8 @@ interface Turno {
   archivos: Set<string>
   costo: number
   silencio: number
+  /** hay a la vista un «lo estoy intentando de nuevo» */
+  insiste?: boolean
 }
 interface Vivo {
   app: string
@@ -868,6 +881,20 @@ export class Chats {
     if (t) t.silencio = 0
     if (s.sesion && s.sesion !== c.sesion) (c.sesion = s.sesion, this.guardar(app, c))
     if (!t) return
+    if (s.insiste) {
+      // OpenCode insiste sin fin y no lo dice: la persona lo ve, y al rato se detiene con la causa
+      const { veces, dice, falta, agotado } = s.insiste
+      // una de este computador puede estar cargando el modelo, y eso toma minutos: ahí manda el tope del turno
+      const seRinde = agotado || (!esLocal(c.modelo) && (veces >= MAX_INSISTE || falta > ESPERA_INSISTE))
+      if (!seRinde || t.insiste) this.emitir(app, c, { tipo: 'paso', id: `insiste-${c.turno}`, frase: tr(seRinde ? 'chat.insistio' : 'chat.insiste', { veces }), detalle: dice || undefined, estado: seRinde ? 'fallo' : 'andando' })
+      t.insiste = !seRinde
+      if (seRinde) this.cortar(app, agotado ? tr('chat.error.uso_agotado') : tr('chat.error.no_contesta', { causa: dice }))
+      return
+    }
+    if (t.insiste && (s.ev || s.fin || s.error)) {
+      t.insiste = false
+      this.emitir(app, c, { tipo: 'paso', id: `insiste-${c.turno}`, frase: tr('chat.insistio'), estado: s.error ? 'fallo' : 'listo' })
+    }
     if (s.ev) this.emitir(app, c, s.ev)
     if (s.cambio) this.cambio(app, c, t, s.cambio)
     if (s.toca) t.archivos.add(s.toca)
