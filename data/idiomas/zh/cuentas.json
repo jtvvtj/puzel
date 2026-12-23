@@ -5,6 +5,7 @@
   "cuentas.crm.copiada": "已复制",
   "cuentas.crm.copiar": "复制",
   "cuentas.crm.de_nuevo": "注册信息已保存。留空即可继续使用。",
+  "cuentas.crm.en_prueba": "测试中：我们尚未使用真实的 {nombre} 账户进行测试。如果出现问题，请告诉我们。",
   "cuentas.crm.explica": "你提出要求时，聊天中的 AI 可以查询你的 {nombre}：它只能读取，并且每次对话都会先询问你。",
   "cuentas.crm.falta_secreto": "缺少 {nombre} 的 Client secret。它就在 Client ID 旁边。",
   "cuentas.crm.mal_copiado": "这看起来不是 {nombre} 的密钥。请重新完整复制，不要包含空格。",

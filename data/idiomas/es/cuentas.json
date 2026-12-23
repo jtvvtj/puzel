@@ -5,6 +5,7 @@
   "cuentas.crm.copiada": "Copiada",
   "cuentas.crm.copiar": "Copiar",
   "cuentas.crm.de_nuevo": "Ya tengo guardado el registro. Deja los campos vacíos para usar el mismo.",
+  "cuentas.crm.en_prueba": "En prueba: todavía no la probamos con una cuenta real de {nombre}. Si algo falla, cuéntanos.",
   "cuentas.crm.explica": "La IA del chat podrá consultar tu {nombre} cuando se lo pidas: solo lee, y te pregunta antes en cada conversación.",
   "cuentas.crm.falta_secreto": "Falta la clave secreta (Client secret) de {nombre}. Está junto al Client ID.",
   "cuentas.crm.mal_copiado": "Eso no parece una clave de {nombre}. Cópiala de nuevo, completa y sin espacios.",

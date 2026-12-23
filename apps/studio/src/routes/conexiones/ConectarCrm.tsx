@@ -12,16 +12,16 @@ import { pedir, textoDe } from '@/lib/taller'
 import { abrirEnlace, Campo, useEntrada } from './ConectarNotion'
 
 export type Crm = 'hubspot' | 'salesforce' | 'odoo'
-export const CRMS: Record<Crm, { nombre: string; icono: string; pasos: number; ayuda: string }> = {
-  hubspot: { nombre: 'HubSpot', icono: 'hubspot.png', pasos: 3, ayuda: 'https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector' },
-  salesforce: { nombre: 'Salesforce', icono: 'salesforce.png', pasos: 4, ayuda: 'https://help.salesforce.com/s/articleView?id=platform.headless_toolkit_app_register_third_party_agents.htm&type=5' },
+export const CRMS: Record<Crm, { nombre: string; icono: string; pasos: number; ayuda: string; /** falta probarla con una cuenta real: se dice al conectar */ enPrueba?: boolean }> = {
+  hubspot: { nombre: 'HubSpot', icono: 'hubspot.png', pasos: 3, enPrueba: true, ayuda: 'https://developers.hubspot.com/docs/apps/developer-platform/build-apps/create-a-custom-mcp-connector' },
+  salesforce: { nombre: 'Salesforce', icono: 'salesforce.png', pasos: 4, enPrueba: true, ayuda: 'https://help.salesforce.com/s/articleView?id=platform.headless_toolkit_app_register_third_party_agents.htm&type=5' },
   odoo: { nombre: 'Odoo', icono: 'odoo.png', pasos: 3, ayuda: 'https://www.odoo.com/documentation/19.0/developer/reference/external_api.html' },
 }
 export const esCrm = (s: string): s is Crm => Object.hasOwn(CRMS, s)
 
 export function ConectarCrm({ servicio, vuelta, de, otras, alCerrar, alConectar }: { servicio: Crm; vuelta: string; de?: { id: string; apodo: string }; otras: number; alCerrar: () => void; alConectar: (id: string) => void }) {
   const t = useT()
-  const { nombre, pasos, ayuda } = CRMS[servicio]
+  const { nombre, pasos, ayuda, enPrueba } = CRMS[servicio]
   const { espera, mal: malEntrar, empezar, parar } = useEntrada(alConectar)
   const [malOdoo, setMalOdoo] = useState('')
   const [probando, setProbando] = useState(false)
@@ -48,6 +48,7 @@ export function ConectarCrm({ servicio, vuelta, de, otras, alCerrar, alConectar 
     <Dialog open onClose={() => !probando && alCerrar()} title={nombre} className="max-w-xl">
       <form className="space-y-4 px-6 pb-6" onSubmit={enviar} autoComplete="off">
         <p>{t('cuentas.crm.explica', { nombre })}</p>
+        {enPrueba && <Dicho tono="aviso">{t('cuentas.crm.en_prueba', { nombre })}</Dicho>}
         {de && !odoo && <p className="text-muted-foreground">{t('cuentas.crm.de_nuevo')}</p>}
         <ol className="list-decimal space-y-1.5 pl-5">{Array.from({ length: pasos }, (_, i) => <li key={i}>{t(`cuentas.${servicio}.paso_${i + 1}`)}</li>)}</ol>
         {!odoo && (

@@ -5,6 +5,7 @@
   "cuentas.crm.copiada": "Copied",
   "cuentas.crm.copiar": "Copy",
   "cuentas.crm.de_nuevo": "The registration is already saved. Leave the fields empty to use the same one.",
+  "cuentas.crm.en_prueba": "In testing: we have not tried it with a real {nombre} account yet. If something fails, let us know.",
   "cuentas.crm.explica": "The chat AI can look things up in your {nombre} when you ask: it only reads, and asks you first in each conversation.",
   "cuentas.crm.falta_secreto": "The {nombre} Client secret is missing. It is next to the Client ID.",
   "cuentas.crm.mal_copiado": "That does not look like a {nombre} key. Copy it again, complete and without spaces.",
