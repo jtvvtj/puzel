@@ -155,23 +155,24 @@ const redondeo = (x: number) => Math.round(x * 1000) / 1000
 
 /**
  * Rango de costo y de minutos con las 3 a 5 apps arregladas más parecidas. Primero las del mismo modelo; si no alcanzan,
- * se miran las de otros modelos y se dice. Con menos de 2 parecidas, no se inventa.
+ * se miran las de otros modelos y se dice. Con menos de 2 parecidas, no se inventa. `sinPlata`: lo que se dice en vez del
+ * costo cuando la IA no lo informa.
  */
-export function presupuestar(d: Rasgos & { mirada?: boolean }, modelo: string, hechos: Arreglo[], gratis = modelo.endsWith('-free')): Presupuesto {
+export function presupuestar(d: Rasgos & { mirada?: boolean }, modelo: string, hechos: Arreglo[], gratis = modelo.endsWith('-free'), sinPlata = ''): Presupuesto {
   if (perfecta(d)) return { que: 'lista', dice: tr('diagnostico-tiempos.presupuesto.lista') }
   const vecinos = (xs: Arreglo[]) => xs.map((h) => ({ h, dist: distancia(d, h.rasgos) })).filter((x) => x.dist <= PARECIDA).sort((a, b) => a.dist - b.dist).slice(0, 5)
   let v = vecinos(hechos.filter((h) => familia(h.modelo) === familia(modelo)))
   const mismaIA = v.length >= 2
   if (!mismaIA) v = vecinos(hechos)
-  if (v.length < 2) return { que: 'sin-datos', dice: tr('diagnostico-tiempos.presupuesto.sin_datos') }
+  if (v.length < 2) return { que: 'sin-datos', dice: sinPlata || tr('diagnostico-tiempos.presupuesto.sin_datos') }
   const rango = (xs: number[]): [number, number] => {
     const s = [...xs].sort((a, b) => a - b)
     // con pocas, se abre un poco el rango: es una estimación, no una promesa
     return [redondeo(s[0]! * 0.85), redondeo(s[s.length - 1]! * 1.15)]
   }
-  const costo = gratis ? ([0, 0] as [number, number]) : rango(v.map((x) => x.h.costo).filter((c) => c > 0).concat(v.every((x) => !(x.h.costo > 0)) ? [0] : []))
+  const costo = gratis || sinPlata ? ([0, 0] as [number, number]) : rango(v.map((x) => x.h.costo).filter((c) => c > 0).concat(v.every((x) => !(x.h.costo > 0)) ? [0] : []))
   const minutos = rango(v.map((x) => x.h.minutos)).map((m) => Math.max(1, Math.round(m))) as [number, number]
-  const cuanto = gratis ? tr('diagnostico-tiempos.presupuesto.gratis') : tr('diagnostico-tiempos.presupuesto.costaria', { desde: plataCorta(costo[0]), hasta: plataCorta(costo[1]) })
+  const cuanto = sinPlata ? sinPlata : gratis ? tr('diagnostico-tiempos.presupuesto.gratis') : tr('diagnostico-tiempos.presupuesto.costaria', { desde: plataCorta(costo[0]), hasta: plataCorta(costo[1]) })
   return { que: 'estimado', costo, minutos, parecidas: v.length, mismaIA, dice: `${cuanto} ${tr('diagnostico-tiempos.presupuesto.tardaria', { desde: minutos[0], hasta: minutos[1] })} ${mismaIA ? tr('diagnostico-tiempos.presupuesto.calculo_misma_ia', { n: v.length }) : tr('diagnostico-tiempos.presupuesto.calculo_otra_ia', { n: v.length })}.` }
 }
 /** 0.034 → «3 centavos»; 0.004 → «menos de 1 centavo»; 1.5 → «1,50 dólares» */

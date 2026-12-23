@@ -270,7 +270,7 @@ function Avance({ a }: { a: AppT }) {
       <div className="flex flex-wrap gap-4">
         <Numero titulo={tr('pantalla-tu-app.avance.va_en_el_paso')} valor={a.avance?.n ?? Math.max(1, pasos.findIndex(([, i]) => i === a.paso) + 1)} nota={a.avance ? tr('pantalla-tu-app.avance.nota_avance', { de: a.avance.de, falta: a.avance.falta }) : tr('pantalla-tu-app.comun.de_n', { n: pasos.length })} />
         {a.tipo !== 'pagina' && <Numero titulo={tr('pantalla-tu-app.comun.pruebas_pasadas')} valor={a.reglas?.cumple ?? 0} nota={a.reglas ? tr('pantalla-tu-app.comun.de_n', { n: a.reglas.total }) : tr('pantalla-tu-app.avance.se_hacen_al_final')} />}
-        <Numero titulo={tr('pantalla-tu-app.avance.uso_de_ia')} valor={a.costo > 0 ? `US$${a.costo.toFixed(2)}` : tr('pantalla-tu-app.avance.nada')} nota={a.modelo.endsWith('-free') ? tr('pantalla-tu-app.avance.es_gratis') : a.modelo.startsWith('opencode-go/') ? tr('pantalla-tu-app.avance.de_tu_plan') : undefined} />
+        <Numero titulo={tr('pantalla-tu-app.avance.uso_de_ia')} valor={a.costo > 0 ? `US$${a.costo.toFixed(2)}` : a.agente === 'codex' ? tr('pantalla-tu-app.avance.tu_cuenta') : tr('pantalla-tu-app.avance.nada')} nota={a.modelo.endsWith('-free') ? tr('pantalla-tu-app.avance.es_gratis') : a.modelo.startsWith('opencode-go/') ? tr('pantalla-tu-app.avance.de_tu_plan') : a.agente === 'codex' ? tr('pantalla-tu-app.avance.de_chatgpt') : undefined} />
       </div>
       <div className="flex flex-wrap items-stretch gap-5">
         <section className="min-w-0 flex-[3_1_460px] rounded-xl bg-card">

@@ -13,7 +13,7 @@ import { Selector, type OpcionSelector } from '@/components/Selector'
 export interface OpcionIA { agente: string; modelo: string; titulo: string; programa?: string }
 type Grupo = 'gratis' | 'plan' | 'cuenta' | 'uso'
 /** Igual que cobroDe (packages/puzel/src/gasto.ts). */
-const grupoDe = (o: OpcionIA): Grupo => (o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' ? 'cuenta' : 'uso')
+export const grupoDe = (o: OpcionIA): Grupo => (o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' || o.agente === 'codex' ? 'cuenta' : 'uso')
 const ORDEN: Grupo[] = ['gratis', 'plan', 'cuenta', 'uso']
 /** «DeepSeek V4.1 Flash, gratis» → «DeepSeek V4.1 Flash»: dentro de la lista, el encabezado ya dice cómo se paga. */
 const nombre = (o: OpcionIA) => o.titulo.split(/[,，]/)[0]!.trim()

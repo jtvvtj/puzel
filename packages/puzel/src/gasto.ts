@@ -12,7 +12,9 @@ export const GASTO_CERO: Gasto = { armar: 0, conservar: 0, reglas: 0 }
 export const TOPE = 0.5
 
 export type Cobro = 'gratis' | 'plan' | 'cuenta' | 'uso'
-export const cobroDe = (agente: string, modelo: string): Cobro => (modelo.endsWith('-free') ? 'gratis' : modelo.startsWith('opencode-go/') ? 'plan' : agente === 'claude' ? 'cuenta' : 'uso')
+export const cobroDe = (agente: string, modelo: string): Cobro => (modelo.endsWith('-free') ? 'gratis' : modelo.startsWith('opencode-go/') ? 'plan' : agente === 'claude' || agente === 'codex' ? 'cuenta' : 'uso')
+/** ¿Se puede medir en dinero? Lo gratis no se paga, y Codex informa lo que usó pero no un costo: ahí el tope no corta. */
+export const pagaPorUso = (agente: string, modelo: string): boolean => agente !== 'codex' && cobroDe(agente, modelo) !== 'gratis'
 export const QUE_ES_EL_COBRO: Record<Cobro, string> = {
   get gratis() { return tr('servicios-gasto.gasto.cobro_gratis') },
   get plan() { return tr('servicios-gasto.gasto.cobro_plan') },
