@@ -234,8 +234,8 @@ export function Archivos({ a, compacto = false, lado, ladoNombre }: { a: Resumen
   const raiz = hijos['']
   if (error && !raiz) return <div className="p-6"><Dicho>{error}</Dicho></div>
   return (
-    <div className="flex h-full min-h-0">
-      <aside aria-label={tr('pantalla-archivos.archivos.aria')} style={{ width: anchoCarpetas.ancho }} className={cn('relative flex min-w-[180px] shrink flex-col bg-fondo', !conCarpetas && 'hidden')}>
+    <div className={cn('flex h-full min-h-0 w-full min-w-0', ia.abierto && '@container/archivos')}>
+      <aside aria-label={tr('pantalla-archivos.archivos.aria')} style={{ width: anchoCarpetas.ancho }} className={cn('relative flex min-w-[180px] shrink flex-col bg-fondo', !conCarpetas && 'hidden', ia.abierto && '@max-[820px]/archivos:hidden')}>
         <Divisor {...anchoCarpetas} etiqueta={tr('pantalla-archivos.archivos.achicar_carpetas')} lado="izquierda" />
         {vista === 'cambios' ? <Cambios id={id} nombreApp={a.nombre} viendo={activa} alVer={(r, p) => abrir(pestanaDiferencias({ ruta: r, lado: p ? 'indice' : 'arbol' }))} alAbrir={(r) => (abrir(r), abrirCarpetas(ancestros(r)))} /> : <>
         <div className="flex h-9 shrink-0 items-center gap-1 pr-1 pl-4">
@@ -276,7 +276,7 @@ export function Archivos({ a, compacto = false, lado, ladoNombre }: { a: Resumen
         </div>
         </>}
       </aside>
-      <section aria-label={tr('pantalla-archivos.comun.editor')} className="flex min-w-[260px] flex-1 flex-col">
+      <section aria-label={tr('pantalla-archivos.comun.editor')} className={cn('flex min-w-[260px] flex-1 flex-col', ia.abierto && '@max-[560px]/archivos:hidden')}>
         {(
 
           <div role="tablist" aria-label={tr('pantalla-archivos.archivos.aria_pestanas')} onWheel={(e) => e.deltaY && (e.currentTarget.scrollLeft += e.deltaY)} style={{ scrollbarWidth: 'none' }} className="flex h-9 shrink-0 items-stretch overflow-x-auto bg-fondo">
@@ -348,12 +348,12 @@ export function Archivos({ a, compacto = false, lado, ladoNombre }: { a: Resumen
       </section>
       {/* aquí va la IA, a la derecha: si está vacío no ocupa lugar */}
       {lado && conLado && (
-        <div className="relative flex min-h-0 min-w-[300px] shrink" style={{ width: anchoLado.ancho }}>
+        <div className={cn('relative flex min-h-0 min-w-[300px] shrink', ia.abierto && '@max-[1040px]/archivos:hidden')} style={{ width: anchoLado.ancho }}>
           <Divisor {...anchoLado} etiqueta={tr('pantalla-archivos.archivos.achicar_lado', { nombre: nombreLado })} lado="derecha" />
           {lado({ cerrar: () => setConLado(false), abrirIa: ia.abrir })}
         </div>
       )}
-      <div id="lado-ia" className="flex min-h-0 shrink-0 flex-col empty:hidden">
+      <div id="lado-ia" className="flex min-h-0 max-w-full min-w-[min(300px,100%)] shrink flex-col empty:hidden @max-[560px]/archivos:flex-1">
         {ia.abierto && (
           <LadoIa
             onCerrar={ia.alternar}
