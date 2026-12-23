@@ -2,6 +2,12 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.2
+
+- **Codex, como las demás IA.** Ya no está solo en la terminal: elígelo en el chat, en «Crear» y en «Seguir», con tu cuenta de ChatGPT. Sirve también la gratis, que tiene un cupo limitado. Ahí trabaja viendo solo la carpeta de tu app. En la terminal sigue viendo todo tu computador, y Puzel lo avisa.
+- **Iniciar sesión desde Conectar.** Si a una IA le falta entrar a su cuenta, hay un botón que deja el comando escrito en la terminal. El estado cambia solo cuando entras.
+- **Arreglos:** Conectar decía que faltaba entrar a Codex aunque ya hubieras entrado, y en el chat ahora también se puede deshacer cuando la IA borra un archivo.
+
 ## 0.7.1
 
 - **Puzel vuelve solo.** Si su motor se corta, lo enciende de nuevo y te devuelve a la pantalla donde estabas, con tus terminales. Prueba tres veces; si no resulta, te avisa. El trabajo de la IA no se retoma solo, porque gasta: tú eliges «Seguir».
