@@ -6,15 +6,17 @@
  *
  * Entrar es el inicio de sesión oficial de cada servicio (OAuth del MCP remoto, con el cliente de
  * @modelcontextprotocol/sdk): descubrimiento, registro del cliente, PKCE y vuelta a un puerto de 127.0.0.1 que se abre
- * para una sola entrada. Las cuentas personales («correo», «notion») son cuentas más, pero cada app parte sin
- * acceso: el correo entra con una contraseña de aplicación (correo.ts) y Notion por su MCP oficial. En las demás, cada app elige qué cuenta de cada servicio usa, o ninguna (<raíz>/.puzel/servicios/apps/<id>.json).
+ * para una sola entrada. Las cuentas personales («correo», «google», «notion») son cuentas más, pero cada app parte sin
+ * acceso: el correo entra con una contraseña de aplicación (correo.ts) y Google con el cliente que la persona creó en su
+ * propio Google Cloud (google.ts), sin servidor nuestro. En las demás, cada app elige qué cuenta de cada servicio usa, o ninguna (<raíz>/.puzel/servicios/apps/<id>.json).
  */
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { dirname, join } from 'node:path'
 import { datosCorreo, FallaCorreo, probarCorreo, type DatosCorreo, type OpcionesCorreo } from './correo'
+import { alcancesDe, clienteGoogle, direccionDelPase, FallaGoogle, GOOGLE_ENTRAR, GOOGLE_PASES, GOOGLE_REVOCAR, leerHasta, pedirGoogle, permisosDados, permisosPedidos, probarGoogle, type Api, type Aprobar, type ClienteGoogle, type PermisosGoogle } from './google'
 import { t as tr } from './idioma'
 import { auth, discoverOAuthServerInfo, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
@@ -39,15 +41,18 @@ export interface Cuenta {
   falta?: boolean
   /** solo en las de correo: servidores y contraseña de aplicación */
   correo?: DatosCorreo
+  /** solo en las de Google: el cliente de la persona y lo que permitió */
+  google?: { cliente: ClienteGoogle; permisos: PermisosGoogle }
 }
 /** Lo que ve la pantalla: sin pases. */
 export interface CuentaVisible { id: string; servicio: string; apodo: string; clave: string; creada: string; falta: boolean }
 export type Eleccion = string | 'ninguna'
 /** El correo de la persona, entre los servicios. */
 export const CORREO = 'correo'
+export const GOOGLE = 'google'
 export const NOTION = 'notion'
 /** Las cuentas con cosas de la persona: cada app parte sin acceso, leer pide permiso y deja la app con cuidado. */
-export const PERSONALES: ReadonlySet<string> = new Set([CORREO, NOTION])
+export const PERSONALES: ReadonlySet<string> = new Set([CORREO, GOOGLE, NOTION])
 /** El MCP oficial de Notion: registro automático, PKCE y revocación (developers.notion.com/guides/mcp/build-mcp-client, 23-dic-2026). */
 const SERVIDOR_NOTION: Servidor = { nombre: 'Notion', url: 'https://mcp.notion.com/mcp' }
 
@@ -176,10 +181,13 @@ export class CuentasServicios {
       throw e
     }
   }
-  /** Las cuentas personales y qué apps pueden usar cada una. */
-  personales(): (CuentaVisible & { apps: string[] })[] {
+  /** Las cuentas personales, qué permitió la persona en cada una y qué apps la pueden usar. */
+  personales(): (CuentaVisible & { apps: string[]; permisos?: PermisosGoogle })[] {
     const usan = this.appsConEleccion().map((app) => [app, this.elegidas(app)] as const)
-    return this.lista().filter((c) => PERSONALES.has(c.servicio)).map((c) => ({ ...c, apps: usan.filter(([, el]) => el[c.servicio] === c.id).map(([app]) => app) }))
+    return this.lista().filter((c) => PERSONALES.has(c.servicio)).map((c) => {
+      const permisos = this.cuenta(c.id)?.google?.permisos
+      return { ...c, apps: usan.filter(([, el]) => el[c.servicio] === c.id).map(([app]) => app), ...(permisos ? { permisos } : {}) }
+    })
   }
   correos() {
     return this.personales().filter((c) => c.servicio === CORREO)
@@ -189,6 +197,40 @@ export class CuentasServicios {
     return Object.values(this.usadas(app)).filter((c): c is CuentaVisible => !!c && PERSONALES.has(c.servicio) && !c.falta)
   }
 
+  // ---------- la cuenta de Google de la persona ----------
+
+  /**
+   * Empieza a entrar con el cliente que la persona creó. Con `de`, vuelve a entrar en una que ya estaba (sirve también
+   * para cambiar los permisos), con el mismo cliente si no se da otro.
+   */
+  async conectarGoogle(x: Record<string, unknown>): Promise<{ espera: string; url: string }> {
+    const vieja = typeof x.de === 'string' && x.de ? this.cuenta(x.de) : undefined
+    if (x.de && !vieja?.google) throw new Error(tr('servicios-gasto.cuentas.no_encuentro_cuenta'))
+    const cliente = x.cliente || !vieja?.google ? clienteGoogle(x.cliente) : vieja.google.cliente
+    const pedidos = permisosPedidos(x.permisos)
+    // la vuelta va sin camino: es la forma que da la guía de Google para programas de escritorio
+    const e = await this.abrirVuelta({ servicio: GOOGLE, apodo: vieja?.apodo ?? 'Google', ...(vieja ? { de: vieja.id } : {}) }, '/', '')
+    e.verificador = randomBytes(48).toString('base64url')
+    e.canjear = async (code) => {
+      const r = await this.pasesGoogle(cliente, { grant_type: 'authorization_code', code, code_verifier: e.verificador, redirect_uri: e.borrador.redirect })
+      const direccion = direccionDelPase(r.id_token, cliente.id)
+      const permisos = permisosDados(pedidos, String(r.scope ?? ''))
+      const problema = !direccion || !r.refresh_token ? tr('servicios-gasto.cuentas.servicio_no_entrego_sesion')
+        : !Object.keys(permisos).length ? tr('google.error.sin_permisos')
+          // volver a entrar con otra persona cambiaría, sin decirlo, la cuenta que usan las apps
+          : vieja && vieja.apodo !== direccion ? tr('google.error.otra_cuenta', { cuenta: vieja.apodo }) : ''
+      if (problema) {
+        // el permiso que no se va a usar se devuelve, salvo que sea el de una cuenta que ya estaba
+        if (!this.leer().some((c) => c.servicio === GOOGLE && c.apodo === direccion)) await this.revocarGoogle(r.refresh_token ?? r.access_token)
+        throw new Problema(problema)
+      }
+      const { id_token: _, ...tokens } = r
+      const misma = vieja ?? this.leer().find((c) => c.servicio === GOOGLE && c.apodo === direccion)
+      Object.assign(e.borrador, { id: misma?.id ?? e.borrador.id, creada: misma?.creada ?? e.borrador.creada, apodo: direccion, clave: misma?.clave ?? this.claveLibre(GOOGLE, direccion), google: { cliente, permisos }, tokens, vence: Date.now() + (Number(r.expires_in) || 0) * 1000 })
+    }
+    e.url = `${GOOGLE_ENTRAR}?${new URLSearchParams({ client_id: cliente.id, redirect_uri: e.borrador.redirect, response_type: 'code', scope: alcancesDe(pedidos), state: e.estado, code_challenge: createHash('sha256').update(e.verificador).digest('base64url'), code_challenge_method: 'S256', access_type: 'offline', prompt: 'consent', ...(vieja ? { login_hint: vieja.apodo } : {}) })}`
+    return { espera: e.estado, url: e.url }
+  }
   private claveLibre(servicio: string, apodo: string) {
     // dos direcciones parecidas no pueden quedar con el mismo nombre de herramientas
     const usadas = new Set(this.leer().filter((c) => c.servicio === servicio).map((c) => c.clave))
@@ -196,9 +238,46 @@ export class CuentasServicios {
     for (let n = 2; usadas.has(clave); n++) clave = `${claveDe(apodo).slice(0, 17)}${n}`
     return clave
   }
+  private async pasesGoogle(c: ClienteGoogle, x: Record<string, string>): Promise<OAuthTokens> {
+    let r: Response
+    let dice: Record<string, unknown>
+    try {
+      r = await (this.o.fetchFn ?? fetch)(GOOGLE_PASES, { method: 'POST', body: new URLSearchParams({ client_id: c.id, ...(c.secreto ? { client_secret: c.secreto } : {}), ...x }), redirect: 'error', signal: AbortSignal.timeout(30_000) })
+      dice = JSON.parse((await leerHasta(r, 100_000)).toString('utf8'))
+    } catch {
+      throw new FallaGoogle('red')
+    }
+    if (r.ok && typeof dice.access_token === 'string') return dice as unknown as OAuthTokens
+    // vencida, retirada por la persona, o el cliente ya no existe
+    if (/^(invalid_grant|invalid_client|unauthorized_client|deleted_client)$/.test(String(dice.error))) throw new FallaGoogle('entrar')
+    throw new FallaGoogle('otro')
+  }
+  private async revocarGoogle(token: string): Promise<boolean> {
+    const r = await (this.o.fetchFn ?? fetch)(GOOGLE_REVOCAR, { method: 'POST', body: new URLSearchParams({ token }), redirect: 'error', signal: AbortSignal.timeout(8000) }).catch(() => null)
+    // 400: ese pase ya no servía
+    return !!r && (r.ok || r.status === 400)
+  }
+  /** Le pide algo a Google con el pase de esa cuenta. Si Google no lo acepta, lo renueva una vez. */
+  apiGoogle(id: string, aprobar: Aprobar): Api {
+    return async (s, que, args, o) => {
+      const pedir = this.o.fetchFn ?? fetch
+      let malo = ''
+      for (let n = 0; n < 2; n++) {
+        let pase = (await this.vigente(id)).tokens!.access_token
+        // otro pedido pudo renovarlo mientras tanto: solo se renueva si sigue siendo el que Google rechazó
+        if (pase === malo) pase = (await this.vigente(id, true)).tokens!.access_token
+        const r = await pedirGoogle(pedir, pase, s, que, args, aprobar, o)
+        if (r) return r.dio
+        malo = pase
+      }
+      this.cambiar(id, (y) => (y.falta = true))
+      throw new FallaGoogle('entrar')
+    }
+  }
   /** Prueba una cuenta personal sin leer nada de ella. */
   async probar(id: string): Promise<void> {
     const c = this.cuenta(id)
+    if (c?.google) return probarGoogle(this.apiGoogle(id, () => Promise.reject(new FallaGoogle('pregunta'))), c.google.permisos)
     if (c?.tokens) return void (await this.vigente(id, true).catch(() => Promise.reject(new Problema(tr('servicios-gasto.cuentas.hay_que_entrar_de_nuevo')))))
     return this.probarCorreo(id)
   }
@@ -287,7 +366,7 @@ export class CuentasServicios {
       this.cerrarEntrada(e.estado, 'listo', '')
       pagina(200, tr('servicios-gasto.cuentas.listo_conectado'), tr('servicios-gasto.cuentas.ya_puedes_cerrar'))
     } catch (x) {
-      this.cerrarEntrada(e.estado, 'fallo', x instanceof Problema ? x.message : tr('servicios-gasto.cuentas.servicio_no_acepto', { error: limpiarError(x) }))
+      this.cerrarEntrada(e.estado, 'fallo', x instanceof Problema || x instanceof FallaGoogle ? x.message : tr('servicios-gasto.cuentas.servicio_no_acepto', { error: limpiarError(x) }))
       pagina(400, tr('servicios-gasto.cuentas.no_se_conecto'), tr('servicios-gasto.cuentas.servicio_no_acepto_reintenta'))
     }
   }
@@ -349,7 +428,16 @@ export class CuentasServicios {
     return c
   }
   private async renovar(c: Cuenta): Promise<Cuenta> {
-    await auth(this.proveedor(c), { serverUrl: c.url, ...(this.o.fetchFn ? { fetchFn: this.o.fetchFn } : {}) })
+    if (c.google) {
+      try {
+        const r = await this.pasesGoogle(c.google.cliente, { grant_type: 'refresh_token', refresh_token: c.tokens!.refresh_token! })
+        // Google no manda otro pase de renovar: se conserva el que había
+        this.cambiar(c.id, (y) => ((y.tokens = { ...y.tokens, access_token: r.access_token, token_type: r.token_type, expires_in: r.expires_in, ...(r.refresh_token ? { refresh_token: r.refresh_token } : {}) }), (y.vence = Date.now() + (Number(r.expires_in) || 0) * 1000), (y.falta = false)))
+      } catch (e) {
+        if (e instanceof FallaGoogle && e.que === 'entrar') this.cambiar(c.id, (y) => (y.falta = true))
+        throw e
+      }
+    } else await auth(this.proveedor(c), { serverUrl: c.url, ...(this.o.fetchFn ? { fetchFn: this.o.fetchFn } : {}) })
     // la persona la pudo desconectar mientras tanto
     const hoy = this.cuenta(c.id)
     if (!hoy) throw new UnauthorizedError(tr('servicios-gasto.cuentas.hay_que_entrar_de_nuevo'))
@@ -369,6 +457,7 @@ export class CuentasServicios {
     }
     // sin sesión guardada (el correo) no hay nada que anular
     if (!c.tokens) return true
+    if (c.google) return this.revocarGoogle(c.tokens.refresh_token ?? c.tokens.access_token)
     const pedir = this.o.fetchFn ?? fetch
     const deDonde = (x: unknown) => (x as { revocation_endpoint?: string } | undefined)?.revocation_endpoint
     // si no se guardó dónde se anula, se pregunta otra vez. Sin eso la sesión puede seguir viva: no se da por anulada

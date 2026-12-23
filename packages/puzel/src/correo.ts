@@ -221,7 +221,7 @@ export function deHtml(html: string): string {
   }
   return sinEntidades(r)
 }
-const parrafos = (x: string) => limpio(x).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
+export const parrafos = (x: string) => limpio(x).replace(/[ \t\u00a0]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
 
 // ---------- leer ----------
 
@@ -229,6 +229,7 @@ export type Donde = 'entrada' | 'enviados' | 'todos'
 export const DONDE: Donde[] = ['entrada', 'enviados', 'todos']
 const MAX_TEXTO = 15_000
 const MAX_BAJAR = 400_000
+export const recortar = (t: string) => ({ texto: t.slice(0, MAX_TEXTO), recortado: t.length > MAX_TEXTO })
 /** Lo más grande que se guarda de un adjunto. */
 export const MAX_ADJUNTO = 20 * 1024 * 1024
 
@@ -286,13 +287,16 @@ const cuando = (x: unknown) => {
   return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 16).replace('T', ' ')
 }
 
-/** Un buzón: lo que se puede hacer con él, sin importar por dónde se llega. */
+/** Un buzón: lo mismo con contraseña de aplicación (IMAP, aquí) que con el permiso de Google (google.ts). */
 export interface Buzon {
   direccion: string
-  buscar: (q: Busqueda) => Promise<{ total: number; correos: Resumen[] }>
+  /** por aquí se ven los adjuntos, pero no se pueden bajar */
+  sinAdjuntos?: boolean
+  /** total null: no se sabe cuántos hay */
+  buscar: (q: Busqueda) => Promise<{ total: number | null; correos: Resumen[]; /** cuántos no quiso mostrar el servicio */ ocultos?: number }>
   leer: (id: unknown) => Promise<Leido>
   /** lo que hace falta para contestar un correo en su mismo hilo; `de`: las direcciones que aparecen en él */
-  hilo: (id: unknown) => Promise<{ asunto: string; messageId: string; de: string }>
+  hilo: (id: unknown) => Promise<{ asunto: string; messageId: string; de: string; hilo?: string }>
   guardar: (x: { id: unknown; n: unknown; dir: string; archivo: string }) => Promise<{ archivo: string; tamano: number }>
   borrador: (m: Mensaje) => Promise<void>
   /** devuelve las direcciones que el servidor no aceptó */
@@ -417,27 +421,34 @@ export function guardarSinEnlaces(dir: string, rel: string, b: Buffer): void {
     closeSync(aqui)
   }
 }
+/** Guarda en la app algo que viene de afuera. Primero revisa dónde quedaría y de qué tipo es; recién ahí lo baja. */
+export async function guardarBajado(dir: string, pedido: string, nombre: string, bajar: () => Promise<Buffer>): Promise<{ archivo: string; tamano: number }> {
+  // con el nombre de la IA, el tipo del original también tiene que ser de los que se guardan
+  destinoAdjunto(dir, '', nombre)
+  const rel = destinoAdjunto(dir, pedido, nombre)
+  const b = await bajar()
+  if (esPrograma(b)) throw new NoSirve('Ese archivo es un programa disfrazado de otra cosa: no se guarda.')
+  guardarSinEnlaces(dir, rel, b)
+  return { archivo: rel, tamano: b.length }
+}
 export const guardarAdjunto = (c: DatosCorreo, x: { id: unknown; n: unknown; dir: string; archivo: string }, o: OpcionesCorreo = {}): Promise<{ archivo: string; tamano: number }> =>
   conImap(c, o, async (i) => {
     const m = await elCorreo(i, x.id)
     const a = partes(m.bodyStructure).adjuntos.find((y) => y.n === x.n)
     if (!a) throw new NoSirve('Ese correo no tiene ese adjunto: mira sus números con «leer».')
-    // con el nombre de la IA, el tipo del adjunto también tiene que ser de los que se guardan
-    destinoAdjunto(x.dir, '', a.nombre)
-    const rel = destinoAdjunto(x.dir, x.archivo, a.nombre)
-    const muyGrande = () => new NoSirve(`Ese adjunto pasa de ${MAX_ADJUNTO / 1024 / 1024} MB: es muy grande para guardarlo.`)
-    if (a.tamano > MAX_ADJUNTO * 1.05) throw muyGrande()
-    const { b, entero } = await bajar(i, m.uid, a.parte, MAX_ADJUNTO)
-    if (!entero) throw muyGrande()
-    if (esPrograma(b)) throw new NoSirve('Ese adjunto es un programa disfrazado de otra cosa: no se guarda.')
-    guardarSinEnlaces(x.dir, rel, b)
-    return { archivo: rel, tamano: b.length }
+    return guardarBajado(x.dir, x.archivo, a.nombre, async () => {
+      const muyGrande = () => new NoSirve(`Ese adjunto pasa de ${MAX_ADJUNTO / 1024 / 1024} MB: es muy grande para guardarlo.`)
+      if (a.tamano > MAX_ADJUNTO * 1.05) throw muyGrande()
+      const { b, entero } = await bajar(i, m.uid, a.parte, MAX_ADJUNTO)
+      if (!entero) throw muyGrande()
+      return b
+    })
   })
 
 // ---------- escribir ----------
 
 /** Un mensaje ya revisado. Lo que la persona ve al dar permiso es esto mismo, y esto mismo se envía. */
-export interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; /** a qué correo contesta, y quiénes estaban en él */ responde?: { asunto: string; messageId: string; de?: string[] } }
+export interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; /** a qué correo contesta, y quiénes estaban en él */ responde?: { asunto: string; messageId: string; de?: string[]; /** el id del correo, para el MCP de Gmail */ hilo?: string } }
 const MAX_PARA = 20
 const MAX_ENVIO = 20_000
 export function mensajeDe(de: string, x: Record<string, unknown>, responde?: Mensaje['responde']): Mensaje {
@@ -455,6 +466,8 @@ export function mensajeDe(de: string, x: Record<string, unknown>, responde?: Men
   const texto = limpio(x.texto).split('\n').map((r) => r.trimEnd()).join('\n').replace(/\n{4,}/g, '\n\n\n').trim()
   if (!texto) throw new NoSirve('El mensaje está vacío.')
   if (asunto.length > 300 || texto.length > MAX_ENVIO) throw new NoSirve(`El mensaje es muy largo: hasta 300 letras de asunto y ${MAX_ENVIO} de texto.`)
+  // nadie lo cambia entre que se muestra y se envía
+  for (const l of [para, cc, cco]) Object.freeze(l)
   return Object.freeze({ de, para, cc, cco, asunto, texto, ...(responde ? { responde } : {}) })
 }
 // ---------- direcciones parecidas ----------
@@ -489,7 +502,7 @@ export function parecidas(estas: string[], conocidas: Iterable<string>): { es: s
 }
 
 /** El correo armado, tal como viaja: solo texto, sin formato ni adjuntos. */
-async function armado(m: Mensaje, conOcultas = false): Promise<{ crudo: Buffer; messageId: string }> {
+export async function armado(m: Mensaje, conOcultas = false): Promise<{ crudo: Buffer; messageId: string }> {
   const dir = (l: string[]) => l.map((address) => ({ name: '', address }))
   const messageId = `<${randomBytes(18).toString('hex')}@${m.de.slice(m.de.lastIndexOf('@') + 1)}>`
   const t = nodemailer.createTransport({ streamTransport: true, buffer: true, newline: 'windows', disableFileAccess: true, disableUrlAccess: true })

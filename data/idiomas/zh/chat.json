@@ -3,6 +3,7 @@
   "chat.adjuntos.imagen_no_sirve": "这张图片不行：请用小于 5 MB 的 PNG、JPG、WebP 或 GIF。",
   "chat.adjuntos.no_entendi": "我没看懂这个附件。",
   "chat.app.no_existe": "这个应用不存在。",
+  "chat.borrar.hay_abierto": "「{app}」中有一个打开的助手（聊天、「创建」或终端）。请关闭后重试。我没有删除任何内容。",
   "chat.borrar.primero_deten": "先停下 AI 正在做的事。",
   "chat.conversacion.no_existe": "这个对话不存在。",
   "chat.cuerpo.demasiado_grande": "它太大了。",

@@ -24,7 +24,8 @@ import { abrirCodex } from './chat-codex'
 import { cobroDe, pagaPorUso, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
-import { leyoCorreo } from './correo-leido'
+import { hayAbiertos, leyoCorreo } from './correo-leido'
+import type { Borrador } from './lecturas'
 import type { Servicios } from './puente-servicios'
 import { cuentasDe } from './servicios-cuentas'
 import type { Taller } from './taller'
@@ -145,6 +146,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo 
   const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
   if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
   if (/(?:^|_)notion_[a-z0-9]+__[\w-]+$/.test(nombre.toLowerCase())) return { que: 'notion', x: '' }
+  const deGoogle = /(?:^|_)google_[a-z0-9]+__(correo_(?:buscar|leer|borrador|enviar)|agenda_(?:ver|crear)|drive_(?:buscar|leer|guardar)|planilla_(?:leer|escribir))$/.exec(nombre.toLowerCase())?.[1]
+  if (deGoogle) return { que: deGoogle, x: deGoogle === 'correo_borrador' ? paraQuien(e, dijo) : '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -757,6 +760,44 @@ export class Chats {
     this.memoria.delete(`${app}/${conv}`)
     return this.lista(app)
   }
+  /**
+   * Borra estos chats y lo que guardaron estos asistentes sobre la app: ahí queda, junto con lo demás, lo que leyeron de una
+   * cuenta (lecturas.ts). Los otros chats se siguen viendo, pero el asistente parte sin recordarlos.
+   */
+  readonly alBorrarLeidas: Borrador = {
+    preparar: async (app) => {
+      if (this.ocupado(app)) throw new Aviso(tr('chat.borrar.hay_abierto', { app: this.nombre(app) }))
+      this.cerrarVivo(app)
+      // sin el programa de escritorio, la vista de la app también queda atenta a la marca (taller.ts)
+      if (!process.env.PUZEL_ESCRITORIO) await this.t.cerrar(app)
+      // el del chat se acaba de cerrar: se le da un momento
+      for (let i = 0; i < 30 && hayAbiertos(this.t.raiz, app); i++) await new Promise((ok) => setTimeout(ok, 100))
+      this.alBorrarLeidas.quieta(app)
+    },
+    // una terminal abierta seguiría con lo leído en la memoria, y lo volvería a guardar
+    quieta: (app) => {
+      if (this.ocupado(app) || hayAbiertos(this.t.raiz, app)) throw new Aviso(tr('chat.borrar.hay_abierto', { app: this.nombre(app) }))
+    },
+    borrar: (app, convs, agentes) => this.borrarLeidas(app, convs, agentes),
+  }
+  private nombre(app: string): string {
+    try {
+      return this.t.ver(app).nombre
+    } catch {
+      return app
+    }
+  }
+  private borrarLeidas(app: string, convs: string[], agentes: AgentName[]) {
+    for (const id of convs) if (existsSync(join(this.t.raiz, '.puzel', 'chats', app, `${id}.json`))) this.borrar(app, id)
+    for (const a of agentes) rmSync(conversacionDe(this.t.raiz, app, a), { recursive: true, force: true })
+    if (!existsSync(join(this.t.raiz, '.puzel', 'chats', app))) return
+    for (const { id } of this.lista(app).conversaciones) {
+      const c = this.leer(app, id)
+      if (!c.sesion || !agentes.includes(c.agente) || esLocal(c.modelo)) continue
+      c.sesion = ''
+      this.guardar(app, c)
+    }
+  }
   private permisos(p: unknown): Permisos {
     return p === 'preguntar' || p === 'todo' ? p : 'cambios'
   }
@@ -869,7 +910,7 @@ export class Chats {
     const v = this.vivos.get(app)
     const reglas = this.reglasDe(app)
     // también cuando la app ya lo leyó y se le quitó el acceso: se abre con cuidado (puente-servicios.ts)
-    const correo = cuentasDe(this.t.raiz).personalesDe(app).map((x) => x.id).join() || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
+    const correo = cuentasDe(this.t.raiz).personalesDe(app).map((x) => `${x.id}${JSON.stringify(cuentasDe(this.t.raiz).cuenta(x.id)?.google?.permisos ?? '')}`).join() || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
     const paquetes = esLocal(c.modelo) && iaLocalDe(this.t.raiz).conPaquetes
     if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes && v.correo === correo) return v
     if (v) this.cerrarVivo(app)

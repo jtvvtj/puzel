@@ -49,6 +49,17 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 **Tu Notion** sigue las mismas reglas que el correo: cada app parte sin acceso, leer pide permiso, lo leído marca la app y todo cambio pregunta con el pedido entero a la vista. La IA usa las herramientas del propio Notion. Para escribir vale solo una lista corta ([notion.ts](packages/puzel/src/notion.ts)): lo que Puzel no conoce se rechaza, igual que borrar, reemplazar una página entera, quitar columnas o mover páginas. Un cambio que apruebes sí puede cambiar textos. Al pedido se le quitan las letras que no se ven, así que lo que apruebas es lo que se manda. La sesión queda en el mismo archivo que la del correo, y al desconectar se anula en Notion.
 
+**Tu Google** también sigue esas reglas. Además:
+
+- En Google entras con un cliente que creas tú, con PKCE y vuelta a un puerto de tu computador que se abre para una sola entrada. Puzel pide solo los permisos que marcas y nunca los de borrar todo o compartir. De tu archivo usa la llave, no las direcciones que traiga.
+- La sesión y la llave quedan en el mismo archivo que solo lee tu usuario. Van únicamente a los servidores de Google, sin seguir redirecciones.
+- Puzel usa los servidores MCP oficiales de Google y solo 15 de sus herramientas ([google.ts](packages/puzel/src/google.ts)). Las que borran, comparten, crean filtros o escriben fórmulas no están, y una que no se conoce se rechaza.
+- Google puede pedir su propia aprobación. La contestas solo tú, en la pantalla de Puzel, con su texto y lo que se va a hacer a la vista, y siempre «una vez». Si pregunta algo que Puzel no conoce, no se contesta. La pregunta de Puzel va siempre antes, porque Google hace sin preguntar lo que cree que te afecta solo a ti.
+- Si la conexión se corta al enviar o escribir, Puzel no lo repite: dice que no se sabe si se hizo.
+- Dos permisos de Google abarcan más de lo que Puzel hace: el de crear eventos y el de escribir planillas también dejan borrar. Puzel no tiene ninguna herramienta que borre, pero quien robara la sesión de tu computador sí podría.
+- En una planilla no se escriben fórmulas, porque una podría mandar datos afuera, ni se vacían celdas. Si la planilla cambió mientras decidías, no se escribe. Puzel muestra su enlace, porque un texto tramposo podría pedir que se escriba en una planilla ajena con el mismo nombre.
+- Al desconectar Google, Puzel ofrece borrar las conversaciones que leyeron de ahí ([lecturas.ts](packages/puzel/src/lecturas.ts)). Lo que la IA haya anotado en los archivos de tu app no se borra.
+
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
 ## Qué no cubre

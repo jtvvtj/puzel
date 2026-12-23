@@ -16,7 +16,7 @@ import { PuenteIa } from './puente-ia'
 import { enLinux, limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
 import { CorreoLeido } from './correo-leido'
-import { direccion, OFICIALES } from './enlaces'
+import { direccion, esOficial } from './enlaces'
 import { idiomaDe, texto, TEXTOS } from './textos'
 import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
 import { Reencendido } from './reencendido'
@@ -98,7 +98,7 @@ const entradas = new Set<string>()
 let preguntando = false
 async function enlaceAjeno(w: BrowserWindow, u: unknown) {
   if (typeof u !== 'string') return
-  if (OFICIALES.has(u) || entradas.delete(u)) return void shell.openExternal(new URL(u).href)
+  if (esOficial(u) || entradas.delete(u)) return void shell.openExternal(new URL(u).href)
   const x = direccion(u)
   if (!cuidadas.hay) {
     // sin nada que cuidar, una dirección larga se abre igual
@@ -316,7 +316,7 @@ async function sirve(q: Request): Promise<Response> {
     for (const x of t.matchAll(/"vista":\{"url":"(http:\/\/127\.0\.0\.1:\d{2,5})"/g)) abiertas.add(x[1]!)
     if (r.ok && u.pathname.startsWith('/__puzel/taller/ia-local')) cuidaPuente(t)
     if (cuidadas.aprende(t)) aprieta()
-    if (u.pathname === '/__puzel/taller/servicios/conectar') entradaNueva(t)
+    if (/^\/__puzel\/taller\/servicios\/(google\/)?conectar$/.test(u.pathname)) entradaNueva(t)
     return new Response(t, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   }
   if (u.pathname.startsWith('/__puzel/')) return no(404, texto(idioma, 'error.no_existe'))

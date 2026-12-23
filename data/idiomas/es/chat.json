@@ -3,6 +3,7 @@
   "chat.adjuntos.imagen_no_sirve": "Esa imagen no sirve: usa PNG, JPG, WebP o GIF de menos de 5 MB.",
   "chat.adjuntos.no_entendi": "No entendí el archivo adjunto.",
   "chat.app.no_existe": "Esa app no existe.",
+  "chat.borrar.hay_abierto": "Hay un asistente abierto en «{app}» (el chat, «Crear» o una terminal). Ciérralo e inténtalo de nuevo. No borré nada.",
   "chat.borrar.primero_deten": "Primero detén lo que está haciendo la IA.",
   "chat.conversacion.no_existe": "Esa conversación no existe.",
   "chat.cuerpo.demasiado_grande": "Es demasiado grande.",
