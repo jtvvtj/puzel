@@ -102,8 +102,10 @@ export function saleAInternet(cuerpo: unknown): string | null {
         if (!esDato(u)) return 'un archivo por dirección'
         continue
       }
-      if ((k === 'input' && DE_HERRAMIENTA.test(String(o.type))) || ((k === 'functionResponse' || k === 'function_response') && !Array.isArray(v))) continue
-      const r = ver(v)
+      if (k === 'input' && DE_HERRAMIENTA.test(String(o.type))) continue
+      // de lo que contestó una herramienta (Google) solo `response` es libre: al lado puede venir un archivo por dirección
+      const suelto = (k === 'functionResponse' || k === 'function_response') && !Array.isArray(v) && typeof v === 'object' ? { ...v, response: undefined } : v
+      const r = ver(suelto)
       if (r) return r
     }
     return null

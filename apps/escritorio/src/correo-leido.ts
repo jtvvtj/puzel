@@ -12,25 +12,35 @@ const origen = (u: string) => {
     return ''
   }
 }
+const servidor = (u: string) => {
+  try {
+    return new URL(u).hostname.toLowerCase().replace(/\.$/, '')
+  } catch {
+    return ''
+  }
+}
 export class CorreoLeido {
   private apps = new Set<string>()
   /** dirección de cada app que se está mostrando → qué app es */
   private vistas = new Map<string, string>()
+  /** servidores a los que de verdad se les pidió algo permitido, desde que cambió lo marcado */
+  private pedidos = new Set<string>()
   get hay() {
     return this.apps.size > 0
   }
   olvida() {
     this.apps.clear()
     this.vistas.clear()
+    this.pedidos.clear()
   }
-  /** Mira lo que el motor le contesta a la pantalla: qué apps están marcadas y en qué dirección se muestra cada una. */
-  aprende(json: string) {
-    if (!json.includes('"leidas":[') && !json.includes('"vista":{')) return
+  /** Mira lo que el motor le contesta a la pantalla: qué apps están marcadas y en qué dirección se muestra cada una. true: hay una marca nueva. */
+  aprende(json: string): boolean {
+    if (!json.includes('"leidas":[') && !json.includes('"vista":{')) return false
     let x: unknown
     try {
       x = JSON.parse(json)
     } catch {
-      return
+      return false
     }
     const ver = (o: unknown, hondo: number) => {
       if (!o || typeof o !== 'object' || hondo > 3) return
@@ -40,7 +50,24 @@ export class CorreoLeido {
     }
     ver(x, 0)
     const leidas = (x as { leidas?: unknown } | null)?.leidas
-    if (Array.isArray(leidas)) this.apps = new Set(leidas.map((y) => (typeof y === 'string' ? y : String((y as { app?: unknown } | null)?.app))))
+    if (!Array.isArray(leidas)) return false
+    const antes = this.apps
+    this.apps = new Set(leidas.map((y) => (typeof y === 'string' ? y : String((y as { app?: unknown } | null)?.app))))
+    const nueva = [...this.apps].some((a) => !antes.has(a))
+    if (nueva) this.pedidos.clear()
+    return nueva
+  }
+  /** Un pedido que se dejó pasar: su servidor queda permitido en el proxy. */
+  permite(url: string) {
+    if (this.hay) this.pedidos.add(servidor(url))
+  }
+  /**
+   * Lo que contesta el proxy por cada servidor, antes de buscar su nombre. Una página se puede adelantar a conectar (o
+   * una conexión salir por otro lado) sin que ningún pedido pase por `frena`: con una app marcada, solo se llega a donde
+   * un pedido permitido ya iba.
+   */
+  salida(nombre: string): 'libre' | 'si' | 'no' {
+    return !this.hay ? 'libre' : nombre && this.pedidos.has(nombre) ? 'si' : 'no'
   }
   /** ¿Este pedido a internet sale de la vista de una app marcada? Si no se sabe de quién es, sí. */
   frena(marco: Marco | null | undefined): boolean {
