@@ -2,7 +2,8 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import { Chats, frase, hunks, LectorClaude, LectorOpencode, revertir, type Evento } from '../src/chat'
+import { Chats, frase, hunks, LectorClaude, LectorOpencode, menuParaIa, revertir, type Evento } from '../src/chat'
+import { ponerIdioma, t } from '../src/idioma'
 import { Taller } from '../src/taller'
 
 const antes = process.env.PATH
@@ -306,4 +307,31 @@ it('en una carpeta tuya («abierta») no borra ni obedece la configuración de I
 it('al leer la carpeta entera no muestra su ruta completa', () => {
   expect(frase('Read', { file_path: '/home/alguien/apps/mia' }, '/home/alguien/apps/mia')).toBe('Leí la carpeta de tu app')
   expect(frase('Read', { file_path: '/home/alguien/apps/mia/src/a.ts' }, '/home/alguien/apps/mia')).toBe('Leí src/a.ts')
+})
+
+it('la miniatura de una imagen se guarda solo si es una imagen chica de verdad', async () => {
+  const raiz = join(tmp, 'mini')
+  unaApp(raiz)
+  const c = new Chats(new Taller(raiz))
+  const conv = c.nueva('velas', { agente: 'claude', modelo: 'haiku' })
+  const una = (mini: unknown) => ({ tipo: 'imagen', nombre: 'a.png', mime: 'image/png', datos: 'AAAA', mini })
+  const buena = 'data:image/webp;base64,AAAA'
+  await c.enviar('velas', conv.id, { texto: 'mira', adjuntos: [una(buena), una('data:text/html;base64,AAAA'), una('https://otro.sitio/x.png'), una(`${buena}" onerror="x`), una(`data:image/png;base64,${'A'.repeat(90_000)}`), una(7)] })
+  await esperar(() => c.ver('velas', conv.id).eventos.some((e) => e.tipo === 'fin'))
+  const u = c.ver('velas', conv.id).eventos[0] as Extract<Evento, { tipo: 'usuario' }>
+  expect(u.adjuntos.map((a) => a.mini)).toEqual([buena, undefined, undefined, undefined, undefined, undefined])
+  expect(JSON.stringify(u)).not.toContain('datos')
+  c.cerrar()
+}, 30_000)
+it('la IA conoce el menú de Puzel con los nombres que ve la persona', () => {
+  try {
+    for (const [i, x] of [['es', '«Tienda de conexiones»'], ['en', '«Connection store»'], ['zh', '«连接商店»']] as const) {
+      ponerIdioma(i)
+      expect(menuParaIa()).toContain(x)
+      expect(menuParaIa()).toContain(`«${t('pantalla-marco.menu.ciberseguridad')}»`)
+      expect(menuParaIa()).not.toMatch(/pantalla-marco|tienda\.menu/)
+    }
+  } finally {
+    ponerIdioma('es')
+  }
 })

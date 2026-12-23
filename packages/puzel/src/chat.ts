@@ -30,9 +30,9 @@ export type Permisos = 'preguntar' | 'cambios' | 'todo'
 export type Adjunto =
   | { tipo: 'archivo'; ruta: string }
   | { tipo: 'renglones'; ruta: string; desde: number; hasta: number; texto: string }
-  | { tipo: 'imagen'; nombre: string; mime: string; datos: string }
+  | { tipo: 'imagen'; nombre: string; mime: string; datos: string; mini?: string }
 type Cuerpo =
-  | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string }[] }
+  | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string; /** la imagen en chico (data:), para verla en el chat */ mini?: string }[] }
   | { tipo: 'texto'; id: string; texto: string }
   | { tipo: 'paso'; id: string; frase: string; detalle?: string; estado: 'andando' | 'listo' | 'fallo' }
   | { tipo: 'cambio'; id: string; archivo: string; diff: string; mas: number; menos: number; nuevo: boolean; deshacible: boolean; deshecho?: boolean }
@@ -72,6 +72,24 @@ export interface Ganchos {
 }
 
 const PIDE = 'Responde en el idioma en que te escriben, con palabras simples y sin jerga: la persona no programa. Explica en una o dos frases qué cambiaste y por qué.'
+/** Qué hay en el menú de Puzel, con los nombres que ve la persona en su idioma: la IA puede mandarla al lugar correcto. */
+export function menuParaIa(): string {
+  const m = (k: string) => `«${tr(k)}»`
+  const M = (k: string) => m(`pantalla-marco.menu.${k}`)
+  return `Conversas dentro de Puzel, al lado de la app de la persona. Puzel tiene además estas secciones en su menú: ${[
+    `${M('terminar')} (lo que le falta a la app y cómo ponerla en internet)`,
+    `${M('revisar')} (comprueba reglas de calidad y las reglas propias de la persona)`,
+    `${M('ciberseguridad')} (busca fallas de seguridad en una copia)`,
+    `${M('notas')} (recordatorios de la persona)`,
+    `${M('mapa_piezas')} y ${M('arquitectura')} (cómo está armada la app)`,
+    `${m('pantalla-marco.riel.piezas')} (biblioteca de componentes)`,
+    `${M('disenar')} (armar una página arrastrando)`,
+    `${M('hechas')} (partir de una app que ya existe)`,
+    `${m('tienda.menu')} (pagos, correos, envíos y otros servicios)`,
+    `${M('conectar')} (cuentas de las IA y de los servicios para publicar)`,
+    `${M('ajustes')}`,
+  ].join('; ')}. Si te preguntan dónde se hace algo, o conviene hacerlo ahí, nombra la sección. Tú no puedes abrirlas ni ver lo que muestran: no digas que lo hiciste. Lo que puedas resolver aquí, resuélvelo aquí.`
+}
 const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
 const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode', codex: '.codex/sessions' } as const
 export const corto = (s: unknown, n: number) => {
@@ -728,7 +746,7 @@ export class Chats {
     const v = this.vivoPara(app, c)
     const t: Turno = { turno: c.turno, empezo: Date.now(), archivos: new Set(), costo: 0, silencio: 0 }
     v.turno = t
-    this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta })) })
+    this.emitir(app, c, { tipo: 'usuario', texto, adjuntos: adjuntos.map((a) => ({ tipo: a.tipo, nombre: a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta}:${a.desde}-${a.hasta}` : a.ruta, ...(a.tipo === 'imagen' && a.mini ? { mini: a.mini } : {}) })) })
     this.guardar(app, c)
     clearTimeout(v.reposo)
     v.latido = setInterval(() => {
@@ -753,7 +771,9 @@ export class Chats {
     return x.map((a: any): Adjunto => {
       if (a?.tipo === 'imagen') {
         if (!/^image\/(png|jpeg|webp|gif)$/.test(String(a.mime)) || typeof a.datos !== 'string' || a.datos.length > 7_000_000 || !/^[A-Za-z0-9+/=]+$/.test(a.datos)) throw new Aviso(tr('chat.adjuntos.imagen_no_sirve'))
-        return { tipo: 'imagen', nombre: corto(a.nombre, 80) || 'imagen', mime: a.mime, datos: a.datos }
+        // la miniatura es solo para mirar: si no es una imagen chica, se deja fuera
+        const mini = typeof a.mini === 'string' && a.mini.length <= 80_000 && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(a.mini) ? a.mini : undefined
+        return { tipo: 'imagen', nombre: corto(a.nombre, 80) || 'imagen', mime: a.mime, datos: a.datos, ...(mini ? { mini } : {}) }
       }
       const ruta = String(a?.ruta ?? '')
       if (!ruta || ruta.length > 300) throw new Aviso(tr('chat.adjuntos.no_entendi'))
@@ -797,7 +817,7 @@ export class Chats {
       const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}`)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
-        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: v.reglas ? `${PIDE}\n\n${v.reglas}` : PIDE, ...(servicios ? { servicios } : {}),
+        dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}),
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }
@@ -954,7 +974,7 @@ export class Chats {
 /** El mensaje como lo recibe la IA: lo escrito, más los adjuntos como texto (las imágenes van aparte). */
 export function armar(texto: string, adjuntos: Adjunto[]): string {
   const extra = adjuntos.map((a) =>
-    a.tipo === 'archivo' ? `(Archivo que estoy mirando: ${a.ruta})` : a.tipo === 'renglones' ? `Renglones ${a.desde} a ${a.hasta} de ${a.ruta}:\n\`\`\`\n${a.texto}\n\`\`\`` : `(Te adjunto una imagen: ${a.nombre})`,
+    a.tipo === 'archivo' ? `(Archivo de la app para mirar: ${a.ruta})` : a.tipo === 'renglones' ? `Renglones ${a.desde} a ${a.hasta} de ${a.ruta}:\n\`\`\`\n${a.texto}\n\`\`\`` : `(Te adjunto una imagen: ${a.nombre})`,
   )
   return [texto, ...extra].filter(Boolean).join('\n\n')
 }

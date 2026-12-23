@@ -3,17 +3,19 @@
  * formato y código con colores), los pasos que dio, los cambios en verde y rojo, y las preguntas de permiso.
  * Por dentro usa Claude Code, OpenCode o Codex encerrados en la carpeta de la app (packages/puzel/src/chat.ts).
  */
-import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type ReactNode } from 'react'
 import * as L from '@/components/icons'
 import { CodeView } from '@/components/CodeView'
 import { ElegirModelo } from '@/components/ElegirModelo'
 import { Selector } from '@/components/Selector'
-import { Button } from '@/components/ui'
+import { Button, Dialog } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { chat, sigueEnTerminal, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
+import { arrobaEn, ListaArchivos, ponMencion, type Arroba } from './chat/Mencion'
+import { miniatura } from './chat/miniatura'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
 export interface ChatProps {
@@ -66,6 +68,11 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [verLista, setVerLista] = useState(false)
+  const [arroba, setArroba] = useState<Arroba | null>(null)
+  const [grande, setGrande] = useState<{ nombre: string; src: string } | null>(null)
+  const [encima, setEncima] = useState(false)
+  const cuadro = useRef<HTMLTextAreaElement>(null)
+  const teclas = useRef<((e: KeyboardEvent) => boolean) | null>(null)
   const abajo = useRef<HTMLDivElement>(null)
   const caja = useRef<HTMLDivElement>(null)
   const pegado = useRef(true)
@@ -148,13 +155,53 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         continue
       }
       const r = new FileReader()
-      r.onload = () => agregar({ tipo: 'imagen', nombre: f.name || t('pantalla-chat.chat.imagen_pegada'), mime: f.type, datos: String(r.result).split(',')[1] ?? '' })
+      r.onload = async () => {
+        const entera = String(r.result)
+        const mini = await miniatura(entera)
+        agregar({ tipo: 'imagen', nombre: f.name || t('pantalla-chat.chat.imagen_pegada'), mime: f.type, datos: entera.split(',')[1] ?? '', ...(mini ? { mini } : {}) })
+      }
       r.readAsDataURL(f)
     }
   }
   const alPegar = (e: ClipboardEvent) => {
     const fs = Array.from(e.clipboardData.files).filter((f) => f.type.startsWith('image/'))
     if (fs.length) (e.preventDefault(), imagenes(fs))
+  }
+  // arrastrar una imagen hasta el chat
+  const alSoltar = (e: DragEvent) => {
+    setEncima(false)
+    // una carpeta sigue de largo: soltarla en Puzel la abre
+    if (!e.dataTransfer.types.includes('Files') || e.dataTransfer.items[0]?.webkitGetAsEntry()?.isDirectory) return
+    e.preventDefault()
+    e.stopPropagation()
+    const fs = Array.from(e.dataTransfer.files)
+    if (fs.some((f) => !/^image\/(png|jpeg|webp|gif)$/.test(f.type))) setError(t('pantalla-chat.chat.solo_imagenes'))
+    imagenes(fs)
+  }
+  const mirarArroba = () => {
+    const c = cuadro.current
+    setArroba(c && c.selectionStart === c.selectionEnd ? arrobaEn(c.value, c.selectionStart) : null)
+  }
+  const dejarCursor = (en: number) =>
+    requestAnimationFrame(() => {
+      cuadro.current?.focus()
+      cuadro.current?.setSelectionRange(en, en)
+      mirarArroba()
+    })
+  const mencionar = (ruta: string) => {
+    if (!arroba) return
+    const r = ponMencion(texto, arroba, ruta)
+    setTexto(r.texto)
+    setArroba(null)
+    agregar({ tipo: 'archivo', ruta })
+    dejarCursor(r.cursor)
+  }
+  const ponerArroba = () => {
+    const en = cuadro.current?.selectionStart ?? texto.length
+    const antes = texto.slice(0, en)
+    const pon = `${antes && !/\s$/.test(antes) ? ' ' : ''}@`
+    setTexto(antes + pon + texto.slice(en))
+    dejarCursor(en + pon.length)
   }
   const deshacer = async (x: Ev<'cambio'>) => {
     if (!conv) return
@@ -173,7 +220,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const otraTrabajando = !!l?.trabajando && l.trabajando !== conv
 
   return (
-    <section aria-label={t('pantalla-chat.chat.aria')} className={cn('flex h-full min-h-0 flex-col bg-fondo text-sm', className)}>
+    <section aria-label={t('pantalla-chat.chat.aria')} className={cn('flex h-full min-h-0 min-w-0 flex-col bg-fondo text-sm', encima && 'ring-2 ring-ring ring-inset', className)} onDragOver={(e) => e.dataTransfer.types.includes('Files') && (e.preventDefault(), e.stopPropagation(), setEncima(true))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setEncima(false)} onDrop={alSoltar}>
       <header className="flex items-center gap-1 bg-card px-2 py-1.5">
         <div className="relative min-w-0 flex-1">
           <button type="button" className="flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-left hover:bg-accent" aria-expanded={verLista} onClick={() => setVerLista((v) => !v)}>
@@ -233,7 +280,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             <p className="mt-1">{t('pantalla-chat.chat.ejemplo')}</p>
           </div>
         )}
-        {c && <Mensajes eventos={c.eventos} trabajando={trabajando} onVer={onVerEnArchivos} onDeshacer={deshacer} onResponder={responder} />}
+        {c && <Mensajes eventos={c.eventos} trabajando={trabajando} onVer={onVerEnArchivos} onDeshacer={deshacer} onResponder={responder} onAgrandar={setGrande} />}
         <div ref={abajo} />
       </div>
 
@@ -245,8 +292,17 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         )}
         {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">{t('pantalla-chat.chat.otra_respondiendo')}</p>}
         {(adjuntos.length > 0 || archivoActual || renglones) && (
-          <div className="mb-2 flex flex-wrap gap-1.5">
-            {adjuntos.map((a, i) => (
+          <div className="mb-2 flex flex-wrap items-end gap-1.5">
+            {adjuntos.map((a, i) => a.tipo === 'imagen' && a.mini ? (
+              <span key={i} className="relative">
+                <button type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => setGrande({ nombre: a.nombre, src: `data:${a.mime};base64,${a.datos}` })} className="block size-16 cursor-zoom-in overflow-hidden rounded-md bg-[var(--boton-gris)]">
+                  <img src={a.mini} alt="" className="size-full object-cover" />
+                </button>
+                <button type="button" className="absolute top-0.5 right-0.5 rounded bg-black/70 p-0.5 text-white hover:bg-black" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
+                  <L.X className="size-3" />
+                </button>
+              </span>
+            ) : (
               <span key={i} className="inline-flex max-w-full items-center gap-1 rounded-md bg-[var(--boton-gris)] py-0.5 pr-1 pl-2 text-xs">
                 {a.tipo === 'imagen' ? <L.Image className="size-3.5 shrink-0" aria-hidden /> : <L.FileCode2 className="size-3.5 shrink-0" aria-hidden />}
                 <span className="truncate">{a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta} (${t('pantalla-chat.chat.renglones_adjunto', { desde: a.desde, hasta: a.hasta })})` : a.ruta}</span>
@@ -267,19 +323,24 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             )}
           </div>
         )}
-        <div className="rounded-lg bg-[var(--campo)] focus-within:ring-2 focus-within:ring-ring">
+        <div className="relative rounded-lg bg-[var(--campo)] focus-within:ring-2 focus-within:ring-ring">
+          {arroba && <ListaArchivos app={app} busca={arroba.busca} actual={archivoActual} alElegir={mencionar} alCerrar={() => setArroba(null)} teclas={teclas} />}
           <label htmlFor={`chat-${app}`} className="sr-only">
             {t('pantalla-chat.chat.escribele')}
           </label>
           <textarea
+            ref={cuadro}
             id={`chat-${app}`}
             rows={3}
             className="block max-h-60 w-full resize-none bg-transparent px-3 py-2 outline-none placeholder:text-muted-foreground"
             placeholder={trabajando ? t('pantalla-chat.chat.espera') : t('pantalla-chat.chat.placeholder')}
             value={texto}
-            onChange={(e) => setTexto(e.target.value)}
+            onChange={(e) => (setTexto(e.target.value), mirarArroba())}
+            onClick={mirarArroba}
+            onBlur={() => setArroba(null)}
             onPaste={alPegar}
             onKeyDown={(e) => {
+              if (!e.nativeEvent.isComposing && teclas.current?.(e)) return e.preventDefault()
               if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) (e.preventDefault(), void enviar())
             }}
           />
@@ -289,6 +350,9 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
               <L.ImagePlus className="size-4" aria-hidden />
               <span className="sr-only">{t('pantalla-chat.chat.adjuntar_imagen')}</span>
             </label>
+            <button type="button" title={t('pantalla-chat.chat.mencionar')} aria-label={t('pantalla-chat.chat.mencionar')} onMouseDown={(e) => e.preventDefault()} onClick={ponerArroba} className="cursor-pointer rounded-md p-1.5 text-muted-foreground hover:bg-[var(--boton-gris)] hover:text-foreground">
+              <L.AtSign className="size-4" aria-hidden />
+            </button>
             <ElegirModelo chico etiqueta={t('pantalla-chat.chat.que_ia')} opciones={l?.programas ?? []} valor={programa?.modelo ?? ''} alElegir={(p) => setElegido(`${p.agente}|${p.modelo}`)} disabled={trabajando} />
             <Selector tamano="compacto" etiqueta={t('pantalla-chat.chat.cuando_permiso')} className="max-w-48" anchoMenu={220} valor={permisos} onCambio={(v) => setPermisos(v as Permisos)} opciones={PERMISOS.map((p) => ({ valor: p.id, texto: p.titulo }))} disabled={trabajando} />
             <span className="flex-1" />
@@ -305,12 +369,15 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         </div>
         {programa && <p className="mt-1.5 px-1 text-xs text-muted-foreground">{programa.queEs}{c && c.costo > 0 ? ` ${t('pantalla-chat.chat.en_esta_conversacion', { costo: plata(c.costo) })}` : ''}</p>}
       </div>
+      <Dialog open={!!grande} onClose={() => setGrande(null)} title={grande?.nombre ?? ''} className="max-w-4xl">
+        <div className="px-6 pb-6">{grande && <img src={grande.src} alt={grande.nombre} className="mx-auto max-h-[70vh] max-w-full rounded-md object-contain" />}</div>
+      </Dialog>
     </section>
   )
 }
 
 /** Los mensajes, de a turnos: lo tuyo a la derecha y lo de la IA a la izquierda, con sus pasos plegados. */
-function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eventos: EventoChat[]; trabajando: boolean; onVer?: (a: string) => void; onDeshacer: (c: Ev<'cambio'>) => void; onResponder: (id: string, si: boolean) => void }) {
+function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder, onAgrandar }: { onAgrandar: (x: { nombre: string; src: string }) => void; eventos: EventoChat[]; trabajando: boolean; onVer?: (a: string) => void; onDeshacer: (c: Ev<'cambio'>) => void; onResponder: (id: string, si: boolean) => void }) {
   const t = useT()
   // los pasos seguidos van juntos, en una sola lista que se abre
   const grupos = useMemo(() => {
@@ -333,7 +400,16 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder }: { eve
             <div key={e.n} className="flex justify-end">
               <div className="max-w-[85%] rounded-lg bg-card px-3.5 py-2">
                 <p className="break-words whitespace-pre-wrap">{e.texto}</p>
-                {e.adjuntos.length > 0 && <p className="mt-1 text-xs text-muted-foreground">{e.adjuntos.map((a) => a.nombre).join(' · ')}</p>}
+                {e.adjuntos.some((a) => a.mini) && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {e.adjuntos.map((a, i) => a.mini && (
+                      <button key={i} type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => onAgrandar({ nombre: a.nombre, src: a.mini! })} className="block cursor-zoom-in overflow-hidden rounded-md">
+                        <img src={a.mini} alt="" className="max-h-32 max-w-full object-contain" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {e.adjuntos.some((a) => !a.mini) && <p className="mt-1 text-xs text-muted-foreground">{e.adjuntos.filter((a) => !a.mini).map((a) => a.nombre).join(' · ')}</p>}
               </div>
             </div>
           )

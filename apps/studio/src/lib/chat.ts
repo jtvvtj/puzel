@@ -11,7 +11,7 @@ export type Permisos = 'preguntar' | 'cambios' | 'todo'
 type Base = { n: number; turno: number }
 export type EventoChat = Base &
   (
-    | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string }[] }
+    | { tipo: 'usuario'; texto: string; adjuntos: { tipo: string; nombre: string; mini?: string }[] }
     | { tipo: 'texto'; id: string; texto: string }
     | { tipo: 'paso'; id: string; frase: string; detalle?: string; estado: 'andando' | 'listo' | 'fallo' }
     | { tipo: 'cambio'; id: string; archivo: string; diff: string; mas: number; menos: number; nuevo: boolean; deshacible: boolean; deshecho?: boolean }
@@ -43,7 +43,7 @@ export interface ListaChat {
 export type AdjuntoChat =
   | { tipo: 'archivo'; ruta: string }
   | { tipo: 'renglones'; ruta: string; desde: number; hasta: number; texto: string }
-  | { tipo: 'imagen'; nombre: string; mime: string; datos: string }
+  | { tipo: 'imagen'; nombre: string; mime: string; datos: string; mini?: string }
 
 /** Junta una novedad con lo que ya se tiene: el texto se suma; pasos, cambios y permisos se reemplazan. */
 export function juntar(evs: EventoChat[], e: EventoChat): EventoChat[] {

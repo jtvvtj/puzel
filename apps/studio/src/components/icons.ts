@@ -16,6 +16,7 @@ export { default as AlignStartHorizontal } from 'lucide-react/icons/align-start-
 export { default as AlignStartVertical } from 'lucide-react/icons/align-start-vertical'
 export { default as AlignVerticalDistributeCenter } from 'lucide-react/icons/align-vertical-distribute-center'
 export { default as AppWindow } from 'lucide-react/icons/app-window'
+export { default as AtSign } from 'lucide-react/icons/at-sign'
 export { default as ArrowRight } from 'lucide-react/icons/arrow-right'
 export { default as ArrowUpRight } from 'lucide-react/icons/arrow-up-right'
 export { default as BadgeCheck } from 'lucide-react/icons/badge-check'
