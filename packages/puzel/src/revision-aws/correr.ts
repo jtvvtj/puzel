@@ -41,7 +41,7 @@ export interface Lanzado {
   falla: () => string
   claves?: string[]
 }
-export interface Lugar { app: string; trabajo: string; conPaginas: boolean }
+export interface Lugar { app: string; trabajo: string; conPaginas: boolean; /** de qué app es la copia */ de?: { raiz: string; id: string } }
 /** Cómo se lanza la IA (en las pruebas, una de mentira). */
 export type Lanzador = (pedido: string, lugar: Lugar) => Promise<Lanzado> | Lanzado
 
@@ -63,11 +63,12 @@ export const permisos = (conPaginas: boolean) => ({
   skill: 'deny',
 })
 
-export function lanzarOpencode(modelo: string, de?: { raiz: string; id: string }): Lanzador {
+export function lanzarOpencode(modelo: string): Lanzador {
   const red = redDelModelo(modelo)
   return async (pedido, lugar) => {
     const args = ['run', '--auto', '-m', modelo, '--format', 'json', '--title', 'revision aws', pedido]
     // si esta app leyó el correo de la persona, a su modelo se llega por el filtro (salida-modelo.ts) y no derecho
+    const { de } = lugar
     const cuidado = de ? (await import('../puente-servicios')).cuidadoDelCorreo(de.raiz, de.id, 'revision', 'opencode') : null
     const e = await encerrarAgente(lugar.app, 'opencode', modelo, args, { app: de, cuidado, soloLeer: true, solo: [...(cuidado ? [] : red.solo), ...(lugar.conPaginas ? [DOCS] : [])], archivos: red.archivos, conserva: { de: lugar.trabajo, en: 'trabajo' } })
     const h = spawn('prlimit', [`--fsize=${TOPE_DISCO}`, '--', e.cmd, ...e.args], {
@@ -141,7 +142,7 @@ const guia = () => {
 
 /** Parte sin bloquear. Si no se sabe a qué servidor va el modelo, lanza un error antes de empezar. */
 export function lanzarRevision(dir: string, plan: PlanRevision, o: OpcionesRevision = {}): RevisionViva {
-  const lanzar = o.lanzador ?? lanzarOpencode(plan.modelo, o.app)
+  const lanzar = o.lanzador ?? lanzarOpencode(plan.modelo)
   const empezo = Date.now()
   const practicas: Practica[] = []
   const puntos: Punto[] = []
@@ -176,7 +177,7 @@ export function lanzarRevision(dir: string, plan: PlanRevision, o: OpcionesRevis
       chmodSync(base, 0o700)
       guardar()
       const m = mirar(dir)
-      const lugar: Lugar = { app: join(base, 'app'), trabajo: join(base, 'trabajo'), conPaginas: plan.forma !== 'rapida' }
+      const lugar: Lugar = { app: join(base, 'app'), trabajo: join(base, 'trabajo'), conPaginas: plan.forma !== 'rapida', de: o.app }
       mkdirSync(lugar.app)
       mkdirSync(join(lugar.trabajo, 'salida'), { recursive: true })
       escribirCopia(m, lugar.app)
