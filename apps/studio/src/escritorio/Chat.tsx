@@ -436,8 +436,8 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder, onAgran
                 {e.adjuntos.some((a) => a.mini) && (
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {e.adjuntos.map((a, i) => a.mini && (
-                      <button key={i} type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => onAgrandar({ nombre: a.nombre, src: a.mini! })} className="block cursor-zoom-in overflow-hidden rounded-md">
-                        <img src={a.mini} alt="" draggable={false} className="max-h-32 max-w-full object-contain" />
+                      <button key={i} type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => onAgrandar({ nombre: a.nombre, src: a.mini! })} className="block size-16 cursor-zoom-in overflow-hidden rounded-md bg-[var(--boton-gris)]">
+                        <img src={a.mini} alt="" draggable={false} className="size-full object-cover" />
                       </button>
                     ))}
                   </div>

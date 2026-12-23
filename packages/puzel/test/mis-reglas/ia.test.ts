@@ -51,7 +51,8 @@ it('el chat recibe las reglas, y si cambian se abre de nuevo siguiendo la misma 
     await decir(1)
     const q = D.quienEs(raiz, 'una')
     const antes = sistema(abiertos()[0]!)
-    expect(antes).toMatch(/^Responde en el idioma.*por qué\.$/)
+    // cómo responder y el menú de Puzel; de reglas, todavía nada
+    expect(antes).toMatch(/^Responde en el idioma.*por qué\.\n\nConversas dentro de Puzel.*resuélvelo aquí\.$/)
     await decir(2)
     expect(abiertos()).toHaveLength(1)
     D.crear(raiz, q, { texto: 'todo en pesos', modo: 'ia', alcance: 'siempre' })

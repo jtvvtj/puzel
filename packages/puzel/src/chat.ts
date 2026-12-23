@@ -773,7 +773,7 @@ export class Chats {
       if (a?.tipo === 'imagen') {
         if (!/^image\/(png|jpeg|webp|gif)$/.test(String(a.mime)) || typeof a.datos !== 'string' || a.datos.length > 7_000_000 || !/^[A-Za-z0-9+/=]+$/.test(a.datos)) throw new Aviso(tr('chat.adjuntos.imagen_no_sirve'))
         // la miniatura es solo para mirar: si no es una imagen chica, se deja fuera
-        const mini = typeof a.mini === 'string' && a.mini.length <= 80_000 && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(a.mini) ? a.mini : undefined
+        const mini = typeof a.mini === 'string' && a.mini.length <= 200_000 && /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(a.mini) ? a.mini : undefined
         return { tipo: 'imagen', nombre: corto(a.nombre, 80) || 'imagen', mime: a.mime, datos: a.datos, ...(mini ? { mini } : {}) }
       }
       const ruta = String(a?.ruta ?? '')

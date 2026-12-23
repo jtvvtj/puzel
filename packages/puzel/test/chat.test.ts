@@ -316,7 +316,7 @@ it('la miniatura de una imagen se guarda solo si es una imagen chica de verdad',
   const conv = c.nueva('velas', { agente: 'claude', modelo: 'haiku' })
   const una = (mini: unknown) => ({ tipo: 'imagen', nombre: 'a.png', mime: 'image/png', datos: 'AAAA', mini })
   const buena = 'data:image/webp;base64,AAAA'
-  await c.enviar('velas', conv.id, { texto: 'mira', adjuntos: [una(buena), una('data:text/html;base64,AAAA'), una('https://otro.sitio/x.png'), una(`${buena}" onerror="x`), una(`data:image/png;base64,${'A'.repeat(90_000)}`), una(7)] })
+  await c.enviar('velas', conv.id, { texto: 'mira', adjuntos: [una(buena), una('data:text/html;base64,AAAA'), una('https://otro.sitio/x.png'), una(`${buena}" onerror="x`), una(`data:image/png;base64,${'A'.repeat(210_000)}`), una(7)] })
   await esperar(() => c.ver('velas', conv.id).eventos.some((e) => e.tipo === 'fin'))
   const u = c.ver('velas', conv.id).eventos[0] as Extract<Evento, { tipo: 'usuario' }>
   expect(u.adjuntos.map((a) => a.mini)).toEqual([buena, undefined, undefined, undefined, undefined, undefined])
