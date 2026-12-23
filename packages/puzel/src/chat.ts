@@ -174,6 +174,8 @@ export interface Salida {
   ref?: string
   /** un cambio de archivo que hay que leer del disco */
   cambio?: { id: string; archivo: string; patch: string; antes?: string | null; despues?: string | null; sinVuelta?: boolean }
+  /** cambió, pero no se puede mostrar (no es texto o es muy grande): igual cuenta */
+  toca?: string
   /** listo para recibir mensajes (OpenCode) */
   listo?: boolean
 }
@@ -818,6 +820,7 @@ export class Chats {
     if (!t) return
     if (s.ev) this.emitir(app, c, s.ev)
     if (s.cambio) this.cambio(app, c, t, s.cambio)
+    if (s.toca) t.archivos.add(s.toca)
     if (s.error) this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(s.error) ? tr('chat.error.uso_agotado') : s.error })
     if (s.costo) {
       t.costo += s.costo
@@ -887,9 +890,12 @@ export class Chats {
     this.carpeta(app)
     const v = this.vivos.get(app)
     if (!v || v.conv !== conv || !v.turno) return this.ver(app, conv)
+    // se suelta antes de esperar: lo que ese programa alcance a decir ya no cuenta, y el mensaje que sigue abre otro
+    this.vivos.delete(app)
     v.prog?.cerrar()
     v.prog = null
     await this.terminar(app, v, true)
+    clearTimeout(v.reposo)
     return this.ver(app, conv)
   }
   permiso(app: string, conv: string, x: Record<string, unknown>) {

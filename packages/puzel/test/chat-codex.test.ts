@@ -235,6 +235,18 @@ it('detener corta de verdad; después sigue la misma conversación, y si ya no e
   otra.cerrar()
 }, 30_000)
 
+it('detener y escribir enseguida: lo que el anterior alcanzó a decir no corta el mensaje nuevo', async () => {
+  const x = abre('todo')
+  // con muchos archivos, comparar demora: los avisos del que se detuvo llegan tarde
+  mkdirSync(join(x.d, 'muchos'))
+  for (let i = 0; i < 4000; i++) writeFileSync(join(x.d, 'muchos', `${i}.txt`), 'x')
+  await x.c.enviar('velas', x.conv, { texto: 'corto' })
+  await x.c.detener('velas', x.conv)
+  const es = await x.dile('hola')
+  expect(tipos(es)).toEqual(['usuario', 'texto', 'fin'])
+  x.c.cerrar()
+}, 30_000)
+
 it('la sesión: se renueva a mitad de camino; si no se puede, lo dice; sin sesión no abre', async () => {
   const x = abre('cambios')
   writeFileSync(join(tmp, 'renueva'), '')

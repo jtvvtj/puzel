@@ -20,6 +20,18 @@ export const CAJA = { type: 'externalSandbox', networkAccess: 'enabled' } as con
 
 const casaDe = (env: NodeJS.ProcessEnv = process.env) => env.CODEX_HOME || join(env.HOME ?? homedir(), '.codex')
 
+/** pnpm no deja un enlace sino un guion de shell que llama al de Codex: se sigue hasta ese. */
+function deVerdad(f: string): string {
+  try {
+    if (statSync(f).size > 20_000) return f
+    const t = readFileSync(f, 'utf8')
+    if (!/^#!.*\b(ba|da|z)?sh\b/.test(t)) return f
+    const m = /"([^"\n]*@openai\/codex\/bin\/codex(?:\.js)?)"/.exec(t)?.[1]?.replace(/^\$(\{basedir\}|basedir)/, dirname(f))
+    return m && existsSync(m) ? realpathSync(m) : f
+  } catch {
+    return f
+  }
+}
 /**
  * El programa de verdad y la carpeta con lo que necesita al lado. `codex` instalado con npm es un guion que busca el
  * programa entre sus paquetes: adentro del encierro no lo encontraría.
@@ -33,7 +45,7 @@ export function programaCodex(path = process.env.PATH ?? ''): { exe: string; car
     } catch {
       continue
     }
-    const real = realpathSync(f)
+    const real = deVerdad(realpathSync(f))
     try {
       const raiz = dirname(createRequire(real).resolve(`@openai/codex-linux-${process.arch}/package.json`))
       const carpeta = join(raiz, 'vendor', `${process.arch === 'arm64' ? 'aarch64' : 'x86_64'}-unknown-linux-musl`)
@@ -63,7 +75,7 @@ export function configCodex(dir: string): string {
   ].join('\n')
 }
 
-export type Entrada = { type: 'chatgptAuthTokens'; accessToken: string; chatgptAccountId: string; chatgptPlanType: string | null } | { type: 'apiKey'; apiKey: string }
+export interface Entrada { type: 'chatgptAuthTokens'; accessToken: string; chatgptAccountId: string; chatgptPlanType: string | null }
 const sinSesion = () => new Error(tr('chat.codex.sin_sesion'))
 function guardada(env: NodeJS.ProcessEnv): any {
   try {
@@ -86,17 +98,25 @@ export function clavesCodex(env: NodeJS.ProcessEnv = process.env): string[] {
   return [a?.OPENAI_API_KEY, a?.tokens?.access_token, a?.tokens?.refresh_token, a?.tokens?.id_token, env.OPENAI_API_KEY].filter((x): x is string => typeof x === 'string' && x.length > 5)
 }
 /** Con qué entra. `renovar`: el pase no sirvió; se pide otro aunque no parezca vencido. */
+const renovando = new Map<string, Promise<unknown>>()
 export async function entradaCodex(renovar = false, env: NodeJS.ProcessEnv = process.env): Promise<Entrada> {
   let a = guardada(env)
   if (typeof a?.tokens?.access_token !== 'string') {
-    if (typeof a?.OPENAI_API_KEY === 'string' && a.OPENAI_API_KEY) return { type: 'apiKey', apiKey: a.OPENAI_API_KEY }
-    throw sinSesion()
+    // con clave de API se cobra por uso y Codex no dice cuánto: Puzel no podría cuidar el gasto
+    throw typeof a?.OPENAI_API_KEY === 'string' && a.OPENAI_API_KEY ? new Error(tr('chat.codex.solo_cuenta')) : sinSesion()
   }
   // un trabajo largo no puede quedarse sin pase a la mitad
   if (renovar || delPase(a.tokens.access_token).vence < Date.now() + 3 * 3_600_000) {
-    await afuera((c) => c.pide('account/read', { refreshToken: true }), env).catch(() => null)
+    const casa = casaDe(env)
+    // dos trabajos a la vez comparten la renovación: el pase que renueva sirve una sola vez
+    const p = renovando.get(casa) ?? afuera((c) => c.pide('account/read', { refreshToken: true }), env).finally(() => renovando.delete(casa))
+    renovando.set(casa, p)
+    const mal = await p.then(() => null, (e: unknown) => String(e instanceof Error ? e.message : e))
     const b = guardada(env)
-    if (typeof b?.tokens?.access_token !== 'string' || delPase(b.tokens.access_token).vence < Date.now() + 60_000 || (renovar && b.tokens.access_token === a.tokens.access_token)) throw sinSesion()
+    const sirve = typeof b?.tokens?.access_token === 'string' && delPase(b.tokens.access_token).vence > Date.now() + 60_000 && !(renovar && b.tokens.access_token === a.tokens.access_token)
+    // sin internet no es lo mismo que sin sesión: entrar de nuevo no lo arregla
+    if (!sirve && mal !== null && !/\b(40[013])\b|unauthori[sz]ed|invalid|expired|revoked|reused|log ?in|sign ?in/i.test(mal)) throw new Error(tr('taller.aviso.falla_red'))
+    if (!sirve) throw sinSesion()
     a = b
   }
   return { type: 'chatgptAuthTokens', accessToken: a.tokens.access_token, chatgptAccountId: String(a.tokens.account_id ?? ''), chatgptPlanType: delPase(a.tokens.access_token).plan }

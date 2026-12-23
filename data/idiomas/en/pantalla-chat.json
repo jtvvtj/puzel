@@ -89,7 +89,7 @@
   "pantalla-chat.terminal.seguir": "Continue a conversation",
   "pantalla-chat.terminal.seguir_detalle": "From Claude Code: you choose which one",
   "pantalla-chat.terminal.solo_app": "Let it see only my app",
-  "pantalla-chat.terminal.solo_app_detalle": "For Claude Code and OpenCode. The empty terminal can see and change your whole computer.",
+  "pantalla-chat.terminal.solo_app_detalle": "For Claude Code and OpenCode. Codex and the empty terminal can see and change your whole computer.",
   "pantalla-chat.terminal.soltar": "Release",
   "pantalla-chat.terminal.terminal_generico": "terminal",
   "pantalla-chat.terminal.terminales": "Terminals",

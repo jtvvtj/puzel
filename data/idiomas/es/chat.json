@@ -11,6 +11,7 @@
   "chat.codex.se_cerro": "Codex se cerró. Inténtalo de nuevo.",
   "chat.codex.sin_cupo": "Se acabó el cupo de tu cuenta de ChatGPT por ahora. Espera a que se renueve o elige otra IA.",
   "chat.codex.sin_sesion": "Falta iniciar sesión en Codex. Entra en Conectar y vuelve a intentarlo.",
+  "chat.codex.solo_cuenta": "En el chat y en «Crear», Codex funciona con tu cuenta de ChatGPT, no con una clave de API. Entra con tu cuenta en Conectar o usa Codex en la terminal.",
   "chat.deshacer.cambio_despues": "{archivo} cambió después de esto. Para volver atrás usa los puntos de regreso.",
   "chat.deshacer.espera": "Espera a que la IA termine para deshacer.",
   "chat.deshacer.no_puede": "Este cambio no se puede deshacer desde aquí. Usa los puntos de regreso.",

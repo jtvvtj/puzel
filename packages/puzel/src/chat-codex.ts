@@ -82,7 +82,7 @@ export function soloMira(comando: string): boolean {
     // sed puede escribir y correr programas: solo «sed -n 1,80p archivo»
     if (que === 'sed') return args[0] === '-n' && /^\d+(,(\d+|\$))?p$/.test(args[1] ?? '') && args.slice(2).every((a) => !a.startsWith('-'))
     // rg puede correr otro programa sobre cada archivo
-    if (que === 'rg') return !args.some((a) => /^--(pre|hostname-bin|search-zip)/.test(a) || /^-[a-zA-Z]*z/.test(a))
+    if (que === 'rg') return !args.some((a) => /^--(pre|hostname-bin|search-zip)/.test(a) || /^-[^-]*z/.test(a))
     return true
   })
 }
@@ -145,7 +145,7 @@ interface Ficha {
   texto: string | null
 }
 /** null: no existe. undefined: existe, pero no se sabe qué decía */
-export interface Diferente { archivo: string; antes: string | null | undefined; despues: string | null }
+export interface Diferente { archivo: string; antes: string | null | undefined; despues: string | null; /** cambió, pero no es texto que se pueda mostrar */ oculto?: true }
 
 /** Cómo estaban los archivos de la app la última vez que se miró. */
 export class Foto {
@@ -244,8 +244,12 @@ export class Foto {
       if (a === b || (b && o.desde && b.cambiado < o.desde)) continue
       const [antes, despues] = [a ? a.texto : null, b ? b.texto : null]
       // lo que no es texto no se puede mostrar
+      if (typeof antes !== 'string' && typeof despues !== 'string') {
+        r.push({ archivo: rel, antes: undefined, despues: null, oculto: true })
+        if (r.length >= this.topes.cambios) break
+        continue
+      }
       if (antes === despues && !(a && !b) && !(b && !a)) continue
-      if (typeof antes !== 'string' && typeof despues !== 'string') continue
       r.push({ archivo: rel, antes: a && antes === null ? undefined : antes, despues })
       if (r.length >= this.topes.cambios) break
     }
@@ -428,7 +432,7 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
   const cambios = async (m: NonNullable<SalidaCodex['mira']>) => {
     const rutas = m.cambios?.flatMap((c) => [c.path, c.kind?.move_path]).map((x) => relDe(o.dir, x)).filter(Boolean)
     const ds = await foto.compara(rutas ? { solo: rutas } : { desde: m.desde })
-    ds.forEach((d, k) => o.alSalir({ cambio: { id: `c${m.id}-${k}`, archivo: d.archivo, patch: d.antes === undefined ? '' : parcheDe(d.antes, d.despues), antes: d.antes, despues: d.despues } }))
+    ds.forEach((d, k) => o.alSalir(d.oculto ? { toca: d.archivo } : { cambio: { id: `c${m.id}-${k}`, archivo: d.archivo, patch: d.antes === undefined ? '' : parcheDe(d.antes, d.despues), antes: d.antes, despues: d.despues } }))
     // de lo que no hay foto queda lo que dice Codex
     m.cambios?.forEach((c, k) => {
       const nuevo = c.kind?.type === 'add'
@@ -470,7 +474,8 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
       // va entero, con todo lo que pide además del comando
       const extra = { ...(p.cwd && p.cwd !== o.dir ? { cwd: p.cwd } : {}), ...(p.networkApprovalContext ? { networkApprovalContext: p.networkApprovalContext } : {}), ...(p.additionalPermissions ? { additionalPermissions: p.additionalPermissions } : {}), ...(p.kind && p.kind !== 'command' ? { kind: p.kind } : {}) }
       if (!comando && !Object.keys(extra).length) return decide(false)
-      if (!Object.keys(extra).length && soloMira(comando)) return decide(true)
+      // (sin encierro no: ahí «leer» alcanza todo el computador)
+      if (!Object.keys(extra).length && !process.env.PUZEL_SIN_ENCIERRO && soloMira(comando)) return decide(true)
       return pregunto(pregunta('bash', { command: sinCarpeta(o.dir, deAdentro(comando)) }, o.dir), [comando, Object.keys(extra).length ? JSON.stringify(extra, null, 2) : ''].filter(Boolean).join('\n\n'), decide)
     }
     if (q.method === 'item/fileChange/requestApproval') {

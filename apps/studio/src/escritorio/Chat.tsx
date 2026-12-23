@@ -461,9 +461,10 @@ function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id
     </div>
   )
 }
+/** El costo, solo si el programa lo informa: Codex usa el cupo de la cuenta y dice 0, que no es «gratis». */
 function Resumen({ f }: { f: Ev<'fin'> }) {
   const t = useT()
-  const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), plata(f.costo)]
+  const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), ...(f.costo > 0 ? [plata(f.costo)] : [])]
   return (
     <p className="flex items-center gap-2 pt-1 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
       <L.Check className="size-3.5" aria-hidden />

@@ -89,7 +89,7 @@
   "pantalla-chat.terminal.seguir": "继续一段对话",
   "pantalla-chat.terminal.seguir_detalle": "来自 Claude Code：由你选择",
   "pantalla-chat.terminal.solo_app": "只允许它查看我的应用",
-  "pantalla-chat.terminal.solo_app_detalle": "适用于 Claude Code 和 OpenCode。空终端可以查看和更改你的整台电脑。",
+  "pantalla-chat.terminal.solo_app_detalle": "适用于 Claude Code 和 OpenCode。Codex 和空终端可以查看和更改你的整台电脑。",
   "pantalla-chat.terminal.soltar": "脱离",
   "pantalla-chat.terminal.terminal_generico": "终端",
   "pantalla-chat.terminal.terminales": "终端",

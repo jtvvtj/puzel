@@ -53,9 +53,10 @@ export function ConectarPage() {
     const t = setTimeout(otraVez, 2500)
     return () => clearTimeout(t)
   }, [falta, datos, otraVez])
-  // entrar a la cuenta pasa en la terminal y en el navegador: se mira al volver a la ventana y, mientras falte entrar, cada
-  // tanto (la terminal de Puzel puede estar en esta misma ventana, y ahí no hay ningún «volver»)
-  const sinEntrar = !!datos?.asistentes.some((a) => a.instalado && a.sesion === false)
+  // entrar a la cuenta pasa en la terminal y en el navegador: se mira al volver a la ventana y, desde que se aprieta
+  // «Iniciar sesión», cada tanto (la terminal de Puzel puede estar en esta misma ventana, y ahí no hay ningún «volver»)
+  const [entrando, setEntrando] = useState('')
+  const sinEntrar = !!entrando && !!datos?.asistentes.some((a) => a.id === entrando && a.instalado && a.sesion === false)
   useEffect(() => {
     addEventListener('focus', otraVez)
     const reloj = sinEntrar ? setInterval(() => document.hidden || otraVez(), 5000) : undefined
@@ -79,7 +80,8 @@ export function ConectarPage() {
                       <a href={BAJAR[a.id]} target="_blank" rel="noreferrer" className={btn({ size: 'md' })}>{tr('pantalla-conectar-hechas.conectar.instalar')} <ArrowUpRight /></a>
                     ) : (
                       <span className="flex flex-wrap gap-2">
-                        {a.sesion === false && <Button size="md" variant="primary" onClick={() => setEntrar(a)}>{tr('pantalla-conectar-hechas.conectar.iniciar_sesion')}</Button>}
+                        {/* OpenCode sirve sin cuenta, con los modelos gratis: ahí no es lo primero */}
+                        {a.sesion === false && <Button size="md" variant={a.id === 'opencode' ? 'outline' : 'primary'} onClick={() => (setEntrar(a), setEntrando(a.id))}>{tr('pantalla-conectar-hechas.conectar.iniciar_sesion')}</Button>}
                         {a.enPuzel ? <Button size="md" onClick={() => cambia({ apagar: a.id })}>{tr('pantalla-conectar-hechas.conectar.no_usar_puzel')}</Button> : <Button size="md" variant={a.sesion === false ? undefined : 'primary'} onClick={() => cambia({ prender: a.id })}>{tr('pantalla-conectar-hechas.conectar.usar_puzel')}</Button>}
                         {a.sesion && <Button size="md" variant="ghost" onClick={() => setSalir(a)}>{tr('pantalla-conectar-hechas.comun.cerrar_sesion')}</Button>}
                       </span>
