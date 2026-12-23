@@ -10,7 +10,7 @@
  * Este archivo no importa el puente: lo usa también el encierro.
  */
 import { createHash, randomBytes } from 'node:crypto'
-import { lstatSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { existsSync, lstatSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { connect, createServer, type Server } from 'node:net'
 import { join } from 'node:path'
 import { abiertaDe, abiertas } from './abiertas'
@@ -97,6 +97,21 @@ export async function atenderCorte(raiz: string, app: string, cortar: () => void
   if (!srv) throw new Error(tr('correo.sin_corte', { carpeta: d }))
   srv.unref()
   return () => (srv.close(), rmSync(f, { force: true }))
+}
+/**
+ * ¿Hay un asistente abierto en esta app (chat, terminal, «Crear», «Seguir»)? Se mira en la lista de sockets del sistema, sin
+ * conectarse, porque conectarse le corta la salida. Uno que se cerró de golpe deja el archivo, pero ya no está en la lista.
+ */
+export function hayAbiertos(raiz: string, app: string): boolean {
+  try {
+    const suyos = readdirSync(carpetaDe(raiz)).filter((x) => x.startsWith(deApp(app)) && x.length === 11)
+    if (!suyos.length) return false
+    const vivos = readFileSync('/proc/net/unix', 'utf8').split('\n')
+    return suyos.some((x) => vivos.some((l) => l.endsWith(`/.puzel/servicios/${x}`)))
+  } catch (e) {
+    // sin carpeta no hay nadie; si no se puede saber, se cuenta como abierto
+    return (e as NodeJS.ErrnoException).code !== 'ENOENT' || existsSync(carpetaDe(raiz))
+  }
 }
 /** Le avisa a cada asistente abierto de la app. true: todos cortaron. */
 export async function cortarSalidas(raiz: string, app: string, espera = 3000): Promise<boolean> {

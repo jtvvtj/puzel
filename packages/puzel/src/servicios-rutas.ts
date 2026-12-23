@@ -21,7 +21,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { appsQueLeyeron } from './correo-leido'
 import { puenteDe } from './puente-servicios'
-import { borrarLoLeido, porBorrar } from './lecturas'
+import { borrarLoLeido, porBorrar, type Borrador } from './lecturas'
 import { cuentasDe, GOOGLE, PERSONALES } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
@@ -39,7 +39,7 @@ async function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
 }
 const texto = (x: unknown) => (typeof x === 'string' ? x : '')
 
-export async function rutasServicios(raiz: string, req: IncomingMessage, res: ServerResponse, ruta: string, borrar?: Parameters<typeof borrarLoLeido>[2]): Promise<void> {
+export async function rutasServicios(raiz: string, req: IncomingMessage, res: ServerResponse, ruta: string, borrar?: Borrador): Promise<void> {
   const deGoogle = () => porBorrar(raiz, c.personales().flatMap((x) => (x.servicio === GOOGLE ? [x.id, x.apodo] : [])))
   const json = (s: number, x: unknown) => void res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
   const c = cuentasDe(raiz)
@@ -59,7 +59,7 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
     if (POST && ruta === '/servicios/google/borrar-leido') {
       const cuenta = texto((await leer(req)).cuenta)
       // solo lo de una que ya se desconectó
-      if (borrar && deGoogle().some((x) => x.cuenta === cuenta)) borrarLoLeido(raiz, cuenta, borrar)
+      if (borrar && deGoogle().some((x) => x.cuenta === cuenta)) await borrarLoLeido(raiz, cuenta, borrar)
       return json(200, { porBorrar: deGoogle() })
     }
     if (GET && ruta === '/servicios/espera') return json(200, c.espera(q.get('id') ?? ''))

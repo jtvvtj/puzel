@@ -79,6 +79,6 @@ Los riesgos y el cuidado de la app son los mismos que con [tu correo](correo.md#
 
 En **Tus cuentas**, toca **Desconectar**. Puzel borra la sesión y le avisa al servicio que ya no vale. También puedes quitarla en [tu cuenta de Google](https://myaccount.google.com/connections). Tu llave queda en tu Google Cloud: bórrala allá si no la vas a usar.
 
-Después Puzel te pregunta si borra **las conversaciones que leyeron de Google**. Lo leído queda guardado en ellas, en tu computador, y el anexo de Google pide no conservarlo después de desconectar. Se borran esos chats y la memoria de los asistentes que leyeron en esas apps. Nada se borra solo: si eliges dejarlas, la opción sigue en «Tus cuentas». Los archivos de tus apps no se tocan.
+Después Puzel te pregunta si borra **las conversaciones que leyeron de Google**. Lo leído queda guardado en ellas, en tu computador, y el anexo de Google pide no conservarlo después de desconectar. Se borran esos chats y la memoria de los asistentes que leyeron en esas apps. Si queda abierta una terminal con un asistente en una de esas apps, Puzel te pide cerrarla y no borra nada, ni a medias. Nada se borra solo: si eliges dejarlas, la opción sigue en «Tus cuentas». Los archivos de tus apps no se tocan.
 
 *Páginas de Google revisadas el 23 de diciembre de 2026.*

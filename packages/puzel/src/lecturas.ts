@@ -53,14 +53,27 @@ export function porBorrar(raiz: string, conectadas: string[]): PorBorrar[] {
   }
   return [...r.values()]
 }
+export interface Borrador {
+  /** deja quieta la app, o falla si no se puede */
+  preparar: (app: string) => Promise<void>
+  /** falla si algo se abrió en ella */
+  quieta: (app: string) => void
+  /** sus chats y lo que guardó cada asistente ahí */
+  borrar: (app: string, convs: string[], agentes: AgentName[]) => void
+}
 /**
- * Borra lo de una cuenta que ya no está conectada. `borrar`: por app, sus chats y lo que guardó cada asistente ahí (chat.ts).
- * Si una app no se puede (está trabajando), falla y lo suyo queda anotado para intentarlo de nuevo.
+ * Borra lo de una cuenta que ya no está conectada. Si en una de sus apps hay algo abierto no se borra en ninguna, y queda
+ * anotado para intentarlo de nuevo.
  */
-export function borrarLoLeido(raiz: string, cuenta: string, borrar: (app: string, convs: string[], agentes: AgentName[]) => void): void {
-  for (const app of new Set(lecturas(raiz).filter((l) => l.cuenta === cuenta).map((l) => l.app))) {
+export async function borrarLoLeido(raiz: string, cuenta: string, b: Borrador): Promise<void> {
+  const apps = () => [...new Set(lecturas(raiz).filter((l) => l.cuenta === cuenta).map((l) => l.app))]
+  for (const app of apps()) await b.preparar(app)
+  // desde aquí todo va seguido. Se mira otra vez: algo se pudo abrir mientras se cerraba lo demás
+  const todas = apps()
+  todas.forEach((app) => b.quieta(app))
+  for (const app of todas) {
     const suyas = lecturas(raiz).filter((l) => l.app === app && l.cuenta === cuenta)
-    borrar(app, [...new Set(suyas.map((l) => l.conv))], [...new Set(suyas.map((l) => l.agente))])
+    b.borrar(app, [...new Set(suyas.map((l) => l.conv))], [...new Set(suyas.map((l) => l.agente))])
     guardar(raiz, lecturas(raiz).filter((l) => !(l.app === app && l.cuenta === cuenta)))
   }
 }

@@ -6,7 +6,7 @@ import { delimiter, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { Chats } from '../src/chat'
 import { puedeEncerrar } from '../src/comprobar/arnes'
-import { marcarLeido } from '../src/correo-leido'
+import { hayAbiertos, marcarLeido } from '../src/correo-leido'
 import { lanzarOpencode } from '../src/revision-aws/correr'
 import { dentro } from '../src/dentro'
 import { encerrarAgente } from '../src/encierro-agente'
@@ -224,10 +224,14 @@ describe.skipIf(!puedeEncerrar())('una app que puede leer el correo', () => {
       const red = e.args[e.args.indexOf(d) + 3]!
       const pide = () => new Promise<number>((ok) => request({ socketPath: join(red, 'red.sock'), method: 'CONNECT', path: 'nada.invalid:443' }).on('connect', (r, s) => (s.destroy(), ok(r.statusCode!))).end())
       expect(await pide()).toBe(502) // sale, y el nombre no existe
+      // se sabe que está abierto sin cortarle nada
+      expect([hayAbiertos(raiz, 'velas'), hayAbiertos(raiz, 'otra')]).toEqual([true, false])
+      expect(await pide()).toBe(502)
       marcarLeido(raiz, 'velas')
       expect(await pide()).toBe(403)
     } finally {
       e.limpiar()
     }
+    expect(hayAbiertos(raiz, 'velas')).toBe(false)
   })
 })

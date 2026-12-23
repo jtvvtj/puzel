@@ -57,14 +57,20 @@ export function TusCuentas() {
     setSalir(null)
     void pedir<{ confirmado: boolean; porBorrar: PorBorrar[] }>('/servicios/desconectar', { cuenta: c.id }).then((r) => {
       otraVez()
-      setOlvidar(r.porBorrar.find((x) => x.cuenta === c.id) ?? null)
+      abrirOlvidar(r.porBorrar.find((x) => x.cuenta === c.id) ?? null)
       // se borró de aquí, pero el servicio no contestó: la persona lo puede quitar allá
       if (!r.confirmado) setDicho({ bien: false, texto: t(c.servicio === 'google' ? 'google.salir.sin_confirmar' : 'cuentas.salir.sin_confirmar_notion') })
     }, (e) => setDicho({ bien: false, texto: textoDe(e) }))
   }
+  const [borrando, setBorrando] = useState<{ yendo: boolean; mal: string }>({ yendo: false, mal: '' })
+  const abrirOlvidar = (x: PorBorrar | null) => (setBorrando({ yendo: false, mal: '' }), setOlvidar(x))
   const borrarLeido = (x: PorBorrar) => {
-    setOlvidar(null)
-    void pedir('/servicios/google/borrar-leido', { cuenta: x.cuenta }).then(() => setDicho({ bien: true, texto: t('google.olvidar.listo') }), (e) => setDicho({ bien: false, texto: textoDe(e) })).finally(otraVez)
+    setBorrando({ yendo: true, mal: '' })
+    void pedir('/servicios/google/borrar-leido', { cuenta: x.cuenta }).then(
+      () => (abrirOlvidar(null), setDicho({ bien: true, texto: t('google.olvidar.listo') }), otraVez()),
+      // sigue abierta: la persona cierra lo que falta y lo intenta otra vez
+      (e) => setBorrando({ yendo: false, mal: textoDe(e) }),
+    )
   }
   const cuentas = datos?.cuentas ?? []
   const oficialSalir = salir?.servicio === 'google' ? QUITAR_GOOGLE : salir?.servicio === 'correo' ? OFICIAL[deDireccion(salir.apodo)]?.crear : undefined
@@ -127,20 +133,21 @@ export function TusCuentas() {
           <Lista>
             {datos.porBorrar.map((x) => (
               <Renglon key={x.cuenta} titulo={x.apodo} detalle={t('google.olvidar.en', { apps: enumerar(x.apps.map(nombreApp)) })}>
-                <Button size="md" aria-label={t('google.olvidar.aria', { cuenta: x.apodo })} onClick={() => setOlvidar(x)}>{t('google.olvidar.mirar')}</Button>
+                <Button size="md" aria-label={t('google.olvidar.aria', { cuenta: x.apodo })} onClick={() => abrirOlvidar(x)}>{t('google.olvidar.mirar')}</Button>
               </Renglon>
             ))}
           </Lista>
         </Caja>
       )}
-      <Dialog open={!!olvidar} onClose={() => setOlvidar(null)} title={t('google.olvidar.titulo')} className="max-w-lg">
+      <Dialog open={!!olvidar} onClose={() => !borrando.yendo && abrirOlvidar(null)} title={t('google.olvidar.titulo')} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
           <p>{t('google.olvidar.por_que', { cuenta: olvidar?.apodo ?? '' })}</p>
           <p>{t('google.olvidar.que', { apps: enumerar((olvidar?.apps ?? []).map(nombreApp)), n: olvidar?.chats ?? 0 })}</p>
           <p className="text-muted-foreground">{t('google.olvidar.no_toca')}</p>
+          {borrando.mal && <Dicho>{borrando.mal}</Dicho>}
           <div className="flex flex-wrap justify-end gap-2">
-            <Button size="md" variant="primary" onClick={() => setOlvidar(null)}>{t('google.olvidar.dejar')}</Button>
-            <Button size="md" variant="danger" onClick={() => olvidar && borrarLeido(olvidar)}>{t('google.olvidar.borrar')}</Button>
+            <Button size="md" variant="primary" disabled={borrando.yendo} onClick={() => abrirOlvidar(null)}>{t('google.olvidar.dejar')}</Button>
+            <Button size="md" variant="danger" disabled={borrando.yendo} onClick={() => olvidar && borrarLeido(olvidar)}>{t('google.olvidar.borrar')}</Button>
           </div>
         </div>
       </Dialog>

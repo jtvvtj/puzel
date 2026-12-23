@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -11,7 +12,8 @@ import { cuidadoDelCorreo, paraEncierro, PuenteServicios, type Pendiente, type S
 import { CuentasServicios, cuentasDe } from '../src/servicios-cuentas'
 import { conversacionDe } from '../src/abiertas'
 import { Chats } from '../src/chat'
-import { borrarLoLeido, porBorrar } from '../src/lecturas'
+import { atenderCorte } from '../src/correo-leido'
+import { anotarLectura, borrarLoLeido, porBorrar } from '../src/lecturas'
 import { Taller } from '../src/taller'
 import { APROBACION, CLIENTE, googleFalso, LLAVE, SECRETO } from './google-falso'
 
@@ -506,7 +508,7 @@ describe('la cuenta de Google por el puente, con un Google de mentira', () => {
 
   it('al desconectar ofrece borrar solo las conversaciones que leyeron de Google, y no borra nada solo', async () => {
     // lo que leyó la cuenta de las pruebas de antes
-    rmSync(join(raiz, '.puzel', 'servicios', 'lecturas.json'))
+    rmSync(join(raiz, '.puzel', 'servicios', 'lecturas.json'), { force: true })
     id = (await entrar()).fin.cuenta!
     cuentas.elegir('mia', 'google', id)
     const chats = join(raiz, '.puzel', 'chats', 'mia')
@@ -532,12 +534,30 @@ describe('la cuenta de Google por el puente, con un Google de mentira', () => {
     mkdirSync(join(raiz, 'mia', '.puzel'), { recursive: true })
     writeFileSync(join(raiz, 'mia', '.puzel', 'taller.json'), JSON.stringify({ nombre: 'Mía', tipo: 'pagina', agente: 'claude', modelo: 'haiku', fase: 'lista', hecha: true, creado: new Date().toISOString() }))
     const c = new Chats(new Taller(raiz))
-    borrarLoLeido(raiz, id, (...x) => c.borrarLeidas(...x))
+    const quedan = () => [LEYO, OTRO, CLAUDE, CREA].map((x) => existsSync(join(chats, `${x}.json`)))
+    // con una terminal abierta en una de las apps no se borra en ninguna, y no se le corta la salida
+    anotarLectura(raiz, { cuenta: id, apodo: 'ana@gmail.com', app: 'otra', conv: 'terminal-1', agente: 'claude' })
+    mkdirSync(conversacionDe(raiz, 'otra', 'claude'), { recursive: true })
+    let cortes = 0
+    const cierra = await atenderCorte(raiz, 'otra', () => cortes++)
+    await expect(borrarLoLeido(raiz, id, c.alBorrarLeidas)).rejects.toThrow(/asistente abierto en «otra».*No borré nada/)
+    expect([quedan(), existsSync(conversacionDe(raiz, 'mia', 'opencode')), cortes]).toEqual([[true, true, true, true], true, 0])
+    expect(porBorrar(raiz, [])[0]!.apps).toEqual(['mia', 'otra'])
+    cierra()
+    // tampoco si se abre justo mientras se cierra lo demás
+    const justo = { ...c.alBorrarLeidas, preparar: async () => {} }
+    const cierra2 = await atenderCorte(raiz, 'otra', () => cortes++)
+    await expect(borrarLoLeido(raiz, id, justo)).rejects.toThrow(/No borré nada/)
+    expect(quedan()).toEqual([true, true, true, true])
+    // el del chat tarda un poco en cerrarse, y uno que se cerró de golpe dejó su archivo: ninguno de los dos estorba
+    setTimeout(cierra2, 400)
+    writeFileSync(join(raiz, '.puzel', 'servicios', `s${createHash('sha256').update('mia').digest('hex').slice(0, 6)}0000`), '')
+    await borrarLoLeido(raiz, id, c.alBorrarLeidas)
     expect([LEYO, OTRO, CLAUDE, CREA].map((x) => existsSync(join(chats, `${x}.json`)))).toEqual([false, true, true, true])
     expect((['opencode', 'claude', 'codex'] as const).map((a) => existsSync(conversacionDe(raiz, 'mia', a)))).toEqual([false, true, true])
     // el otro chat de ese asistente se sigue viendo, pero su sesión ya no existe
     expect([OTRO, CLAUDE].map((x) => JSON.parse(readFileSync(join(chats, `${x}.json`), 'utf8')).sesion)).toEqual(['', `s-${CLAUDE}`])
     expect(porBorrar(raiz, [])).toEqual([])
     c.cerrar()
-  })
+  }, 20_000)
 })

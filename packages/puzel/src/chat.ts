@@ -24,7 +24,8 @@ import { abrirCodex } from './chat-codex'
 import { cobroDe, pagaPorUso, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
-import { leyoCorreo } from './correo-leido'
+import { hayAbiertos, leyoCorreo } from './correo-leido'
+import type { Borrador } from './lecturas'
 import type { Servicios } from './puente-servicios'
 import { cuentasDe } from './servicios-cuentas'
 import type { Taller } from './taller'
@@ -763,9 +764,30 @@ export class Chats {
    * Borra estos chats y lo que guardaron estos asistentes sobre la app: ahí queda, junto con lo demás, lo que leyeron de una
    * cuenta (lecturas.ts). Los otros chats se siguen viendo, pero el asistente parte sin recordarlos.
    */
-  borrarLeidas(app: string, convs: string[], agentes: AgentName[]) {
-    if (this.ocupado(app)) throw new Aviso(tr('chat.borrar.primero_deten'))
-    this.cerrarVivo(app)
+  readonly alBorrarLeidas: Borrador = {
+    preparar: async (app) => {
+      if (this.ocupado(app)) throw new Aviso(tr('chat.borrar.hay_abierto', { app: this.nombre(app) }))
+      this.cerrarVivo(app)
+      // sin el programa de escritorio, la vista de la app también queda atenta a la marca (taller.ts)
+      if (!process.env.PUZEL_ESCRITORIO) await this.t.cerrar(app)
+      // el del chat se acaba de cerrar: se le da un momento
+      for (let i = 0; i < 30 && hayAbiertos(this.t.raiz, app); i++) await new Promise((ok) => setTimeout(ok, 100))
+      this.alBorrarLeidas.quieta(app)
+    },
+    // una terminal abierta seguiría con lo leído en la memoria, y lo volvería a guardar
+    quieta: (app) => {
+      if (this.ocupado(app) || hayAbiertos(this.t.raiz, app)) throw new Aviso(tr('chat.borrar.hay_abierto', { app: this.nombre(app) }))
+    },
+    borrar: (app, convs, agentes) => this.borrarLeidas(app, convs, agentes),
+  }
+  private nombre(app: string): string {
+    try {
+      return this.t.ver(app).nombre
+    } catch {
+      return app
+    }
+  }
+  private borrarLeidas(app: string, convs: string[], agentes: AgentName[]) {
     for (const id of convs) if (existsSync(join(this.t.raiz, '.puzel', 'chats', app, `${id}.json`))) this.borrar(app, id)
     for (const a of agentes) rmSync(conversacionDe(this.t.raiz, app, a), { recursive: true, force: true })
     if (!existsSync(join(this.t.raiz, '.puzel', 'chats', app))) return
