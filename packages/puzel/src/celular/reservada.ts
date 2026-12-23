@@ -1,5 +1,5 @@
 /**
- * Las apps de las que no sale nada por el celular: las que pueden leer tu correo o tu Notion (o ya lo hicieron), y las que
+ * Las apps de las que no sale nada por el celular: las que pueden leer tu correo, tu Google o tu Notion (o ya lo hicieron), y las que
  * usan una IA de tu computador, donde Puzel promete que lo que se escribe no sale de tu equipo. Se les puede pedir algo,
  * pero de vuelta va solo un aviso fijo que lleva a Puzel. Si no se puede saber, también.
  */

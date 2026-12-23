@@ -64,8 +64,8 @@ Cualquier otro se permite en Puzel, en tu computador. También si trae comillas,
 
 ## Tu privacidad
 
-- **Tu correo, tu Notion y la IA de tu computador no salen por aquí.** Si una app puede usar tu correo o tu Notion, ya los leyó, o trabaja con una [IA de tu computador](ia-local.md), puedes pedirle cosas, pero de vuelta llega solo un aviso fijo: terminó, o espera tu respuesta. Lo demás se ve y se contesta en Puzel. Lo que tú escribes sí pasa por Telegram.
-  - Con el correo y Notion se acaba al quitarle el acceso y la marca a la app en «Tus cuentas», y empezar otra conversación con `/nueva`.
+- **Tu correo, tu Google, tu Notion y la IA de tu computador no salen por aquí.** Si una app puede usar tu correo, tu Google o tu Notion, ya los leyó, o trabaja con una [IA de tu computador](ia-local.md), puedes pedirle cosas, pero de vuelta llega solo un aviso fijo: terminó, o espera tu respuesta. Lo demás se ve y se contesta en Puzel. Lo que tú escribes sí pasa por Telegram.
+  - Con el correo, Google y Notion se acaba al quitarle el acceso y la marca a la app en «Tus cuentas», y empezar otra conversación con `/nueva`.
   - Con una IA de tu computador, al borrar sus conversaciones en esa app. Si la app se hizo con ella, queda así.
 - **Lo que escribas y lo que te responda pasa por los servidores de Telegram, y con los bots no va cifrado de punta a punta.** Tampoco escribas claves ahí.
 - Puzel tapa lo que reconoce como clave, correo o ruta de tu computador, y los valores de los `.env` de tu app. Reconoce mucho, no todo. Si no puede revisar todos los `.env` (por una carpeta sin permiso, por ejemplo), no manda nada de la app ni lo que diga la IA: solo te avisa que lo mires en Puzel.

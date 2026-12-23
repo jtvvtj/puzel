@@ -366,12 +366,15 @@ export class Mesa {
     const u = l.conversaciones.find(hay) ?? (hay(ultima) ? ultima : undefined)
     return this.chats.nueva(app, { ...(u ? { agente: u.agente, modelo: u.modelo } : {}), permisos: 'preguntar' }).id
   }
-  /** Lo que la IA quiera hacer con tus servicios (publicar, pagar, borrar) se contesta solo en Puzel: aquí se avisa. */
+  /**
+   * Lo que la IA quiera hacer con tus servicios se contesta solo en Puzel: aquí se avisa. Si trae `tipo` (leer, enviar o
+   * escribir en tus cuentas, lo que pregunta Google, salir a un sitio), sin decir nada de lo que pide.
+   */
   private async avisarServicios(t: Turno) {
     const { puenteDe } = await import('../puente-servicios')
     const vistos = new Set<string>()
     t.soltar.push(puenteDe(this.t.raiz).escuchar((ps) => {
-      for (const p of ps) if (p.app === t.app && !vistos.has(p.id)) (vistos.add(p.id), this.decir(this.reservada(t.app) ? T('reservada.pide', { app: t.nombre }) : T('servicio', { servicio: corto(t.limpio().texto(p.servicio), 60) })))
+      for (const p of ps) if (p.app === t.app && !vistos.has(p.id)) (vistos.add(p.id), this.decir(p.tipo || this.reservada(t.app) ? T('reservada.pide', { app: t.nombre }) : T('servicio', { servicio: corto(t.limpio().texto(p.servicio), 60) })))
     }))
   }
   private soltar(t: Turno) {

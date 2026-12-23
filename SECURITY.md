@@ -65,7 +65,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - Puzel pregunta por los mensajes; no abre puertos. Solo obedece a una cuenta, emparejada con un código de un solo uso, y en su chat privado con el bot. Lo demás se ignora sin responder.
 - La IA trabaja con el mismo encierro y siempre en el modo que pregunta. Cada botón vale una vez, para ese pedido, y vence. Desde ahí solo se permiten cambios de archivos y una lista corta de comandos conocidos; lo demás, y lo que no se puede mostrar entero, se aprueba en Puzel.
 - La clave del bot queda en un archivo que solo lee tu usuario, y no sale en la pantalla, los registros ni los errores.
-- De las apps que pueden usar tu correo o tu Notion, o que trabajan con una IA de tu computador, solo salen avisos fijos ([reservada.ts](packages/puzel/src/celular/reservada.ts)). Leer, enviar y salir a internet se contesta en Puzel, igual que si lo hubieras pedido ahí.
+- De las apps que pueden usar tu correo, tu Google o tu Notion, o que trabajan con una IA de tu computador, solo salen avisos fijos ([reservada.ts](packages/puzel/src/celular/reservada.ts)). Leer, enviar, lo que pregunte Google y salir a internet se contesta en Puzel, igual que si lo hubieras pedido ahí.
 - «Desemparejar» corta todo en el acto.
 
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.

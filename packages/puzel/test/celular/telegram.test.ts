@@ -48,6 +48,12 @@ rl.createInterface({ input: process.stdin }).on('line', (l) => {
   if (t.startsWith('borra:')) fs.rmSync('.env')
   if (/^(dice|borra):/.test(t)) return (di(t.slice(t.indexOf(':') + 1)), fin())
   if (t === 'espera') return di('Pensando')
+  if (t === 'borrador') {
+    // con pausa, para que alcance a tocar un avance
+    const input = { para: ['correo-secreto@taller.cl'], asunto: 'correo-secreto' }
+    setTimeout(() => out({ type: 'assistant', message: { id: 'h' + n, content: [{ type: 'tool_use', id: 't' + n, name: 'mcp__servicios__google_ana__correo_borrador', input }] } }), 1600)
+    return setTimeout(() => (out({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 't' + n, content: 'Quedó para correo-secreto@taller.cl' }] } }), fin()), 2000)
+  }
   const corre = t.startsWith('corre:')
   const f = process.cwd() + '/src/page.tsx'
   const input = corre ? { command: t === 'corre:LARGO' ? 'echo ' + 'a '.repeat(35000) : t.slice(6) } : { file_path: f, old_string: 'viejo', new_string: 'nuevo' }
@@ -643,7 +649,7 @@ describe('lo que sale hacia Telegram', () => {
   })
 })
 
-describe('apps con tu correo, tu Notion o una IA de tu computador', () => {
+describe('apps con tu correo, tu Google, tu Notion o una IA de tu computador', () => {
   /** Nada de esto puede salir hacia Telegram. */
   const nada = (tg: Falso) => expect(JSON.stringify([tg.st.enviados, tg.st.editados, tg.st.archivos])).not.toMatch(/correo-secreto|page\.tsx|viejo|Lo hago/)
   const chatDe = (raiz: string, x: object) => {
@@ -711,21 +717,72 @@ describe('apps con tu correo, tu Notion o una IA de tu computador', () => {
     await esperar(() => tg.st.enviados.length === van + 2)
     expect([pagina(d), tg.st.enviados.slice(van).every((e) => e.text.includes('míralo en Puzel'))]).toEqual(['nuevo\n', true])
   }, 20_000)
-  it('enviar un correo o cambiar Notion se contesta solo en Puzel: al celular no llega el pedido ni un botón', async () => {
+  /** Una cuenta de Google de verdad en el archivo, elegida para la app: sin sesión que sirva, nunca se usa. */
+  const conGoogle = (raiz: string) => {
+    const c = join(raiz, '.puzel', 'servicios')
+    mkdirSync(join(c, 'apps'), { recursive: true })
+    writeFileSync(join(c, 'cuentas.json'), JSON.stringify({ cuentas: [{ id: 'g1', servicio: 'google', apodo: 'correo-secreto@gmail.com', clave: 'ana', url: '', redirect: '', creada: 'x', tokens: { access_token: 'x', token_type: 'Bearer' } }] }))
+    writeFileSync(join(c, 'apps', 'velas.json'), '{"google":"g1"}')
+    expect(cuentasDe(raiz).personalesDe('velas').map((x) => x.servicio)).toEqual(['google'])
+  }
+  it('Google cuenta igual: ni para quién quedó un borrador sale por Telegram', async () => {
+    const { tg, raiz, chats } = await armar()
+    conGoogle(raiz)
+    tg.escribe('borrador')
+    await esperar(() => dichos(tg).includes('Trabajando en Velas'))
+    tg.st.adelanto = 60_000 // para que toque un avance
+    await esperar(() => dichos(tg).includes('la IA terminó'))
+    // en Puzel sí se dice
+    const evs = JSON.stringify(chats.ver('velas', chats.lista('velas').conversaciones[0]!.id).eventos)
+    expect(evs).toContain('correo-secreto@taller.cl')
+    expect(tg.st.editados).toEqual([])
+    nada(tg)
+    // tampoco después de quitarle el acceso: esa conversación lo tuvo
+    rmSync(join(raiz, '.puzel', 'servicios', 'apps', 'velas.json'))
+    const van = tg.st.enviados.length
+    tg.escribe('/cambios')
+    await esperar(() => tg.st.enviados.length > van)
+    expect(tg.st.enviados.at(-1)!.text).toContain('míralo en Puzel')
+  }, 20_000)
+  it('lo que piden tus cuentas, la pregunta de Google y un sitio nuevo: solo «espera una respuesta tuya», sin contenido ni botón', async () => {
     const { tg, raiz } = await armar()
-    vi.spyOn(cuentasDe(raiz), 'personalesDe').mockReturnValue([{ id: 'c1' }] as never)
+    // sin marca ni cuenta: vale por el tipo de pedido, aunque la app todavía no figure como reservada
     tg.escribe('espera')
     await esperar(() => ia().includes('mensaje'))
     const p = puenteDe(raiz)
-    const van = tg.st.enviados.length
-    const r = (p as unknown as { pedirPermiso: (x: object) => Promise<boolean | null> }).pedirPermiso({ app: 'velas', servicio: 'correo', apodo: 'correo-secreto', herramienta: 'enviar', motivo: 'x', detalle: 'correo-secreto', tipo: 'enviar', mensaje: { texto: 'correo-secreto' } })
-    await esperar(() => tg.st.enviados.length > van)
-    await rato(100)
-    expect(tg.st.enviados.slice(van).map((e) => [e.text, e.reply_markup])).toEqual([['Velas: la IA espera una respuesta tuya. Se contesta solo en Puzel, en tu computador.', undefined]])
-    expect(p.pendientes('velas')).toHaveLength(1)
-    p.decidir(p.pendientes('velas')[0]!.id, false)
-    expect(await r).toBe(false)
+    const pedir = (x: object) => (p as unknown as { pedirPermiso: (x: object) => Promise<boolean | null> }).pedirPermiso({ app: 'velas', servicio: 'correo-secreto', apodo: 'correo-secreto', herramienta: 'correo-secreto', motivo: 'correo-secreto', detalle: 'correo-secreto', ...x })
+    for (const x of [{ tipo: 'leer', tema: 'google' }, { tipo: 'enviar', mensaje: { texto: 'correo-secreto' } }, { tipo: 'escribir', accion: { que: 'evento', titulo: 'correo-secreto' } }, { tipo: 'google', google: { texto: 'correo-secreto' } }, { tipo: 'salida', servicio: 'correo-secreto.cl', sitio: 'correo-secreto.cl' }]) {
+      const van = tg.st.enviados.length
+      const r = pedir(x)
+      await esperar(() => tg.st.enviados.length > van)
+      await rato(60)
+      expect([x.tipo, tg.st.enviados.slice(van).map((e) => [e.text, e.reply_markup])]).toEqual([x.tipo, [['Velas: la IA espera una respuesta tuya. Se contesta solo en Puzel, en tu computador.', undefined]]])
+      // sigue esperando en Puzel, y nada desde el celular la contestó
+      expect(p.pendientes('velas')).toHaveLength(1)
+      p.decidir(p.pendientes('velas')[0]!.id, false)
+      expect(await r).toBe(false)
+    }
     nada(tg)
+  }, 20_000)
+  it('cuando la IA no contesta y el chat insiste, la causa no sale en una app reservada; en las demás, tapada', async () => {
+    type Adentro = { vivos: Map<string, unknown>; alSalir: (app: string, v: unknown, s: object) => void }
+    for (const reservada of [true, false]) {
+      const { tg, raiz, chats } = await armar()
+      if (reservada) marcarLeido(raiz, 'velas')
+      tg.escribe('espera')
+      await esperar(() => ia().includes('mensaje') && dichos(tg).includes('Trabajando en Velas'))
+      const c = chats as unknown as Adentro
+      const insiste = (veces: number) => c.alSalir('velas', c.vivos.get('velas'), { insiste: { veces, dice: `correo-secreto en /home/ana/velas con sk-abcdefghij1234567890`, falta: 0, agotado: false } })
+      tg.st.adelanto = 60_000
+      await rato(1300)
+      insiste(1)
+      await rato(100)
+      insiste(9)
+      await esperar(() => dichos(tg).includes(reservada ? 'la IA terminó' : 'correo-secreto'))
+      const todo = JSON.stringify([tg.st.enviados, tg.st.editados])
+      expect([reservada, todo.includes('sk-'), todo.includes('/home/ana'), todo.includes('Lo estoy intentando de nuevo')]).toEqual([reservada, false, false, !reservada])
+      if (reservada) nada(tg)
+    }
   }, 20_000)
   it('qué apps son reservadas; si no se puede saber, también', () => {
     const raiz = join(tmp, `r${++k}`)
