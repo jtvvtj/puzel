@@ -255,7 +255,10 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
   const cuerpo = useRef<HTMLDivElement>(null)
   const respuesta = useRef<HTMLDivElement>(null)
   // al pasar de una ficha a otra se parte desde arriba, y al agregar se muestra el resultado, que queda al final
-  useEffect(() => cuerpo.current?.parentElement?.scrollTo(0, 0), [c?.id])
+  // (con llaves: en Chrome nuevo scrollTo devuelve una promesa y React la tomaría como limpieza)
+  useEffect(() => {
+    cuerpo.current?.parentElement?.scrollTo(0, 0)
+  }, [c?.id])
   useEffect(() => {
     if (mal || listo) respuesta.current?.scrollIntoView({ block: 'nearest' })
   }, [mal, listo])
