@@ -1,8 +1,9 @@
-import { spawnSync } from 'node:child_process'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
+import { correrEn } from '../src/git'
 import { configSana, cuidarGit } from '../src/git-encierro'
 
 process.env.XDG_CACHE_HOME = mkdtempSync(join(tmpdir(), 'puzel-cache-'))
@@ -155,4 +156,34 @@ it('la carpeta de la app no puede quedar convertida en repositorio', () => {
   chmodSync(d, 0o555)
   expect(c.soltar()).toEqual(['HEAD'])
   expect(git(d, 'rev-parse', '--git-dir').status).not.toBe(0)
+})
+
+it('Puzel consulta las versiones justo cuando se quita commondir: lo pide de nuevo, y otra falla no se repite', () => {
+  const d = app()
+  git(d, 'init', '-q')
+  git(d, 'commit', '-q', '--allow-empty', '-m', 'a')
+  const bin = app()
+  const real = execFileSync('sh', ['-c', 'command -v git'], { encoding: 'utf8' }).trim()
+  // falla las primeras veces con el mensaje de Git, y anota cuántas veces lo llamaron
+  const falso = (dice: string, veces: number) =>
+    writeFileSync(join(bin, 'git'), `#!/bin/sh\necho x >> ${bin}/veces\nif [ "$(wc -l < ${bin}/veces)" -le ${veces} ]; then echo '${dice}' >&2; exit 128; fi\nexec ${real} "$@"\n`, { mode: 0o755 })
+  const antes = process.env.PATH
+  const pide = () => {
+    rmSync(join(bin, 'veces'), { force: true })
+    try {
+      const r = correrEn(d, join(d, '.git'), ['log', '--format=%s'], { aunqueFalle: true })
+      return [r.ok, r.out.trim(), readFileSync(join(bin, 'veces'), 'utf8').trim().split('\n').length]
+    } finally {
+      process.env.PATH = antes
+    }
+  }
+  const mira = (dice: string, veces: number) => {
+    falso(dice, veces)
+    process.env.PATH = `${bin}:${antes}`
+    return pide()
+  }
+  const suyo = `fatal: failed to read ${d}/.git/commondir: No such file or directory`
+  expect(mira(suyo, 2)).toEqual([true, 'a', 3])
+  expect(mira(suyo, 99)).toEqual([false, '', 5])
+  expect(mira('fatal: bad object HEAD', 2)).toEqual([false, '', 1])
 })

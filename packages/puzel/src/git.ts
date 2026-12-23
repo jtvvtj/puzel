@@ -38,9 +38,12 @@ export function gitDirDe(dir: string): { gitDir: string; comun: string } | null 
   }
   if (!existsSync(join(gitDir, 'HEAD'))) return null
   let comun = gitDir
-  if (existsSync(join(gitDir, 'commondir'))) {
+  try {
     const c = readFileSync(join(gitDir, 'commondir'), 'utf8').trim()
     comun = isAbsolute(c) ? c : resolve(gitDir, c)
+  } catch (e) {
+    // lo normal es que no esté; y el encierro lo puede quitar en cualquier momento, así que no se pregunta antes
+    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e
   }
   return { gitDir, comun }
 }
@@ -122,7 +125,14 @@ export function correrEn(dir: string, gitDir: string, args: string[], o: Opcione
   Object.assign(env, { GIT_NO_REPLACE_OBJECTS: '1', GIT_GRAFT_FILE: '/dev/null' })
   if (o.indice) env.GIT_INDEX_FILE = o.indice
   Object.assign(env, o.env)
-  const r = spawnSync('git', [...base, ...(o.persona ? [] : sinPersona), ...args], { cwd: dir, input: o.entrada === undefined ? undefined : Buffer.from(o.entrada, 'utf8'), encoding: 'buffer', maxBuffer: 256 * 1024 * 1024, timeout: o.timeout ?? 120_000, env: env as NodeJS.ProcessEnv })
+  const pide = () => spawnSync('git', [...base, ...(o.persona ? [] : sinPersona), ...args], { cwd: dir, input: o.entrada === undefined ? undefined : Buffer.from(o.entrada, 'utf8'), encoding: 'buffer', maxBuffer: 256 * 1024 * 1024, timeout: o.timeout ?? 120_000, env: env as NodeJS.ProcessEnv })
+  let r = pide()
+  // mientras trabaja una IA o se compila, el encierro pone y quita .git/commondir (git-encierro.ts). Si Git lo ve justo al irse,
+  // no alcanza a hacer nada y falla: se pide de nuevo
+  for (let i = 0; i < 4 && r.status !== 0 && /^fatal: failed to read \S.*\/commondir\b/m.test(r.stderr?.toString('utf8') ?? ''); i++) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 25)
+    r = pide()
+  }
   const s: Salida = { ok: r.status === 0, out: o.bytes ? '' : (r.stdout?.toString('utf8') ?? ''), err: (r.stderr?.toString('utf8') || r.error?.message || '').trim(), ...(o.bytes ? { bytes: r.stdout ?? Buffer.alloc(0) } : {}) }
   if (!s.ok && !o.aunqueFalle) throw new GitError(tr('motor-barrido.git.no_pudo', { error: s.err.split('\n').filter(Boolean).pop()?.slice(0, 200) ?? '' }))
   return s

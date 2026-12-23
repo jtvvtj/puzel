@@ -2,9 +2,12 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
-## 0.7.6
+## 0.7.7
+
+Incluye lo de la 0.7.6, que no se publicó: al probarla apareció la falla de Git de más abajo.
 
 - **El chat avisa si la IA no contesta.** Cuando el servicio de un modelo de OpenCode fallaba, el chat esperaba callado hasta 10 minutos. Ahora dice que lo está intentando de nuevo y, si no resulta, se detiene cerca del minuto y te cuenta por qué. Si se acabó el uso gratis, lo dice de inmediato.
+- **Arreglo con Git.** Si Puzel miraba las versiones de tu app justo cuando una IA partía o terminaba, a veces salía un error que no correspondía. Ya no pasa.
 - **Dos IA de tu computador.** En «Dos IA» puedes elegir dos modelos tuyos distintos. La página ya no les busca un cupo que no tienen.
 - **Ves todo antes de aprobar.** En la lista de tareas de «Dos IA» sale también cómo se comprueba cada una y qué no se debe tocar.
 - **Si una tarea se devuelve, se saca solo lo suyo.** Lo que hicieron otras tareas después queda. [Guía](docs/dos-ia.md).
