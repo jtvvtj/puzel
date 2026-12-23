@@ -332,9 +332,15 @@ const abiertas = new Set<string>()
 /** De esas, en cuáles leyó la IA el correo de la persona. */
 const cuidadas = new CorreoLeido()
 let salida: Salida | null = null
+/** Al partir se le pregunta al motor qué apps están marcadas. Si no contesta, se sigue cuidando todo. */
+const preguntaMarcas = (m: Motor) =>
+  fetch(`${m.taller.url}/servicios/pendientes`, { headers: { 'x-puzel-llave': m.taller.llave }, signal: AbortSignal.timeout(3000) })
+    .then((r) => r.text())
+    .then((t) => void (sabe === m && cuidadas.aprende(t) && aprieta()), () => {})
 /** Recién se marcó una app: se corta lo que tenía abierto y su vista se carga de nuevo, ya con el freno puesto. */
 function aprieta() {
-  salida?.cortarLibres()
+  // todo, no solo lo de esa app: el proxy no sabe de quién es cada conexión, y Puzel vuelve a pedir lo suyo
+  salida?.cortarTodo()
   for (const w of BrowserWindow.getAllWindows()) for (const f of w.webContents.mainFrame.frames) if (/^http:/.test(f.url) && cuidadas.frena(f)) f.reload()
 }
 function entradaNueva(json: string) {
@@ -557,6 +563,8 @@ async function parte(ia = '', solo = false): Promise<boolean> {
     const m = await mio.enciende(idioma, (q) => a.empieza(q))
     if (yo !== turno) return true
     sabe = m
+    await preguntaMarcas(m)
+    if (yo !== turno) return true
     if (puenteIa) void alMotor(m, '/ia-local').then((r) => r.text()).then((t) => yo === turno && cuidaPuente(t)).catch(() => {})
     a.termina('esperar')
     a.empieza('abrir')

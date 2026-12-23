@@ -8,7 +8,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ajeno } from '../src/correo-herramientas'
 import { datosCorreo, deHtml, destinoAdjunto, esDireccion, guardarSinEnlaces, limpio, MAX_ADJUNTO, mensajeDe, parecidas } from '../src/correo'
-import { atenderCorte } from '../src/correo-leido'
+import { atenderCorte, quitarMarca } from '../src/correo-leido'
 import { cuidadoDelCorreo, PuenteServicios, relevo, type Pendiente, type Sesion } from '../src/puente-servicios'
 import { abrirSalida } from '../src/salida-red'
 import { CuentasServicios } from '../src/servicios-cuentas'
@@ -411,6 +411,38 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     await usar('enviar', { para: ['luis@ta1ler.cl', 'otra@persona.cl'], asunto: 'Re', texto: 'ok', responde_a: 'entrada.77.5' })
     expect(vio.at(-1)!.ojo).toEqual([{ es: 'luis@ta1ler.cl', parece: 'luis@taller.cl' }])
     expect(vio.at(-1)!.mensaje!.responde!.de).toContain('luis@taller.cl')
+    soltar()
+  })
+
+  it('las direcciones conocidas son de cada app, con tope, y salen las más viejas', async () => {
+    const { vio, soltar } = persona((p) => p.tipo === 'leer')
+    await (await ia('mia'))('leer', { correo: 'entrada.77.5' })
+    // lo que se vio en una app no avisa en otra
+    cuentas.elegir('otra', 'correo', id)
+    await (await ia('otra'))('enviar', { para: ['luis@ta1ler.cl'], asunto: 'x', texto: 'y' })
+    cuentas.elegir('otra', 'correo', null)
+    expect(vio.at(-1)!.ojo).toBeUndefined()
+    const p = puente as unknown as { conocer: (de: string, d: string[]) => void; vistas: Map<string, Set<string>> }
+    const tanda = (n: number) => Array.from({ length: 200 }, (_, k) => `a${n}-${k}@x.cl`)
+    p.conocer('k', tanda(0))
+    // una sola lectura no lo llena
+    expect(p.vistas.get('k')!.size).toBe(50)
+    for (let n = 1; n < 10; n++) p.conocer('k', tanda(n))
+    p.conocer('k', ['a0-0@x.cl'])
+    p.conocer('k', ['nueva@x.cl'])
+    const v = p.vistas.get('k')!
+    expect([v.size, v.has('nueva@x.cl'), v.has('a0-0@x.cl'), v.has('a0-1@x.cl'), v.has('a0-2@x.cl')]).toEqual([500, true, true, false, true])
+    soltar()
+  })
+
+  it('si la lectura falla y la marca se quitó entre medio, vuelve', async () => {
+    const { soltar } = persona(() => true)
+    const usar = await ia('mia')
+    falso.st.ordenes = Object.assign([], { push: () => (quitarMarca(raiz, 'mia'), 0) }) as string[]
+    falso.st.clave = 'cambiada'
+    expect((await usar('buscar')).mal).toBe(true)
+    falso.st.clave = CLAVE
+    expect(puente.leyoCorreo('mia')).toBe(true)
     soltar()
   })
 

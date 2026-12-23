@@ -127,6 +127,9 @@ export interface Sesion {
 const MAX_NO = 5
 /** Preguntas a la vez de una app: una IA engañada no puede tapar la pantalla de avisos. */
 const MAX_ESPERAS = 5
+/** Direcciones que se recuerdan por app y cuenta, y cuántas puede sumar una sola lectura: un correo no puede llenarlo solo. */
+const MAX_VISTAS = 500
+const MAX_POR_VEZ = 50
 /** Lo más largo que se muestra (y por eso, lo más largo que se deja pasar) de un pedido a un servicio. */
 const MAX_DETALLE = 20_000
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
@@ -143,8 +146,8 @@ export class PuenteServicios {
   private sitios = new Map<string, Promise<boolean>>()
   /** «no» a sitios, por conversación */
   private negados = new Map<string, number>()
-  /** direcciones que han pasado por aquí: para avisar de una que se parece a otra y no es la misma */
-  private vistas = new Set<string>()
+  /** direcciones que han pasado por aquí, por app y cuenta: para avisar de una que se parece a otra y no es la misma */
+  private vistas = new Map<string, Set<string>>()
   constructor(
     readonly cuentas: CuentasServicios,
     private readonly o: { esperaPermiso?: number; fetchFn?: typeof fetch } = {},
@@ -236,6 +239,13 @@ export class PuenteServicios {
     }, true)
     return si ? 'si' : 'no'
   }
+  /** Recuerda direcciones; al llenarse salen las que no se ven hace más tiempo. */
+  private conocer(de: string, direcciones: string[]) {
+    const v = this.vistas.get(de) ?? new Set<string>()
+    for (const x of direcciones.slice(0, MAX_POR_VEZ)) (v.delete(x), v.add(x))
+    for (const x of v) if (v.size > MAX_VISTAS) v.delete(x)
+    this.vistas.set(de, v)
+  }
   private async conCorreo(app: string, s: Sesion, cuenta: CuentaVisible, que: string, args: Record<string, unknown>): Promise<CallToolResult> {
     const base = { app, servicio: CORREO, apodo: cuenta.apodo, herramienta: que, motivo: '', detalle: '', gratis: s.gratis }
     const nota = { servicio: CORREO, cuenta: cuenta.apodo, herramienta: que, campos: Object.keys(args).slice(0, 20).map((k) => k.slice(0, 40)) }
@@ -251,19 +261,17 @@ export class PuenteServicios {
         return (leyo ||= si)
       },
       enviar: async (mensaje) => {
-        const ojo = parecidas([...mensaje.para, ...mensaje.cc, ...mensaje.cco], [...this.vistas, cuenta.apodo])
+        const ojo = parecidas([...mensaje.para, ...mensaje.cc, ...mensaje.cco], [...(this.vistas.get(`${app}/${cuenta.id}`) ?? []), cuenta.apodo])
         const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje, ...(ojo.length ? { ojo } : {}) })
         this.anotar(app, { ...nota, frenada: 'enviar', permitida: !!x })
         return !!x
       },
       datos: () => (this.cuentas.usadas(app)[CORREO]?.id === cuenta.id ? (this.cuentas.cuenta(cuenta.id)?.correo ?? null) : null),
       dir: () => carpetaDe(this.cuentas.raiz, app),
-      vio: (d) => {
-        for (const x of d) if (this.vistas.size < 2000) this.vistas.add(x)
-      },
+      vio: (d) => this.conocer(`${app}/${cuenta.id}`, d),
     }, this.cuentas.opcionesCorreo)
-    // la persona pudo quitar la marca justo mientras se leía
-    if (leyo && !r.isError) {
+    // la persona pudo quitar la marca justo mientras se leía. También si falló: pudo alcanzar a leer algo
+    if (leyo) {
       const mal = await this.cuidar(app).then(() => '', (e: Error) => e.message)
       if (mal) return { isError: true, content: [{ type: 'text', text: mal }] }
     }

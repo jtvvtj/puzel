@@ -170,7 +170,14 @@ it('al leer un correo corta lo que salió antes, y lo que estaba a punto de sali
   s.cortarLibres()
   await new Promise((ok) => setTimeout(ok, 50))
   expect(nuevo.cerrado).toBeUndefined()
-  nuevo.destroy()
+  // y al cortar todo, tampoco queda lo permitido, ni lo que estaba por salir
+  espera = new Promise((ok) => (suelta = ok))
+  const otro = tunel(s, 'otro.example:443')
+  await new Promise((ok) => setTimeout(ok, 50))
+  s.cortarTodo()
+  suelta()
+  expect((await otro).codigo).toBe(403)
+  await vi.waitFor(() => expect(nuevo.cerrado).toBe(true))
   s.cerrar()
 })
 it('sin `solo`, todo sigue igual: cualquier sitio público por https, sin mirar el saludo ni avisar', async () => {

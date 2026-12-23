@@ -44,6 +44,8 @@ export interface Salida {
   puerto: number
   /** corta lo que salió como «libre» y lo que estaba por salir así: lo que venga después pregunta de nuevo */
   cortarLibres: () => void
+  /** corta todo, también lo permitido y lo que estaba por salir */
+  cortarTodo: () => void
   cerrar: () => void
 }
 
@@ -120,7 +122,9 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
   const carpeta = mkdtempSync(join(tmpdir(), 'puzel-red-'))
   const abiertas = new Set<Socket>()
   const libres = new Set<Socket>()
+  const permitidas = new Set<Socket>()
   let cortes = 0
+  let cortesTodo = 0
   const cortar = (pedido: string) => {
     if (!solo) return
     const x = pedido.toLowerCase().slice(0, 260).replace(/:443$/, '').replace(/\.$/, '')
@@ -140,12 +144,14 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
     // con `solo`, el no va antes de resolver el nombre: preguntar por él en el DNS ya sería una forma de sacar datos
     if (!nombre || m?.[2] !== '443' || (solo && !solo.has(nombre))) return cortar(q.url ?? ''), no('403 Forbidden')
     const antes = cortes
+    const antesTodo = cortesTodo
     const que = o.vigila ? await o.vigila(nombreServidor(nombre) ?? '').catch(() => 'no' as const) : 'libre'
     if (que === 'no') return no('403 Forbidden')
-    // contestó «libre» justo antes de que se leyera un correo: ya no vale
-    const vencio = () => que === 'libre' && antes !== cortes
+    // contestó justo antes de un corte: ya no vale
+    const vencio = () => (que === 'libre' && antes !== cortes) || antesTodo !== cortesTodo
     if (vencio()) return no('403 Forbidden')
-    if (que === 'libre') libres.add(s.on('close', () => libres.delete(s)))
+    const suyas = que === 'libre' ? libres : permitidas
+    suyas.add(s.on('close', () => suyas.delete(s)))
     const revisa = !!solo || que === 'si'
     const ips = await lookup(nombre, { all: true }).catch(() => [])
     if (!ips.length) return no('502 Bad Gateway')
@@ -191,6 +197,10 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
       cortes++
       // al cerrarse este lado se cierra también el que va a internet
       for (const s of libres) s.destroy()
+    },
+    cortarTodo: () => {
+      cortesTodo++
+      for (const s of [...libres, ...permitidas]) s.destroy()
     },
     cerrar: () => {
       srv.close()
