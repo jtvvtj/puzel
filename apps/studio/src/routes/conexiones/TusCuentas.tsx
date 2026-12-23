@@ -7,12 +7,12 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { ArrowUpRight } from '@/components/icons'
 import { Cabeza, Caja, Dicho, entrada, Lista, Renglon, useMiApp } from '@/components/piezas-ui'
 import { Button, Dialog } from '@/components/ui'
-import { enumerar, useT } from '@/lib/idioma'
+import { enumerar, locale, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 import { IconoConexion, type ConIcono } from './IconoConexion'
 
 interface Cuenta { id: string; apodo: string; falta: boolean; apps: string[] }
-interface Datos { cuentas: Cuenta[] }
+interface Datos { cuentas: Cuenta[]; leidas: { app: string; cuando: string }[] }
 type Proveedor = 'gmail' | 'icloud' | 'yahoo' | 'propio' | 'outlook'
 
 /** Las páginas oficiales: dónde se crea (y se borra) la contraseña de aplicación, y su ayuda. */
@@ -34,6 +34,8 @@ export function TusCuentas() {
   const [eligiendo, setEligiendo] = useState('')
   const [salir, setSalir] = useState<Cuenta | null>(null)
   const [probando, setProbando] = useState('')
+  /** la app a la que se le va a quitar el cuidado */
+  const [soltar, setSoltar] = useState('')
   const [dicho, setDicho] = useState<{ bien: boolean; texto: string } | null>(null)
   const nombreApp = (id: string) => apps?.find((a) => a.id === id)?.nombre ?? id
   const probar = (c: Cuenta) => {
@@ -75,6 +77,30 @@ export function TusCuentas() {
           <p className="px-5 pt-1 pb-4 text-sm text-muted-foreground">{t('correo.cuentas.distinta')}</p>
         </Caja>
       )}
+      {!!datos?.leidas.length && (
+        <Caja>
+          <Cabeza>{t('correo.leidas.titulo')}</Cabeza>
+          <p className="px-5 pb-1 text-muted-foreground">{t('correo.leidas.explica')}</p>
+          <Lista>
+            {datos.leidas.map((l) => (
+              <Renglon key={l.app} titulo={nombreApp(l.app)} detalle={Number.isNaN(Date.parse(l.cuando)) ? t('correo.leidas.sin_fecha') : t('correo.leidas.desde', { fecha: new Date(l.cuando).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' }) })}>
+                <Button size="md" aria-label={t('correo.leidas.quitar_aria', { app: nombreApp(l.app) })} onClick={() => setSoltar(l.app)}>{t('correo.leidas.quitar')}</Button>
+              </Renglon>
+            ))}
+          </Lista>
+        </Caja>
+      )}
+      <Dialog open={!!soltar} onClose={() => setSoltar('')} title={t('correo.leidas.confirma_titulo', { app: nombreApp(soltar) })} className="max-w-lg">
+        <div className="space-y-4 px-6 pb-6">
+          <p>{t('correo.leidas.confirma')}</p>
+          <Dicho tono="aviso">{t('correo.leidas.riesgo')}</Dicho>
+          <p className="text-muted-foreground">{t('correo.leidas.consejo')}</p>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button size="md" variant="primary" onClick={() => setSoltar('')}>{t('pantalla-conectar-hechas.comun.dejarla')}</Button>
+            <Button size="md" variant="danger" onClick={() => (void pedir('/servicios/correo/quitar-marca', { app: soltar }).then(() => (setDicho({ bien: true, texto: t('correo.leidas.quitada', { app: nombreApp(soltar) }) }), otraVez()), (e) => setDicho({ bien: false, texto: textoDe(e) })), setSoltar(''))}>{t('correo.leidas.quitar')}</Button>
+          </div>
+        </div>
+      </Dialog>
       {nueva && <Nueva direccion={nueva.direccion} alCerrar={() => setNueva(null)} alConectar={(id) => (setNueva(null), otraVez(), setEligiendo(id))} />}
       <ElegirApps cuentas={cuentas} id={eligiendo} alCambiar={otraVez} alCerrar={() => setEligiendo('')} />
       <Dialog open={!!salir} onClose={() => setSalir(null)} title={t('correo.salir.titulo', { cuenta: salir?.apodo ?? '' })} className="max-w-lg">

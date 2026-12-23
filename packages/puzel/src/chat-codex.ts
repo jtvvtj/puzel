@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { safeTarget } from './add'
 import { cambioTranquilo } from './delicados'
 import { corto, frase, lanzar, largos, matar, muestra, nuevoId, pregunta, recorte, relDe, vigilar, type Abrir, type Programa, type Salida } from './chat'
-import { CAJA, ClienteCodex, clavesCodex, entradaCodex, fallaCodex, type Pedido } from './codex'
+import { CAJA, ClienteCodex, clavesCodex, entradaCodex, entradaDeMentira, fallaCodex, type Entrada, type Pedido } from './codex'
 import { elFinal, explicarFalla } from './falla-asistente'
 import { t as tr } from './idioma'
 import { SALTAR } from './perfiles/detectar'
@@ -415,7 +415,10 @@ const sinRuido = (x: string) =>
 
 export async function abrirCodex(o: Abrir): Promise<Programa> {
   // antes de abrir: si hubo que renovar el pase, lo que se oculta de los mensajes es el nuevo
-  const entrada = await entradaCodex()
+  const suya = await entradaCodex()
+  // con acceso al correo el pase de verdad se queda afuera: lo pone el filtro
+  const paraAdentro = (x: Entrada) => (o.cuidado ? entradaDeMentira(x, o.cuidado.pase) : x)
+  const entrada = paraAdentro(suya)
   // sin encierro lee la configuración de la persona: que igual no obedezca lo que trae la carpeta
   const suelto = process.env.PUZEL_SIN_ENCIERRO ? ['-c', 'project_doc_max_bytes=0', '-c', 'skills.include_instructions=false', '-c', `projects={${JSON.stringify(o.dir)}={trust_level="untrusted"}}`] : []
   const { h, e } = await lanzar(o, [...suelto, 'app-server'], {})
@@ -485,7 +488,7 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
   }
   const renueva = async (q: Pedido) => {
     try {
-      const x = await entradaCodex(true)
+      const x = paraAdentro(await entradaCodex(true))
       if (x.type !== 'chatgptAuthTokens') throw new Error()
       claves.push(...clavesCodex())
       cliente.contesta(q.id, { accessToken: x.accessToken, chatgptAccountId: x.chatgptAccountId, chatgptPlanType: x.chatgptPlanType })

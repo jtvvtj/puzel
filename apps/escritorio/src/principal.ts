@@ -15,6 +15,7 @@ import { Encendido, faltaMotor, leerDonde, type Motor } from './motor'
 import { PuenteIa } from './puente-ia'
 import { enLinux, limaDe, sistema } from './sistema'
 import { AVISO, avisoFijo, deAfuera, marcoPermitido, paginaAviso, sinAislamiento } from './aislamiento'
+import { CorreoLeido } from './correo-leido'
 import { idiomaDe, texto, TEXTOS } from './textos'
 import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
 import { Reencendido } from './reencendido'
@@ -68,7 +69,7 @@ function ventana(pagina: string | null, o: Electron.BrowserWindowConstructorOpti
   })
   w.once('ready-to-show', () => (PRUEBA ? w.showInactive() : w.show()))
   // nada de afuera se abre dentro de Puzel
-  w.webContents.setWindowOpenHandler(({ url }) => (enlace(url), { action: 'deny' }))
+  w.webContents.setWindowOpenHandler(({ url }) => (void enlaceAjeno(w, url), { action: 'deny' }))
   w.webContents.on('will-navigate', (e, url) => !suya(url) && (e.preventDefault(), enlace(url)))
   w.webContents.on('will-frame-navigate', (e) => {
     if (e.isMainFrame || marcoPermitido(e.url, SIN)) return
@@ -86,6 +87,23 @@ const enlace = (u: unknown) => {
     const x = new URL(String(u))
     if (x.protocol === 'https:' || x.protocol === 'http:') void shell.openExternal(x.href)
   } catch {}
+}
+
+/**
+ * Un enlace de una página o de lo que escribió la IA. Si alguna app leyó el correo, puede llevar datos en la dirección (y
+ * una app lo puede abrir sola): se muestra entero antes de abrirlo. Uno a la vez.
+ */
+let preguntando = false
+async function enlaceAjeno(w: BrowserWindow, u: string) {
+  if (!cuidadas.hay) return enlace(u)
+  if (preguntando || !/^https?:\/\//i.test(u)) return
+  preguntando = true
+  try {
+    const r = await dialog.showMessageBox(w, { type: 'question', message: texto(idioma, 'enlace.titulo'), detail: `${u.length > 600 ? `${u.slice(0, 600)}… (+${u.length - 600})` : u}\n\n${texto(idioma, 'enlace.detalle')}`, buttons: [texto(idioma, 'enlace.no'), texto(idioma, 'enlace.si')], defaultId: 0, cancelId: 0, noLink: true })
+    if (r.response === 1) enlace(u)
+  } finally {
+    preguntando = false
+  }
 }
 
 ipcMain.on('lista', (e) => esPuzel(e) && conecta(de(e)!))
@@ -287,6 +305,7 @@ async function sirve(q: Request): Promise<Response> {
     const t = await r.text()
     for (const x of t.matchAll(/"vista":\{"url":"(http:\/\/127\.0\.0\.1:\d{2,5})"/g)) abiertas.add(x[1]!)
     if (r.ok && u.pathname.startsWith('/__puzel/taller/ia-local')) cuidaPuente(t)
+    cuidadas.aprende(t)
     return new Response(t, { status: r.status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } })
   }
   if (u.pathname.startsWith('/__puzel/')) return no(404, texto(idioma, 'error.no_existe'))
@@ -299,6 +318,8 @@ async function sirve(q: Request): Promise<Response> {
 }
 /** La app de la persona se ve en un marco dentro de Puzel. Ella misma lo prohíbe (para que no la copien): aquí se permite solo para Puzel. */
 const abiertas = new Set<string>()
+/** De esas, en cuáles leyó la IA el correo de la persona. */
+const cuidadas = new CorreoLeido()
 const origen = (u: string) => {
   try {
     return new URL(u).origin
@@ -325,7 +346,7 @@ function dejaVer() {
     // a internet salen todos por el filtro de abajo, que mira la dirección a la que se conecta de verdad
     // sin aislamiento, ningún marco carga una app ni una página de afuera (además de lo que ya frena la ventana)
     if (SIN && d.resourceType === 'subFrame' && d.webContentsId !== undefined) return ok({ cancel: true })
-    if (!esLocal(d.url)) return ok({ cancel: d.webContentsId === undefined })
+    if (!esLocal(d.url)) return ok({ cancel: d.webContentsId === undefined || cuidadas.frena(d.frame) })
     // el propio programa, y solo hacia su motor, que además pide llave
     if (d.webContentsId === undefined) return ok({ cancel: !sabe || ![origen(sabe.studio.url), origen(sabe.taller.url)].includes(a) })
     const bien = abiertas.has(a) && (d.resourceType === 'subFrame' ? !!d.frame?.parent && d.frame.parent === d.webContents?.mainFrame && suya(d.frame.parent.url) : !!d.frame && origen(d.frame.url) === a)
@@ -370,6 +391,7 @@ function apagaMotor(): Promise<unknown> {
   motor = sabe = null
   abiertas.clear()
   vela.poner(false)
+  cuidadas.olvida()
   return (apagado = Promise.all([apagado, viejo?.apaga()]))
 }
 /** En Mac: cómo se arma la máquina Linux (la escribe el programa la primera vez). */

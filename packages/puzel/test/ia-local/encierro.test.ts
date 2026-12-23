@@ -119,7 +119,7 @@ describe.skipIf(!hay)('OpenCode de verdad con una IA de este computador', () => 
     const t = new Taller(raiz)
     const a = await lista({}, iaLocalDe(raiz))
     // aunque la app tenga una cuenta conectada, no se le da ni su puerta de red
-    const cuentas = vi.spyOn(puente, 'paraEncierro').mockResolvedValue({ mcp: { command: 'node', args: ['cuenta-conectada'] }, enRed: async () => () => {} })
+    const cuentas = vi.spyOn(puente, 'paraEncierro').mockResolvedValue({ mcp: { command: 'node', args: ['cuenta-conectada'] }, enRed: async () => () => {}, directas: [] })
     const c = new Chats(t)
     expect(c.programas().find((p) => p.modelo === a.modelo)).toMatchObject({ agente: 'opencode', cobro: 'local', queEs: tr('ia-local.cobro') })
     const conv = c.nueva('velas', { agente: 'opencode', modelo: a.modelo, permisos: 'cambios' })

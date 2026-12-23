@@ -10,8 +10,9 @@
  * - Frenos: lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel, aunque la IA esté en
  *   «no preguntes nada». Todo queda anotado por app (sin pases ni valores).
  * - El correo de la persona (correo-herramientas.ts) tiene permisos propios: leer, una vez por conversación; enviar,
- *   siempre. Desde que la IA leyó un correo, esa conversación sale a internet solo a los servidores de su modelo y a los
- *   sitios que la persona permita: un correo con órdenes escondidas no puede sacar datos por una dirección web.
+ *   siempre. Desde que la IA leyó un correo, toda la app queda marcada (correo-leido.ts): sus asistentes llegan solo a su
+ *   modelo, por un filtro (salida-modelo.ts), y a los sitios que la persona permita. Un correo con órdenes escondidas no
+ *   puede sacar datos por una dirección web.
  */
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { closeSync, constants, existsSync, lstatSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs'
@@ -23,8 +24,10 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from '@modelcontextprotocol/sdk/types.js'
 import { carpetaDe } from './abiertas'
-import type { Mensaje } from './correo'
+import { NoSirve, parecidas, type Mensaje } from './correo'
+import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
 import { HERRAMIENTAS_CORREO, REGLAS_CORREO, usarCorreo } from './correo-herramientas'
+import type { Cuidado } from './encierro-agente'
 import type { AgentName } from './open'
 import { nombreServidor } from './salida-red'
 import { carpetaSegura, CORREO, cuentasDe, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
@@ -101,8 +104,12 @@ export interface Pendiente {
   tipo?: 'leer' | 'enviar' | 'salida'
   /** el mensaje entero, tal como se va a enviar */
   mensaje?: Mensaje
+  /** destinatarios que se parecen a otra dirección conocida y no son la misma */
+  ojo?: { es: string; parece: string }[]
   /** el sitio al que quiere salir */
   sitio?: string
+  /** esta app ya leyó el correo: lo que se pide puede llevar algo de él, y se muestra abierto */
+  leyo?: boolean
   /** la IA de esta conversación es gratis (o puede serlo, en la terminal): algunas guardan lo que reciben */
   gratis?: Gratis
 }
@@ -111,10 +118,17 @@ type Gratis = 'si' | 'quizas' | 'no'
 export interface Sesion {
   conv: string
   gratis: Gratis
+  /** qué IA es: si la persona la cambia, lo que lea iría a otra empresa y se pregunta de nuevo */
+  ia?: string
   /** su salida a internet pasa por `vigila`: sin eso no se le entrega ningún correo */
   vigilada: boolean
 }
-const EN_TERMINAL = 'terminal'
+/** Cuántos «no» a sitios nuevos se le muestran a la persona por conversación: después, la respuesta es «no» sin preguntar. */
+const MAX_NO = 5
+/** Preguntas a la vez de una app: una IA engañada no puede tapar la pantalla de avisos. */
+const MAX_ESPERAS = 5
+/** Lo más largo que se muestra (y por eso, lo más largo que se deja pasar) de un pedido a un servicio. */
+const MAX_DETALLE = 20_000
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
 
 interface Conectada { cuenta: CuentaVisible; nombre: string; cliente: Client | null; herramientas: Tool[] | null; error: string }
@@ -127,6 +141,10 @@ export class PuenteServicios {
   private leen = new Map<string, Promise<boolean>>()
   /** sitios ya contestados después de leer un correo, por conversación */
   private sitios = new Map<string, Promise<boolean>>()
+  /** «no» a sitios, por conversación */
+  private negados = new Map<string, number>()
+  /** direcciones que han pasado por aquí: para avisar de una que se parece a otra y no es la misma */
+  private vistas = new Set<string>()
   constructor(
     readonly cuentas: CuentasServicios,
     private readonly o: { esperaPermiso?: number; fetchFn?: typeof fetch } = {},
@@ -154,6 +172,7 @@ export class PuenteServicios {
   }
   /** true, false, o null si nadie contestó a tiempo. */
   private pedirPermiso(p: Omit<Pendiente, 'id' | 'cuando'>): Promise<boolean | null> {
+    if (this.pendientes(p.app).length >= MAX_ESPERAS) return Promise.resolve(null)
     return new Promise((ok) => {
       const id = `p${randomBytes(6).toString('hex')}`
       const fin = (si: boolean | null) => {
@@ -184,38 +203,34 @@ export class PuenteServicios {
 
   // ---------- después de leer un correo ----------
 
-  private get rutaLeido() {
-    return join(this.cuentas.carpeta, 'correo-leido.json')
+  /** ¿Alguna conversación de esta app ya leyó un correo? Vale para todas, y queda guardado. */
+  leyoCorreo(app: string): boolean {
+    return leyoCorreo(this.cuentas.raiz, app)
   }
-  private leidas(): string[] {
+  /** Antes de entregar algo de un correo: marca la app y corta lo que sus asistentes tenían abierto. Si no se puede, falla. */
+  private async cuidar(app: string) {
     try {
-      if (lstatSync(this.rutaLeido).isSymbolicLink()) return []
-      const x = JSON.parse(readFileSync(this.rutaLeido, 'utf8'))
-      return Array.isArray(x) ? x : []
-    } catch {
-      return []
-    }
+      marcarLeido(this.cuentas.raiz, app)
+      if (await cortarSalidas(this.cuentas.raiz, app)) return
+    } catch {}
+    throw new NoSirve('Puzel no pudo cerrar las conexiones abiertas de esta app, así que no entregó el correo. Dile a la persona que cierre las terminales de esta app e intente de nuevo.')
   }
-  private anotarLeido(app: string, conv: string) {
-    const k = `${app}/${conv.startsWith(EN_TERMINAL) ? EN_TERMINAL : conv}`
-    const l = this.leidas()
-    if (!l.includes(k)) escribirSeguro(this.rutaLeido, JSON.stringify([...l, k].slice(-2000)))
-  }
-  /**
-   * ¿Esta conversación ya leyó un correo? Queda anotado: la conversación se puede retomar otro día. La terminal puede
-   * seguir una del chat, y al revés: ante la duda, sí.
-   */
-  leyoCorreo(app: string, conv: string): boolean {
-    const l = this.leidas()
-    return conv.startsWith(EN_TERMINAL) ? l.some((k) => k.startsWith(`${app}/`)) : l.includes(`${app}/${conv}`) || l.includes(`${app}/${EN_TERMINAL}`)
+  /** La persona quita la marca. Los permisos dados se olvidan: para leer otra vez, se pregunta de nuevo. */
+  olvidarLectura(app: string) {
+    quitarMarca(this.cuentas.raiz, app)
+    for (const m of [this.leen, this.sitios, this.negados]) for (const k of m.keys()) if (k.startsWith(`${app}/`)) m.delete(k)
+    this.anotar(app, { servicio: CORREO, que: 'quitar la marca de correo leído' })
   }
   /** ¿Puede salir a este sitio? Antes de leer un correo, como siempre; después, solo si la persona lo permite. */
   async salir(app: string, conv: string, sitio: string): Promise<'libre' | 'si' | 'no'> {
-    if (!this.leyoCorreo(app, conv)) return 'libre'
+    if (!this.leyoCorreo(app)) return 'libre'
     const s = nombreServidor(sitio)
     if (!s) return 'no'
-    const si = await this.unaVez(this.sitios, `${app}/${conv}/${s}`, async () => {
+    const k = `${app}/${conv}`
+    const si = await this.unaVez(this.sitios, `${k}/${s}`, async () => {
+      if ((this.negados.get(k) ?? 0) >= MAX_NO) return false
       const r = await this.pedirPermiso({ app, servicio: s, apodo: '', herramienta: 'salir', motivo: '', detalle: '', tipo: 'salida', sitio: s })
+      if (r === false) this.negados.set(k, (this.negados.get(k) ?? 0) + 1)
       this.anotar(app, { servicio: 'internet', sitio: s, permitida: !!r })
       return r
     }, true)
@@ -224,25 +239,34 @@ export class PuenteServicios {
   private async conCorreo(app: string, s: Sesion, cuenta: CuentaVisible, que: string, args: Record<string, unknown>): Promise<CallToolResult> {
     const base = { app, servicio: CORREO, apodo: cuenta.apodo, herramienta: que, motivo: '', detalle: '', gratis: s.gratis }
     const nota = { servicio: CORREO, cuenta: cuenta.apodo, herramienta: que, campos: Object.keys(args).slice(0, 20).map((k) => k.slice(0, 40)) }
+    let leyo = false
     const r = await usarCorreo(que, args, {
       leer: async () => {
-        const si = await this.unaVez(this.leen, `${app}/${s.conv}/${cuenta.id}/${s.gratis}`, async () => {
+        const si = await this.unaVez(this.leen, `${app}/${s.conv}/${cuenta.id}/${s.gratis}/${s.ia ?? ''}`, async () => {
           const x = await this.pedirPermiso({ ...base, tipo: 'leer' })
           this.anotar(app, { ...nota, frenada: 'leer', permitida: !!x })
           return x
         }, false)
-        // antes de entregar nada: si no se puede anotar, no se lee
-        if (si) this.anotarLeido(app, s.conv)
-        return si
+        if (si) await this.cuidar(app)
+        return (leyo ||= si)
       },
       enviar: async (mensaje) => {
-        const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje })
+        const ojo = parecidas([...mensaje.para, ...mensaje.cc, ...mensaje.cco], [...this.vistas, cuenta.apodo])
+        const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje, ...(ojo.length ? { ojo } : {}) })
         this.anotar(app, { ...nota, frenada: 'enviar', permitida: !!x })
         return !!x
       },
       datos: () => (this.cuentas.usadas(app)[CORREO]?.id === cuenta.id ? (this.cuentas.cuenta(cuenta.id)?.correo ?? null) : null),
       dir: () => carpetaDe(this.cuentas.raiz, app),
+      vio: (d) => {
+        for (const x of d) if (this.vistas.size < 2000) this.vistas.add(x)
+      },
     }, this.cuentas.opcionesCorreo)
+    // la persona pudo quitar la marca justo mientras se leía
+    if (leyo && !r.isError) {
+      const mal = await this.cuidar(app).then(() => '', (e: Error) => e.message)
+      if (mal) return { isError: true, content: [{ type: 'text', text: mal }] }
+    }
     this.anotar(app, { ...nota, ok: !r.isError })
     return r
   }
@@ -339,9 +363,13 @@ export class PuenteServicios {
       if (!t) return malo(x.error || 'Esa herramienta no existe. Pide la lista de nuevo.')
       const base = { servicio: x.cuenta.servicio, cuenta: x.cuenta.apodo, herramienta, campos: Object.keys(args).slice(0, 20) }
       // después de leer un correo, también lo que solo lee puede llevar datos afuera (una dirección, una búsqueda)
-      const motivo = frena(t, args) ?? (this.leyoCorreo(app, sesion.conv) ? tr('correo.motivo.servicio') : null)
+      const leyo = this.leyoCorreo(app)
+      const motivo = frena(t, args) ?? (leyo ? tr('correo.motivo.servicio') : null)
       if (motivo) {
-        const si = await this.pedirPermiso({ app, servicio: x.nombre, apodo: x.cuenta.apodo, herramienta: t.annotations?.title ?? herramienta, motivo, detalle: ocultar(JSON.stringify(args)).slice(0, 400) })
+        // la persona decide por lo que ve: se muestra entero, y lo que no cabe no sale
+        const detalle = ocultar(JSON.stringify(args))
+        if (leyo && detalle.length > MAX_DETALLE) return malo('Ese pedido es muy largo para que la persona lo revise. Hazlo más corto.')
+        const si = await this.pedirPermiso({ app, servicio: x.nombre, apodo: x.cuenta.apodo, herramienta: t.annotations?.title ?? herramienta, motivo, detalle: detalle.length > MAX_DETALLE ? `${detalle.slice(0, MAX_DETALLE)}… (+${detalle.length - MAX_DETALLE})` : detalle, ...(leyo ? { leyo } : {}) })
         this.anotar(app, { ...base, frenada: motivo, permitida: !!si })
         if (!si) return malo('La persona no lo permitió en Puzel. No lo intentes de otra forma: pregúntale qué prefiere.')
       }
@@ -390,7 +418,7 @@ export class PuenteServicios {
         if (i < 0) return previo.length > 4096 ? c.destroy() : undefined
         c.off('data', leer)
         c.pause()
-        let h: { app?: unknown; llave?: unknown; conv?: unknown; gratis?: unknown; vigilada?: unknown; sitio?: unknown } = {}
+        let h: { app?: unknown; llave?: unknown; conv?: unknown; gratis?: unknown; ia?: unknown; vigilada?: unknown; sitio?: unknown } = {}
         try {
           h = JSON.parse(previo.subarray(0, i).toString('utf8'))
         } catch {}
@@ -401,7 +429,7 @@ export class PuenteServicios {
         if (typeof h.sitio === 'string') return void (deQuien ? this.salir(app, deQuien, h.sitio) : Promise.resolve('no')).then((r) => c.end(`${r}\n`), () => c.end('no\n'))
         const resto = previo.subarray(i + 1)
         if (resto.length) c.unshift(resto)
-        void this.servidorPara(app, ...(deQuien ? [{ conv: deQuien, gratis: (h.gratis === 'si' || h.gratis === 'no' ? h.gratis : 'quizas') as Gratis, vigilada: h.vigilada === true }] : [])).then(
+        void this.servidorPara(app, ...(deQuien ? [{ conv: deQuien, gratis: (h.gratis === 'si' || h.gratis === 'no' ? h.gratis : 'quizas') as Gratis, ia: String(h.ia ?? '').slice(0, 100), vigilada: h.vigilada === true }] : [])).then(
           (srv) => {
             const t = new StdioServerTransport(c, c)
             c.on('close', () => void srv.close().catch(() => {}))
@@ -439,21 +467,22 @@ const llaveDe = (carpeta: string) => {
   }
 }
 
-/** Los servidores del modelo de cada programa: sin ellos no puede seguir conversando. */
+/** Los servidores del modelo de cada programa: ahí se llega por el filtro (salida-modelo.ts) y nunca derecho, sin preguntar. */
 const DEL_MODELO: Record<AgentName, string[]> = { claude: ['api.anthropic.com'], codex: ['chatgpt.com', 'api.openai.com'], opencode: ['opencode.ai', 'models.opencode.ai'] }
 /**
- * Lo que lleva el encierro de una conversación que puede leer el correo, o que ya lo leyó: una salida a internet que
- * pregunta al puente por cada sitio (null si no hace falta). Si el puente no contesta, no sale. `env` apaga lo que el
- * programa manda por su cuenta: compartir conversaciones y estadísticas.
+ * Lo que lleva el encierro de una app que puede leer el correo, o que ya lo leyó: una salida a internet que pregunta al
+ * puente por cada sitio, y su modelo por el filtro (null si no hace falta). Si el puente no contesta, no sale. `env`
+ * apaga lo que el programa manda por su cuenta: compartir conversaciones y estadísticas.
  */
-export function cuidadoDelCorreo(raiz: string, app: string, conv: string, agente: AgentName): { vigila: (sitio: string) => Promise<'libre' | 'si' | 'no'>; env: Record<string, string> } | null {
-  if (!cuentasDe(raiz).usadas(app)[CORREO] && !puenteDe(raiz).leyoCorreo(app, conv)) return null
+export function cuidadoDelCorreo(raiz: string, app: string, conv: string, agente: AgentName): Cuidado | null {
+  if (!cuentasDe(raiz).usadas(app)[CORREO] && !leyoCorreo(raiz, app)) return null
   const carpeta = join(raiz, '.puzel', 'servicios')
   return {
+    pase: `puzel-${randomBytes(24).toString('hex')}`,
     env: { CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1', OPENCODE_DISABLE_SHARE: '1' },
     vigila: (sitio) =>
       DEL_MODELO[agente].includes(sitio)
-        ? Promise.resolve('si')
+        ? Promise.resolve('no')
         : new Promise((ok) => {
             const b = connect(join(carpeta, 'puente.sock'))
             let r = ''

@@ -7,8 +7,8 @@
  * que dice el servidor en un error tampoco se repite: solo se cuenta qué tipo de falla fue.
  */
 import { randomBytes } from 'node:crypto'
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
-import { dirname, posix } from 'node:path'
+import { closeSync, constants, existsSync, mkdirSync, openSync, realpathSync, writeFileSync } from 'node:fs'
+import { posix } from 'node:path'
 import type { ConnectionOptions } from 'node:tls'
 import { ImapFlow, type MessageAddressObject, type MessageStructureObject } from 'imapflow'
 import nodemailer from 'nodemailer'
@@ -143,7 +143,9 @@ export async function probarCorreo(c: DatosCorreo, o: OpcionesCorreo = {}): Prom
 
 /** Letras que no se ven o que dan vuelta el orden de lo escrito: sirven para esconder cosas. (Quedan las de los emojis.) */
 const INVISIBLES = /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B\u200E\u200F\u202A-\u202E\u2060-\u206F\u3164\uFE00-\uFE0E\uFEFF\uFFA0\uFFF9-\uFFFB\u{E0000}-\u{E0FFF}]/gu
-export const limpio = (x: string) => x.replace(/\r\n?|[\u0085\u2028\u2029]/g, '\n').replace(INVISIBLES, '')
+/** Las que unen letras sirven en árabe, persa, hindi y emojis; entre letras latinas o números no se ven y esconden cosas. */
+const UNIONES = /(?<=^|[\p{Script=Latin}\p{N}\p{P}\s\u200C\u200D])[\u200C\u200D]+/gu
+export const limpio = (x: string) => x.replace(/\r\n?|[\u0085\u2028\u2029]/g, '\n').replace(INVISIBLES, '').replace(UNIONES, '')
 /** En un solo renglón y corto: asuntos, nombres. */
 export const renglon = (x: unknown, n = 200) => {
   const s = limpio(String(x ?? '')).replace(/\s+/g, ' ').trim()
@@ -321,10 +323,10 @@ export const leerCorreo = (c: DatosCorreo, id: unknown, o: OpcionesCorreo = {}):
     return { fecha: cuando(e.date), de: quien(e.from), responderA: quien(e.replyTo), para: quien(e.to), cc: quien(e.cc), asunto: renglon(e.subject), texto: texto.slice(0, MAX_TEXTO), recortado: !entero || texto.length > MAX_TEXTO, adjuntos: p.adjuntos.map(({ parte: _, ...a }) => a) }
   })
 /** Lo que hace falta para contestar un correo en su mismo hilo. */
-export const hiloDe = (c: DatosCorreo, id: unknown, o: OpcionesCorreo = {}): Promise<{ asunto: string; messageId: string }> =>
+export const hiloDe = (c: DatosCorreo, id: unknown, o: OpcionesCorreo = {}): Promise<{ asunto: string; messageId: string; de: string[] }> =>
   conImap(c, o, async (i) => {
     const e = (await elCorreo(i, id)).envelope ?? {}
-    return { asunto: renglon(e.subject), messageId: /^<[\x21-\x3b\x3d\x3f-\x7e]{1,500}>$/.test(e.messageId ?? '') ? e.messageId! : '' }
+    return { asunto: renglon(e.subject), messageId: /^<[\x21-\x3b\x3d\x3f-\x7e]{1,500}>$/.test(e.messageId ?? '') ? e.messageId! : '', de: [...(e.from ?? []), ...(e.replyTo ?? []), ...(e.to ?? []), ...(e.cc ?? [])].map((a) => String(a.address ?? '').toLowerCase()).filter(esDireccion) }
   })
 
 // ---------- guardar un adjunto ----------
@@ -350,6 +352,43 @@ export function destinoAdjunto(dir: string, pedido: string, nombre: string): str
   if (existsSync(abs)) throw new NoSirve(`Ya hay algo en ${rel}, y no se escribe encima. Elige otro nombre.`)
   return rel
 }
+/**
+ * Escribe un archivo nuevo dentro de la app. La IA puede cambiar una carpeta por un enlace en cualquier momento, también
+ * entre que se mira y se escribe: por eso cada carpeta se abre sin seguir enlaces, y desde ahí se sigue por lo ya
+ * abierto (/proc/self/fd) y no por el nombre.
+ */
+export function guardarSinEnlaces(dir: string, rel: string, b: Buffer): void {
+  const partes = rel.split('/')
+  const nombre = partes.pop()!
+  const { O_DIRECTORY, O_NOFOLLOW, O_RDONLY, O_WRONLY, O_CREAT, O_EXCL } = constants
+  let aqui = openSync(realpathSync(dir), O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
+  try {
+    for (const p of partes) {
+      const f = `/proc/self/fd/${aqui}/${p}`
+      try {
+        mkdirSync(f)
+      } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e
+      }
+      const dentro = openSync(f, O_RDONLY | O_DIRECTORY | O_NOFOLLOW)
+      closeSync(aqui)
+      aqui = dentro
+    }
+    const fd = openSync(`/proc/self/fd/${aqui}/${nombre}`, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0o644)
+    try {
+      writeFileSync(fd, b)
+    } finally {
+      closeSync(fd)
+    }
+  } catch (e) {
+    const c = (e as NodeJS.ErrnoException).code
+    if (c === 'EEXIST') throw new NoSirve(`Ya hay algo en ${rel}, y no se escribe encima. Elige otro nombre.`)
+    if (c === 'ELOOP' || c === 'ENOTDIR') throw new NoSirve('Esa ruta no queda dentro de la app.')
+    throw e
+  } finally {
+    closeSync(aqui)
+  }
+}
 export const guardarAdjunto = (c: DatosCorreo, x: { id: unknown; n: unknown; dir: string; archivo: string }, o: OpcionesCorreo = {}): Promise<{ archivo: string; tamano: number }> =>
   conImap(c, o, async (i) => {
     const m = await elCorreo(i, x.id)
@@ -363,17 +402,14 @@ export const guardarAdjunto = (c: DatosCorreo, x: { id: unknown; n: unknown; dir
     const { b, entero } = await bajar(i, m.uid, a.parte, MAX_ADJUNTO)
     if (!entero) throw muyGrande()
     if (esPrograma(b)) throw new NoSirve('Ese adjunto es un programa disfrazado de otra cosa: no se guarda.')
-    const abs = safeTarget(x.dir, rel)
-    mkdirSync(dirname(abs), { recursive: true })
-    // otra vez, por si algo cambió entretanto; «wx» no pisa ni sigue un enlace
-    writeFileSync(safeTarget(x.dir, rel), b, { flag: 'wx', mode: 0o644 })
+    guardarSinEnlaces(x.dir, rel, b)
     return { archivo: rel, tamano: b.length }
   })
 
 // ---------- escribir ----------
 
 /** Un mensaje ya revisado. Lo que la persona ve al dar permiso es esto mismo, y esto mismo se envía. */
-export interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; /** a qué correo contesta */ responde?: { asunto: string; messageId: string } }
+export interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; /** a qué correo contesta, y quiénes estaban en él */ responde?: { asunto: string; messageId: string; de?: string[] } }
 const MAX_PARA = 20
 const MAX_ENVIO = 20_000
 export function mensajeDe(de: string, x: Record<string, unknown>, responde?: Mensaje['responde']): Mensaje {
@@ -387,11 +423,43 @@ export function mensajeDe(de: string, x: Record<string, unknown>, responde?: Men
   if (para.length + cc.length + cco.length > MAX_PARA) throw new NoSirve(`Son demasiados destinatarios: el máximo es ${MAX_PARA}.`)
   if (typeof x.asunto !== 'string' || typeof x.texto !== 'string') throw new NoSirve('Faltan «asunto» y «texto», los dos como texto.')
   const asunto = limpio(x.asunto).replace(/\s+/g, ' ').trim()
-  const texto = limpio(x.texto).trim()
+  // muchos renglones vacíos empujarían el resto fuera de la vista de quien decide si se envía
+  const texto = limpio(x.texto).split('\n').map((r) => r.trimEnd()).join('\n').replace(/\n{4,}/g, '\n\n\n').trim()
   if (!texto) throw new NoSirve('El mensaje está vacío.')
   if (asunto.length > 300 || texto.length > MAX_ENVIO) throw new NoSirve(`El mensaje es muy largo: hasta 300 letras de asunto y ${MAX_ENVIO} de texto.`)
   return Object.freeze({ de, para, cc, cco, asunto, texto, ...(responde ? { responde } : {}) })
 }
+// ---------- direcciones parecidas ----------
+
+export const direccionesDe = (x: string): string[] => (x.slice(0, 20_000).match(/[^\s<>,;"()]+@[^\s<>,;"()]+/g) ?? []).map((y) => y.toLowerCase()).filter(esDireccion)
+/** Como se ve de pasada: 0 y o, 1 y l, rn y m, con o sin puntos y guiones. */
+const aLaVista = (x: string) => x.toLowerCase().replace(/rn/g, 'm').replace(/vv/g, 'w').replace(/[0]/g, 'o').replace(/[1i|]/g, 'l').replace(/5/g, 's').replace(/[._+-]/g, '')
+/** ¿Se llega de una a otra con un solo cambio (una letra más, menos, distinta, o dos dadas vuelta)? */
+function aUnaLetra(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return a === b
+  let i = 0
+  while (a[i] !== undefined && a[i] === b[i]) i++
+  if (a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1)) return true
+  return a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)
+}
+/** De estas direcciones, las que se parecen a una conocida sin ser la misma: un truco común para desviar una respuesta. */
+export function parecidas(estas: string[], conocidas: Iterable<string>): { es: string; parece: string }[] {
+  const todas = [...conocidas].map((x) => x.toLowerCase())
+  const partes = (x: string) => [x.slice(0, x.lastIndexOf('@')), x.slice(x.lastIndexOf('@') + 1)] as const
+  return estas.flatMap((es) => {
+    const [quien, donde] = partes(es.toLowerCase())
+    const parece = todas.find((c) => {
+      const [q, d] = partes(c)
+      if (q === quien && d === donde) return false
+      const mismoDonde = d === donde
+      const casiDonde = aLaVista(d) === aLaVista(donde) || (donde.length > 7 && aUnaLetra(d, donde)) || d.split('.')[0] === donde.split('.')[0]
+      const casiQuien = aLaVista(q) === aLaVista(quien) || (quien.length > 5 && aUnaLetra(q, quien))
+      return mismoDonde ? casiQuien : casiDonde && (q === quien || casiQuien)
+    })
+    return parece ? [{ es, parece }] : []
+  })
+}
+
 /** El correo armado, tal como viaja: solo texto, sin formato ni adjuntos. */
 async function armado(m: Mensaje, conOcultas = false): Promise<{ crudo: Buffer; messageId: string }> {
   const dir = (l: string[]) => l.map((address) => ({ name: '', address }))

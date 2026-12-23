@@ -633,6 +633,15 @@ function Resumen({ f, fallo }: { f: Ev<'fin'>; /** la detuvo Puzel, y arriba dic
 // ---------- markdown sencillo, sin HTML de la IA ----------
 
 const LENGUAJE: Record<string, 'tsx' | 'css' | 'json' | 'bash'> = { css: 'css', json: 'json', bash: 'bash', sh: 'bash', shell: 'bash', console: 'bash' }
+/** A qué sitio va de verdad un enlace, si su texto no lo dice: lo escribe la IA, y puede venir de un correo tramposo. */
+export function aDonde(texto: string, url: string): string {
+  try {
+    const sitio = new URL(url).host
+    return texto.trim() === url || texto.trim().replace(/^https?:\/\//, '').replace(/\/$/, '') === sitio ? '' : ` (${sitio})`
+  } catch {
+    return ''
+  }
+}
 function enLinea(t: string): ReactNode[] {
   return t.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\))/g).map((p, i) => {
     if (/^`[^`]+`$/.test(p)) return <code key={i} className="rounded bg-background px-1 py-0.5 font-mono text-[0.85em]">{p.slice(1, -1)}</code>
@@ -641,7 +650,7 @@ function enLinea(t: string): ReactNode[] {
     // un enlace a un archivo de la app (así los nombra Codex): se muestra el nombre
     const local = m ? null : /^\[([^\]]+)\]\([^)\s]+\)$/.exec(p)
     if (local) return <code key={i} className="rounded bg-background px-1 py-0.5 font-mono text-[0.85em]">{local[1]}</code>
-    if (m) return <a key={i} href={m[2]} target="_blank" rel="noreferrer noopener" className="text-enlace underline">{m[1]}</a>
+    if (m) return <a key={i} href={m[2]} target="_blank" rel="noreferrer noopener" className="text-enlace underline" title={m[2]}>{m[1]}{aDonde(m[1]!, m[2]!)}</a>
     return <Fragment key={i}>{p}</Fragment>
   })
 }

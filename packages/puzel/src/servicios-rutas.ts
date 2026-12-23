@@ -11,11 +11,13 @@
  *   GET  /servicios/correo              las cuentas de correo de la persona y qué apps usan cada una
  *   POST /servicios/correo/conectar     {proveedor, direccion, secreto, usuario?, imap?, smtp?}: prueba y, si entra, guarda
  *   POST /servicios/correo/probar       {cuenta}
+ *   POST /servicios/correo/quitar-marca {app}: la persona quita «aquí se leyó tu correo» (correo-leido.ts)
  *   GET  /servicios/pendientes          lo que la IA quiere hacer y espera permiso
  *   POST /servicios/permiso             {id, si}
  *   GET  /servicios/registro?app=       lo último que la IA hizo con los servicios en esa app
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { appsQueLeyeron } from './correo-leido'
 import { puenteDe } from './puente-servicios'
 import { cuentasDe } from './servicios-cuentas'
 import { t as tr } from './idioma'
@@ -61,13 +63,20 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       c.elegir(app, texto(x.servicio), x.cuenta === null ? null : texto(x.cuenta))
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
     }
-    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.correos() })
+    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.correos(), leidas: appsQueLeyeron(raiz) })
+    if (POST && ruta === '/servicios/correo/quitar-marca') {
+      const app = texto((await leer(req)).app)
+      if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) return json(400, { error: tr('servicios-gasto.cuentas.app_no_existe') })
+      return (p.olvidarLectura(app), json(200, { leidas: appsQueLeyeron(raiz) }))
+    }
     if (POST && ruta === '/servicios/correo/conectar') return (await c.conectarCorreo(await leer(req)), json(200, { cuentas: c.correos() }))
     if (POST && ruta === '/servicios/correo/probar') return (await c.probarCorreo(texto((await leer(req)).cuenta)), json(200, { bien: true }))
-    if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes() })
+    if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes(), leidas: appsQueLeyeron(raiz).map((l) => l.app) })
     if (POST && ruta === '/servicios/permiso') {
       const x = await leer(req)
-      return json(200, { hecho: p.decidir(texto(x.id), x.si === true) })
+      // la ventana se entera de la marca antes de que el correo llegue a la IA: desde ya frena la vista de esa app
+      const leera = x.si === true ? p.pendientes().filter((y) => y.id === x.id && y.tipo === 'leer').map((y) => y.app) : []
+      return json(200, { hecho: p.decidir(texto(x.id), x.si === true), leidas: [...new Set([...appsQueLeyeron(raiz).map((l) => l.app), ...leera])] })
     }
     if (GET && ruta === '/servicios/registro') return json(200, { registro: /^[a-z0-9][a-z0-9-]{0,60}$/.test(q.get('app') ?? '') ? p.registro(q.get('app')!) : [] })
     json(404, { error: tr('motor-barrido.pedido.no_existe') })

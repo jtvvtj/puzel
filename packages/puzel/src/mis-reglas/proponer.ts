@@ -7,7 +7,7 @@ import { spawn, type ChildProcess } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { entradaCodex, RED_CODEX } from '../codex'
+import { entradaCodex, entradaDeMentira, RED_CODEX } from '../codex'
 import type { IaPreparada } from '../ia-local'
 import { configDe, encerrarAgente, sinEncerrar, UNA_VEZ } from '../encierro-agente'
 import { t as tr } from '../idioma'
@@ -69,6 +69,8 @@ export interface Pedida {
   abierta: boolean
   /** si es una IA de este computador: por dónde llega a ella */
   local?: IaPreparada
+  /** de qué app es: si ya leyó el correo de la persona, la IA va con la misma red cuidada que en el chat */
+  app?: { raiz: string; id: string }
   /** cada vez que suma uso. false: llegó al tope y se corta */
   gasto: (usd: number, tokens: number) => boolean
 }
@@ -97,8 +99,10 @@ export async function pedirPropuesta(o: Pedida): Promise<Propuesta> {
         ? ['-p', p, '--model', o.modelo, '--output-format', 'stream-json', '--verbose', '--tools', 'Read,Glob,Grep', '--strict-mcp-config', '--setting-sources', 'user']
         : ['run', p, '--format', 'json', '--model', o.modelo, '--dir', copia, '--print-logs', '--log-level', 'ERROR']
     // la sesión va por la entrada del programa, y antes que el encierro: si falta, no hay nada que limpiar
-    const entrega = o.agente === 'codex' ? `${JSON.stringify({ entrada: await entradaCodex(), modelo: o.modelo, pedido: p })}\n` : ''
-    const e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(o.agente, args, entornoAgente()) : await encerrarAgente(copia, o.agente, o.modelo, args, o.agente === 'codex' ? { soloLeer: true, solo: RED_CODEX } : { local: o.local })
+    const cuidado = o.app && !process.env.PUZEL_SIN_ENCIERRO ? (await import('../puente-servicios')).cuidadoDelCorreo(o.app.raiz, o.app.id, 'reglas', o.agente) : null
+    const pase = o.agente === 'codex' ? await entradaCodex() : null
+    const entrega = pase ? `${JSON.stringify({ entrada: cuidado ? entradaDeMentira(pase, cuidado.pase) : pase, modelo: o.modelo, pedido: p })}\n` : ''
+    const e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(o.agente, args, entornoAgente()) : await encerrarAgente(copia, o.agente, o.modelo, args, { local: o.local, app: o.app, cuidado, ...(o.agente === 'codex' ? { soloLeer: true, solo: cuidado ? [] : RED_CODEX } : {}) })
     return await new Promise<Propuesta>((ok) => {
       const h = spawn(e.cmd, e.args, {
         cwd: copia,

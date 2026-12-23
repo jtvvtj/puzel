@@ -106,6 +106,7 @@ export async function rutasRevisionAws(t: Taller, id: string, GET: boolean, dato
   try {
     viva = lanzarRevision(v.carpeta, plan, {
       ...o,
+      app: { raiz: t.raiz, id },
       alCambiar: (r) => {
         try {
           guardar(t.raiz, id, { actual: r, anterior })

@@ -143,6 +143,36 @@ describe('la salida con `solo`', () => {
   })
 })
 
+it('al leer un correo corta lo que salió antes, y lo que estaba a punto de salir', async () => {
+  let que: 'libre' | 'si' = 'libre'
+  let espera = Promise.resolve()
+  const s = await abrirSalida({ vigila: async () => (await espera, que) })
+  const abrir = () =>
+    new Promise<Socket & { cerrado?: boolean }>((ok) => {
+      request({ socketPath: join(s.carpeta, 'red.sock'), method: 'CONNECT', path: 'antes.example:443' }).on('connect', (_r, c: Socket & { cerrado?: boolean }) => (c.on('error', () => {}).on('close', () => (c.cerrado = true)).resume(), ok(c))).end()
+    })
+  const viejo = await abrir()
+  viejo.write('uno')
+  await vi.waitFor(() => expect(Buffer.concat(llegado).toString()).toBe('uno'))
+  // este preguntó antes y le contestan después del corte
+  let suelta = () => {}
+  espera = new Promise((ok) => (suelta = ok))
+  const tarde = tunel(s, 'tarde.example:443')
+  await new Promise((ok) => setTimeout(ok, 50))
+  s.cortarLibres()
+  suelta()
+  expect((await tarde).codigo).toBe(403)
+  await vi.waitFor(() => expect(viejo.cerrado).toBe(true))
+  expect(falso.destinos).toHaveLength(1)
+  // lo que la persona permitió después sigue
+  que = 'si'
+  const nuevo = await abrir()
+  s.cortarLibres()
+  await new Promise((ok) => setTimeout(ok, 50))
+  expect(nuevo.cerrado).toBeUndefined()
+  nuevo.destroy()
+  s.cerrar()
+})
 it('sin `solo`, todo sigue igual: cualquier sitio público por https, sin mirar el saludo ni avisar', async () => {
   const cortados: string[] = []
   const s = await abrirSalida({ alCortar: (x) => cortados.push(x) })

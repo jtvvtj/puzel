@@ -42,6 +42,8 @@ export function esPublica(ip: string): boolean {
 export interface Salida {
   carpeta: string
   puerto: number
+  /** corta lo que salió como «libre» y lo que estaba por salir así: lo que venga después pregunta de nuevo */
+  cortarLibres: () => void
   cerrar: () => void
 }
 
@@ -117,6 +119,8 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
   const solo = o.solo && new Set(o.solo.map((x) => nombreServidor(x) ?? fallaNombre(x)))
   const carpeta = mkdtempSync(join(tmpdir(), 'puzel-red-'))
   const abiertas = new Set<Socket>()
+  const libres = new Set<Socket>()
+  let cortes = 0
   const cortar = (pedido: string) => {
     if (!solo) return
     const x = pedido.toLowerCase().slice(0, 260).replace(/:443$/, '').replace(/\.$/, '')
@@ -135,13 +139,18 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
     const nombre = solo ? nombreServidor(pedido ?? '') : (pedido ?? null)
     // con `solo`, el no va antes de resolver el nombre: preguntar por él en el DNS ya sería una forma de sacar datos
     if (!nombre || m?.[2] !== '443' || (solo && !solo.has(nombre))) return cortar(q.url ?? ''), no('403 Forbidden')
+    const antes = cortes
     const que = o.vigila ? await o.vigila(nombreServidor(nombre) ?? '').catch(() => 'no' as const) : 'libre'
     if (que === 'no') return no('403 Forbidden')
+    // contestó «libre» justo antes de que se leyera un correo: ya no vale
+    const vencio = () => que === 'libre' && antes !== cortes
+    if (vencio()) return no('403 Forbidden')
+    if (que === 'libre') libres.add(s.on('close', () => libres.delete(s)))
     const revisa = !!solo || que === 'si'
     const ips = await lookup(nombre, { all: true }).catch(() => [])
     if (!ips.length) return no('502 Bad Gateway')
     if (!ips.every((x) => esPublica(x.address))) return no('403 Forbidden')
-    if (s.destroyed) return
+    if (s.destroyed || vencio()) return s.destroy()
     const ip = ips.find((x) => x.family === 4) ?? ips[0]!
     const d = connect({ host: ip.address, port: 443 })
     abiertas.add(d)
@@ -178,6 +187,11 @@ export async function abrirSalida(o: OpcionesSalida = {}): Promise<Salida> {
   return {
     carpeta,
     puerto: o.enPuerto ? (srv.address() as AddressInfo).port : 0,
+    cortarLibres: () => {
+      cortes++
+      // al cerrarse este lado se cierra también el que va a internet
+      for (const s of libres) s.destroy()
+    },
     cerrar: () => {
       srv.close()
       for (const s of abiertas) s.destroy()
