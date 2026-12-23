@@ -48,6 +48,8 @@ Se abre una página en tu navegador. Hay dos formas de empezar. También puedes 
 3. **Elige la IA que la construye.** Sirven Claude Code, OpenCode y Codex: aparecen las que tienes instaladas; primero, las gratis. Codex usa tu cuenta de ChatGPT. Si es la gratis, su cupo es limitado y una app entera puede gastarlo.
 4. **Espera.** Entre 5 y 20 minutos. Puedes cerrar la página: sigue mientras el computador y Puzel estén encendidos.
 
+Si el trabajo es largo y tienes dos IA, prende **«Trabajar con dos IA»**: cuando a una se le acaba el cupo, sigue la otra. Más en [dos-ia.md](dos-ia.md).
+
 ## Desde una app ya hecha
 
 En **Apps ya hechas** hay **12.433 apps** de código abierto revisadas (actividad, licencia y fallas de seguridad conocidas), con una foto de cómo se ven cuando la hay. Antes de gastar en IA, Puzel te muestra cómo quedó la copia, qué le falta y cuánto costaría arreglarla. «Usar esta como base» la copia **entera**:

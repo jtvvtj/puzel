@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { IconoTipoApp } from '@/components/IconoTipoApp'
 import { Check, ChevronLeft } from '@/components/icons'
 import { Cabeza, Caja, Dicho, entrada, Espera, Hoja } from '@/components/piezas-ui'
+import { OpcionDosIa, useDosIa } from '@/components/DosIa'
 import { QuienConstruye, SinAsistente } from '@/components/QuienConstruye'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
@@ -101,15 +102,16 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
   const [d, setD] = useState({ nombre, descripcion: desc, estilo: 'claro', funciones: [] as string[], modelo: op.constructores[0]?.modelo ?? '' })
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
+  const dos = useDosIa(op, d.modelo)
   const crear = async () => {
     const q = op.constructores.find((x) => x.modelo === d.modelo)
     setEnviando(true)
     setError('')
     try {
-      const p = await pedir<Resumen>('/apps', { tipo: t.id, nombre: d.nombre, descripcion: d.descripcion, estilo: d.estilo, funciones: d.funciones, agente: q?.agente, modelo: q?.modelo })
+      const p = await pedir<Resumen>('/apps', { tipo: t.id, nombre: d.nombre, descripcion: d.descripcion, estilo: d.estilo, funciones: d.funciones, agente: q?.agente, modelo: q?.modelo, ...(dos.si && dos.cuerpo ? { equipo: dos.cuerpo } : {}) })
       elegir(p.id)
       await cargar()
-      void ir({ to: '/mi' })
+      void ir({ to: dos.si ? '/mi/equipo' : '/mi' })
     } catch (e) {
       setError(textoDe(e))
       setEnviando(false)
@@ -129,7 +131,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
         className="flex flex-wrap items-start gap-5"
         onSubmit={(e) => {
           e.preventDefault()
-          if (d.nombre.trim() && d.modelo) void crear()
+          if (d.nombre.trim() && d.modelo && !(dos.si && !dos.cuerpo)) void crear()
         }}
       >
         <div className="flex min-w-0 flex-[3_1_460px] flex-col gap-5">
@@ -175,10 +177,11 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
             <Dicho>{op.impedimento}</Dicho>
           ) : op.constructores.length ? (
             <>
-              <QuienConstruye quienes={op.constructores} valor={d.modelo} alElegir={(modelo) => setD({ ...d, modelo })} />
+              <QuienConstruye quienes={op.constructores} valor={d.modelo} alElegir={(modelo) => setD({ ...d, modelo })} leyenda={dos.si ? tr('pantalla-equipo.elegir.a') : undefined} />
+              <OpcionDosIa d={dos} />
               <p className="pt-4 text-sm text-muted-foreground">{tr('pantalla-crear.formulario.aviso')}</p>
               {error && <Dicho>{error}</Dicho>}
-              <Button type="submit" variant="primary" size="lg" className="w-full" disabled={enviando || !d.nombre.trim()}>
+              <Button type="submit" variant="primary" size="lg" className="w-full" disabled={enviando || !d.nombre.trim() || (dos.si && !dos.cuerpo)}>
                 <span className="truncate">{enviando ? tr('pantalla-crear.formulario.empezando') : tr('pantalla-crear.formulario.crear', { nombre: d.nombre.trim() || tr('pantalla-crear.mi_app') })}</span>
               </Button>
               <p className="text-center text-sm text-muted-foreground">{tr('pantalla-crear.formulario.demora')}</p>

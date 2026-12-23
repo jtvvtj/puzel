@@ -36,12 +36,19 @@ cuida_git() {
   for f in hooks config config.worktree modules worktrees commondir; do if [[ -e $g/$f ]]; then solo_leer "$g/$f"; fi; done
 }
 if [[ -z ${PUZEL_SOLO_LEER:-} && -n ${PUZEL_GITS:-} ]]; then while IFS= read -r g; do cuida_git "$app/$g"; done <<< "$PUZEL_GITS"; fi
+# lo que esta tarea no debe tocar se ve, pero no se puede escribir. Un enlace no se sigue
+if [[ -n ${PUZEL_NO_TOCAR:-} ]]; then
+  while IFS= read -r r; do
+    if [[ -e $app/$r && $(realpath -- "$app/$r") == "$(realpath -- "$app")/$r" ]]; then mount --bind -- "$app/$r" "$app/$r"; mount -o remount,bind,ro -- "$app/$r"; fi
+  done <<< "$PUZEL_NO_TOCAR"
+fi
 # los hallazgos de Ciberseguridad los escribe Puzel: quien arregla la app no puede borrarlos ni cambiarlos
 if [[ -d $app/.puzel/ataques && ! -L $app/.puzel && ! -L $app/.puzel/ataques ]]; then mount --bind "$app/.puzel/ataques" "$app/.puzel/ataques"; mount -o remount,bind,ro "$app/.puzel/ataques"; fi
 pon /media/casa /tmp/casa; pon /media/cache /tmp/npm; pon /media/red /tmp/red; mount -o remount,bind,ro /tmp/red
 # las conversaciones de la terminal: la carpeta personal es nueva, así que el camino hasta aquí es de fiar
 if [[ -n ${PUZEL_CONSERVA:-} ]]; then pon /media/conserva "/tmp/casa/$PUZEL_CONSERVA_EN"; fi
 unset PUZEL_CONSERVA PUZEL_CONSERVA_EN PUZEL_SOLO_LEER PUZEL_GITS
+unset PUZEL_CONSERVA PUZEL_CONSERVA_EN PUZEL_SOLO_LEER PUZEL_NO_TOCAR
 umount -l /media; mount -t tmpfs tmpfs /media
 cd "$app"
 # se sueltan los permisos del espacio de nombres: no puede desmontar lo anterior

@@ -56,7 +56,7 @@ interface Caso {
   hay: (f: string) => boolean
   otroPuzel: () => Taller
 }
-async function conDos(nombre: string, f: (x: Caso) => Promise<void>) {
+async function conDos(nombre: string, f: (x: Caso) => Promise<void>, crear = true) {
   const raiz = join(tmp, nombre)
   const bin = join(raiz, 'bin')
   mkdirSync(bin, { recursive: true })
@@ -93,8 +93,10 @@ async function conDos(nombre: string, f: (x: Caso) => Promise<void>) {
     hay: (r: string) => existsSync(join(d, r)),
   })
   try {
-    x.t.crear(base)
-    await espera(() => x.t.ver('cafe').fase === 'lista')
+    if (crear) {
+      x.t.crear(base)
+      await espera(() => x.t.ver('cafe').fase === 'lista')
+    }
     await f(x)
   } finally {
     for (const t of abiertos) await t.cerrarTodo()
@@ -307,4 +309,77 @@ it('las rutas piden la llave, validan, y borrar la app borra su cuaderno', () =>
   } finally {
     server.close()
   }
+}), 60_000)
+
+it('los datos y las claves que no se deben tocar: aunque Git los ignore, la IA no puede cambiarlos', () => conDos('ignorado', async (x) => {
+  const pon = (f: string, t: string) => (mkdirSync(join(x.d, f, '..'), { recursive: true }), writeFileSync(join(x.d, f), t))
+  pon('.env', 'CLAVE=1')
+  pon('datos/app.db', 'pedidos')
+  const intenta = `echo mala > .env; rm -rf datos; mkdir -p conf; echo x > conf/clave.db; ${escribe('src/uno.txt')}`
+  x.a({ plan: [tarea('uno', { noTocar: ['.env', 'datos', '**/clave.db'] })], hacer: { 1: `if [ -e intento ]; then ${escribe('src/uno.txt')}; else touch intento; ${intenta}; fi; ${di('claude', 'listo')}` } })
+  await empezar(x)
+  const e = await x.hasta(quieto)
+  expect([readFileSync(join(x.d, '.env'), 'utf8'), readFileSync(join(x.d, 'datos/app.db'), 'utf8'), x.hay('conf/clave.db')]).toEqual(['CLAVE=1', 'pedidos', false])
+  // el encierro no lo dejó escribir en los que ya estaban; el nuevo se quitó, y ese intento no contó
+  expect(e.tareas[0].intentos[0]).toMatchObject({ final: 'toco_prohibido' })
+  expect(e.tareas[0].intentos[0].archivos).toContain('conf/clave.db')
+  if (!process.env.PUZEL_SIN_ENCIERRO) expect(e.tareas[0].intentos[0].archivos).not.toContain('.env')
+}), 60_000)
+
+it('crear entre dos: la primera tarea arma la base, un corte la deja vacía de nuevo, y la otra la termina', () => conDos('nueva', async (x) => {
+  const { url, llave, server } = await servirTaller(x.t)
+  const pedir = async (ruta: string, body?: object) => {
+    const r = await fetch(`${url}${ruta}`, { method: body ? 'POST' : 'GET', headers: { 'x-puzel-llave': llave }, body: body && JSON.stringify(body) })
+    return [r.status, (await r.json()) as any] as const
+  }
+  const { a, b } = DOS
+  const pide = { ...base, ...a, equipo: { b } }
+  try {
+    const op = (await pedir('/opciones'))[1]
+    const cupo = (m: string) => op.constructores.find((q: any) => q.modelo === m).cupo
+    expect([cupo('opus') === cupo('haiku'), cupo('opus') === cupo(b.modelo), op.tope]).toEqual([true, false, x.t.ajustes().tope])
+    // nada a medias si algo no calza
+    for (const malo of [{ ...pide, equipo: { b: a } }, { ...pide, equipo: { b, tope: 0 } }, { ...pide, equipo: {} }, { ...pide, equipo: { b, forma: 'orquestacion' } }, { ...pide, base: 'a/b' }]) expect((await pedir('/apps', malo))[0]).toBe(400)
+    expect(x.t.lista()).toEqual([])
+    x.a({ plan: [tarea('base'), tarea('página')], hacer: { 1: `mkdir -p src; echo a > src/a.txt; ${corte('claude')}` } })
+    x.b({ hacer: { 1: `test ! -e src/a.txt && ${arma}; ${escribe('src/b.txt')}`, 2: escribe('src/dos.txt') } })
+    const [codigo, p] = await pedir('/apps', pide)
+    expect([codigo, p.id, p.equipo.estado, p.cambios]).toEqual([201, 'cafe', 'planificando', []])
+    await x.hasta(quieto)
+    // esperando que la apruebe: no es una app lista, ni una que falló
+    expect((await pedir('/apps'))[1][0]).toMatchObject({ fase: 'detenida', hecha: false, error: '', equipo: { estado: 'por_aprobar', andando: false, de: 2 } })
+    await pedir('/apps/cafe/equipo/aprobar', {})
+    // mientras trabajan se ve trabajando también entre un turno y otro
+    const fases = new Set<string>()
+    const e = await x.hasta((y) => (y.andando && fases.add(x.t.ver('cafe').fase), quieto(y)))
+    expect([...fases].filter((f) => f !== 'trabajando' && f !== 'probando')).toEqual([])
+    expect([e.estado, e.nueva, estados(e)]).toEqual(['esperando', true, ['sin_revisar', 'sin_revisar']])
+    expect(e.tareas[0].intentos.map((i: any) => [i.quien, i.final])).toEqual([['a', 'sin_cupo'], ['b', 'bien']])
+    expect([x.hay('src/a.txt'), x.hay('src/b.txt'), x.t.ver('cafe').hecha, x.t.ver('cafe').fase]).toEqual([false, true, true, 'lista'])
+    expect(x.pedido()).toContain('Se está creando una app nueva')
+    // el pedido largo que arma Puzel no aparece como si lo hubiera escrito la persona
+    expect(x.t.charla('cafe').filter((m) => m.de === 'tu')).toEqual([])
+  } finally {
+    server.close()
+  }
+}, false), 60_000)
+
+it('«Seguir» con dos: parte de lo que quedó a medias. Y una tarea se puede tomar, cambiar y dar por hecha', () => conDos('seguir', async (x) => {
+  await expect(x.m.empezar('cafe', { ...DOS, seguir: true })).rejects.toThrow('pendiente')
+  ;(x.t as any).guardar('cafe', { aMedias: 'Agrega un mapa' })
+  x.a({ plan: [tarea('uno'), tarea('dos'), tarea('tres')], hacer: { 2: escribe('src/dos.txt'), 3: escribe('src/tres.txt') } })
+  await x.m.empezar('cafe', { ...DOS, seguir: true })
+  const plan = await x.hasta(quieto)
+  expect(plan.pedido).toBe('Agrega un mapa')
+  const como = { titulo: 'dos', que: 'Otra cosa', comoSeSabe: 'se ve' }
+  expect(() => x.m.cambiar('cafe', { tarea: 2, ...como })).toThrow()
+  x.m.marcar('cafe', { tarea: 1, como: 'mia' })
+  x.m.aprobar('cafe', {})
+  let e = await x.hasta(quieto)
+  // hizo las otras y paró: queda la de la persona
+  expect([e.estado, e.motivo, e.porque.includes('uno'), estados(e)]).toEqual(['pausada', { clave: 'te_toca', tarea: 1 }, true, ['por_hacer', 'aprobada', 'aprobada']])
+  expect(() => x.m.cambiar('cafe', { tarea: 2, ...como })).toThrow()
+  x.m.marcar('cafe', { tarea: 1, como: 'aprobada' })
+  e = await x.hasta(quieto)
+  expect([e.estado, e.tareas[0].porPersona, x.pedido().includes('Agrega un mapa')]).toEqual(['terminada', true, true])
 }), 60_000)

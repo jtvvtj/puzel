@@ -111,13 +111,15 @@ export function correr(dir: string, args: string[], o: Opciones = {}): Salida {
   return correrEn(dir, g.gitDir, args, o)
 }
 export function correrEn(dir: string, gitDir: string, args: string[], o: Opciones = {}): Salida {
-  const base = ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'protocol.ext.allow=never', '-c', 'core.pager=cat', '-c', 'submodule.recurse=false', '-c', 'diff.ignoreSubmodules=all', '-c', `safe.directory=${dir}`]
+  const base = ['-c', 'core.hooksPath=/dev/null', '-c', 'core.fsmonitor=false', '-c', 'protocol.ext.allow=never', '-c', 'core.pager=cat', '-c', 'submodule.recurse=false', '-c', 'diff.ignoreSubmodules=all', '-c', 'advice.graftFileDeprecated=false', '-c', `safe.directory=${dir}`]
   const sinPersona = ['-c', 'core.symlinks=false', '-c', 'core.autocrlf=false', '-c', 'gc.auto=0', '-c', 'core.attributesFile=/dev/null', '-c', 'commit.gpgsign=false', '-c', 'user.name=Puzel', '-c', 'user.email=puzel@localhost']
   const env: Record<string, string | undefined> = o.persona
     ? { ...process.env, GIT_DIR: gitDir, GIT_WORK_TREE: dir, GIT_TERMINAL_PROMPT: '0', GIT_PAGER: 'cat', LC_ALL: 'C', GIT_EDITOR: 'true', GIT_ASKPASS: '', SSH_ASKPASS: '' }
     : { PATH: process.env.PATH, HOME: '/nonexistent', GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null', GIT_DIR: gitDir, GIT_WORK_TREE: dir, GIT_TERMINAL_PROMPT: '0', LC_ALL: 'C' }
   for (const k of ['GIT_INDEX_FILE', 'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES', 'GIT_NAMESPACE', 'GIT_CONFIG_COUNT', 'GIT_CONFIG_PARAMETERS']) delete env[k]
   if (!o.persona) delete env.GIT_ASKPASS
+  // una IA puede dejar en el Git de la app un «usa este objeto en vez de aquel», y lo que se compara no sería lo que hay
+  Object.assign(env, { GIT_NO_REPLACE_OBJECTS: '1', GIT_GRAFT_FILE: '/dev/null' })
   if (o.indice) env.GIT_INDEX_FILE = o.indice
   Object.assign(env, o.env)
   const r = spawnSync('git', [...base, ...(o.persona ? [] : sinPersona), ...args], { cwd: dir, input: o.entrada === undefined ? undefined : Buffer.from(o.entrada, 'utf8'), encoding: 'buffer', maxBuffer: 256 * 1024 * 1024, timeout: o.timeout ?? 120_000, env: env as NodeJS.ProcessEnv })

@@ -5,7 +5,7 @@ import { isIP } from 'node:net'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, nativeTheme, net, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
+import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, MessageChannelMain, nativeImage, nativeTheme, net, powerSaveBlocker, protocol, screen, session, shell, utilityProcess, Notification, Tray, type IpcMainEvent, type IpcMainInvokeEvent, type UtilityProcess } from 'electron'
 import { buscar, poner } from './actualizar'
 import { rutaParaLinux } from './rutas'
 import { abrirSalida, esPublica } from '../../../packages/puzel/src/salida-red'
@@ -18,6 +18,7 @@ import { idiomaDe, texto, TEXTOS } from './textos'
 import { Arranque, dondeCorre, separaError, type PasoId } from './arranque'
 import { Reencendido } from './reencendido'
 import { vigilarEspacio } from './espacio'
+import { Despierto } from './despierto'
 
 const AQUI = __dirname
 /** El idioma que ve la persona en los avisos y diálogos del programa. */
@@ -114,6 +115,8 @@ function esconde() {
   bandeja.on('click', muestra)
   principal?.hide()
 }
+const vela = new Despierto(powerSaveBlocker)
+ipcMain.on('despierto', (e, si) => esPuzel(e) && de(e) === principal && vela.poner(si === true))
 const frase = (t: unknown) => String(t ?? '').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 140)
 ipcMain.on('ocupado', (e, x) => esPuzel(e) && de(e) === principal && ((ocupado = Array.isArray(x) ? x.slice(0, 20).map(frase) : []), void devuelveTerminales()))
 ipcMain.on('avisar', (e, t) => {
@@ -345,6 +348,7 @@ function apagaMotor(): Promise<unknown> {
   const viejo = motor
   motor = sabe = null
   abiertas.clear()
+  vela.poner(false)
   return (apagado = Promise.all([apagado, viejo?.apaga()]))
 }
 /** En Mac: cómo se arma la máquina Linux (la escribe el programa la primera vez). */
@@ -561,6 +565,9 @@ void app.whenReady().then(async () => {
   terminales()
   // el fondo de la página de arranque, para que no se vea otro color antes de que se pinte
   principal = ventana(null, { width: 1440, height: 900, backgroundColor: nativeTheme.shouldUseDarkColors ? '#1e1f22' : '#f7f8fa' })
+  // una página que se va o se cae ya no puede soltarlo: la nueva lo pide de nuevo si hace falta
+  principal.webContents.on('did-start-navigation', (e) => e.isMainFrame && !e.isSameDocument && vela.poner(false))
+  principal.webContents.on('render-process-gone', () => vela.poner(false))
   partida({})
   void parte()
   // poco espacio en el disco del sistema: se avisa, sin detener ni borrar nada

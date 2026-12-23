@@ -18,6 +18,9 @@ export const QUIEN = { name: 'puzel', title: 'Puzel', version: '1' }
 /** El encierro es el de Puzel: Codex no arma otro adentro. */
 export const CAJA = { type: 'externalSandbox', networkAccess: 'enabled' } as const
 
+/** Codex mira el código con comandos, y no se le pueden quitar: cuando solo viene a leer, llega únicamente a los servidores de su modelo. */
+export const RED_CODEX = ['chatgpt.com', 'api.openai.com']
+
 const casaDe = (env: NodeJS.ProcessEnv = process.env) => env.CODEX_HOME || join(env.HOME ?? homedir(), '.codex')
 
 /** pnpm no deja un enlace sino un guion de shell que llama al de Codex: se sigue hasta ese. */

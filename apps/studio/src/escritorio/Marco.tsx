@@ -1,14 +1,15 @@
 /** La ventana de Puzel: barra con tu app, riel, menú, la página, la barra de abajo y las terminales por encima de todo. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, Outlet, useNavigate } from '@tanstack/react-router'
-import { BookOpen, PanelLeftClose, PanelLeftOpen, Check, ChevronDown, Download, Eye, FileText, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Network, Plug, Plus, Puzzle, Search, ShieldCheck, SlidersHorizontal, StickyNote, Store, Terminal } from '@/components/icons'
+import { BookOpen, PanelLeftClose, PanelLeftOpen, Check, ChevronDown, Download, Eye, FileText, FlaskConical, House, LayoutGrid, LayoutTemplate, ListChecks, Monitor, Network, Plug, Plus, Puzzle, Search, ShieldCheck, SlidersHorizontal, StickyNote, Store, Terminal, UsersRound } from '@/components/icons'
 import { openPalette } from '@/components/book/overlays'
 import { Logo } from '@/components/Puzle'
 import { useArrastrarCarpeta } from '@/components/AbrirCarpeta'
 import { useMiApp } from '@/components/piezas-ui'
 import { btn, Button, Dialog, toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { avisoEquipo, enVela, teNecesita } from '@/lib/dos-ia'
+import { locale, t as tr, useT } from '@/lib/idioma'
 import { andando, ESTADO, pedir, textoDe, useMia, type Version } from '@/lib/taller'
 import { pendientes } from '@/lib/notas'
 import { dichoComputador } from '@/lib/computador'
@@ -30,7 +31,7 @@ const foco = 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline
 
 const RIEL = () => [['/', tr('pantalla-marco.riel.codigo'), Puzzle], ['/tus-apps', tr('pantalla-marco.comun.tus_apps'), LayoutGrid], ['/archivos', tr('pantalla-marco.riel.archivos'), FileText], ['buscar', tr('pantalla-marco.riel.buscar'), Search], ['/book', tr('pantalla-marco.riel.piezas'), BookOpen]] as const
 // «Terminar» junta Qué falta, Qué agregar y Publicar; «Revisar» junta Revisar, Pruebas y Código limpio
-const DE_APP = () => [['/mi/terminar', tr('pantalla-marco.menu.terminar'), ListChecks, 'falta'], ['/mi/revisar', tr('pantalla-marco.menu.revisar'), FlaskConical, ''], ['/mi/ciberseguridad', tr('pantalla-marco.menu.ciberseguridad'), ShieldCheck, ''], ['/notas', tr('pantalla-marco.menu.notas'), StickyNote, 'notas']] as const
+const DE_APP = () => [['/mi/terminar', tr('pantalla-marco.menu.terminar'), ListChecks, 'falta'], ['/mi/revisar', tr('pantalla-marco.menu.revisar'), FlaskConical, ''], ['/mi/ciberseguridad', tr('pantalla-marco.menu.ciberseguridad'), ShieldCheck, ''], ['/mi/equipo', tr('pantalla-equipo.titulo'), UsersRound, ''], ['/notas', tr('pantalla-marco.menu.notas'), StickyNote, 'notas']] as const
 const PARA_APP = () => [['/book', tr('pantalla-marco.riel.piezas'), BookOpen], ['/canvas', tr('pantalla-marco.menu.disenar'), LayoutTemplate], ['/hechas', tr('pantalla-marco.menu.hechas'), Download], ['/conexiones', tr('tienda.menu'), Store]] as const
 // «Tu computador» es una pestaña de Ajustes; la barra de abajo lleva ahí
 const DE_PUZEL = () => [['/conectar', tr('pantalla-marco.menu.conectar'), Plug], ['/ajustes', tr('pantalla-marco.menu.ajustes'), SlidersHorizontal]] as const
@@ -121,14 +122,29 @@ function useAvisos() {
   const lista = useEstados((s) => s.lista)
   const apps = useMia((s) => s.apps)
   const antes = useRef(new Map<string, boolean>())
+  const entreDos = useRef(new Set<string>())
   useEffect(() => {
     const ahora: [string, boolean, string][] = [...lista.map((e): [string, boolean, string] => [e.id, e.trabajando, e.titulo]), ...(apps ?? []).map((a): [string, boolean, string] => [`app-${a.id}`, andando(a.fase), a.nombre])]
     for (const [id, t, nombre] of ahora) {
-      if (antes.current.get(id) && !t && useAjustes.getState().avisar) pe().avisar(tr('pantalla-marco.avisos.termino', { nombre }))
+      const a = apps?.find((x) => `app-${x.id}` === id)
+      // el de dos IA dice por qué pararon: terminaron, falta aprobar, se acabó el cupo o necesitan a la persona
+      const dice = a && entreDos.current.has(id) ? avisoEquipo(a, Date.now(), tr, locale()) : tr('pantalla-marco.avisos.termino', { nombre })
+      if (antes.current.get(id) && !t && dice && useAjustes.getState().avisar) pe().avisar(dice)
       antes.current.set(id, t)
+      if (a?.equipo?.andando) entreDos.current.add(id)
+      else entreDos.current.delete(id)
     }
-    pe().ocupado(ahora.filter(([, t]) => t).map(([, , n]) => n))
+    // si van a seguir solas cuando vuelva el cupo, cerrar también corta ese trabajo
+    const esperan = (apps ?? []).filter((a) => a.equipo?.estado === 'esperando' && a.equipo.retomarSola && a.equipo.espera !== null).map((a) => a.nombre)
+    pe().ocupado([...ahora.filter(([, t]) => t).map(([, , n]) => n), ...esperan])
   }, [lista, apps])
+  // que el computador no se duerma mientras trabajan dos IA. La cuenta se rehace cada minuto: la espera puede ser larga
+  useEffect(() => {
+    const ver = () => pe().despierto(enVela(apps ?? [], Date.now()))
+    ver()
+    const reloj = setInterval(ver, 60_000)
+    return () => clearInterval(reloj)
+  }, [apps])
 }
 
 /** Al cerrar con algo trabajando, se pregunta. */
@@ -197,11 +213,18 @@ export function MarcoEscritorio({ children }: { children?: ReactNode }) {
     const r = setInterval(() => void cargar(), 2500)
     return () => clearInterval(r)
   }, [algunaAnda, cargar])
+  // las que esperan cupo siguen solas más tarde: se mira de vez en cuando
+  const algunaEspera = useMia((s) => !!s.apps?.some((a) => a.equipo?.estado === 'esperando'))
+  useEffect(() => {
+    if (!algunaEspera || algunaAnda) return
+    const r = setInterval(() => void cargar(), 20_000)
+    return () => clearInterval(r)
+  }, [algunaEspera, algunaAnda, cargar])
   useRecoger(contar)
   const notasPendientes = pendientes(useNotasDe(app?.id), () => true)
   useAvisos()
   useAvisoTermino()
-  const hayAvance = useMia((s) => !!s.apps?.some((a) => andando(a.fase) || esperaRevision(a)))
+  const hayAvance = useMia((s) => !!s.apps?.some((a) => andando(a.fase) || esperaRevision(a) || teNecesita(a.equipo)))
   const mal = partes?.filter((p) => p.bien === false).length ?? 0
   const falta = partes?.filter((p) => !p.bien).length ?? 0
   const prog = estados.map((e) => e.programa).find((p) => p === 'claude' || p === 'opencode' || p === 'codex')

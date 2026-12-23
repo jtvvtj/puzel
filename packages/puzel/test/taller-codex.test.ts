@@ -50,6 +50,11 @@ require('node:readline').createInterface({ input: process.stdin }).on('line', (l
   if (modo === 'mudo') return
   if (modo === 'cupo') return avisa('turn/completed', { turn: { status: 'failed', error: { message: 'You are out.', codexErrorInfo: 'usageLimitExceeded' } } })
   if (modo === 'cuela') return avisa('turn/completed', { turn: { status: 'failed', error: { message: 'raro ' + login.accessToken, codexErrorInfo: 'other' } } })
+  if (modo === 'planifica') {
+    const codigo = require('node:child_process').spawnSync('curl', ['-s', '-m', '5', '-o', '/dev/null', '-w', '%{http_connect}', 'https://example.com/'], { encoding: 'utf8' }).stdout
+    hecho({ type: 'agentMessage', text: JSON.stringify({ tareas: [{ titulo: 'salida ' + codigo + ' solo lee ' + !!visto.soloLee, que: 'x', noTocar: [], comoSeSabe: 'x', delicada: false, necesita: [] }] }) })
+    return avisa('turn/completed', { turn: { status: 'completed' } })
+  }
   if (modo === 'propone') {
     hecho({ type: 'agentMessage', text: JSON.stringify({ prueba: null, porque: 'solo lee: ' + !!visto.soloLee }) })
     return avisa('turn/completed', { turn: { status: 'completed' } })
@@ -240,3 +245,14 @@ it('Ciberseguridad no usa Codex aunque la app se haya hecho con él', () => conT
     server.close()
   }
 }), 30_000)
+it('en equipo, al planificar solo lee, y no llega a ningún servidor que no sea el de su modelo', () => conTaller('equipo-lee', async (t, hasta) => {
+  poner(guion('bien'))
+  poner('#!/bin/sh\nexit 1\n', 'opencode')
+  t.crear(base)
+  await hasta(quieta)
+  poner(guion('planifica'))
+  const m = await t.conEquipo()
+  await m.empezar('cafe', { a: { agente: 'codex', modelo: base.modelo }, b: { agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free' }, pedido: 'algo' })
+  await vi.waitFor(() => expect((m.ver('cafe') as any).equipo.andando).toBe(false), { timeout: 40_000 })
+  if (!process.env.PUZEL_SIN_ENCIERRO) expect((m.ver('cafe') as any).equipo.tareas.map((x: any) => x.titulo)).toEqual(['salida 403 solo lee true'])
+}), 60_000)

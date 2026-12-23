@@ -2,12 +2,15 @@
 import { nombres, t, useIdioma } from './idioma'
 import { useCallback, useEffect, useState } from 'react'
 import { create } from 'zustand'
+import type { ResumenEquipo } from './dos-ia'
 
 export type Fase = 'trabajando' | 'probando' | 'lista' | 'con_pendientes' | 'detenida' | 'fallo'
 export interface Opciones {
   tipos: { id: string; titulo: string; ejemplo: string; funciones: string[]; grandes: string[] }[]
   estilos: { id: string; titulo: string }[]
-  constructores: { agente: string; programa: string; modelo: string; titulo: string }[]
+  constructores: { agente: string; programa: string; modelo: string; titulo: string; /** de qué cupo gasta: dos iguales se acaban juntas */ cupo?: string }[]
+  /** el tope de gasto de Ajustes, en dólares */
+  tope?: number
   carpeta: string
   impedimento: string
 }
@@ -34,6 +37,8 @@ export interface Resumen {
   origen?: { repo: string }
   /** se detuvo a esperar a la persona: «copia» (mirar la copia y decir si se arregla) o «gasto» (llegó al tope) */
   pausa?: string
+  /** el trabajo de dos IA de esta app, si tiene o tuvo uno */
+  equipo?: ResumenEquipo | null
   detalles: Detalle[]
   /** mientras trabaja: en qué paso va, de cuántos, y cuánto falta («faltan ~5 min aprox.») */
   avance?: { proceso: string; n: number; de: number; falta: string; minutos: number | null } | null

@@ -65,6 +65,8 @@ const tarea = z.strictObject({
   devuelta: z.string().optional(),
   /** la dio por buena la persona */
   porPersona: z.boolean().optional(),
+  /** la está haciendo la persona: ninguna IA la toma */
+  mia: z.boolean().optional(),
 })
 const estadoCupo = z.strictObject({
   usado: z.number().optional(),
@@ -76,11 +78,13 @@ const estadoCupo = z.strictObject({
   /** cuándo se cortó, si se supo así */
   corte: z.number().optional(),
 })
-const motivo = z.enum(['persona', 'gasto', 'turnos', 'trabada', 'plan', 'reinicio', 'ocupada', 'error'])
+const motivo = z.enum(['persona', 'gasto', 'turnos', 'trabada', 'plan', 'reinicio', 'ocupada', 'te_toca', 'error'])
 const cuaderno = z.strictObject({
   equipo: z.literal(1),
   app: z.string(),
   pedido: z.string().min(1),
+  /** la app se arma desde cero: todavía no había nada que compilara */
+  nueva: z.boolean(),
   forma: z.enum(['rotacion', 'orquestacion']),
   a: ia,
   b: ia,
@@ -98,7 +102,7 @@ const cuaderno = z.strictObject({
   cupo: z.strictObject({ a: estadoCupo.nullable(), b: estadoCupo.nullable() }),
   /** cuándo volver a intentar (null: no se sabe) */
   espera: z.number().nullable(),
-  /** la última medida buena: contra ella se ve si algo empeoró */
+  /** la última medida buena: contra ella se ve si algo empeoró (en una app nueva no: crece por partes) */
   buena: medida,
   costo: z.number().nonnegative(),
   /** hasta qué costo se puede llegar sin preguntar de nuevo */
@@ -173,9 +177,9 @@ export function olvidarCuaderno(raiz: string, id: string) {
   for (const f of [archivoDe(raiz, id), copiaDe(raiz, id)]) rmSync(f, { force: true })
 }
 
-export function nuevoCuaderno(x: { app: string; pedido: string; a: IA; b: IA; opciones: Cuaderno['opciones']; buena: Medida; ahora: number }): Cuaderno {
+export function nuevoCuaderno(x: { app: string; pedido: string; nueva?: boolean; a: IA; b: IA; opciones: Cuaderno['opciones']; buena: Medida; ahora: number }): Cuaderno {
   return {
-    equipo: 1, app: x.app, pedido: x.pedido, forma: 'rotacion', a: x.a, b: x.b, opciones: x.opciones,
+    equipo: 1, app: x.app, pedido: x.pedido, nueva: !!x.nueva, forma: 'rotacion', a: x.a, b: x.b, opciones: x.opciones,
     estado: 'planificando', motivo: null, forzada: false, tareas: [], plan: [], planPerdonados: 0, enCurso: null,
     cupo: { a: null, b: null }, espera: null, buena: x.buena, costo: 0, hastaCosto: x.opciones.tope, tokens: 0, turnos: 0, hastaTurnos: 10,
     creado: x.ahora, cambiado: x.ahora,

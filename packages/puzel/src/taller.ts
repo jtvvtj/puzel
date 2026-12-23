@@ -21,7 +21,7 @@ import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servici
 import { codigoDe, enlacesDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
-import { entradaCodex, fallaCodex, modelosCodex } from './codex'
+import { entradaCodex, fallaCodex, modelosCodex, RED_CODEX } from './codex'
 import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
 import { explicarFalla, sinSecretos, sumarRegistro } from './falla-asistente'
@@ -48,8 +48,9 @@ import { correr as correrGit, GitError } from './git'
 import * as L from './linea-tiempo'
 import { fijasQueVolvieron } from './ciber/repetir'
 import { conMisReglas, NoSeGuarda, olvidarApp, RESERVADOS } from './mis-reglas/datos'
-import { archivosEntre, asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, diferenciaEntre, renglonesNuevos, reponerPunto, fotoDe, guardarVersion, versiones, volverA, type CambioConfigIA } from './versiones'
+import { archivosDeVersion, archivosEntre, asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, diferenciaEntre, renglonesNuevos, reponerPunto, fotoDe, guardarVersion, versiones, volverA, type CambioConfigIA } from './versiones'
 import type { IA } from './equipo/cuaderno'
+import { cuidar } from './equipo/cuidado'
 import type { FinTurno, Manos, MotorEquipo } from './equipo/motor'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
@@ -112,7 +113,7 @@ export function etapasDe(p: { base?: unknown; origen?: unknown; tipo: string }):
 /** Qué está haciendo la IA en este turno. */
 type Etapa = 'crear' | 'cambiar' | 'textos' | 'conectar' | 'arreglar' | 'equipo'
 /** Un turno de dos IA en equipo (equipo/motor.ts): qué IA, si solo mira, y a quién se le cuenta cómo terminó. */
-interface Turno { ia: IA; soloLeer: boolean; alPartir: (pid: number) => void; alDecir: (linea: string) => void; fin: (f: FinTurno) => void }
+interface Turno { ia: IA; soloLeer: boolean; /** lo de la app que ve y no puede cambiar */ noTocar: string[]; alPartir: (pid: number) => void; alDecir: (linea: string) => void; fin: (f: FinTurno) => void }
 export interface Mensaje { de: 'tu' | 'puzel'; texto: string; cuando: string; /** versión con que quedó la app después de este mensaje */ version?: string }
 export type Fase = 'trabajando' | 'probando' | 'lista' | 'con_pendientes' | 'detenida' | 'fallo'
 export interface Proyecto {
@@ -192,6 +193,9 @@ export interface NuevaApp {
 const limpioVarias = (x: unknown, largo = 4000) => String(x ?? '').replace(/\x1b\[[0-9;]*m/g, '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(-largo)
 const limpio = (x: unknown, largo: number) => String(x ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, largo)
 export const slug = (nombre: string) => fold(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'mi-app'
+
+/** De qué cupo gasta. Claude y Codex: uno por cuenta, con cualquier modelo. En OpenCode depende del servicio y de si es gratis. */
+export const cupoDe = (x: IA) => (x.agente === 'opencode' ? `${x.modelo.split('/')[0]} ${cobroDe(x.agente, x.modelo)}` : x.agente)
 
 export class Aviso extends Error {
   /** lo técnico (lo que dijo el programa), para quien quiera verlo: la pantalla lo muestra plegado */
@@ -348,7 +352,8 @@ export class Taller {
       tipos: Object.entries(QUE_HACER).map(([id, t]) => ({ id, titulo: t.titulo, ejemplo: t.ejemplo, funciones: FUNCIONES()[id]?.funciones.map(([n]) => n) ?? [], grandes: FUNCIONES()[id]?.apps.map(([n]) => n) ?? [] })),
       estilos: Object.entries(ESTILOS).map(([id, e]) => ({ id, titulo: e.titulo })),
       // primero lo gratis: es lo que queda elegido si la persona solo aprieta «Crear»
-      constructores: this.ofrecidas().flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, programa: AGENT_LABEL[a], modelo: m.id, titulo: m.titulo }))),
+      constructores: this.ofrecidas().flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, programa: AGENT_LABEL[a], modelo: m.id, titulo: m.titulo, cupo: cupoDe({ agente: a, modelo: m.id }) }))),
+      tope: this.ajustes().tope,
       pasos: PASOS,
       carpeta: this.raiz,
       // sin aislar no se lanza: la página lo dice antes de que la persona responda todo
@@ -462,10 +467,11 @@ export class Taller {
   apps() {
     const ps = this.lista()
     const h = this.historia(ps)
-    return ps.map(({ tiempos, ...p }) => ({ ...p, avance: avanceDe({ ...p, tiempos }, h, etapasDe(p).map((e) => e.paso)) }))
+    // entre dos IA no hay pasos fijos: lo que falta lo dice su lista de tareas
+    return ps.map(({ tiempos, ...p }) => ({ ...this.aLaVista(p), avance: this.enEquipo.has(p.id) ? null : avanceDe({ ...p, tiempos }, h, etapasDe(p).map((e) => e.paso)) }))
   }
   ver(id: string) {
-    const p = this.leer(id)
+    const p = this.aLaVista(this.leer(id))
     this.mirarCarpeta(id)
     const v = this.vistas.get(id)
     const est = readEstado(this.dir(id))
@@ -477,7 +483,7 @@ export class Taller {
       carpeta: this.dir(id),
       pasos: p.base || p.origen ? PASOS_BASE : PASOS,
       etapas: etapasDe(p),
-      avance: andando ? avanceDe(p, this.historia(this.lista()), etapasDe(p).map((e) => e.paso)) : null,
+      avance: andando && !this.enEquipo.has(id) ? avanceDe(p, this.historia(this.lista()), etapasDe(p).map((e) => e.paso)) : null,
       cobro: cobroDe(p.agente, p.modelo),
       avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando && p.agente !== 'codex' ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
       conserva: p.base ? this.queConserva(id) : null,
@@ -916,7 +922,8 @@ export class Taller {
     this.inventarioDe(id, a, 'recuperar')
     const nueva = versiones(this.raiz, id)[0]
     if (nueva) this.inventarioDe(id, nueva.id, 'guardar')
-    if (paquetes) {
+    // una app nueva puede volver a la carpeta vacía: ahí no hay nada que instalar
+    if (paquetes && existsSync(join(d, 'package.json'))) {
       if (!paquetesSanos(d)) throw new Aviso(tr('taller.aviso.paquetes_desconocidos'))
       await this.instalarPaquetes(d)
     }
@@ -1114,16 +1121,19 @@ export class Taller {
     guardarInventario(this.aparte(id), inv)
   }
 
-  crear(datos: Record<string, unknown>): Proyecto {
+  /** `lanzar: false`: queda todo anotado y no parte ninguna IA (la llevan dos, equipo/rutas.ts). */
+  crear(datos: Record<string, unknown>, lanzar = true): Proyecto {
+    if (datos.base && !lanzar) throw new Aviso(tr('equipo.aviso.primero_terminar'))
     if (datos.base) return this.partir(datos)
     const n = validar(datos)
     if (!sePuedeAislar()) throw new Aviso(noAisla())
     this.exige(n.agente)
+    if (!lanzar && this.trabajos.size >= 2) throw new Aviso(tr('taller.aviso.dos_apps'))
     const p = this.nueva(n, n.tipo)
     const pedido = armarPedido(n)
     updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = [pedido]))
     this.guardar(p.id, { proceso: 'crear' })
-    void this.lanzar(p.id, pedido, 'crear')
+    if (lanzar) void this.lanzar(p.id, pedido, 'crear')
     return p
   }
   private nueva(n: NuevaApp, tipo: Tipo): Proyecto {
@@ -1575,6 +1585,19 @@ export class Taller {
     const { reglas, detalles } = this.leer(id)
     return { reglas: reglas ? { cumple: reglas.cumple, total: reglas.total } : null, detalles: detalles.length }
   }
+  /** Lo que «Seguir» haría, dicho como un pedido para dos IA. '' si no hay nada, o si es una copia que todavía se está conectando. */
+  private pendiente(p: Proyecto): string {
+    if (p.aMedias) return p.aMedias
+    if (!p.hecha) return p.base || p.origen ? '' : (readEstado(this.dir(p.id))?.pedidos[0] ?? '')
+    const faltan = [...p.detalles.map((x) => `${x.donde}: ${x.que}`), ...this.ver(p.id).pendientes.map((x) => `Regla de calidad ${x.n}: ${x.regla}`)]
+    return faltan.length ? `Puzel revisó la app y encontró esto. Arréglalo, sin rehacer ni quitar nada:\n${faltan.slice(0, 60).map((x) => `- ${x}`).join('\n')}` : ''
+  }
+  /** Entre un turno y otro no hay ningún programa andando, pero para la persona el trabajo sigue. */
+  private aLaVista<P extends Proyecto>(p: P) {
+    const equipo = this.equipo?.resumen(p.id) ?? null
+    const sigue = this.enEquipo.has(p.id)
+    return { ...p, equipo, ...(sigue && p.fase !== 'trabajando' && p.fase !== 'probando' ? { fase: 'trabajando' as Fase, ahora: tr('taller.ahora.compruebo_resultado') } : {}) }
+  }
   protected manos(): Manos {
     const errores = (salida: string) => limpioVarias(salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 25).join('\n') || salida, 3000)
     const compilar = async (id: string) => {
@@ -1587,7 +1610,7 @@ export class Taller {
       raiz: this.raiz,
       app: (id) => {
         const p = this.leer(id)
-        return { nombre: p.nombre, hecha: p.hecha, abierta: !!p.abierta, costo: p.costo, tokens: p.tokens, medida: this.medidaDe(id) }
+        return { nombre: p.nombre, hecha: p.hecha, pendiente: () => this.pendiente(p), abierta: !!p.abierta, ahora: p.ahora, costo: p.costo, tokens: p.tokens, medida: this.medidaDe(id) }
       },
       exigir: (x) => {
         const { agente, modelo } = (x ?? {}) as { agente: AgentName; modelo: string }
@@ -1596,8 +1619,7 @@ export class Taller {
         this.exige(agente)
         return { agente, modelo }
       },
-      // Claude y Codex: un cupo por cuenta, con cualquier modelo. En OpenCode depende del servicio y de si es gratis
-      mismoCupo: (a, b) => a.agente === b.agente && (a.agente !== 'opencode' || (a.modelo.split('/')[0] === b.modelo.split('/')[0] && cobroDe(a.agente, a.modelo) === cobroDe(b.agente, b.modelo))),
+      mismoCupo: (a, b) => cupoDe(a) === cupoDe(b),
       nombreIA: (x) => `${AGENT_LABEL[x.agente]} ${MODELOS[x.agente]?.find((m) => m.id === x.modelo)?.titulo.split(/[,，]/)[0] ?? x.modelo}`.slice(0, 40).trim(),
       topeNormal: () => this.ajustes().tope,
       libre: (id) => !this.trabajos.has(id) && !this.ocupados.has(id) && !this.vigia.ocupada(id).length,
@@ -1606,18 +1628,23 @@ export class Taller {
         this.enEquipo.delete(id)
         if (ajeno) return
         const p = this.leer(id)
-        this.guardar(id, { fase: p.detalles.length || (p.reglas && p.reglas.cumple < p.reglas.total) ? 'con_pendientes' : 'lista', ahora: '', lento: false, error: '', aMedias: '', pausa: '' })
+        this.guardar(id, { fase: !p.hecha ? 'detenida' : p.detalles.length || (p.reglas && p.reglas.cumple < p.reglas.total) ? 'con_pendientes' : 'lista', ahora: '', lento: false, error: '', aMedias: '', pausa: '' })
       },
-      empezar: (id, pedido) => {
+      empezar: (id, dijo) => {
         this.libre(id)
-        this.anotar(id, 'tu', pedido)
-        this.guardar(id, { porAceptar: null, antesDe: '', arregloDesde: 0, cambios: [...this.leer(id).cambios, limpio(pedido, 2000)].slice(-50) })
+        this.anotar(id, 'tu', dijo)
+        this.guardar(id, { porAceptar: null, antesDe: '', arregloDesde: 0, cambios: [...this.leer(id).cambios, ...(dijo ? [limpio(dijo, 2000)] : [])].slice(-50) })
+      },
+      cuidar: async (id, v, noTocar) => {
+        // al cerrarse, la app termina de escribir sus datos: eso no lo hizo la IA
+        await this.cerrar(id)
+        return cuidar(this.dir(id), noTocar.length ? archivosDeVersion(this.raiz, id, v) : new Set(), noTocar)
       },
       lanzar: (id, ia, pedido, o) =>
         new Promise<FinTurno>((ok) => {
           const p = this.leer(id)
           this.guardar(id, { proceso: 'cambiar', paso: 2, ahora: tr('taller.ahora.leo_pediste'), pausa: '', tope: p.costo + o.queda, vueltas: 99 })
-          this.lanzarla(id, pedido, 'equipo', { ia, soloLeer: o.soloLeer, alPartir: o.alPartir, alDecir: o.alDecir, fin: ok }).then(
+          this.lanzarla(id, pedido, 'equipo', { ia, soloLeer: o.soloLeer, noTocar: o.noTocar, alPartir: o.alPartir, alDecir: o.alDecir, fin: ok }).then(
             () => {
               // no alcanzó a partir: la detuvieron mientras se preparaba, o no se pudo encerrar
               if (this.trabajos.has(id)) return
@@ -1733,7 +1760,7 @@ export class Taller {
     try {
       // primero la sesión: si falta no se arma nada, y si se renovó, el encierro ya conoce el pase nuevo para ocultarlo
       if (agente === 'codex') entrega = `${JSON.stringify({ entrada: await entradaCodex(), modelo, pedido, ...(soloLeer ? {} : { instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) }) })}\n`
-      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, soloLeer ? { soloLeer } : {})
+      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, soloLeer ? { soloLeer, ...(agente === 'codex' ? { solo: RED_CODEX } : {}) } : { noTocar: turno?.noTocar })
     } catch (x) {
       if (!sigueEnPie()) return
       return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })
@@ -1927,7 +1954,7 @@ export class Taller {
       if (q.base && v) await this.compararConCopia(id, v).catch(() => {})
       // la persona mira el antes y el después y decide
       if (!fallo && p.aMedias && q.antesDe && v && v !== q.antesDe) this.guardar(id, { porAceptar: { antes: q.antesDe, ahora: v } })
-      if (!fallo && !p.cambios.length && q.costo && !q.arregloDesde) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
+      if (!fallo && !p.cambios.length && q.costo && !q.arregloDesde && !this.enEquipo.has(id)) anotarMedida(this.raiz, { tipo: q.tipo, base: !!q.base, modelo: q.modelo, paginas: q.base?.paginas ?? 0, costo: q.costo })
       return this.guardar(id, { ...cierre, error: fallo || (sinPruebas ? tr('taller.aviso.sin_pruebas') : ''), reglas: reglasP, fase: bien ? 'lista' : 'con_pendientes' })
     } catch (e) {
       return this.guardar(id, { ...cierre, fase: 'con_pendientes', error: fallo || limpio(e instanceof Error ? e.message : e, 400) })
@@ -2315,9 +2342,10 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
     const m = /^\/apps\/([a-z0-9-]+)(?:\/([a-z]+(?:-[a-z]+)?))?$/.exec(ruta)
     void (async () => {
       const GET = req.method === 'GET'
+      const crear = async (x: Record<string, unknown>) => (x.equipo ? (await import('./equipo/rutas')).crearEntreDos(t, x) : t.crear(x))
       if (GET && ruta === '/opciones') return json(200, t.opciones())
       if (GET && ruta === '/apps') return json(200, t.apps())
-      if (req.method === 'POST' && ruta === '/apps') return json(201, t.crear(await cuerpo(req)))
+      if (req.method === 'POST' && ruta === '/apps') return json(201, await crear(await cuerpo(req)))
       if (GET && m && !m[2]) return json(200, t.ver(m[1]!))
       const q = new URL(req.url ?? '/', 'http://x').searchParams
       if (GET && ruta === '/hechas') return json(200, hechas((q.get('q') ?? '').slice(0, 200), q.get('tipo') ?? '', Math.max(0, Number(q.get('desde')) || 0), q.get('camino') === 'conecta' || q.get('camino') === 'abre' ? q.get('camino') as 'conecta' | 'abre' : ''))
@@ -2362,7 +2390,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
         return json(200, await rutasRevisionAws(t, m[1]!, GET, GET ? Object.fromEntries(q) : await cuerpo(req)))
       }
       // dos IA en equipo (equipo/rutas.ts)
-      const eq = /^\/apps\/([a-z0-9-]+)\/equipo(?:\/(empezar|aprobar|seguir|pausar|pasar|detener|marcar))?$/.exec(ruta)
+      const eq = /^\/apps\/([a-z0-9-]+)\/equipo(?:\/(empezar|aprobar|seguir|pausar|pasar|detener|marcar|cambiar))?$/.exec(ruta)
       if (eq && (eq[2] ? req.method === 'POST' : GET)) {
         const { rutasEquipo } = await import('./equipo/rutas')
         return json(200, await rutasEquipo(t, eq[1]!, eq[2] ?? '', GET ? {} : await cuerpo(req, 200_000)))

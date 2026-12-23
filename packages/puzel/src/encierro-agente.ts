@@ -116,7 +116,7 @@ export interface Encerrado {
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; /** partes de la carpeta en las que no puede escribir (rutas desde ella; las que no existan se saltan) */ noTocar?: string[]; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(noAisla())
   // la sesión de Codex no va en archivos ni variables: se le entrega por su entrada (codex.ts)
   const codex = agente === 'codex' ? programaCodex() : null
@@ -171,6 +171,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       PUZEL_CASA_REAL: homedir(),
       ...(o.soloLeer ? { PUZEL_SOLO_LEER: '1' } : {}),
       ...(git?.gits.length ? { PUZEL_GITS: git.gits.join('\n') } : {}),
+      ...(o.noTocar?.length ? { PUZEL_NO_TOCAR: o.noTocar.join('\n') } : {}),
       ...(o.conserva ? { PUZEL_CONSERVA: o.conserva.de, PUZEL_CONSERVA_EN: o.conserva.en } : {}),
       ...(o.terminal ? { TERM: 'xterm-256color', COLORTERM: 'truecolor', TERM_PROGRAM: 'Puzel', LANG: process.env.LANG ?? 'C.UTF-8' } : { TERM: 'dumb' }),
       npm_config_cache: '/tmp/npm',

@@ -38,6 +38,7 @@ Es un solo computador, así que sirve para comparar y no como promesa. La prueba
 | Íconos y letras | Se ven puestos en tu app al instante, sin IA |
 | Probar un cambio | Lo hace en una copia. Comparas el antes y el después, y decides |
 | Versiones | Volver a cualquier momento, sin perder pedidos ni cuentas |
+| Dos IA | Un trabajo largo entre dos IA: si a una se le acaba el cupo, sigue la otra ([guía](dos-ia.md)) |
 | Ciberseguridad | Comprueba las reglas de tu tipo de app y, si lo autorizas, prueba una copia con agentes de IA |
 | Mi computador | Qué falta instalar. «Arreglarlo» deja el comando escrito en la terminal, y tú lo envías |
 

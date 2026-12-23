@@ -1,13 +1,14 @@
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { loLlevaOtro, soltarCandado, tomarCandado } from '../src/equipo/candado'
 import { archivoDe, CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, type Cuaderno, type Final, type Intento } from '../src/equipo/cuaderno'
+import { cuidar } from '../src/equipo/cuidado'
 import { deGo, delAvisoClaude, delCodex, delUsoClaude, leerCupo } from '../src/equipo/cupo'
 import { aplicar, decidir, type Evento } from '../src/equipo/director'
-import { esDelicada, leerPlan, leerTareas, leerVeredicto, prohibidos } from '../src/equipo/pedidos'
+import { calza, esDelicada, leerPlan, leerTareas, leerVeredicto, prohibidos } from '../src/equipo/pedidos'
 
 afterEach(() => (vi.unstubAllEnvs(), vi.unstubAllGlobals()))
 const V = (n: number) => n.toString(16).padStart(40, '0')
@@ -250,4 +251,62 @@ it('un solo Puzel lleva cada app, y si murió se cierra la IA que dejó', async 
     h.kill('SIGKILL')
   }
   soltarCandado(raiz, 'cafe')
+})
+
+it('los comodines de «no tocar» calzan bien, y ninguno deja a Puzel calculando', () => {
+  const si = [['datos/a.db', 'datos'], ['pagos/x.ts', '**/pagos'], ['src/a/pagos/x.ts', '**/pagos'], ['src/a/b.ts', 'src/**.ts'], ['src/b.ts', 'src/**/*.ts'], ['src/a/c/b.ts', 'src/**/*.ts'], ['.env.local', '.env*'], ['a/b', 'a/*'], ['ñandú/a', 'ñand*']]
+  const no = [['datos2/a.db', 'datos'], ['src/mispagos/x.ts', '**/pagos'], ['src/a/b.ts', 'src/*.ts'], ['src/b.tsx', 'src/**/*.ts'], ['a', 'a/*'], ['x.env', '.env*']]
+  expect(si.filter(([r, p]) => !calza(r!, p!))).toEqual([])
+  expect(no.filter(([r, p]) => calza(r!, p!))).toEqual([])
+  const antes = performance.now()
+  expect(calza(`${'a'.repeat(4000)}/b`, `${'**a'.repeat(60)}c`)).toBe(false)
+  expect(performance.now() - antes).toBeLessThan(2000)
+  const t = { titulo: 'x', que: 'x', comoSeSabe: 'x' }
+  expect(leerTareas([{ ...t, noTocar: ['*a*a*a*a*a*a'] }])).not.toBeNull()
+  expect(leerTareas([{ ...t, noTocar: ['*a*a*a*a*a*a*a'] }])).toBeNull()
+})
+it('lo que Git no guarda: se sabe si cambió, y se repone', () => {
+  const d = mkdtempSync(join(tmpdir(), 'puzel-cuidar-'))
+  const pon = (f: string, x: string) => (mkdirSync(dirname(join(d, f)), { recursive: true }), writeFileSync(join(d, f), x))
+  const lee = (f: string) => readFileSync(join(d, f), 'utf8')
+  pon('.env', 'CLAVE=1'), pon('datos/app.db', 'pedidos'), pon('datos/fotos/1.png', 'foto'), pon('src/a.ts', 'a'), pon('otro.db', 'x'), pon('node_modules/p/.env', 'x')
+  const c = cuidar(d, new Set(['src/a.ts']), ['**/.env', 'datos', 'src', 'no-existe'])
+  expect(c.montar).toEqual(['datos', 'src', '.env'])
+  expect(c.revisar()).toEqual({ cambio: [], perdido: [] })
+  pon('.env', 'CLAVE=2'), pon('datos/nuevo.db', 'n'), pon('otro.db', 'y'), pon('src/a.ts', 'b'), rmSync(join(d, 'datos/fotos'), { recursive: true })
+  // lo que sí guarda Git (src/a.ts) lo miden las versiones, y otro.db no se pidió cuidar
+  expect(c.revisar()).toEqual({ cambio: ['.env', 'datos/fotos/1.png', 'datos/nuevo.db'], perdido: [] })
+  expect([lee('.env'), lee('datos/fotos/1.png'), existsSync(join(d, 'datos/nuevo.db')), lee('src/a.ts')]).toEqual(['CLAVE=1', 'foto', false, 'b'])
+  // uno muy grande no se guarda en memoria: se dice que no se pudo reponer
+  pon('datos/grande.db', 'x'.repeat(2_100_000))
+  const g = cuidar(d, new Set(), ['datos'])
+  pon('datos/grande.db', 'y'.repeat(2_100_000))
+  expect(g.revisar()).toEqual({ cambio: ['datos/grande.db'], perdido: ['datos/grande.db'] })
+})
+it('la que toma la persona no la hace ninguna IA; cuando solo queda eso, se avisa', () => {
+  let c = con(trabajo([{}, {}, { necesita: [1] }]), { tipo: 'marcar', tarea: 1, como: 'mia' })
+  expect(sigue(c)).toMatchObject({ hacer: 'lanzar', tarea: 2 })
+  c = turno(c, 'bien')
+  expect(sigue(c)).toEqual({ hacer: 'parar', motivo: 'te_toca', tarea: 1 })
+  // también si ninguna IA tiene cupo: no hay a quién esperar
+  expect(sigue(sinA(c))).toMatchObject({ motivo: 'te_toca' })
+  c = con(c, { tipo: 'parar', motivo: 'te_toca', tarea: 1 })
+  // la devuelve, o dice que ya la hizo
+  expect(sigue(con(c, { tipo: 'marcar', tarea: 1, como: 'por_hacer' }, { tipo: 'seguir' }))).toMatchObject({ tarea: 1 })
+  expect(sigue(con(c, { tipo: 'marcar', tarea: 1, como: 'aprobada' }, { tipo: 'seguir', sola: true }))).toMatchObject({ tarea: 3 })
+})
+it('la persona puede cambiar una tarea que falta, y lo que falló antes ya no cuenta', () => {
+  const como = { titulo: 'Otra', que: 'Haz otra cosa', noTocar: [], comoSeSabe: 'se ve', delicada: false }
+  let c = turno(turno(trabajo([{}]), 'sin_cambios'), 'sin_cambios')
+  c = con(c, { tipo: 'parar', motivo: 'trabada', tarea: 1 }, { tipo: 'cambiar', tarea: 1, como })
+  expect(c.tareas[0]).toMatchObject({ ...como, perdonados: 2 })
+  expect(sigue(con(c, { tipo: 'seguir', sola: true }))).toMatchObject({ hacer: 'lanzar', tarea: 1 })
+  // una hecha no se cambia
+  c = turno(trabajo([{}, {}]), 'bien')
+  expect(con(c, { tipo: 'cambiar', tarea: 1, como }).tareas[0]!.titulo).not.toBe('Otra')
+})
+it('si la principal vuelve en días, la persona puede dejar que la de repuesto termine también lo delicado', () => {
+  const c = con(sinA(trabajo([{ que: 'pagos' }]), T0 + 90 * H), { tipo: 'espera', hasta: T0 + 90 * H })
+  expect(sigue(con(c, { tipo: 'pasar', a: 'b' }))).toMatchObject({ hacer: 'esperar' })
+  expect(sigue(con(c, { tipo: 'pasar', a: 'b', delicadasConB: true }))).toMatchObject({ hacer: 'lanzar', quien: 'b', tarea: 1 })
 })

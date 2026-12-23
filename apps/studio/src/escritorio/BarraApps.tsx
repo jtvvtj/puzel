@@ -8,14 +8,19 @@ import { Loader2 } from '@/components/icons'
 import { dichoAvance, esperaRevision } from '@/components/EstadoApp'
 import { toast } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { t as tr, useT } from '@/lib/idioma'
+import { avisoEquipo, teNecesita, vivo } from '@/lib/dos-ia'
+import { locale, t as tr, useT } from '@/lib/idioma'
 import { andando, useMia, type Resumen } from '@/lib/taller'
 
 const foco = 'focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
 
 function useIrA() {
   const ir = useNavigate()
-  return (id: string) => (useMia.getState().elegir(id), void ir({ to: '/mi' }))
+  return (id: string) => {
+    const { apps, elegir } = useMia.getState()
+    elegir(id)
+    void ir({ to: vivo(apps?.find((a) => a.id === id)?.equipo) ? '/mi/equipo' : '/mi' })
+  }
 }
 
 /** null: no hay ninguna avanzando ni esperando (la barra muestra lo de siempre). */
@@ -26,7 +31,7 @@ export function BarraApps() {
   const [abierta, setAbierta] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const trabajan = (apps ?? []).filter((a) => andando(a.fase))
-  const esperan = (apps ?? []).filter(esperaRevision)
+  const esperan = (apps ?? []).filter((a) => !andando(a.fase) && (esperaRevision(a) || teNecesita(a.equipo)))
   const todas = [...trabajan, ...esperan]
   useEffect(() => {
     if (!abierta) return
@@ -76,16 +81,21 @@ export function useAvisoTermino() {
   const apps = useMia((s) => s.apps)
   const irA = useIrA()
   const antes = useRef(new Map<string, boolean>())
+  const entreDos = useRef(new Set<string>())
   useEffect(() => {
     for (const a of apps ?? []) {
       const ahora = andando(a.fase)
       if (antes.current.get(a.id) && !ahora) {
         const ver = (label: string) => ({ label, onClick: () => irA(a.id) })
-        if (esperaRevision(a)) toast(tr('pantalla-marco.aviso.espera', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.ir')), 12_000)
+        const dice = entreDos.current.has(a.id) ? avisoEquipo(a, Date.now(), tr, locale()) : null
+        if (entreDos.current.has(a.id)) dice && toast(dice, ver(tr('pantalla-marco.aviso.ir')), 12_000)
+        else if (esperaRevision(a)) toast(tr('pantalla-marco.aviso.espera', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.ir')), 12_000)
         else if (a.fase === 'lista' || a.fase === 'con_pendientes') toast(tr('pantalla-marco.aviso.termino', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.verla')), 12_000)
         else if (a.fase === 'fallo') toast(tr('pantalla-marco.aviso.fallo', { nombre: a.nombre }), ver(tr('pantalla-marco.aviso.ver_que_paso')), 12_000)
       }
       antes.current.set(a.id, ahora)
+      if (a.equipo?.andando) entreDos.current.add(a.id)
+      else entreDos.current.delete(a.id)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apps])

@@ -1,13 +1,15 @@
 /** Tu app: el avance mientras se construye, la conversación para cambiarla, el antes y después, y sus versiones. */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Link } from '@tanstack/react-router'
+import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowUpRight, Check, History, Monitor, Puzzle, Send, Smartphone, Square, Undo2 } from '@/components/icons'
 import { Muro, Tablero, type PiezaT } from '@/components/Puzle'
 import { Cabeza, Caja, Dicho, ElegirApp, entrada, Espera, Etiqueta, Foto, Hoja, Lista, Numero, Pestanas, Punto, Renglon, SinApp, useMiApp } from '@/components/piezas-ui'
 import { BorrarApp } from '@/components/BorrarApp'
 import { ElegirModelo } from '@/components/ElegirModelo'
+import { OpcionDosIa, useDosIa, type DosIaElegido } from '@/components/DosIa'
 import { btn, Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
+import { teNecesita, vivo } from '@/lib/dos-ia'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { andando, pedir, textoDe, useBorrador, useDatos, useMia, type AppT, type Opciones } from '@/lib/taller'
 import { dichoVersion, esDeAntes } from '@/lib/texto-version'
@@ -56,11 +58,22 @@ function Una({ id }: { id: string }) {
     }
   }
   const [dejada, setDejada] = useState('')
+  const ir = useNavigate()
+  // «Trabajar con dos IA», en «Seguir» y al pedir un cambio: cada lugar con su propia elección
+  const suya = (op?.constructores.find((q) => q.modelo === (quien || a?.modelo)) ?? op?.constructores[0])?.modelo ?? ''
+  const dosSeguir = useDosIa(op, suya)
+  const dosPedir = useDosIa(op, suya)
+  const entreDos = (d: DosIaElegido, que: object) => hacer('equipo/empezar', { ...que, ...d.cuerpo }).then((bien) => (bien && void ir({ to: '/mi/equipo' }), bien))
   if (!a) return error ? <Hoja titulo={tr('pantalla-tu-app.comun.mi_app')}><Dicho>{error}</Dicho></Hoja> : <Espera />
   const elegido = op?.constructores.find((q) => q.modelo === (quien || a.modelo))
   const con = elegido && { agente: elegido.agente, modelo: elegido.modelo }
   const primera = ocupada && !a.hecha
-  const bajada = ocupada
+  const equipo = vivo(a.equipo) ? a.equipo! : null
+  // una copia que todavía se está conectando sigue como siempre, con una sola
+  const conDos = !a.abierta && !equipo && (a.hecha || !a.origen)
+  const seguir = () => void (conDos && dosSeguir.si ? entreDos(dosSeguir, { seguir: true }) : hacer('continuar', con))
+  const opcionSeguir = conDos && <OpcionDosIa d={dosSeguir} className="mt-3" />
+  const bajada = equipo && !a.hecha ? undefined : ocupada
     ? tr('pantalla-tu-app.estado.cerrar_pagina')
     : a.pausa === 'gasto'
       ? tr('pantalla-tu-app.estado.detenida')
@@ -83,7 +96,7 @@ function Una({ id }: { id: string }) {
       acciones={
         <>
           <ElegirApp />
-          {ocupada && a.fase === 'trabajando' && (
+          {ocupada && a.fase === 'trabajando' && !equipo && (
             <Button size="md" disabled={!!haciendo} onClick={() => void hacer('detener')}>
               <Square className="!size-3" /> {tr('pantalla-tu-app.cabecera.detener')}
             </Button>
@@ -108,20 +121,26 @@ function Una({ id }: { id: string }) {
               <Button size="md" disabled={!!haciendo} onClick={() => void hacer('aceptar')}>
                 {tr('pantalla-tu-app.comun.dejarla_asi')}
               </Button>
-              <Button size="md" variant="primary" disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>
+              <Button size="md" variant="primary" disabled={!!haciendo || (dosSeguir.si && !dosSeguir.cuerpo)} onClick={seguir}>
                 {tr('pantalla-tu-app.comun.seguir')}
               </Button>
             </>
           }
         >
           {a.avisoGasto}
+          {opcionSeguir}
         </Dicho>
       ) : (
-        ocupada && a.avisoGasto && <Dicho tono="aviso">{a.avisoGasto}</Dicho>
+        ocupada && !equipo && a.avisoGasto && <Dicho tono="aviso">{a.avisoGasto}</Dicho>
       )}
-      {ocupada && a.alEmpezar && !a.avisoGasto && !a.hecha && <p className="text-muted-foreground">{a.alEmpezar}</p>}
+      {ocupada && !equipo && a.alEmpezar && !a.avisoGasto && !a.hecha && <p className="text-muted-foreground">{a.alEmpezar}</p>}
 
-      {ocupada && <Avance a={a} />}
+      {equipo && (
+        <Dicho tono={teNecesita(equipo) ? 'aviso' : 'azul'} titulo={tr(`pantalla-equipo.en_app.${equipo.andando ? 'andando' : equipo.estado}`)} der={<Link to="/mi/equipo" className={btn({ variant: 'primary', size: 'md' })}>{tr('pantalla-equipo.en_app.ver')}</Link>}>
+          {equipo.porque || (equipo.de && equipo.estado !== 'por_aprobar' ? tr('pantalla-equipo.avance.tareas', { n: equipo.hechas, de: equipo.de }) : '')}
+        </Dicho>
+      )}
+      {ocupada && !equipo && <Avance a={a} />}
       {a.porAceptar && !ocupada && <AntesDespues a={a} ocupado={!!haciendo} alAceptar={() => void hacer('aceptar')} alVolver={() => void hacer('volver', {})} />}
       {!ocupada && a.distinta && dejada !== a.distinta.copia && localStorage.getItem(`puzel-distinta-${a.id}`) !== a.distinta.copia && (
         <Dicho
@@ -190,24 +209,25 @@ function Una({ id }: { id: string }) {
           {tr('pantalla-tu-app.copia.elegiste', { repo: a.origen.repo })}
         </Dicho>
       )}
-      {!ocupada && a.fase !== 'lista' && a.pausa !== 'gasto' && a.pausa !== 'copia' && !(a.fase === 'fallo' && a.origen && !a.base) && (
+      {!ocupada && !equipo && a.fase !== 'lista' && a.pausa !== 'gasto' && a.pausa !== 'copia' && !(a.fase === 'fallo' && a.origen && !a.base) && (
         <Dicho
           tono="azul"
           titulo={a.aMedias ? tr('pantalla-tu-app.continuar.cambio_a_medias') : a.fase === 'con_pendientes' ? faltaTexto(a) : tr('pantalla-tu-app.continuar.puedo_seguir')}
           der={
-            <Button variant="primary" size="md" disabled={!!haciendo} onClick={() => void hacer('continuar', con)}>
+            <Button variant="primary" size="md" disabled={!!haciendo || (dosSeguir.si && !dosSeguir.cuerpo)} onClick={seguir}>
               {a.aMedias ? tr('pantalla-tu-app.continuar.terminar_cambio') : a.fase === 'con_pendientes' ? tr('pantalla-tu-app.continuar.arreglarlo') : a.fase === 'fallo' ? tr('pantalla-tu-app.continuar.intentar_otra_vez') : tr('pantalla-tu-app.comun.seguir')}
             </Button>
           }
         >
           {a.aMedias || (a.detalles[0] && `${a.detalles[0].donde}: ${a.detalles[0].que}`)}
+          {opcionSeguir}
         </Dicho>
       )}
       {a.vista?.url && <Abierta a={a} alCerrar={() => void hacer('cerrar')} />}
 
       {!primera && (a.hecha || a.charla.length > 0) && (
         <div className="flex flex-wrap items-start gap-5">
-          <Charla a={a} ocupada={ocupada} enviando={haciendo === 'cambiar'} alDecir={(texto) => hacer('cambiar', { texto, ...con })} quienes={op?.constructores ?? []} modelo={elegido?.modelo ?? a.modelo} alElegir={setQuien} />
+          <Charla a={a} ocupada={ocupada} enviando={haciendo === 'cambiar' || haciendo === 'equipo/empezar'} alDecir={(texto) => (conDos && dosPedir.si ? entreDos(dosPedir, { pedido: texto }) : hacer('cambiar', { texto, ...con }))} dos={conDos && a.hecha ? dosPedir : null} quienes={op?.constructores ?? []} modelo={elegido?.modelo ?? a.modelo} alElegir={setQuien} />
           <div className="flex min-w-0 flex-[2_1_300px] flex-col gap-5">
             {a.reglas && (
               <Caja>
@@ -326,7 +346,7 @@ function AntesDespues({ a, ocupado, alAceptar, alVolver }: { a: AppT; ocupado: b
 }
 
 // ---------------------------------------------------------------- conversación
-function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { a: AppT; ocupada: boolean; enviando: boolean; alDecir: (t: string) => Promise<boolean>; quienes: Opciones['constructores']; modelo: string; alElegir: (m: string) => void }) {
+function Charla({ a, ocupada, enviando, alDecir, dos, quienes, modelo, alElegir }: { a: AppT; ocupada: boolean; enviando: boolean; alDecir: (t: string) => Promise<boolean>; dos: DosIaElegido | null; quienes: Opciones['constructores']; modelo: string; alElegir: (m: string) => void }) {
   const tr = useT()
   const { texto: borrador, escribir } = useBorrador()
   const [texto, setTexto] = useState(borrador)
@@ -340,7 +360,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
   const fin = useRef<HTMLDivElement>(null)
   useEffect(() => void fin.current?.scrollIntoView({ block: 'nearest' }), [a.charla.length])
   const enviar = () => {
-    if (texto.trim() && !ocupada && !enviando) void alDecir(texto).then((ok) => ok && setTexto(''))
+    if (texto.trim() && !ocupada && !enviando && !(dos?.si && !dos.cuerpo)) void alDecir(texto).then((ok) => ok && setTexto(''))
   }
   return (
     <Caja className="flex min-w-0 flex-[3_1_420px] flex-col">
@@ -388,7 +408,7 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
           id="decir"
           ref={caja}
           rows={3}
-          maxLength={2000}
+          maxLength={dos?.si ? 12_000 : 2000}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           onKeyDown={(e) => {
@@ -404,10 +424,11 @@ function Charla({ a, ocupada, enviando, alDecir, quienes, modelo, alElegir }: { 
               <ElegirModelo id="ia-pedido" className="h-9 w-auto max-w-sm" opciones={quienes} valor={modelo} alElegir={(q) => alElegir(q.modelo)} />
             </div>
           )}
-          <Button type="submit" variant="primary" size="md" className="ml-auto" disabled={!texto.trim() || ocupada || enviando}>
-            <Send /> {enviando ? tr('pantalla-tu-app.charla.enviando') : tr('pantalla-tu-app.charla.enviar')}
+          <Button type="submit" variant="primary" size="md" className="ml-auto" disabled={!texto.trim() || ocupada || enviando || (!!dos?.si && !dos.cuerpo)}>
+            <Send /> {dos?.si && !enviando ? tr('pantalla-equipo.armar_lista') : enviando ? tr('pantalla-tu-app.charla.enviando') : tr('pantalla-tu-app.charla.enviar')}
           </Button>
         </div>
+        {dos && !ocupada && <OpcionDosIa d={dos} />}
       </form>
     </Caja>
   )

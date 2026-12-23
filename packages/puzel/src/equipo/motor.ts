@@ -5,13 +5,14 @@
 import { t as tr } from '../idioma'
 import { anotarAgente, loLlevaOtro, soltarCandado, tomarCandado } from './candado'
 import { CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, olvidarCuaderno, type Cuaderno, type Final, type IA, type Intento, type Medida, type Papel, type Tarea } from './cuaderno'
+import type { Cuidado } from './cuidado'
 import { delAvisoClaude, leerCupo, type LeerCupo } from './cupo'
 import { aplicar, decidir, disponible, empeoro, type Evento, type Orden } from './director'
 import { archivosDe, leerPlan, leerTareas, leerVeredicto, pedidoCorregir, pedidoHacer, pedidoPlan, pedidoRevisar, prohibidos, type Veredicto } from './pedidos'
 
 /** Cómo terminó el programa de una IA. `corte`: '' si terminó solo y sin error. */
 export interface FinTurno { corte: '' | 'cupo' | 'gasto' | 'falla' | 'persona'; error: string; dijo: string }
-export interface AppEquipo { nombre: string; hecha: boolean; abierta: boolean; costo: number; tokens: number; medida: Medida }
+export interface AppEquipo { nombre: string; hecha: boolean; /** lo que quedó a medias o falta arreglar, dicho como un pedido ('' si no hay). Sin eso, una app sin terminar no se puede seguir así */ pendiente: () => string; abierta: boolean; /** qué está haciendo, en una frase */ ahora: string; costo: number; tokens: number; medida: Medida }
 /** Lo que el equipo le pide al Taller. */
 export interface Manos {
   raiz: string
@@ -26,9 +27,9 @@ export interface Manos {
   /** mientras dura, solo el equipo la cambia. Al soltarla, la ficha queda como corresponde */
   tomar(id: string): void
   soltar(id: string, /** no lo llevaba este Puzel: la ficha no se toca */ ajeno: boolean): void
-  /** lo anota en la app; un Aviso si Puzel ya tiene otras dos trabajando */
-  empezar(id: string, pedido: string): void
-  lanzar(id: string, ia: IA, pedido: string, o: { soloLeer: boolean; queda: number; alPartir: (pid: number) => void; /** cada renglón que escribe la IA */ alDecir: (linea: string) => void }): Promise<FinTurno>
+  /** lo anota en la app; un Aviso si Puzel ya tiene otras dos trabajando. `dijo`: lo que escribió la persona, si escribió */
+  empezar(id: string, dijo: string): void
+  lanzar(id: string, ia: IA, pedido: string, o: { soloLeer: boolean; /** partes de la app que no puede cambiar */ noTocar: string[]; queda: number; alPartir: (pid: number) => void; /** cada renglón que escribe la IA */ alDecir: (linea: string) => void }): Promise<FinTurno>
   cortar(id: string): void
   /** guarda cómo está ahora, con su autor */
   version(id: string, texto: string, quien: string): string
@@ -36,6 +37,8 @@ export interface Manos {
   reponerPunto(id: string, version: string): boolean
   /** borra los enlaces que dejó la IA (podrían llevar a otra carpeta) y dice cuáles eran */
   quitarEnlaces(id: string): string[]
+  /** lo que no se debe tocar y no está en esa versión (datos, claves): se cuida aparte. Cierra la app si estaba abierta */
+  cuidar(id: string, version: string, noTocar: string[]): Promise<Cuidado>
   archivos(id: string, a: string, b: string): string[]
   diferencia(id: string, a: string, b: string): string
   compilar(id: string): Promise<{ compila: boolean; error: string }>
@@ -49,9 +52,9 @@ export interface Manos {
 /** Algo que se le dice a la persona tal cual. */
 export class NoSePuede extends Error {}
 
-type Quiere = { que: 'pausa' } | { que: 'pasar'; a: Papel } | { que: 'detener' }
+type Quiere = { que: 'pausa' } | { que: 'pasar'; a: Papel; delicadasConB?: boolean } | { que: 'detener' }
 /** Lo que la persona pidió, una vez que la IA paró. */
-const eventoDe = (q: Quiere): Evento => (q.que === 'pasar' ? { tipo: 'pasar', a: q.a } : q.que === 'detener' ? { tipo: 'detener' } : { tipo: 'parar', motivo: 'persona' })
+const eventoDe = (q: Quiere): Evento => (q.que === 'pasar' ? { tipo: 'pasar', a: q.a, ...(q.delicadasConB === undefined ? {} : { delicadasConB: q.delicadasConB }) } : q.que === 'detener' ? { tipo: 'detener' } : { tipo: 'parar', motivo: 'persona' })
 const MAX_NOTA = 4000
 /** Lo que se crea solo al compilar no es un cambio de la IA. Los de instrucciones los saca Puzel al lanzarla. */
 const DE_PASO = /(\.tsbuildinfo|^(CLAUDE|AGENTS)\.md)$/
@@ -94,30 +97,39 @@ export class MotorEquipo {
         ...c, a: ia('a'), b: ia('b'),
         // anotado como andando, pero este motor no lo lleva: se apagó el computador o lo lleva otro Puzel
         andando: this.corriendo.has(id),
+        ahora: this.corriendo.has(id) ? this.m.app(id).ahora : '',
         parando: this.quiere.get(id)?.que ?? null,
-        porque: c.motivo ? tr(`equipo.motivo.${c.motivo.clave}`, { tarea: c.tareas.find((t) => t.id === c.motivo!.tarea)?.titulo ?? '' }) : c.estado === 'esperando' ? tr(c.espera ? 'equipo.espera.con_hora' : 'equipo.espera.sin_hora') : '',
+porque: this.porque(c),
         porRevisar: c.tareas.filter((t) => t.estado === 'sin_revisar').length,
         tareas: c.tareas.map((t) => ({ ...t, archivos: archivosDe(t), intentos: t.intentos.map((i) => ({ ...i, resultado: tr(`equipo.final.${i.final}`) })) })),
       },
     }
   }
-  async empezar(id: string, x: Record<string, unknown>) {
-    const app = this.m.app(id)
-    if (app.abierta) throw new NoSePuede(tr('equipo.aviso.carpeta_tuya'))
-    if (!app.hecha) throw new NoSePuede(tr('equipo.aviso.primero_terminar'))
-    const de = this.leer(id)
-    if (this.corriendo.has(id) || (de && !['terminada', 'detenida'].includes(de.estado))) throw new NoSePuede(tr('equipo.aviso.ya_hay'))
+  /** Lo que la persona eligió: se revisa antes de crear nada. */
+  elegido(x: Record<string, unknown>) {
     if (x.forma !== undefined && x.forma !== 'rotacion') throw new NoSePuede(tr('equipo.aviso.forma'))
-    const pedido = typeof x.pedido === 'string' ? x.pedido.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 12_000) : ''
-    if (!pedido) throw new NoSePuede(tr('equipo.aviso.sin_pedido'))
     const [a, b] = [this.m.exigir(x.a), this.m.exigir(x.b)]
     if (this.m.mismoCupo(a, b)) throw new NoSePuede(tr('equipo.aviso.misma_cuenta'))
     const tope = x.tope === undefined ? this.m.topeNormal() : Number(x.tope)
     if (!(tope >= 0.2 && tope <= 100)) throw new NoSePuede(tr('equipo.aviso.tope'))
+    return { a, b, opciones: { tope, delicadasConB: x.delicadasConB === true, retomarSola: x.retomarSola === true } }
+  }
+  /** `seguir: true`: en vez de un pedido nuevo, lo que quedó a medias. */
+  async empezar(id: string, x: Record<string, unknown>) {
+    const app = this.m.app(id)
+    if (app.abierta) throw new NoSePuede(tr('equipo.aviso.carpeta_tuya'))
+    const de = this.leer(id)
+    if (this.corriendo.has(id) || (de && !['terminada', 'detenida'].includes(de.estado))) throw new NoSePuede(tr('equipo.aviso.ya_hay'))
+    const elegido = this.elegido(x)
+    const dijo = typeof x.pedido === 'string' ? x.pedido.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 12_000) : ''
+    // una app sin terminar solo se puede terminar: un cambio encima no tendría de dónde partir
+    const pedido = app.hecha && x.seguir !== true ? dijo : app.pendiente().slice(0, 12_000)
+    if (!app.hecha && !pedido) throw new NoSePuede(tr('equipo.aviso.primero_terminar'))
+    if (!pedido) throw new NoSePuede(tr(x.seguir === true ? 'equipo.aviso.nada_pendiente' : 'equipo.aviso.sin_pedido'))
     if (!this.m.libre(id)) throw new NoSePuede(tr('equipo.aviso.ocupada'))
     if (loLlevaOtro(this.m.raiz, id)) throw new NoSePuede(tr('equipo.aviso.otro_puzel'))
-    this.m.empezar(id, pedido)
-    guardarCuaderno(this.m.raiz, nuevoCuaderno({ app: id, pedido, a, b, opciones: { tope, delicadasConB: x.delicadasConB === true, retomarSola: x.retomarSola === true }, buena: app.medida, ahora: this.o.ahora() }))
+    this.m.empezar(id, pedido === dijo ? dijo : '')
+    guardarCuaderno(this.m.raiz, nuevoCuaderno({ app: id, pedido, nueva: !app.hecha, ...elegido, buena: app.medida, ahora: this.o.ahora() }))
     this.andar(id)
     return this.ver(id)
   }
@@ -168,17 +180,51 @@ export class MotorEquipo {
   pasar(id: string, x: Record<string, unknown>) {
     const c = this.exige(id)
     const a: Papel = x.a === 'a' || x.a === 'b' ? x.a : c.enCurso ? (c.enCurso.quien === 'a' ? 'b' : 'a') : c.forzada ? 'a' : 'b'
-    return this.pedir(id, { que: 'pasar', a })
+    return this.pedir(id, { que: 'pasar', a, ...(typeof x.delicadasConB === 'boolean' ? { delicadasConB: x.delicadasConB } : {}) })
   }
   /** La persona da por buena una tarea que se trabó, o pide hacerla de nuevo. */
   marcar(id: string, x: Record<string, unknown>) {
     const c = this.exige(id)
     this.puede(id)
     const n = Number(x.tarea)
-    if (!c.tareas.some((t) => t.id === n) || (x.como !== 'aprobada' && x.como !== 'por_hacer') || ['terminada', 'detenida'].includes(c.estado)) throw new NoSePuede(tr('equipo.aviso.tareas_mal'))
+    if (!c.tareas.some((t) => t.id === n) || (x.como !== 'aprobada' && x.como !== 'por_hacer' && x.como !== 'mia') || ['terminada', 'detenida'].includes(c.estado)) throw new NoSePuede(tr('equipo.aviso.tareas_mal'))
     this.anotar(id, { tipo: 'marcar', tarea: n, como: x.como, ...(typeof x.delicada === 'boolean' ? { delicada: x.delicada } : {}) })
+    return this.conEso(id)
+  }
+  /** La persona cambia lo que pide una tarea que todavía falta. */
+  cambiar(id: string, x: Record<string, unknown>) {
+    const c = this.exige(id)
+    this.puede(id)
+    const t = c.tareas.find((y) => y.id === Number(x.tarea))
+    // la misma revisión que la lista entera, con esta sola (de qué depende no cambia)
+    const [como] = leerTareas([{ ...x, necesita: [] }], true) ?? []
+    if (!t || !como || t.mia || !['por_hacer', 'devuelta'].includes(t.estado) || ['terminada', 'detenida', 'por_aprobar'].includes(c.estado)) throw new NoSePuede(tr('equipo.aviso.tareas_mal'))
+    const { titulo, que, noTocar, comoSeSabe, delicada } = como
+    this.anotar(id, { tipo: 'cambiar', tarea: t.id, como: { titulo, que, noTocar, comoSeSabe, delicada } })
+    return this.conEso(id)
+  }
+  /** Si estaba esperando a que alguien pudiera seguir, con lo que cambió la persona quizás ya se puede. */
+  private conEso(id: string) {
+    const c = this.exige(id)
+    if (c.estado === 'esperando' || c.motivo?.clave === 'te_toca') {
+      this.anotar(id, { tipo: 'seguir', sola: true })
+      this.andar(id)
+    }
     return this.ver(id)
   }
+  /** Lo que se ve en la lista de apps y en la barra de abajo. null: esta app no tiene uno que siga vivo o recién terminado. */
+  resumen(id: string) {
+    try {
+      const c = leerCuaderno(this.m.raiz, id)
+      if (!c) return null
+      const hechas = c.tareas.filter((t) => t.estado === 'aprobada' || t.estado === 'sin_revisar').length
+      return { estado: c.estado, andando: this.corriendo.has(id), hechas, de: c.tareas.length, motivo: c.motivo?.clave ?? null, porque: this.porque(c), espera: c.espera, retomarSola: c.opciones.retomarSola }
+    } catch {
+      return null // dañado: se dice al abrirlo
+    }
+  }
+  private porque = (c: Cuaderno) =>
+    c.motivo ? tr(`equipo.motivo.${c.motivo.clave}`, { tarea: c.tareas.find((t) => t.id === c.motivo!.tarea)?.titulo ?? '' }) : c.estado === 'esperando' ? tr(c.espera ? 'equipo.espera.con_hora' : 'equipo.espera.sin_hora') : ''
   /** El botón «Detener» de siempre cortó a la IA: el equipo se pausa, no sigue con otra. */
   alDetener(id: string) {
     if (this.corriendo.has(id) && !this.quiere.has(id) && !this.cortando.has(id)) this.quiere.set(id, { que: 'pausa' })
@@ -362,6 +408,9 @@ export class MotorEquipo {
       : o.que === 'revisar' ? pedidoRevisar(tarea!, this.m.diferencia(id, tarea!.desde ?? antes, tarea!.hasta ?? antes), mala('revisar'))
       : o.que === 'corregir' ? pedidoCorregir(c, tarea!)
       : pedidoHacer(c, tarea!)
+    const noTocar = tarea && o.que !== 'revisar' ? tarea.noTocar : []
+    const cuidado = await this.m.cuidar(id, antes, noTocar)
+    if (this.cerrado) return false
     // primero se anota y después se lanza: si se corta la luz justo aquí, se sabe que pudo haber alguien trabajando
     c = this.anotar(id, { tipo: 'lanzado', que: o.que, quien: o.quien, ...(tarea ? { tarea: tarea.id } : {}), antes, costo: app.costo, tokens: app.tokens })
     // se acabó el plan y el servicio sigue contestando, pero cobrando aparte (saldo, uso extra): eso no se dio permiso de gastar
@@ -386,7 +435,7 @@ export class MotorEquipo {
       this.anotar(id, { tipo: 'cupo', quien: o.quien, cupo: q })
       if ((q.usado ?? 0) >= 100) cortar()
     }).catch(() => {}), this.o.cupo)
-    const f = await this.m.lanzar(id, ia, pedido, { soloLeer: o.que === 'planificar' || o.que === 'revisar', queda: c.hastaCosto - c.costo, alPartir: (pid) => anotarAgente(this.m.raiz, id, pid), alDecir })
+    const f = await this.m.lanzar(id, ia, pedido, { soloLeer: o.que === 'planificar' || o.que === 'revisar', noTocar: cuidado.montar, queda: c.hastaCosto - c.costo, alPartir: (pid) => anotarAgente(this.m.raiz, id, pid), alDecir })
     terminado = true
     clearInterval(mira)
     if (this.cerrado) return false
@@ -395,13 +444,13 @@ export class MotorEquipo {
     if (sinPlan && f.corte === 'persona' && !this.quiere.has(id)) f.corte = 'cupo'
     anotarAgente(this.m.raiz, id, null)
     if (f.corte === 'persona' && !this.quiere.has(id)) this.quiere.set(id, { que: 'pausa' })
-    const r = await this.medir(id, c, f)
+    const r = await this.medir(id, c, f, undefined, cuidado)
     if (this.cerrado) return false
     this.anotar(id, { tipo: 'fin', ...r })
     return true
   }
   /** Qué pasó de verdad. Lo que la IA dijo solo sirve para el plan y para la revisión, y si calza. */
-  private async medir(id: string, c: Cuaderno, f: FinTurno, porque?: Final): Promise<{ intento: Intento; tareas?: Tarea[]; veredicto?: Veredicto }> {
+  private async medir(id: string, c: Cuaderno, f: FinTurno, porque?: Final, cuidado?: Cuidado): Promise<{ intento: Intento; tareas?: Tarea[]; veredicto?: Veredicto }> {
     const e = c.enCurso!
     const tarea = c.tareas.find((t) => t.id === e.tarea)
     const nombre = this.m.nombreIA(e.ia)
@@ -418,6 +467,9 @@ export class MotorEquipo {
       const movio = !porque && this.m.reponerPunto(id, e.antes)
       i.despues = this.m.version(id, tr(corte ? 'equipo.version.a_medias' : 'equipo.version.hizo', { tarea: tarea?.titulo ?? tr('equipo.version.el_plan') }), nombre)
       i.archivos = this.m.archivos(id, e.antes, i.despues).filter((a) => !DE_PASO.test(a))
+      // lo que Git no guarda no sale en las versiones: se compara aparte
+      const { cambio = [], perdido = [] } = cuidado?.revisar() ?? {}
+      i.archivos = [...new Set([...i.archivos, ...cambio])].sort()
       const leia = e.que === 'planificar' || e.que === 'revisar'
       if (leia) {
         // solo tenía que mirar (el encierro ya no la deja escribir; sin encierro, se deshace)
@@ -435,7 +487,7 @@ export class MotorEquipo {
       if (movio || toco.length || enlaces.length) {
         // también si solo dejó enlaces: el intento entero se deshace
         i.compila = false
-        return listo('toco_prohibido', enlaces.length ? `Creaste enlaces simbólicos, y no se permiten: ${enlaces.join(', ')}. Se deshizo todo el intento.` : movio ? 'Cambiaste el historial de Git de la app (.git). No lo toques.' : `Cambiaste archivos que no se podían tocar: ${toco.join(', ')}. Se deshizo todo el intento.`)
+        return listo('toco_prohibido', enlaces.length ? `Creaste enlaces simbólicos, y no se permiten: ${enlaces.join(', ')}. Se deshizo todo el intento.` : movio ? 'Cambiaste el historial de Git de la app (.git). No lo toques.' : `Cambiaste archivos que no se podían tocar: ${toco.join(', ')}. Se deshizo todo el intento${perdido.length ? `, menos esto, que Puzel no pudo reponer: ${perdido.join(', ')}` : ''}.`)
       }
       if (corte) {
         if (i.archivos.length) {
@@ -453,7 +505,8 @@ export class MotorEquipo {
       // al probar pudieron cambiar cosas que se arman solas: la versión de después las incluye
       i.despues = this.m.version(id, tr('equipo.version.hizo', { tarea: tarea!.titulo }), nombre)
       if (!r.compila) return listo('no_compila', r.error)
-      if (empeoro(c.buena, r.medida)) return listo('empeora', r.error || 'La app compila, pero quedó peor que antes en las reglas o en las páginas.')
+      // una app nueva crece por partes: cada una trae reglas y páginas que recién las siguientes completan
+      if (!c.nueva && empeoro(c.buena, r.medida)) return listo('empeora', r.error || 'La app compila, pero quedó peor que antes en las reglas o en las páginas.')
       return listo('bien')
     } catch (x) {
       // no se pudo medir: no se sabe cómo quedó, así que se vuelve a la versión de antes

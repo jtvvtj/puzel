@@ -42,8 +42,11 @@ export type Evento =
   | { tipo: 'parar'; motivo: Motivo; tarea?: number; nota?: string }
   /** `sola`: pasó la hora o se prendió el computador; no es la persona diciendo que sí a gastar más */
   | { tipo: 'seguir'; sola?: boolean }
-  | { tipo: 'pasar'; a: Papel }
-  | { tipo: 'marcar'; tarea: number; como: 'aprobada' | 'por_hacer'; delicada?: boolean }
+  /** `delicadasConB`: la persona cambió de idea sobre lo delicado (la principal vuelve en días) */
+  | { tipo: 'pasar'; a: Papel; delicadasConB?: boolean }
+  | { tipo: 'marcar'; tarea: number; como: 'aprobada' | 'por_hacer' | 'mia'; delicada?: boolean }
+  /** la persona cambió lo que pide una tarea que falta */
+  | { tipo: 'cambiar'; tarea: number; como: Pick<Tarea, 'titulo' | 'que' | 'noTocar' | 'comoSeSabe' | 'delicada'> }
   | { tipo: 'terminar' }
   | { tipo: 'detener' }
 
@@ -60,7 +63,7 @@ export function disponible(c: Cuaderno, quien: Papel, ahora: number): boolean {
 
 const pendiente = (t: Tarea) => t.estado === 'por_hacer' || t.estado === 'devuelta'
 const hecha = (t: Tarea) => t.estado === 'sin_revisar' || t.estado === 'aprobada'
-const puedeEmpezar = (c: Cuaderno, t: Tarea) => pendiente(t) && t.necesita.every((n) => c.tareas.some((x) => x.id === n && hecha(x)))
+const puedeEmpezar = (c: Cuaderno, t: Tarea) => pendiente(t) && !t.mia && t.necesita.every((n) => c.tareas.some((x) => x.id === n && hecha(x)))
 /** La que quedó a medias va primero: así sus cambios no se mezclan con los de otra. */
 const enOrden = (c: Cuaderno) => [...c.tareas.filter((t) => t.empezada), ...c.tareas.filter((t) => !t.empezada)]
 /** Lo que puede hacer la de repuesto: lo que no es delicado, no depende de algo que falta y no le salió mal ya dos veces. */
@@ -75,7 +78,12 @@ function conA(c: Cuaderno): Orden {
   if (revisa) return lanzar(revisa, 'revisar')
   const sigue = enOrden(c).find((t) => puedeEmpezar(c, t))
   if (sigue) return lanzar(sigue, 'hacer')
-  return { hacer: 'terminar' }
+  return teToca(c) ?? { hacer: 'terminar' }
+}
+/** Lo que queda lo tomó la persona, o depende de eso. */
+function teToca(c: Cuaderno): Orden | null {
+  const t = c.tareas.find((x) => x.mia && pendiente(x))
+  return t ? { hacer: 'parar', motivo: 'te_toca', tarea: t.id } : null
 }
 
 function siguiente(c: Cuaderno, ahora: number): Orden {
@@ -91,6 +99,9 @@ function siguiente(c: Cuaderno, ahora: number): Orden {
   const deB = paraB(c)
   if (hayA && !(c.forzada && hayB && deB)) return conA(c)
   if (hayB && deB) return { hacer: 'lanzar', que: 'hacer', quien: 'b', tarea: deB.id }
+  // nadie tiene nada que hacer al volver: no hay a quién esperar
+  const deA = c.tareas.some((t) => t.estado === 'sin_revisar' || puedeEmpezar(c, t))
+  if (!deA && teToca(c)) return teToca(c)!
   // la de repuesto solo cuenta para la hora si al volver tendría algo que hacer
   const horas = [c.cupo.a?.vuelve, ...(deB ? [c.cupo.b?.vuelve] : [])].flatMap((x) => (x !== undefined && x + MARGEN > ahora ? [x + MARGEN] : []))
   return { hacer: 'esperar', hasta: horas.length ? Math.min(...horas) : null }
@@ -251,6 +262,7 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
     }
     case 'pasar':
       c.forzada = e.a === 'b'
+      if (e.delicadasConB !== undefined) c.opciones.delicadasConB = e.delicadasConB
       // la persona sabe algo que Puzel no: se le cree y se prueba
       c.cupo[e.a] = null
       if (c.estado === 'esperando' || c.estado === 'pausada') Object.assign(c, { estado: c.tareas.length ? 'trabajando' : 'planificando', motivo: null, espera: null })
@@ -260,12 +272,22 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
       if (e.delicada !== undefined) t.delicada = e.delicada
       if (e.como === 'aprobada') {
         Object.assign(t, { estado: 'aprobada', porPersona: true, empezada: false })
-        for (const k of ['corregir', 'deshacer', 'rota'] as const) delete t[k]
+        for (const k of ['corregir', 'deshacer', 'rota', 'mia'] as const) delete t[k]
+      } else if (e.como === 'mia') {
+        if (pendiente(t)) t.mia = true
+      } else if (t.mia) {
+        delete t.mia
       } else if (hecha(t)) {
         // hacerla de nuevo: parte de lo que hay
         Object.assign(t, { estado: 'por_hacer', perdonados: t.intentos.length })
         for (const k of ['corregir', 'deshacer', 'porPersona'] as const) delete t[k]
       }
+      break
+    }
+    case 'cambiar': {
+      const t = una(e.tarea)
+      // es otro encargo: lo que falló antes ya no cuenta
+      if (pendiente(t)) Object.assign(t, e.como, { perdonados: t.intentos.length, devoluciones: 0 })
       break
     }
     case 'terminar':

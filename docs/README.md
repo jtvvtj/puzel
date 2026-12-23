@@ -5,6 +5,7 @@
 | [instalacion.md](instalacion.md) | Instalar, actualizar y desinstalar |
 | [escritorio.md](escritorio.md) | El programa para Windows, Linux y Mac, con la terminal adentro |
 | [crear.md](crear.md) | Crear una app sin programar |
+| [dos-ia.md](dos-ia.md) | Trabajos largos entre dos IA: si a una se le acaba el cupo, sigue la otra |
 | [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
 | [ciberseguridad.md](ciberseguridad.md) | Probar tu app antes de publicarla, y escribir tus propias reglas |
 | [resultados.md](resultados.md) | Con y sin Puzel, con sus límites |

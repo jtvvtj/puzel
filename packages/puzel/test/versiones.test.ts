@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { cambio, fotoDe, guardarVersion, versiones, volverA } from '../src/versiones'
+import { archivosDeVersion, archivosEntre, cambio, diferenciaEntre, fotoDe, guardarVersion, versiones, volverA } from '../src/versiones'
 
 it('guarda, compara y vuelve atrás sin tocar los datos ni las claves', () => {
   const r = mkdtempSync(join(tmpdir(), 'puzel-versiones-'))
@@ -49,5 +49,25 @@ it('guarda, compara y vuelve atrás sin tocar los datos ni las claves', () => {
   rmSync(join(d, 'src/sub'), { recursive: true })
   symlinkSync('/etc/passwd', join(d, 'src/enlace'))
   expect(() => guardarVersion(r, 'tienda', 'x')).toThrow('enlace')
+  rmSync(r, { recursive: true })
+})
+
+it('un «usa este en vez de aquel» que deje una IA en el Git de la app no esconde lo que cambió', () => {
+  const r = mkdtempSync(join(tmpdir(), 'puzel-versiones-'))
+  const d = join(r, 'tienda')
+  mkdirSync(d)
+  writeFileSync(join(d, 'a.txt'), 'bueno\n')
+  writeFileSync(join(d, '.env'), 'CLAVE=1')
+  const a = guardarVersion(r, 'tienda', 'uno').id
+  writeFileSync(join(d, 'a.txt'), 'malo\n')
+  const b = guardarVersion(r, 'tienda', 'dos').id
+  const git = (...x: string[]) => spawnSync('git', ['-C', d, ...x], { encoding: 'utf8' }).stdout.trim()
+  git('replace', git('rev-parse', `${b}:a.txt`), git('rev-parse', `${a}:a.txt`))
+  git('replace', b, a)
+  // un Git cualquiera sí se lo cree
+  expect(git('diff', a, b)).toBe('')
+  expect(diferenciaEntre(r, 'tienda', a, b)).toContain('+malo')
+  expect(archivosEntre(r, 'tienda', a, b)).toEqual(['a.txt'])
+  expect([...archivosDeVersion(r, 'tienda', b)]).toEqual(['a.txt'])
   rmSync(r, { recursive: true })
 })

@@ -82,6 +82,7 @@ export function menuParaIa(suya = false): string {
     !suya && `${M('terminar')} (lo que le falta a la app y cómo ponerla en internet)`,
     `${M('revisar')} (comprueba reglas de calidad y las reglas propias de la persona)`,
     `${M('ciberseguridad')} (busca fallas de seguridad en una copia)`,
+    !suya && `${m('pantalla-equipo.titulo')} (un trabajo largo entre dos IA: si a una se le acaba el cupo, sigue la otra)`,
     `${M('notas')} (recordatorios de la persona)`,
     `${suya ? '' : `${M('mapa_piezas')} y `}${M('arquitectura')} (cómo está armada la app)`,
     `${m('pantalla-marco.riel.piezas')} (biblioteca de componentes)`,

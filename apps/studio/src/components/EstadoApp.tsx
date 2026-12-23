@@ -1,6 +1,7 @@
 /** Cómo va cada app, en chico: para el selector de arriba y la barra de abajo. */
 import { Loader2 } from '@/components/icons'
 import { cn } from '@/lib/cn'
+import { teNecesita } from '@/lib/dos-ia'
 import { t as tr, useT } from '@/lib/idioma'
 import { andando, type Resumen } from '@/lib/taller'
 
@@ -11,6 +12,9 @@ const conPendientes = (a: Resumen) => a.fase === 'con_pendientes' || (!andando(a
 /** «Armo la copia (paso 2 de 4) · faltan ~5 min aprox.» */
 export function dichoAvance(a: Resumen): string {
   if (esperaRevision(a)) return tr('pantalla-marco.estado.espera_revision')
+  // entre dos no hay pasos fijos: se dice cuántas tareas llevan
+  if (a.equipo?.andando) return a.equipo.de ? tr('pantalla-equipo.barra.andando', { n: a.equipo.hechas, de: a.equipo.de }) : tr('pantalla-equipo.barra.planificando')
+  if (!andando(a.fase) && teNecesita(a.equipo)) return tr('pantalla-equipo.barra.te_necesita')
   const que = (a.ahora || tr('pantalla-marco.estado.trabajando')).replace(/[.…]+$/, '')
   const paso = a.avance ? tr('pantalla-marco.estado.paso', { n: a.avance.n, de: a.avance.de }) : ''
   return `${que}${paso}${a.avance ? ` · ${a.avance.falta}` : ''}`
@@ -26,7 +30,7 @@ export function IndicadorApp({ app, className }: { app: Resumen; className?: str
         <span className="sr-only">{t('pantalla-marco.estado.trabajando')}</span>
       </span>
     )
-  if (esperaRevision(app)) return <span className={cn('shrink-0 text-xs font-medium whitespace-nowrap text-aviso', className)}>{t('pantalla-marco.estado.espera_decision')}</span>
+  if (esperaRevision(app) || teNecesita(app.equipo)) return <span className={cn('shrink-0 text-xs font-medium whitespace-nowrap text-aviso', className)}>{t('pantalla-marco.estado.espera_decision')}</span>
   if (conPendientes(app))
     return (
       <span className={cn('inline-flex shrink-0 items-center', className)} title={t('pantalla-marco.estado.tiene_pendientes')}>

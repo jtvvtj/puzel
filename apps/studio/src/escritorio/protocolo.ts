@@ -42,6 +42,8 @@ export interface Escritorio {
   ventana: (que: 'minimizar' | 'agrandar' | 'cerrar' | 'esconder' | 'salir') => void
   /** lo que está trabajando ahora: si hay algo, cerrar pregunta antes */
   ocupado: (que: string[]) => void
+  /** true: el computador no se duerme solo. Se suelta con false, y también si la página se va */
+  despierto: (si: boolean) => void
   alCerrar: (f: (que: string[]) => void) => () => void
   /** aviso del sistema, solo si Puzel no está a la vista */
   avisar: (t: string) => void

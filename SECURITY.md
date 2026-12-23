@@ -23,6 +23,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - Ve la carpeta de la app, y en solo lectura Node, Puzel y su propio programa. No ve el resto de tu carpeta personal, los discos de Windows, Docker, tus terminales abiertas ni tus otros procesos.
 - Sale a internet solo por https y a direcciones públicas. No llega a los programas de tu computador (una base de datos local, por ejemplo) ni a tu red.
 - Recibe únicamente la clave del servicio que elegiste. De Claude Code y de Codex recibe solo un pase temporal, no el que renueva la sesión.
+- Si trabajan dos IA ([guía](docs/dos-ia.md)), lo que una tarea no debe tocar queda cerrado para escribir, y la que planifica o revisa no puede escribir en la app.
 - Si el sistema no permite aislarlo, no arranca. `PUZEL_SIN_ENCIERRO=1` lo salta bajo tu responsabilidad.
 
 **En la terminal del programa de escritorio,** Claude Code y OpenCode abren con ese mismo encierro, viendo solo la carpeta de tu app. Se puede apagar. Ahí Codex y la terminal vacía no van encerrados: ven todo tu computador, y la pantalla lo dice. Solo la ventana de Puzel puede usar la terminal: las piezas y tu app se muestran desde otras direcciones y no la alcanzan.

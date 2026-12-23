@@ -267,6 +267,11 @@ export const cambio = (raiz: string, id: string, v: string): boolean => {
   return git(raiz, id, ['diff', '--no-ext-diff', '--cached', '--name-only', v, '--', '.', ...SIN_INTERNOS]) !== ''
 }
 
+/** Los archivos que entraron en esa versión: los demás de la carpeta (datos, claves) no los guarda Git. */
+export function archivosDeVersion(raiz: string, id: string, v: string): Set<string> {
+  if (!ID.test(v)) throw new Error(tr('git-cambios.versiones.version_no_existe'))
+  return new Set(git(raiz, id, ['ls-tree', '-r', '--name-only', '-z', v]).split('\0').filter(Boolean))
+}
 /** Lo que cambió entre dos versiones guardadas: los archivos, y los renglones. */
 export function archivosEntre(raiz: string, id: string, a: string, b: string): string[] {
   if (!ID.test(a) || !ID.test(b)) throw new Error(tr('git-cambios.versiones.version_no_existe'))

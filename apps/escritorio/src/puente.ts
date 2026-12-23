@@ -18,6 +18,7 @@ const puente: Escritorio = {
   alRecibir: (f) => (oyen.add(f), () => void oyen.delete(f)),
   ventana: (que) => ipcRenderer.send('ventana', que),
   ocupado: (que) => ipcRenderer.send('ocupado', que),
+  despierto: (si) => ipcRenderer.send('despierto', si),
   alCerrar: (f) => {
     const g = (_: IpcRendererEvent, que: string[]) => f(que)
     ipcRenderer.on('por-cerrar', g)
