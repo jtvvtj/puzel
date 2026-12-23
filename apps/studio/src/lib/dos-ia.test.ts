@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agregar, avisoEquipo, borrador, completa, deOtroCupo, dichoCupo, propuesta, enDias, enVela, hora, linea, MAX_VELA, paraMotor, queda, quitar, subir, teNecesita, topes, type Equipo, type IaEquipo, type ResumenEquipo, type Tarea } from './dos-ia'
+import { agregar, avisoEquipo, borrador, completa, deOtroCupo, dichoCupo, propuesta, enDias, enVela, hora, linea, MAX_VELA, paraMotor, queda, quitar, reemplazo, subir, teNecesita, topes, type Equipo, type IaEquipo, type ResumenEquipo, type Tarea } from './dos-ia'
 import { t } from './idioma'
 
 const AHORA = new Date(2026, 11, 23, 14, 0).getTime()
@@ -57,7 +57,7 @@ describe('la lista antes de aprobarla', () => {
 it('la línea de tiempo junta el plan y las tareas, lo último primero', () => {
   const i = (empezo: number, que: 'planificar' | 'hacer') => ({ que, quien: 'a' as const, empezo, termino: empezo + 1, archivos: [], compila: null, costo: 0, final: 'bien', nota: '', resultado: '' })
   const e = { plan: [i(1, 'planificar')], tareas: [tarea(1, { intentos: [i(2, 'hacer'), i(5, 'hacer')] }), tarea(2, { intentos: [i(3, 'hacer')] })] } as unknown as Equipo
-  expect(linea(e).map((x) => [x.empezo, x.tarea?.id])).toEqual([[5, 1], [3, 2], [2, 1], [1, undefined]])
+  expect(linea(e).map((x) => [x.empezo, x.titulos])).toEqual([[5, ['T1']], [3, ['T2']], [2, ['T1']], [1, []]])
 })
 it('no deja dormir al computador mientras trabajan, ni si falta poco para seguir solas', () => {
   const vela = (x: Partial<ResumenEquipo>) => enVela([{ equipo: null }, { equipo: resumen(x) }], AHORA)
@@ -73,4 +73,14 @@ it('avisa al terminar o si necesita a la persona, y se calla si lo pausó ella',
   expect(dice({ estado: 'pausada', motivo: 'gasto', porque: 'Llegué al tope.' })).toBe('Café te necesita. Llegué al tope.')
   expect([dice({ estado: 'pausada', motivo: 'persona' }), dice({ estado: 'detenida' }), avisoEquipo({ nombre: 'x' }, AHORA, t, 'es')]).toEqual([null, null, null])
   expect([resumen({ estado: 'por_aprobar' }), resumen({ estado: 'pausada', motivo: 'persona' }), resumen({ estado: 'esperando', espera: AHORA }), resumen({ estado: 'esperando' }), resumen({ estado: 'pausada', motivo: 'gasto', andando: true })].map(teNecesita)).toEqual([true, false, false, true, false])
+})
+it('una revisión de varias tareas es un solo renglón, con lo que dijo de cada una', () => {
+  const i = (nota: string) => ({ que: 'revisar' as const, quien: 'a' as const, empezo: 7, termino: 8, archivos: [], compila: null, costo: 0, final: 'bien', nota, resultado: '', grupo: [1, 2] })
+  const x = linea({ plan: [], tareas: [tarea(1, { intentos: [i('')] }), tarea(2, { intentos: [i('Falta el borde')] })] })
+  expect(x.map((y) => [y.titulos, y.nota])).toEqual([[['T1', 'T2'], 'T2: Falta el borde']])
+})
+it('dice quién reemplaza a quién solo si una piensa y la otra escribe', () => {
+  const e = (a: boolean, b: boolean, forma: 'rotacion' | 'orquestacion' = 'orquestacion') => reemplazo({ forma, estado: 'trabajando', a: ia({ disponible: a }), b: ia({ disponible: b }) })
+  expect([e(true, true), e(true, false), e(false, true), e(false, false), e(true, false, 'rotacion')]).toEqual([null, 'escribe_a', 'sin_revisar', null, null])
+  expect(dichoCupo(ia({ modelo: 'local/ollama-11434/x' }), AHORA, t, 'es')).toBe(t('pantalla-equipo.cupo.local'))
 })

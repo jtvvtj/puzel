@@ -3,10 +3,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
 import { puedeEncerrar } from '../src/comprobar/arnes'
-import type { Cupo } from '../src/equipo/cupo'
+import { leerCupo, type Cupo } from '../src/equipo/cupo'
 import { cerradas } from '../src/comprobar/arnes'
 import { MotorEquipo } from '../src/equipo/motor'
-import { servirTaller, Taller } from '../src/taller'
+import { cupoDe, servirTaller, Taller } from '../src/taller'
 import { versiones } from '../src/versiones'
 
 // dos IA de mentira: «claude» es la principal y «opencode» la de repuesto. Nada de esto gasta ni sale a internet
@@ -29,11 +29,12 @@ const escribe = (f: string, que = 'hecho') => `mkdir -p "$(dirname ${f})"; echo 
 const rompe = `echo '{"scripts":{"build":"echo \\"error TS2304: no existe\\" && exit 1"}}' > package.json`
 const arma = `echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json`
 
-interface Guion { plan?: object[]; hacer?: Record<number, string>; revisar?: string; corregir?: string }
+interface Guion { plan?: object[]; hacer?: Record<number, string>; revisar?: string; corregir?: string; /** revisar varias juntas */ varias?: string }
 /** Escribe el programa: qué hace según lo que se le pide. Lo que recibió queda en un .log de la app (no entra en las versiones). */
 function programa(bin: string, q: Quien, g: Guion) {
   const casos = [
     [`*"Divide este pedido"*`, di(q, JSON.stringify({ tareas: g.plan ?? [] }))],
+    [`*"son "*" tareas, y cada una"*`, g.varias ?? 'exit 4'],
     [`*"Revisa el trabajo de otra IA"*`, g.revisar ?? di(q, '{"veredicto":"aprueba","porque":""}')],
     [`*"Corrige solo eso"*`, g.corregir ?? 'exit 3'],
     ...Object.entries(g.hacer ?? {}).map(([n, c]) => [`*"Haz SOLO la tarea ${n},"*`, c]),
@@ -291,7 +292,7 @@ it('las rutas piden la llave, validan, y borrar la app borra su cuaderno', () =>
     expect((await pedir('/equipo', undefined, 'mala'))[0]).toBe(401)
     expect((await pedir('/equipo/empezar', { ...DOS, pedido: 'x' }, 'mala'))[0]).toBe(401)
     expect(await pedir('/equipo')).toEqual([200, { equipo: null }])
-    for (const malo of [{ ...DOS }, { ...DOS, pedido: 'x', a: DOS.b }, { ...DOS, pedido: 'x', b: { agente: 'opencode', modelo: 'otro/caro' } }, { ...DOS, pedido: 'x', tope: 1e9 }, { ...DOS, pedido: 'x', forma: 'orquestacion' }]) expect((await pedir('/equipo/empezar', malo))[0]).toBe(400)
+    for (const malo of [{ ...DOS }, { ...DOS, pedido: 'x', a: DOS.b }, { ...DOS, pedido: 'x', b: { agente: 'opencode', modelo: 'otro/caro' } }, { ...DOS, pedido: 'x', tope: 1e9 }, { ...DOS, pedido: 'x', forma: 'otra' }]) expect((await pedir('/equipo/empezar', malo))[0]).toBe(400)
     expect((await pedir('/equipo'))[1]).toEqual({ equipo: null })
     expect((await pedir('/equipo/seguir', {}))[0]).toBe(400)
     expect((await pedir('/equipo/empezar', { ...DOS, pedido: 'x' }))[0]).toBe(200)
@@ -341,7 +342,7 @@ it('crear entre dos: la primera tarea arma la base, un corte la deja vacía de n
     const cupo = (m: string) => op.constructores.find((q: any) => q.modelo === m).cupo
     expect([cupo('opus') === cupo('haiku'), cupo('opus') === cupo(b.modelo), op.tope]).toEqual([true, false, x.t.ajustes().tope])
     // nada a medias si algo no calza
-    for (const malo of [{ ...pide, equipo: { b: a } }, { ...pide, equipo: { b, tope: 0 } }, { ...pide, equipo: {} }, { ...pide, equipo: { b, forma: 'orquestacion' } }, { ...pide, base: 'a/b' }]) expect((await pedir('/apps', malo))[0]).toBe(400)
+    for (const malo of [{ ...pide, equipo: { b: a } }, { ...pide, equipo: { b, tope: 0 } }, { ...pide, equipo: {} }, { ...pide, equipo: { b, forma: 'otra' } }, { ...pide, base: 'a/b' }]) expect((await pedir('/apps', malo))[0]).toBe(400)
     expect(x.t.lista()).toEqual([])
     x.a({ plan: [tarea('base'), tarea('página')], hacer: { 1: `mkdir -p src; echo a > src/a.txt; ${corte('claude')}` } })
     x.b({ hacer: { 1: `test ! -e src/a.txt && ${arma}; ${escribe('src/b.txt')}`, 2: escribe('src/dos.txt') } })
@@ -547,3 +548,51 @@ it.skipIf(!puedeEncerrar())('compilar no puede dejar un gancho en el Git de la a
   expect(x.hay('.git/hooks/post-commit')).toBe(false)
   for (const f of ['.git/config', 'node_modules/x/.git/config']) expect(readFileSync(join(x.d, f), 'utf8')).not.toContain('malo')
 }))
+
+it('una piensa y la otra escribe: el error vuelve a la que escribe, revisan de a varias, y lo que no calza no aprueba', () => conDos('orquesta', async (x) => {
+  const plan = [tarea('uno'), tarea('dos'), tarea('tres', { delicada: true })]
+  const todas = (...vs: object[]) => di('claude', JSON.stringify({ veredictos: vs }))
+  // la primera vez contesta por una tarea que no le tocaba
+  x.a({
+    plan, hacer: { 3: `${escribe('src/tres.txt')}; ${di('claude', 'listo')}` },
+    varias: `if [ "$(ls -A . | grep -c nada)" = 0 ]; then ${todas({ tarea: 1, veredicto: 'aprueba', porque: '' }, { tarea: 9, veredicto: 'aprueba', porque: '' })}; fi`,
+  })
+  const listo = di('opencode', 'listo')
+  x.b({ hacer: { 1: `if grep -q "error TS2304" pedido.log; then ${arma}; else ${rompe}; fi; ${escribe('src/uno.txt')}; ${listo}`, 2: `${escribe('src/dos.txt')}; ${listo}` } })
+  await empezar(x, { forma: 'orquestacion' })
+  const e = await x.hasta(quieto)
+  expect([e.estado, e.forma, estados(e)]).toEqual(['terminada', 'orquestacion', ['aprobada', 'aprobada', 'aprobada']])
+  // el grupo no valió, y después cada una se revisó sola
+  expect(e.tareas.map((t: any) => t.intentos.map((i: any) => [i.quien, i.que, i.final, i.grupo?.length ?? 1]))).toEqual([
+    [['b', 'hacer', 'no_compila', 1], ['b', 'hacer', 'bien', 1], ['a', 'revisar', 'respuesta_mala', 2], ['a', 'revisar', 'bien', 1]],
+    [['b', 'hacer', 'bien', 1], ['a', 'revisar', 'respuesta_mala', 2], ['a', 'revisar', 'bien', 1]],
+    [['a', 'hacer', 'bien', 1]],
+  ])
+}), 60_000)
+
+it('revisar varias: vale si calza, no puede escribir, y lo de la app que no se toca se cuida igual', () => conDos('orquesta-varias', async (x) => {
+  ponDatos(x)
+  const plan = [tarea('uno', { noTocar: ['datos'] }), tarea('dos')]
+  const vs = di('claude', JSON.stringify({ veredictos: [{ tarea: 2, veredicto: 'corrige', porque: 'Falta el borde' }, { tarea: 1, veredicto: 'aprueba', porque: 'Bien' }] }))
+  x.a({ plan, varias: `echo mala > datos/app.db; echo x > src/colado.txt; ${vs}` })
+  const listo = di('opencode', 'listo')
+  x.b({ hacer: { 1: `${escribe('src/uno.txt')}; ${listo}`, 2: `${escribe('src/dos.txt')}; ${listo}` }, corregir: `cp pedido.log src/pidio.txt; ${listo}` })
+  await empezar(x, { forma: 'orquestacion' })
+  const e = await x.hasta(quieto)
+  expect(leeDatos(x)).toBe('pedidos')
+  expect(x.hay('src/colado.txt')).toBe(false)
+  if (process.env.PUZEL_SIN_ENCIERRO) return
+  expect([e.estado, estados(e)]).toEqual(['terminada', ['aprobada', 'aprobada']])
+  expect(e.tareas[1].intentos.map((i: any) => [i.quien, i.que, i.nota])).toEqual([['b', 'hacer', ''], ['a', 'revisar', 'Falta el borde'], ['b', 'corregir', ''], ['a', 'revisar', '']])
+  expect(readFileSync(join(x.d, 'src/pidio.txt'), 'utf8')).toContain('Falta el borde')
+}), 60_000)
+
+it('la IA de este computador puede ser cualquiera de las dos, y no tiene cupo que comparar', () => {
+  const [local, otra] = ['local/ollama-11434/qwen3:8b', 'local/ollama-11434/gemma3'].map((modelo) => ({ agente: 'opencode' as const, modelo }))
+  const cupos = [local, otra, DOS.a, DOS.b].map((y) => cupoDe(y as any))
+  expect(new Set(cupos).size).toBe(4)
+  expect(cupoDe(local!)).toBe(cupoDe({ ...local! }))
+})
+it('con la IA de este computador, preguntar el cupo no inventa ni sale a ninguna parte', async () => {
+  expect(await leerCupo('opencode', 'local/ollama-11434/qwen3:8b')).toEqual({ seguro: false })
+})

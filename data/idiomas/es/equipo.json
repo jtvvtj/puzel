@@ -21,7 +21,7 @@
   "equipo.datos.perdido": "No pude dejar como estaban: {archivos}",
   "equipo.espera.ninguna": "Ninguna de las dos puede seguir ahora. Todo quedó guardado.",
   "equipo.espera.ninguna_sin_hora": "Ninguna de las dos puede seguir ahora, y el servicio no dijo a qué hora vuelve. Todo quedó guardado: aprieta «Seguir» cuando tengas cupo.",
-  "equipo.espera.principal": "Lo que falta espera a la principal: la de repuesto ya hizo lo que podía. Todo quedó guardado.",
+  "equipo.espera.principal": "Lo que falta espera a la principal: la otra ya hizo lo que podía. Todo quedó guardado.",
   "equipo.espera.principal_sin_hora": "Lo que falta espera a la principal, y su servicio no dijo a qué hora vuelve. Todo quedó guardado: aprieta «Seguir» cuando tenga cupo.",
   "equipo.final.bien": "Quedó bien",
   "equipo.final.empeora": "Compila, pero la app quedó peor que antes",

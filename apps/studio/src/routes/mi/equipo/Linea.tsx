@@ -5,7 +5,7 @@ import { Loader2 } from '@/components/icons'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { hora, linea, type Equipo, type Papel, type Que } from '@/lib/dos-ia'
-import { locale, useT } from '@/lib/idioma'
+import { enumerar, locale, useT } from '@/lib/idioma'
 import { CabezaSe, SECCION } from '../ciber/comunes'
 
 /** Las notas de estos vienen de la compilación o de la revisión; las demás son instrucciones para la IA. */
@@ -20,7 +20,8 @@ export function Linea({ e }: { e: Equipo }) {
   const hechos = linea(e)
   if (!hechos.length && !e.enCurso) return null
   const quien = (p: Papel) => <><LogoIA agente={e[p].agente} /><strong className="min-w-0 break-words">{e[p].nombre}</strong></>
-  const que = (q: Que, tarea?: string, ya = '') => t(`pantalla-equipo.linea.${ya}${q}`, { tarea: tarea ?? '' })
+  const que = (q: Que, titulos: string[], ya = '') => (titulos.length > 1 ? t(`pantalla-equipo.linea.${ya}revisar_varias`, { n: titulos.length, lista: enumerar(titulos) }) : t(`pantalla-equipo.linea.${ya}${q}`, { tarea: titulos[0] ?? '' }))
+  const deAhora = e.enCurso ? e.tareas.filter((x) => x.id === e.enCurso!.tarea || e.enCurso!.tareas?.includes(x.id)).map((x) => x.titulo) : []
   return (
     <section className={SECCION}>
       <CabezaSe titulo={t('pantalla-equipo.linea.titulo')} />
@@ -28,7 +29,7 @@ export function Linea({ e }: { e: Equipo }) {
         {e.andando && e.enCurso && (
           <li className="rounded-lg bg-ring/10 p-3.5">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5"><Loader2 className="size-4 shrink-0 text-enlace motion-safe:animate-spin" aria-hidden />{quien(e.enCurso.quien)}<span className="ml-auto text-sm text-muted-foreground">{t('pantalla-equipo.linea.desde', { hora: hora(e.enCurso.empezo, ahora, loc) })}</span></div>
-            <p className="mt-1 break-words">{que(e.enCurso.que, e.tareas.find((x) => x.id === e.enCurso!.tarea)?.titulo)}</p>
+            <p className="mt-1 break-words">{que(e.enCurso.que, deAhora)}</p>
             {e.ahora && <p className="mt-0.5 text-sm break-words text-muted-foreground">{e.ahora}</p>}
           </li>
         )}
@@ -38,7 +39,7 @@ export function Linea({ e }: { e: Equipo }) {
           return (
             <li key={`${i.empezo}-${i.que}`} className="min-w-0 px-3.5">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">{quien(i.quien)}<span className="ml-auto text-sm text-muted-foreground">{t('pantalla-equipo.linea.cuando', { hora: hora(i.termino, ahora, loc), n: Math.max(1, Math.round((i.termino - i.empezo) / 60_000)) })}</span></div>
-              <p className="mt-0.5 break-words">{que(i.que, i.tarea?.titulo, 'ya_')}</p>
+              <p className="mt-0.5 break-words">{que(i.que, i.titulos, 'ya_')}</p>
               <p className={cn('text-sm', bien ? 'text-muted-foreground' : 'text-aviso')}>
                 {i.que === 'planificar' && bien ? t('pantalla-equipo.linea.plan_listo') : i.que === 'revisar' && bien ? t('pantalla-equipo.linea.revision_lista') : i.resultado}
                 {!!i.archivos.length && ` · ${t('pantalla-equipo.linea.archivos', { n: i.archivos.length })}`}

@@ -21,7 +21,7 @@
   "equipo.datos.perdido": "I could not put these back as they were: {archivos}",
   "equipo.espera.ninguna": "Neither of them can continue right now. Everything is saved.",
   "equipo.espera.ninguna_sin_hora": "Neither of them can continue right now, and the service didn't say when it will be back. Everything is saved: press “Continue” when you have usage available.",
-  "equipo.espera.principal": "What is left waits for the main AI: the backup has done what it could. Everything is saved.",
+  "equipo.espera.principal": "What is left waits for the main AI: the other one has done what it could. Everything is saved.",
   "equipo.espera.principal_sin_hora": "What is left waits for the main AI, and its service did not say when it will be back. Everything is saved: press “Continue” when it has allowance.",
   "equipo.final.bien": "It turned out right",
   "equipo.final.empeora": "It builds, but the app got worse than before",

@@ -2,11 +2,13 @@
 import type { Opciones, Resumen } from './taller'
 
 export type Papel = 'a' | 'b'
+/** rotacion: se turnan. orquestacion: una piensa y la otra escribe */
+export type Forma = 'rotacion' | 'orquestacion'
 export type EstadoEquipo = 'planificando' | 'por_aprobar' | 'trabajando' | 'esperando' | 'pausada' | 'terminada' | 'detenida'
 export type Que = 'planificar' | 'hacer' | 'revisar' | 'corregir'
 export interface Cupo { usado?: number; vuelve?: number; ventana?: number; agotado: boolean; corte?: number }
 export interface IaEquipo { agente: string; modelo: string; nombre: string; /** null: el servicio no lo dice */ cupo: Cupo | null; disponible: boolean }
-export interface Intento { que: Que; quien: Papel; empezo: number; termino: number; archivos: string[]; compila: boolean | null; costo: number; final: string; nota: string; resultado: string }
+export interface Intento { que: Que; quien: Papel; empezo: number; termino: number; archivos: string[]; compila: boolean | null; costo: number; final: string; nota: string; resultado: string; /** se revisaron varias juntas: sus números */ grupo?: number[] }
 export interface Tarea {
   id: number
   titulo: string
@@ -25,6 +27,7 @@ export interface Tarea {
 export interface Equipo {
   estado: EstadoEquipo
   pedido: string
+  forma: Forma
   nueva: boolean
   a: IaEquipo
   b: IaEquipo
@@ -33,7 +36,7 @@ export interface Equipo {
   porque: string
   tareas: Tarea[]
   plan: Intento[]
-  enCurso: { que: Que; quien: Papel; tarea?: number; empezo: number } | null
+  enCurso: { que: Que; quien: Papel; tarea?: number; tareas?: number[]; empezo: number } | null
   espera: number | null
   costo: number
   hastaCosto: number
@@ -78,6 +81,7 @@ export const queda = (ia: IaEquipo): number | null => (ia.cupo?.agotado ? 0 : ia
 export function dichoCupo(ia: IaEquipo, ahora: number, t: T, loc: string): string {
   const q = queda(ia)
   const vuelve = ia.cupo?.vuelve
+  if (ia.modelo.startsWith('local/')) return t('pantalla-equipo.cupo.local')
   if (ia.disponible) return q ? t('pantalla-equipo.cupo.queda', { n: q }) : t('pantalla-equipo.cupo.no_se')
   if (vuelve === undefined) return t('pantalla-equipo.cupo.sin_hora')
   return t(q ? 'pantalla-equipo.cupo.queda_poco' : 'pantalla-equipo.cupo.vuelve', { n: q ?? 0, hora: hora(vuelve, ahora, loc) })
@@ -85,9 +89,17 @@ export function dichoCupo(ia: IaEquipo, ahora: number, t: T, loc: string): strin
 /** Se acabó el cupo de la semana o del mes: no vuelve en unas horas. */
 export const enDias = (ia: IaEquipo, ahora: number): boolean => !ia.disponible && (ia.cupo?.vuelve ?? 0) - ahora > 24 * HORA
 
-/** Todo lo que hizo cada una, lo último primero. */
-export function linea(e: Equipo): (Intento & { tarea?: Tarea })[] {
-  return [...e.plan, ...e.tareas.flatMap((tarea) => tarea.intentos.map((i) => ({ ...i, tarea })))].sort((x, y) => y.empezo - x.empezo)
+export interface Hecho extends Intento { /** los títulos de sus tareas */ titulos: string[] }
+/** Todo lo que hizo cada una, lo último primero. Una revisión de varias tareas es un solo renglón. */
+export function linea(e: Pick<Equipo, 'plan' | 'tareas'>): Hecho[] {
+  const de = (n: number) => e.tareas.find((t) => t.id === n)
+  const suyos = e.tareas.flatMap((t) => t.intentos.flatMap((i): Hecho[] => {
+    if (!i.grupo) return [{ ...i, titulos: [t.titulo] }]
+    if (i.grupo[0] !== t.id) return []
+    const notas = i.grupo.flatMap((n) => (de(n)?.intentos ?? []).filter((x) => x.empezo === i.empezo && x.nota).map((x) => `${de(n)!.titulo}: ${x.nota}`))
+    return [{ ...i, titulos: i.grupo.map((n) => de(n)?.titulo ?? ''), nota: i.final === 'bien' ? notas.join('\n\n') : i.nota }]
+  }))
+  return [...e.plan.map((i) => ({ ...i, titulos: [] })), ...suyos].sort((x, y) => y.empezo - x.empezo)
 }
 
 /** Lo que se dice cuando dejan de trabajar. null: no hace falta avisar. */
@@ -99,6 +111,10 @@ export function avisoEquipo(a: Pick<Resumen, 'nombre' | 'equipo'>, ahora: number
   if (e.estado === 'esperando' && e.espera !== null) return t(e.retomarSola ? 'pantalla-equipo.aviso.espera_sola' : 'pantalla-equipo.aviso.espera', { nombre, hora: hora(e.espera, ahora, loc) })
   return t('pantalla-equipo.aviso.te_necesita', { nombre, porque: e.porque })
 }
+
+/** Quién reemplaza a quién ahora mismo, para decirlo. En «se turnan» ya lo dice cada tarjeta. */
+export const reemplazo = (e: Pick<Equipo, 'forma' | 'estado' | 'a' | 'b'>): 'escribe_a' | 'sin_revisar' | null =>
+  e.forma !== 'orquestacion' || e.estado !== 'trabajando' || e.a.disponible === e.b.disponible ? null : e.a.disponible ? 'escribe_a' : 'sin_revisar'
 
 // ---- la lista de tareas, antes de aprobarla. `clave` no cambia al mover: así no se pierde de qué depende cada una
 export interface Borrador { clave: number; titulo: string; que: string; noTocar: string[]; comoSeSabe: string; delicada: boolean; necesita: number[] }

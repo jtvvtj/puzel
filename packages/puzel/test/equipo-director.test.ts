@@ -2,13 +2,13 @@ import { spawn } from 'node:child_process'
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loLlevaOtro, soltarCandado, tomarCandado } from '../src/equipo/candado'
 import { archivoDe, CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, type Cuaderno, type Final, type Intento } from '../src/equipo/cuaderno'
 import { cuidar, retomarCuidado } from '../src/equipo/cuidado'
 import { deGo, delAvisoClaude, delCodex, delUsoClaude, leerCupo } from '../src/equipo/cupo'
 import { aplicar, decidir, type Evento } from '../src/equipo/director'
-import { calza, esDelicada, leerPlan, leerTareas, leerVeredicto, prohibidos } from '../src/equipo/pedidos'
+import { calza, esDelicada, leerPlan, leerTareas, leerVeredicto, leerVeredictos, prohibidos } from '../src/equipo/pedidos'
 
 afterEach(() => (vi.unstubAllEnvs(), vi.unstubAllGlobals()))
 const V = (n: number) => n.toString(16).padStart(40, '0')
@@ -372,4 +372,100 @@ it('mandó a corregir y dos veces no halló qué cambiar: la da por buena y sigu
   d = turno(turno(d, 'falla', { archivos: [], compila: null }, T0 + 2 * H), 'sin_cambios', {}, T0 + 2 * H)
   expect(d.tareas[0]!.estado).toBe('sin_revisar')
   expect(sigue(d, T0 + 2 * H)).toMatchObject({ hacer: 'parar', motivo: 'trabada' })
+})
+
+describe('una piensa y la otra escribe', () => {
+  const orq = (ts: object[], opciones = {}): Cuaderno => ({ ...trabajo(ts, opciones), forma: 'orquestacion' })
+  const sinB = (c: Cuaderno, vuelve = T0 + H) => con(c, { tipo: 'cupo', quien: 'b', cupo: { usado: 100, vuelve, seguro: true } })
+  const veces = (c: Cuaderno, n: number) => { for (; n; n--) c = turno(c, 'bien'); return c }
+  /** Revisa el grupo que toca, con esos veredictos. */
+  const revisa = (c: Cuaderno, vs: ('aprueba' | 'corrige' | 'devuelve')[] | null, final: Final = 'bien') => {
+    const o = decidir(c, T0)
+    if (o.hacer !== 'lanzar' || !o.tareas) throw new Error(`no revisa varias: ${JSON.stringify(o)}`)
+    const antes = V(v++)
+    c = aplicar(c, { tipo: 'lanzado', que: 'revisar', quien: 'a', tareas: o.tareas, antes, costo: 0, tokens: 0 }, T0)
+    expect(decidir(c, T0)).toEqual({ hacer: 'nada' })
+    const intento: Intento = { que: 'revisar', quien: 'a', ia: c.a, empezo: T0, termino: T0, antes, despues: antes, archivos: [], compila: null, medida: null, costo: 0.1, tokens: 5, final, nota: '' }
+    return aplicar(c, { tipo: 'fin', intento, ...(vs ? { veredictos: Object.fromEntries(o.tareas.map((n, i) => [n, { veredicto: vs[i]!, porque: `por ${n}` }])) } : {}) }, T0)
+  }
+
+  it('la otra escribe, y la principal revisa de a cuatro o cuando no queda nada que hacer', () => {
+    let c = orq([{}, {}, {}, {}, {}])
+    expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'b', tarea: 1 })
+    c = veces(c, 4)
+    expect(sigue(c)).toEqual({ hacer: 'lanzar', que: 'revisar', quien: 'a', tareas: [1, 2, 3, 4] })
+    c = revisa(c, ['aprueba', 'corrige', 'devuelve', 'aprueba'])
+    expect(c.tareas.map((t) => t.estado)).toEqual(['aprobada', 'sin_revisar', 'sin_revisar', 'aprobada', 'por_hacer'])
+    // un turno, un solo gasto
+    expect([c.costo, c.tareas.map((t) => t.intentos.at(-1)?.costo ?? null)]).toEqual([0.1, [0.1, 0, 0, 0, null]])
+    expect(sigue(c)).toEqual({ hacer: 'deshacer', tarea: 3 })
+    c = con(c, { tipo: 'deshecho', tarea: 3, bien: true })
+    // corrige la que escribe, con lo que dijo la revisión; y vuelve a revisarse
+    expect(sigue(c)).toMatchObject({ que: 'corregir', quien: 'b', tarea: 2 })
+    c = veces(c, 3)
+    expect([c.tareas[1]!.estado, sigue(c)]).toEqual(['sin_revisar', { hacer: 'lanzar', que: 'revisar', quien: 'a', tareas: [2, 3, 5] }])
+    // si no bastó, la corrige la principal
+    c = revisa(c, ['corrige', 'aprueba', 'aprueba'])
+    expect(sigue(c)).toMatchObject({ que: 'corregir', quien: 'a', tarea: 2 })
+    expect(sigue(turno(c, 'bien'))).toEqual({ hacer: 'terminar' })
+  })
+  it('si falla vuelve a la que escribe; a la segunda, la toma la principal desde lo bueno', () => {
+    let c = turno(orq([{}, {}]), 'no_compila')
+    expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'b', tarea: 1 })
+    c = turno(c, 'no_compila')
+    expect(sigue(c)).toMatchObject({ hacer: 'regresar', tarea: 1 })
+    c = con(c, { tipo: 'regresado', tarea: 1 })
+    expect(sigue(c)).toMatchObject({ quien: 'b', tarea: 2 })
+    c = turno(c, 'bien')
+    // una sola por revisar: como siempre, y después la que no salió
+    expect(sigue(c)).toMatchObject({ que: 'revisar', quien: 'a', tarea: 2 })
+    expect(sigue(turno(c, 'bien', { veredicto: 'aprueba' }))).toMatchObject({ que: 'hacer', quien: 'a', tarea: 1 })
+  })
+  it('lo delicado lo hace la principal; con permiso lo hace la otra, y se revisa solo y al tiro', () => {
+    const ts = [{ que: 'pagos' }, { necesita: [1] }, {}, {}]
+    let c = orq(ts)
+    expect(sigue(c)).toMatchObject({ quien: 'b', tarea: 3 })
+    c = revisa(veces(c, 2), ['aprueba', 'aprueba'])
+    expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'a', tarea: 1 })
+    expect(sigue(turno(c, 'bien'))).toMatchObject({ que: 'hacer', quien: 'b', tarea: 2 })
+    c = turno(orq(ts, { delicadasConB: true }), 'bien')
+    expect(sigue(c)).toEqual({ hacer: 'lanzar', que: 'revisar', quien: 'a', tarea: 1 })
+  })
+  it('sin la principal, la otra sigue y nada queda aprobado; sin la otra, escribe la principal', () => {
+    let c = veces(sinA(orq([{}, {}, {}, {}, {}])), 5)
+    expect(c.tareas.every((t) => t.estado === 'sin_revisar')).toBe(true)
+    expect(sigue(c)).toEqual({ hacer: 'esperar', hasta: T0 + H + M })
+    expect(sigue(c, T0 + H + M)).toMatchObject({ que: 'revisar', tareas: [1, 2, 3, 4] })
+    c = turno(orq([{}, {}]), 'sin_cupo', { compila: true })
+    expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'a', tarea: 1 })
+    c = turno(c, 'bien')
+    expect([c.tareas[0]!.estado, sigue(c)]).toMatchObject(['aprobada', { quien: 'a', tarea: 2 }])
+    // y cuando vuelve, sigue escribiendo ella
+    expect(sigue(con(c, { tipo: 'pasar', a: 'b' }))).toMatchObject({ quien: 'b', tarea: 2 })
+    expect(sigue(sinA(sinB(orq([{}]), T0 + 2 * H)))).toEqual({ hacer: 'esperar', hasta: T0 + H + M })
+  })
+  it('«pasar» vale para las dos, y si revisar juntas no sirve se revisa de a una', () => {
+    const c = con(orq([{}, {}]), { tipo: 'pasar', a: 'a' })
+    expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'a' })
+    expect(sigue(turno(c, 'bien'))).toMatchObject({ que: 'hacer', quien: 'a', tarea: 2 })
+    expect(sigue(con(c, { tipo: 'pasar', a: 'b' }))).toMatchObject({ quien: 'b' })
+    const mala = revisa(veces(orq([{}, {}]), 2), null, 'respuesta_mala')
+    expect(mala.tareas.map((t) => t.estado)).toEqual(['sin_revisar', 'sin_revisar'])
+    expect(sigue(mala)).toEqual({ hacer: 'lanzar', que: 'revisar', quien: 'a', tarea: 1 })
+  })
+  it('un veredicto que no calza con las tareas pedidas no aprueba ninguna', () => {
+    const uno = (tarea: unknown, veredicto = 'aprueba', porque = '') => ({ tarea, veredicto, porque })
+    const lee = (...veredictos: unknown[]) => leerVeredictos(JSON.stringify({ veredictos }), [2, 5])
+    expect(lee(uno(5, 'corrige', 'falta el borde'), uno(2))).toEqual({ 2: { veredicto: 'aprueba', porque: '' }, 5: { veredicto: 'corrige', porque: 'falta el borde' } })
+    for (const mala of [[uno(2)], [uno(2), uno(2)], [uno(2), uno(3)], [uno(2), uno(5), uno(6)], [uno(2), uno('5')], [uno(2), uno(5, 'corrige')], [uno(2), uno(5, 'perfecto')], [uno(2), null]]) expect([mala, lee(...mala)]).toEqual([mala, null])
+    expect(leerVeredictos('{"veredicto":"aprueba"}', [2, 5])).toBeNull()
+  })
+  it('un cuaderno de antes, sin lo nuevo, abre igual', () => {
+    const raiz = mkdtempSync(join(tmpdir(), 'puzel-cuaderno-'))
+    const c = trabajo([{}])
+    expect([c.forma, 'conA' in c]).toEqual(['rotacion', false])
+    guardarCuaderno(raiz, c)
+    expect(leerCuaderno(raiz, 'cafe')).toEqual(c)
+    expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'a' })
+  })
 })

@@ -8,7 +8,7 @@ import { CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, olvidarCu
 import type { Cuidado } from './cuidado'
 import { delAvisoClaude, leerCupo, type LeerCupo } from './cupo'
 import { aplicar, decidir, disponible, empeoro, type Evento, type Orden } from './director'
-import { archivosDe, leerPlan, leerTareas, leerVeredicto, pedidoCorregir, pedidoHacer, pedidoPlan, pedidoRevisar, prohibidos, type Veredicto } from './pedidos'
+import { archivosDe, leerPlan, leerTareas, leerVeredicto, leerVeredictos, pedidoCorregir, pedidoHacer, pedidoPlan, pedidoRevisar, pedidoRevisarVarias, prohibidos, type Veredicto } from './pedidos'
 
 /** Cómo terminó el programa de una IA. `corte`: '' si terminó solo y sin error. */
 export interface FinTurno { corte: '' | 'cupo' | 'gasto' | 'falla' | 'persona'; error: string; dijo: string }
@@ -63,8 +63,11 @@ const conEnlaces = (ls: string[]) => `Creaste enlaces simbólicos, y no se permi
 /** Lo que se crea solo al compilar no es un cambio de la IA. Los de instrucciones los saca Puzel al lanzarla. */
 const DE_PASO = /(\.tsbuildinfo|^(CLAUDE|AGENTS)\.md)$/
 
+/** Las de este turno: ninguna al planificar, varias si se revisan juntas. */
+const lasDe = (c: Cuaderno, o: { tarea?: number; tareas?: number[] }) => c.tareas.filter((t) => t.id === o.tarea || !!o.tareas?.includes(t.id))
+const noTocarDe = (ts: Tarea[]) => [...new Set(ts.flatMap((t) => t.noTocar))]
 /** `parar`: algo que la persona tiene que ver antes de seguir. */
-interface Medido { intento: Intento; tareas?: Tarea[]; veredicto?: Veredicto; parar?: { motivo: Motivo; tarea?: number; nota?: string } }
+interface Medido { intento: Intento; tareas?: Tarea[]; veredicto?: Veredicto; veredictos?: Record<number, Veredicto>; parar?: { motivo: Motivo; tarea?: number; nota?: string } }
 
 export class MotorEquipo {
   private corriendo = new Map<string, Promise<void>>()
@@ -106,7 +109,7 @@ export class MotorEquipo {
         andando: this.corriendo.has(id),
         ahora: this.corriendo.has(id) ? this.m.app(id).ahora : '',
         parando: this.quiere.get(id)?.que ?? null,
-porque: this.porque(c),
+        porque: this.porque(c),
         porRevisar: c.tareas.filter((t) => t.estado === 'sin_revisar').length,
         tareas: c.tareas.map((t) => ({ ...t, archivos: archivosDe(t), intentos: t.intentos.map((i) => ({ ...i, resultado: tr(`equipo.final.${i.final}`) })) })),
       },
@@ -114,12 +117,13 @@ porque: this.porque(c),
   }
   /** Lo que la persona eligió: se revisa antes de crear nada. */
   elegido(x: Record<string, unknown>) {
-    if (x.forma !== undefined && x.forma !== 'rotacion') throw new NoSePuede(tr('equipo.aviso.forma'))
+    const forma = x.forma ?? 'rotacion'
+    if (forma !== 'rotacion' && forma !== 'orquestacion') throw new NoSePuede(tr('equipo.aviso.forma'))
     const [a, b] = [this.m.exigir(x.a), this.m.exigir(x.b)]
     if (this.m.mismoCupo(a, b)) throw new NoSePuede(tr('equipo.aviso.misma_cuenta'))
     const tope = x.tope === undefined ? this.m.topeNormal() : Number(x.tope)
     if (!(tope >= 0.2 && tope <= 100)) throw new NoSePuede(tr('equipo.aviso.tope'))
-    return { a, b, opciones: { tope, delicadasConB: x.delicadasConB === true, retomarSola: x.retomarSola === true } }
+    return { forma: forma as Cuaderno['forma'], a, b, opciones: { tope, delicadasConB: x.delicadasConB === true, retomarSola: x.retomarSola === true } }
   }
   /** `seguir: true`: en vez de un pedido nuevo, lo que quedó a medias. */
   async empezar(id: string, x: Record<string, unknown>) {
@@ -335,7 +339,7 @@ porque: this.porque(c),
     if (c.enCurso) {
       // se apagó a la mitad: la IA ya no está, y de lo que alcanzó a hacer se cree solo lo que se mide
       const { enCurso } = c
-      const cuidado = this.m.retomarCuidado(id, enCurso.antes, c.tareas.find((t) => t.id === enCurso.tarea)?.noTocar ?? [])
+      const cuidado = this.m.retomarCuidado(id, enCurso.antes, noTocarDe(lasDe(c, enCurso)))
       const r = await this.medir(id, c, { corte: 'persona', error: '', dijo: '' }, cuidado, 'reinicio')
       if (this.cerrado) return
       c = this.fin(id, r, cuidado)
@@ -410,14 +414,16 @@ porque: this.porque(c),
     const ia = this.m.exigir(c[o.quien])
     const nombre = this.m.nombreIA(ia)
     const app = this.m.app(id)
-    const antes = this.m.version(id, tr('equipo.version.antes', { nombre, tarea: tarea?.titulo ?? tr('equipo.version.el_plan') }), '')
+    const suyas = lasDe(c, o)
+    const antes = this.m.version(id, tr('equipo.version.antes', { nombre, tarea: suyas.map((t) => t.titulo).join(', ') || tr('equipo.version.el_plan') }), '')
     const mala = (que: string) => (c.plan.concat(tarea?.intentos ?? []).findLast((i) => i.que === que)?.final === 'respuesta_mala' ? 'no era el JSON pedido, le faltaba algo, o en "noTocar" había una ruta que no se entiende (solo * y **, y nombres de archivos que existen)' : '')
     const pedido =
       o.que === 'planificar' ? pedidoPlan(c, mala('planificar'))
+      : o.tareas ? pedidoRevisarVarias(suyas.map((t) => ({ t, diferencia: this.m.diferencia(id, t.desde ?? antes, t.hasta ?? antes) })))
       : o.que === 'revisar' ? pedidoRevisar(tarea!, this.m.diferencia(id, tarea!.desde ?? antes, tarea!.hasta ?? antes), mala('revisar'))
       : o.que === 'corregir' ? pedidoCorregir(c, tarea!)
       : pedidoHacer(c, tarea!)
-    const cuidado = await this.m.cuidar(id, antes, tarea?.noTocar ?? [])
+    const cuidado = await this.m.cuidar(id, antes, noTocarDe(suyas))
     if (this.cerrado) return false
     // lo pidió mientras se preparaba: todavía no hay nada que cortar, así que no se lanza
     if (this.quiere.has(id)) {
@@ -425,7 +431,7 @@ porque: this.porque(c),
       return true
     }
     // primero se anota y después se lanza: si se corta la luz justo aquí, se sabe que pudo haber alguien trabajando
-    c = this.anotar(id, { tipo: 'lanzado', que: o.que, quien: o.quien, ...(tarea ? { tarea: tarea.id } : {}), antes, costo: app.costo, tokens: app.tokens })
+    c = this.anotar(id, { tipo: 'lanzado', que: o.que, quien: o.quien, ...(tarea ? { tarea: tarea.id } : {}), ...(o.tareas ? { tareas: o.tareas } : {}), antes, costo: app.costo, tokens: app.tokens })
     // se acabó el plan y el servicio sigue contestando, pero cobrando aparte (saldo, uso extra): eso no se dio permiso de gastar
     let sinPlan = false
     let terminado = false
@@ -479,8 +485,9 @@ porque: this.porque(c),
    * cambió, el intento no vale aunque todo lo demás falle o salga bien.
    */
   private async medir(id: string, c: Cuaderno, f: FinTurno, cuidado: Cuidado | null, porque?: Final): Promise<Medido> {
-    const tarea = c.tareas.find((t) => t.id === c.enCurso!.tarea)
-    const suya = tarea ? { tarea: tarea.id } : {}
+    const suyas = lasDe(c, c.enCurso!)
+    const noTocar = noTocarDe(suyas)
+    const suya = suyas[0] ? { tarea: suyas[0].id } : {}
     const enlaces: string[] = []
     let visto = { cambio: [] as string[], perdido: [] as string[], aparte: '' }
     let sinSaber = ''
@@ -506,10 +513,10 @@ porque: this.porque(c),
     const i = r.intento
     if (sinSaber) Object.assign(i, { compila: false, final: i.final === 'bien' ? 'falla' : i.final, nota: sinSaber.slice(0, MAX_NOTA) })
     const { cambio, perdido, aparte } = visto
-    const faltaBase = !!tarea?.noTocar.length && !comparo
+    const faltaBase = !!noTocar.length && !comparo
     const toco = cambio.length + perdido.length > 0
     if (toco || (enlaces.length && i.final !== 'toco_prohibido')) {
-      const cuales = [...new Set([...prohibidos(i.archivos, tarea?.noTocar ?? []), ...cambio, ...perdido])]
+      const cuales = [...new Set([...prohibidos(i.archivos, noTocar), ...cambio, ...perdido])]
       Object.assign(i, {
         final: 'toco_prohibido', archivos: [...new Set([...i.archivos, ...cambio, ...perdido])].sort(),
         nota: (toco ? `Cambiaste archivos que no se podían tocar: ${cuales.join(', ')}. Se deshizo todo el intento${perdido.length ? `, menos esto, que Puzel no pudo reponer: ${perdido.join(', ')}` : ''}.` : conEnlaces(enlaces)).slice(0, MAX_NOTA),
@@ -521,11 +528,12 @@ porque: this.porque(c),
       if (i.final === 'bien') i.final = 'falla'
       delete r.tareas
       delete r.veredicto
+      delete r.veredictos
     }
     // pudo cambiarlo la persona mientras estaba apagado, no volvió a como estaba, o no se sabe: que lo mire
     if (faltaBase || perdido.length || (toco && porque)) {
       const copias = cuidado && (faltaBase || perdido.length) ? cuidado.dejarCopias() : ''
-      const dice = [faltaBase && !toco ? tarea.noTocar.join(', ') : cambio.join(', '), perdido.length ? tr('equipo.datos.perdido', { archivos: perdido.join(', ') }) : '', aparte ? tr('equipo.datos.aparte', { carpeta: aparte }) : '', copias ? tr('equipo.datos.copias', { carpeta: copias }) : '']
+      const dice = [faltaBase && !toco ? noTocar.join(', ') : cambio.join(', '), perdido.length ? tr('equipo.datos.perdido', { archivos: perdido.join(', ') }) : '', aparte ? tr('equipo.datos.aparte', { carpeta: aparte }) : '', copias ? tr('equipo.datos.copias', { carpeta: copias }) : '']
       r.parar = { motivo: faltaBase ? 'sin_base' : 'datos_repuestos', ...suya, nota: dice.filter(Boolean).join('\n') }
     }
     return r
@@ -559,6 +567,10 @@ porque: this.porque(c),
         if (e.que === 'planificar') {
           const tareas = leerPlan(f.dijo, (r) => this.m.existe(id, r))
           return tareas ? { ...listo('bien'), tareas } : listo('respuesta_mala')
+        }
+        if (e.tareas) {
+          const veredictos = leerVeredictos(f.dijo, e.tareas)
+          return veredictos ? { ...listo('bien', ''), veredictos } : listo('respuesta_mala')
         }
         const veredicto = leerVeredicto(f.dijo)
         return veredicto ? { ...listo('bien', veredicto.porque), veredicto } : listo('respuesta_mala')

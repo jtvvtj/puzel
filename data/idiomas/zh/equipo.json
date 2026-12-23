@@ -21,7 +21,7 @@
   "equipo.datos.perdido": "无法恢复原状：{archivos}",
   "equipo.espera.ninguna": "两个 AI 现在都无法继续。一切都已保存。",
   "equipo.espera.ninguna_sin_hora": "两个 AI 现在都无法继续，服务也没有说明何时恢复。一切都已保存：有额度时请点击“继续”。",
-  "equipo.espera.principal": "剩下的任务要等主力 AI：后备已完成它能做的部分。一切都已保存。",
+  "equipo.espera.principal": "剩下的任务要等主力 AI：另一个已完成它能做的部分。一切都已保存。",
   "equipo.espera.principal_sin_hora": "剩下的任务要等主力 AI，其服务没有说明何时恢复。一切都已保存：有额度后请点击“继续”。",
   "equipo.final.bien": "完成得很好",
   "equipo.final.empeora": "可以编译，但应用比之前更差",

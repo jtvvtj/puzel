@@ -11,7 +11,7 @@ import { Avance, Dicho, ElegirApp, entrada, Espera, Etiqueta, SinApp, useMiApp }
 import { btn } from '@/components/ui'
 import { hayEscritorio } from '@/escritorio/conexion'
 import { cn } from '@/lib/cn'
-import { borrador, completa, dichoCupo, enDias, enVela, hora, MAX_VELA, paraMotor, queda, vivo, type Borrador, type Equipo, type Papel } from '@/lib/dos-ia'
+import { borrador, completa, dichoCupo, enDias, enVela, hora, MAX_VELA, paraMotor, queda, reemplazo, vivo, type Borrador, type Equipo, type Papel } from '@/lib/dos-ia'
 import { locale, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos, useMia, type Opciones, type Resumen } from '@/lib/taller'
 import { BOTON_AZUL, BOTON_GRIS, BOTON_ROJO, CabezaSe, Encabezado, Falla, SECCION } from '../ciber/comunes'
@@ -136,7 +136,7 @@ function Empezar({ a, otro, mal, ocupado, hacer }: Partes & { a: Resumen; /** ya
         <section className={cn(SECCION, 'flex min-w-0 flex-[2_1_320px] flex-col gap-4')}>
           <CabezaSe titulo={t('pantalla-equipo.quienes')} />
           <div className="-mt-3.5">
-            <label htmlFor={`${id}-a`} className="mb-1.5 block text-sm text-muted-foreground">{t('pantalla-equipo.elegir.a')}</label>
+            <label htmlFor={`${id}-a`} className="mb-1.5 block text-sm text-muted-foreground">{t(`pantalla-equipo.elegir.a.${d.forma}`)}</label>
             <ElegirModelo id={`${id}-a`} opciones={quienes} valor={principal?.modelo ?? ''} alElegir={(q) => elegir(q.modelo)} />
           </div>
           {op && <CamposDosIa d={d} />}
@@ -170,7 +170,7 @@ function PorAprobar({ e, mal, ocupado, hacer }: Partes & { e: Equipo }) {
           <section className={SECCION}>
             <CabezaSe titulo={t('pantalla-equipo.aprobar.como')} />
             <ul className="list-disc space-y-1.5 pl-5">
-              <li>{t('pantalla-equipo.aprobar.como_1', { a: e.a.nombre, b: e.b.nombre })}</li>
+              <li>{t(`pantalla-equipo.aprobar.como_1.${e.forma}`, { a: e.a.nombre, b: e.b.nombre })}</li>
               <li>{t(e.opciones.delicadasConB ? 'pantalla-equipo.aprobar.como_2_b' : 'pantalla-equipo.aprobar.como_2', { a: e.a.nombre, b: e.b.nombre })}</li>
               <li>{t('pantalla-equipo.aprobar.como_3', { tope: dinero(e.opciones.tope, locale()) })}</li>
             </ul>
@@ -190,7 +190,7 @@ function TarjetaIa({ e, p, ocupado, hacer }: { e: Equipo; p: Papel; ocupado: boo
   return (
     <li className="flex min-w-0 flex-col gap-2 rounded-[10px] bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-        <span className="text-sm text-muted-foreground">{t(`pantalla-equipo.papel.${p}`)}</span>
+        <span className="text-sm text-muted-foreground">{t(`pantalla-equipo.papel.${e.forma}.${p}`)}</span>
         {trabaja ? <Etiqueta azul>{t('pantalla-equipo.trabajando_ahora')}</Etiqueta> : !ia.disponible && <Etiqueta>{t('pantalla-equipo.sin_cupo')}</Etiqueta>}
       </div>
       <strong className="flex min-w-0 items-center gap-2 text-[17px]"><LogoIA agente={ia.agente} /><span className="min-w-0 break-words">{ia.nombre}</span></strong>
@@ -208,6 +208,7 @@ function Andando({ e, mal, ocupado, hacer }: Partes & { e: Equipo }) {
   const hechas = e.tareas.filter((x) => x.estado === 'aprobada' || x.estado === 'sin_revisar').length
   const otra: Papel = e.enCurso?.quien === 'b' ? 'a' : 'b'
   const parando = ocupado || !!e.parando
+  const cambio = reemplazo(e)
   // anotado como andando y nadie lo lleva: se cerró Puzel a la mitad
   const huerfano = !e.andando && (e.estado === 'trabajando' || e.estado === 'planificando')
   const titulo = huerfano ? 'huerfano' : e.motivo?.clave === 'te_toca' ? 'te_toca' : e.estado
@@ -229,6 +230,7 @@ function Andando({ e, mal, ocupado, hacer }: Partes & { e: Equipo }) {
       {mal}
       <div className="mb-4 flex flex-col gap-4 empty:hidden">
         {e.parando && <Dicho tono="azul">{t('pantalla-equipo.parando')}</Dicho>}
+        {cambio && <Dicho tono="azul">{t(`pantalla-equipo.reemplazo.${cambio}`, { a: e.a.nombre, b: e.b.nombre })}</Dicho>}
         {e.estado === 'esperando' && e.espera !== null && (
           <Dicho tono="azul" titulo={t('pantalla-equipo.espera.vuelve', { hora: hora(e.espera, ahora, loc) })}>
             {t(e.opciones.retomarSola ? 'pantalla-equipo.espera.sola' : 'pantalla-equipo.espera.tu')}

@@ -196,8 +196,8 @@ const limpioVarias = (x: unknown, largo = 4000) => String(x ?? '').replace(/\x1b
 const limpio = (x: unknown, largo: number) => String(x ?? '').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, largo)
 export const slug = (nombre: string) => fold(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'mi-app'
 
-/** De qué cupo gasta. Claude y Codex: uno por cuenta, con cualquier modelo. En OpenCode depende del servicio y de si es gratis. */
-export const cupoDe = (x: IA) => (x.agente === 'opencode' ? `${x.modelo.split('/')[0]} ${cobroDe(x.agente, x.modelo)}` : x.agente)
+/** De qué cupo gasta. Las de este computador no tienen: dos modelos distintos no se estorban. Claude y Codex: uno por cuenta, con cualquier modelo. En OpenCode depende del servicio y de si es gratis. */
+export const cupoDe = (x: IA) => (esLocal(x.modelo) ? x.modelo : x.agente === 'opencode' ? `${x.modelo.split('/')[0]} ${cobroDe(x.agente, x.modelo)}` : x.agente)
 
 export class Aviso extends Error {
   /** lo técnico (lo que dijo el programa), para quien quiera verlo: la pantalla lo muestra plegado */

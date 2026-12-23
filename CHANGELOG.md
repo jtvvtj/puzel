@@ -2,6 +2,12 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.6
+
+- **Una piensa y la otra escribe.** Otra forma de trabajar con dos IA: la principal hace el plan y revisa de a varias tareas; la otra escribe, que es lo que más gasta. Puzel compila y prueba cada tarea sin usar el cupo de nadie. Si algo falla, vuelve a la que escribe con el error, y al segundo intento lo hace la principal. Se elige en «Crear» y en «Dos IA».
+- **Sirve con la IA de tu computador,** para pensar o para escribir. También puedes usar dos modelos tuyos distintos.
+- Todavía no medimos cuánto cupo ahorra: cuando lo sepamos, lo contamos con los números. [Guía](docs/dos-ia.md).
+
 ## 0.7.5
 
 - **La IA de tu propio computador.** Si ya tienes Ollama, LM Studio, llama.cpp, LocalAI, vLLM, Jan u otro programa compatible con OpenAI, actívala en «Conectar» y elígela en el chat, en «Crear» y en «Seguir». Es gratis y lo que escribes no sale de tu equipo: trabaja sin internet, y los modelos de nube que algunos programas mezclan en su lista no se muestran. El botón «Probar» dice si de verdad sabe cambiar archivos. Puzel no instala ni baja modelos. [Guía](docs/ia-local.md).

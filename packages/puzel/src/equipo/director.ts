@@ -15,13 +15,15 @@ export const MAX_FALLOS = 2
 const MAX_DEVOLUCIONES = 2
 /** Lanzamientos por tarea, contando cortes y revisiones: el freno de último recurso contra un ciclo sin fin. */
 const TURNOS_POR_TAREA = 6
+/** Cuántas revisa juntas la principal, para gastar menos. */
+const GRUPO = 4
 /** Tras un corte, cuánto se desconfía de un servicio que dice que todavía queda cupo. */
 const TRAS_CORTE = 30 * 60_000
 /** Se vuelve un poco después de la hora que dio el servicio, para no ir y venir. */
 const MARGEN = 60_000
 
 export type Orden =
-  | { hacer: 'lanzar'; que: Que; quien: Papel; tarea?: number }
+  | { hacer: 'lanzar'; que: Que; quien: Papel; tarea?: number; /** revisar varias en un solo turno */ tareas?: number[] }
   /** volver a la última versión buena antes de seguir con otra cosa */
   | { hacer: 'regresar'; tarea: number; version: string }
   /** quitar de la app una tarea que la revisión devolvió */
@@ -33,8 +35,8 @@ export type Orden =
 
 export type Evento =
   | { tipo: 'cupo'; quien: Papel; cupo: Cupo }
-  | { tipo: 'lanzado'; que: Que; quien: Papel; tarea?: number; antes: string; costo: number; tokens: number }
-  | { tipo: 'fin'; intento: Intento; /** solo al planificar */ tareas?: Tarea[]; /** solo al revisar */ veredicto?: Veredicto }
+  | { tipo: 'lanzado'; que: Que; quien: Papel; tarea?: number; tareas?: number[]; antes: string; costo: number; tokens: number }
+  | { tipo: 'fin'; intento: Intento; /** solo al planificar */ tareas?: Tarea[]; /** solo al revisar */ veredicto?: Veredicto; /** al revisar varias: uno por tarea, por su número */ veredictos?: Record<number, Veredicto> }
   | { tipo: 'regresado'; tarea: number }
   | { tipo: 'deshecho'; tarea: number; bien: boolean }
   | { tipo: 'aprobado'; tareas?: Tarea[] }
@@ -75,15 +77,15 @@ const enOrden = (c: Cuaderno) => [...c.tareas.filter((t) => t.empezada), ...c.ta
 /** Lo que puede hacer la de repuesto: lo que no es delicado, no depende de algo que falta y no le salió mal ya dos veces. */
 const paraB = (c: Cuaderno) => enOrden(c).find((t) => puedeEmpezar(c, t) && (!t.delicada || c.opciones.delicadasConB) && fallos(t, 'b', 'hacer') < MAX_FALLOS && t.devoluciones < MAX_DEVOLUCIONES)
 
+const lanzarA = (t: Tarea, que: Que): Orden => (fallos(t, 'a', que) >= MAX_FALLOS ? { hacer: 'parar', motivo: 'trabada', tarea: t.id } : { hacer: 'lanzar', que, quien: 'a', tarea: t.id })
 /** Lo que haría la principal ahora: primero lo que hizo la de repuesto, después lo que sigue. */
 function conA(c: Cuaderno): Orden {
-  const lanzar = (t: Tarea, que: Que): Orden => (fallos(t, 'a', que) >= MAX_FALLOS ? { hacer: 'parar', motivo: 'trabada', tarea: t.id } : { hacer: 'lanzar', que, quien: 'a', tarea: t.id })
   const corrige = c.tareas.find((t) => t.estado === 'sin_revisar' && t.corregir)
-  if (corrige) return lanzar(corrige, 'corregir')
+  if (corrige) return lanzarA(corrige, 'corregir')
   const revisa = c.tareas.find((t) => t.estado === 'sin_revisar')
-  if (revisa) return lanzar(revisa, 'revisar')
+  if (revisa) return lanzarA(revisa, 'revisar')
   const sigue = enOrden(c).find((t) => puedeEmpezar(c, t))
-  if (sigue) return lanzar(sigue, 'hacer')
+  if (sigue) return lanzarA(sigue, 'hacer')
   return teToca(c) ?? { hacer: 'terminar' }
 }
 /** Lo que queda lo tomó la persona, o depende de eso. */
@@ -97,6 +99,36 @@ function masCerca(c: Cuaderno, quienes: Papel[], ahora: number): number | null {
   const horas = quienes.flatMap((p) => { const x = c.cupo[p]?.vuelve; return x !== undefined && x + MARGEN > ahora ? [x + MARGEN] : [] })
   return horas.length ? Math.min(...horas) : null
 }
+/**
+ * Una piensa y la otra escribe. La principal revisa de a varias, para gastar poco, y escribe solo lo que la otra no puede:
+ * lo delicado, lo que no le salió, o todo si se quedó sin cupo. null: ahora no puede ninguna.
+ */
+function orquesta(c: Cuaderno, hayA: boolean, hayB: boolean): Orden | null {
+  // la persona pidió que escriba la principal: vale mientras ella pueda
+  const escribeB = hayB && !(c.conA && hayA)
+  const deB = escribeB ? paraB(c) : undefined
+  if (c.forzada && deB) return { hacer: 'lanzar', que: 'hacer', quien: 'b', tarea: deB.id }
+  const corrige = c.tareas.find((t) => t.estado === 'sin_revisar' && t.corregir)
+  if (corrige) {
+    // una vez, con lo que dijo la revisión; si no basta, la principal
+    const yaPudo = corrige.intentos.slice(corrige.perdonados).some((i) => i.que === 'corregir' && i.quien === 'b' && i.final === 'bien')
+    if (escribeB && !yaPudo && (!corrige.delicada || c.opciones.delicadasConB) && fallos(corrige, 'b', 'corregir') < MAX_FALLOS) return { hacer: 'lanzar', que: 'corregir', quien: 'b', tarea: corrige.id }
+    if (hayA) return lanzarA(corrige, 'corregir')
+  }
+  if (hayA) {
+    const porVer = c.tareas.filter((t) => t.estado === 'sin_revisar' && !t.corregir)
+    // lo delicado, siempre y de a una
+    const delicada = porVer.find((t) => t.delicada)
+    if (delicada) return lanzarA(delicada, 'revisar')
+    if (porVer.length >= GRUPO || (porVer.length && !deB)) {
+      // si revisarlas juntas no resultó, de a una
+      const juntas = porVer.filter((t) => !fallos(t, 'a', 'revisar')).slice(0, GRUPO)
+      return juntas.length > 1 ? { hacer: 'lanzar', que: 'revisar', quien: 'a', tareas: juntas.map((t) => t.id) } : lanzarA(juntas[0] ?? porVer[0]!, 'revisar')
+    }
+    if (!deB) return conA(c)
+  }
+  return deB ? { hacer: 'lanzar', que: 'hacer', quien: 'b', tarea: deB.id } : null
+}
 function siguiente(c: Cuaderno, ahora: number): Orden {
   if (c.costo >= c.hastaCosto) return { hacer: 'parar', motivo: 'gasto' }
   if (c.turnos >= c.hastaTurnos) return { hacer: 'parar', motivo: 'turnos' }
@@ -109,8 +141,11 @@ function siguiente(c: Cuaderno, ahora: number): Orden {
   }
   if (c.tareas.every((t) => t.estado === 'aprobada')) return { hacer: 'terminar' }
   const deB = paraB(c)
-  if (hayA && !(c.forzada && hayB && deB)) return conA(c)
-  if (hayB && deB) return { hacer: 'lanzar', que: 'hacer', quien: 'b', tarea: deB.id }
+  if (c.forma === 'orquestacion') {
+    const o = orquesta(c, hayA, hayB)
+    if (o) return o
+  } else if (hayA && !(c.forzada && hayB && deB)) return conA(c)
+  else if (hayB && deB) return { hacer: 'lanzar', que: 'hacer', quien: 'b', tarea: deB.id }
   // nadie tiene nada que hacer al volver: no hay a quién esperar
   const deA = c.tareas.some((t) => t.estado === 'sin_revisar' || puedeEmpezar(c, t))
   if (!deA && teToca(c)) return teToca(c)!
@@ -130,7 +165,8 @@ export function decidir(c: Cuaderno, ahora: number): Orden {
     const laMisma = s.hacer === 'lanzar' && s.tarea === rota.id && ultimo?.quien === s.quien && ultimo.que === s.que
     if (rota.rota!.siempre || !laMisma) return { hacer: 'regresar', tarea: rota.id, version: rota.rota!.volver }
   }
-  const quitar = andando && c.tareas.find((t) => t.deshacer)
+  // si son varias, la última primero: las de antes pueden estar debajo
+  const quitar = andando && c.tareas.findLast((t) => t.deshacer)
   return quitar ? { hacer: 'deshacer', tarea: quitar.id } : s
 }
 
@@ -204,7 +240,7 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
     }
     case 'lanzado': {
       if (c.enCurso) throw new Error('ya hay una IA trabajando')
-      c.enCurso = { que: e.que, quien: e.quien, ia: c[e.quien], ...(e.tarea ? { tarea: e.tarea } : {}), empezo: ahora, antes: e.antes, costoAntes: e.costo, tokensAntes: e.tokens }
+      c.enCurso = { que: e.que, quien: e.quien, ia: c[e.quien], ...(e.tarea ? { tarea: e.tarea } : {}), ...(e.tareas ? { tareas: e.tareas } : {}), empezo: ahora, antes: e.antes, costoAntes: e.costo, tokensAntes: e.tokens }
       c.turnos++
       // la de repuesto ya no tenía qué hacer: desde aquí manda de nuevo la principal
       if (e.quien === 'a') c.forzada = false
@@ -218,7 +254,7 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
     }
     case 'fin': {
       const { intento: i } = e
-      const tarea = c.enCurso?.tarea
+      const { tarea, tareas } = c.enCurso ?? {}
       c.enCurso = null
       c.costo += i.costo
       c.tokens += i.tokens
@@ -230,6 +266,11 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
       if (i.que === 'planificar') {
         c.plan.push(i)
         if (i.final === 'bien' && e.tareas) Object.assign(c, { tareas: e.tareas, estado: 'por_aprobar' })
+      } else if (tareas) {
+        tareas.forEach((n, k) => {
+          const v = e.veredictos?.[n]
+          terminaTarea(c, una(n), { ...i, grupo: tareas, ...(v ? { nota: v.porque } : {}), ...(k ? { costo: 0, tokens: 0 } : {}) }, v)
+        })
       } else if (tarea) terminaTarea(c, una(tarea), i, e.veredicto)
       break
     }
@@ -280,6 +321,7 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
     }
     case 'pasar':
       c.forzada = e.a === 'b'
+      if (c.forma === 'orquestacion') c.conA = e.a === 'a'
       if (e.delicadasConB !== undefined) c.opciones.delicadasConB = e.delicadasConB
       // la persona sabe algo que Puzel no: se le cree y se prueba
       c.cupo[e.a] = null

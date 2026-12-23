@@ -177,7 +177,7 @@ function Formulario({ op, t, desc = '', nombre = '' }: { op: Opciones; t: Opcion
             <Dicho>{op.impedimento}</Dicho>
           ) : op.constructores.length ? (
             <>
-              <QuienConstruye quienes={op.constructores} valor={d.modelo} alElegir={(modelo) => setD({ ...d, modelo })} leyenda={dos.si ? tr('pantalla-equipo.elegir.a') : undefined} />
+              <QuienConstruye quienes={op.constructores} valor={d.modelo} alElegir={(modelo) => setD({ ...d, modelo })} leyenda={dos.si ? tr(`pantalla-equipo.elegir.a.${dos.forma}`) : undefined} />
               <OpcionDosIa d={dos} />
               <p className="pt-4 text-sm text-muted-foreground">{tr(d.modelo.startsWith('local/') ? 'ia-local.crear.aviso' : 'pantalla-crear.formulario.aviso')}</p>
               {error && <Dicho>{error}</Dicho>}

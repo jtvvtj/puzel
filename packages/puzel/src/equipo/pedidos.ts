@@ -97,8 +97,9 @@ export function leerTareas(x: unknown, persona = false, existe: Existe = () => f
 export const leerPlan = (dijo: string, existe?: Existe): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas, false, existe)
 
 export interface Veredicto { veredicto: 'aprueba' | 'corrige' | 'devuelve'; porque: string }
-export function leerVeredicto(dijo: string): Veredicto | null {
-  const x = json(dijo) as Record<string, unknown> | undefined
+export const leerVeredicto = (dijo: string): Veredicto | null => unVeredicto(json(dijo))
+function unVeredicto(y: unknown): Veredicto | null {
+  const x = y as Record<string, unknown> | null | undefined
   const v = x?.veredicto
   const porque = texto(x?.porque, 3000)
   if (v !== 'aprueba' && v !== 'corrige' && v !== 'devuelve') return null
@@ -120,7 +121,8 @@ Reglas:
 - "comoSeSabe": algo que se pueda ver o probar.
 - "delicada": true si toca cuentas, pagos, permisos o datos guardados.
 - "necesita": los números de las tareas anteriores sin las que no se puede hacer. La primera es la 1.
-- No agregues nada que no se pidió.${c.nueva ? `
+- No agregues nada que no se pidió.${c.forma === 'orquestacion' ? `
+- Las tareas las escribe otra IA que sabe menos que tú, y tú solo revisas al final. En "que" déjale las instrucciones completas: qué archivos crear o cambiar, qué nombres y textos usar, qué datos recibe y entrega cada parte, y qué hacer si algo falla o viene vacío.` : ''}${c.nueva ? `
 - La primera tarea arma la base del proyecto con package.json y deja algo que ya compila con \`npm run build\`, que es como Puzel comprueba cada tarea. Si el pedido no dice con qué hacerla: Vite, React, TypeScript y Tailwind CSS v4, también para una sola página. Después, una parte de la app por tarea.
 - Quien las haga tiene las herramientas de Puzel (puzel_plan, puzel_add, puzel_reglas). Si la app tiene servidor, la última tarea es comprobarla con puzel_reglas y corregir lo que falle.` : ''}
 ${error ? `\nTu respuesta anterior no sirvió: ${error}\n` : ''}
@@ -174,24 +176,53 @@ Al terminar tiene que compilar (npm run build). Puzel lo compila y lo prueba des
 
 export const archivosDe = (t: Tarea) => [...new Set(t.intentos.flatMap((i) => i.archivos))].sort()
 
+const loMedido = (t: Tarea) => {
+  const m = t.intentos.findLast((i) => i.final === 'bien' && i.que !== 'revisar')?.medida
+  return `Lo que midió Puzel: compila${m?.reglas ? `, cumple ${m.reglas.cumple} de ${m.reglas.total} reglas de calidad` : ''}${m ? `, ${m.detalles} detalles por arreglar` : ''}.
+Archivos que cambiaron: ${archivosDe(t).slice(0, 60).map(dato).join(', ')}`
+}
+const COMO_REVISAR = `Mira solo si hace lo que pide la tarea, sin errores, sin riesgos para los datos o las cuentas y sin cambios de más. El estilo no importa.
+- "aprueba": está bien.
+- "corrige": sirve, pero hay algo puntual que arreglar. Di exactamente qué y dónde.
+- "devuelve": no sirve y conviene deshacerla y hacerla de nuevo. Di por qué.`
+const losCambios = (diferencia: string, hasta: number) => `Los cambios${diferencia.length > hasta ? ' (los primeros; el resto míralo en los archivos)' : ''}:
+${cita(diferencia.slice(0, hasta))}`
+
+/** Varias en un solo turno, con un veredicto por tarea. */
+export function pedidoRevisarVarias(xs: { t: Tarea; diferencia: string }[]): string {
+  return `Revisa el trabajo de otra IA en la app de esta carpeta: son ${xs.length} tareas, y cada una se juzga aparte. ${SOLO_MIRAS}
+
+${xs.map(({ t, diferencia }) => `=== Tarea ${t.id}: ${dato(t.titulo)}\n${laTarea(t)}\n${loMedido(t)}\n${losCambios(diferencia, Math.floor(MAX_DIFERENCIA / xs.length))}`).join('\n\n')}
+
+${COMO_REVISAR}
+
+Responde solo con este JSON, con un veredicto para cada una (${xs.map(({ t }) => t.id).join(', ')}):
+{"veredictos":[{"tarea":${xs[0]!.t.id},"veredicto":"aprueba|corrige|devuelve","porque":"…"}]}`
+}
+/** Tienen que venir justo las que se pidieron, una vez cada una y todas bien: si no, no vale ninguna. */
+export function leerVeredictos(dijo: string, pedidas: number[]): Record<number, Veredicto> | null {
+  const vs = (json(dijo) as { veredictos?: unknown } | undefined)?.veredictos
+  if (!Array.isArray(vs) || vs.length !== pedidas.length) return null
+  const r: Record<number, Veredicto> = {}
+  for (const v of vs) {
+    const uno = unVeredicto(v)
+    const n = (v as { tarea?: unknown } | null)?.tarea
+    if (!uno || typeof n !== 'number' || !pedidas.includes(n) || r[n]) return null
+    r[n] = uno
+  }
+  return r
+}
+
 export function pedidoRevisar(t: Tarea, diferencia: string, error = ''): string {
-  const bien = t.intentos.findLast((i) => i.final === 'bien' && i.que !== 'revisar')
-  const m = bien?.medida
-  const cortada = diferencia.length > MAX_DIFERENCIA
   return `Revisa el trabajo de otra IA en la app de esta carpeta. ${SOLO_MIRAS}
 
 Tarea ${t.id}: ${dato(t.titulo)}
 ${laTarea(t)}
-Lo que midió Puzel: compila${m?.reglas ? `, cumple ${m.reglas.cumple} de ${m.reglas.total} reglas de calidad` : ''}${m ? `, ${m.detalles} detalles por arreglar` : ''}.
-Archivos que cambiaron: ${archivosDe(t).slice(0, 60).map(dato).join(', ')}
+${loMedido(t)}
 
-Los cambios${cortada ? ' (los primeros; el resto míralo en los archivos)' : ''}:
-${cita(diferencia.slice(0, MAX_DIFERENCIA))}
+${losCambios(diferencia, MAX_DIFERENCIA)}
 
-Mira solo si hace lo que pide la tarea, sin errores, sin riesgos para los datos o las cuentas y sin cambios de más. El estilo no importa.
-- "aprueba": está bien.
-- "corrige": sirve, pero hay algo puntual que arreglar. Di exactamente qué y dónde.
-- "devuelve": no sirve y conviene deshacerla y hacerla de nuevo. Di por qué.
+${COMO_REVISAR}
 ${error ? `\nTu respuesta anterior no sirvió: ${error}\n` : ''}
 Responde solo con este JSON:
 {"veredicto":"aprueba|corrige|devuelve","porque":"…"}`
