@@ -2,6 +2,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
+import { marcarLeido, quitarMarca } from '../src/correo-leido'
 import { Chats, frase, hunks, LectorClaude, LectorOpencode, menuParaIa, revertir, type Evento } from '../src/chat'
 import { ponerIdioma, t } from '../src/idioma'
 import { Taller } from '../src/taller'
@@ -63,6 +64,7 @@ const s = http.createServer(async (q, r) => {
   if (q.url === '/event') { r.writeHead(200, { 'content-type': 'text/event-stream' }); oyentes.add(r); r.write('data: ' + JSON.stringify({ type: 'server.connected', properties: {} }) + '\\n\\n'); return }
   const j = (x) => r.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(x))
   if (q.method === 'POST' && q.url === '/session') return j({ id: 'ses_falsa' })
+  if (q.method === 'GET' && q.url.startsWith('/session/')) fs.appendFileSync(${JSON.stringify(registro)}, 'sigue=' + q.url.slice(9) + '\\n')
   if (q.method === 'GET' && q.url.startsWith('/session/')) return q.url === '/session/ses_falsa' ? j({ id: 'ses_falsa' }) : r.writeHead(404).end('{}')
   if (q.url.startsWith('/permission/')) { const b = await cuerpo(q); j(true); return esperando && esperando(b.reply) }
   if (q.url.endsWith('/prompt_async')) {
@@ -309,6 +311,32 @@ it('OpenCode insiste solo cuando su servicio falla: se ve, se detiene con la cau
   const [x] = l.leer({ type: 'session.status', properties: { sessionID: 's', status: { type: 'retry', attempt: 1, message: 'Too Many Requests', next: Date.now() + 3_600_000 } } })
   expect(x!.insiste).toMatchObject({ veces: 1, agotado: false })
   expect(x!.insiste!.falta).toBeGreaterThan(3_000_000)
+})
+
+it('si la conversación pudo leer una cuenta, otra IA u otro modelo parte de cero, y se dice', async () => {
+  const raiz = join(tmp, 'leido')
+  unaApp(raiz)
+  const c = new Chats(new Taller(raiz), {})
+  const conv = c.nueva('velas', { agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free' })
+  let van = 0
+  const pide = async (modelo: string) => {
+    const antes = readFileSync(registro, 'utf8').length
+    await c.enviar('velas', conv.id, { texto: 'hola', agente: 'opencode', modelo })
+    van++
+    await esperar(() => c.ver('velas', conv.id).eventos.filter((e) => e.tipo === 'fin').length === van)
+    const v = c.ver('velas', conv.id)
+    return { sigue: readFileSync(registro, 'utf8').slice(antes).includes('sigue=ses_falsa'), dice: v.eventos.some((e) => e.turno === van && 'frase' in e && e.frase.startsWith('Cambiaste de IA')) }
+  }
+  await pide('opencode/muse-ember-1.1-free')
+  // sin nada leído, otro modelo sigue la conversación como siempre
+  expect(await pide('opencode/hy4-flash-free')).toEqual({ sigue: true, dice: false })
+  marcarLeido(raiz, 'velas')
+  expect(await pide('opencode/hy4-flash-free')).toMatchObject({ dice: false })
+  // la persona quita la marca de la app, pero lo leído sigue en esta conversación
+  quitarMarca(raiz, 'velas')
+  expect(await pide('opencode/muse-ember-1.1-free')).toEqual({ sigue: false, dice: true })
+  expect(await pide('opencode/muse-ember-1.1-free')).toMatchObject({ dice: false })
+  c.cerrar()
 })
 
 it('traduce eventos sueltos y arma/revierte parches', () => {

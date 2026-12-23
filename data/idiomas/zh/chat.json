@@ -38,6 +38,7 @@
   "chat.opencode.respondio": "OpenCode 回复了 {status}",
   "chat.opencode.se_cerro": "OpenCode 关闭了。",
   "chat.opencode.sin_conversacion": "OpenCode 没有打开对话。",
+  "chat.otra_ia_sin_lo_leido": "你换了 AI。新的 AI 从头开始：它不会收到上一个 AI 从你的账户里读到的内容。",
   "chat.permiso.ya_no_espera": "这个问题已经不再等回答了。",
   "chat.programa.conversacion_cerrada": "对话已关闭。",
   "chat.rutas.algo_fallo": "出了点问题。请再试一次。",
