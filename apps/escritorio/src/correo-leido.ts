@@ -20,16 +20,17 @@ const servidor = (u: string) => {
   }
 }
 export class CorreoLeido {
-  private apps = new Set<string>()
+  /** null: todavía no se sabe (recién partió, o el motor se apagó). Se cuida como si todas estuvieran marcadas */
+  private apps: Set<string> | null = null
   /** dirección de cada app que se está mostrando → qué app es */
   private vistas = new Map<string, string>()
   /** servidores a los que de verdad se les pidió algo permitido, desde que cambió lo marcado */
   private pedidos = new Set<string>()
   get hay() {
-    return this.apps.size > 0
+    return !this.apps || this.apps.size > 0
   }
   olvida() {
-    this.apps.clear()
+    this.apps = null
     this.vistas.clear()
     this.pedidos.clear()
   }
@@ -52,8 +53,9 @@ export class CorreoLeido {
     const leidas = (x as { leidas?: unknown } | null)?.leidas
     if (!Array.isArray(leidas)) return false
     const antes = this.apps
-    this.apps = new Set(leidas.map((y) => (typeof y === 'string' ? y : String((y as { app?: unknown } | null)?.app))))
-    const nueva = [...this.apps].some((a) => !antes.has(a))
+    const ahora = new Set(leidas.map((y) => (typeof y === 'string' ? y : String((y as { app?: unknown } | null)?.app))))
+    this.apps = ahora
+    const nueva = [...ahora].some((a) => !antes?.has(a))
     if (nueva) this.pedidos.clear()
     return nueva
   }
@@ -77,7 +79,7 @@ export class CorreoLeido {
       const o = origen(m.url)
       if (!/^http:\/\/127\.0\.0\.1:/.test(o)) continue
       const app = this.vistas.get(o)
-      if (app === undefined || this.apps.has(app)) return true
+      if (app === undefined || !this.apps || this.apps.has(app)) return true
     }
     return false
   }
