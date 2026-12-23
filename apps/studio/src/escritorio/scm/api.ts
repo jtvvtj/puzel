@@ -59,7 +59,7 @@ interface EstadoViejo {
   archivos: unknown[]; stashes: number; aMedias: boolean
 }
 /** Los internos, como los marca el motor nuevo (contrato, «Internos»). */
-export const esInterno = (r: string) => /^(\.puzel|\.opencode|\.claude)(\/|$)|^(opencode\.json|\.mcp\.json)$/.test(r)
+export const esInterno = (r: string) => /^(\.puzel|\.opencode|\.claude|\.codex)(\/|$)|^(opencode\.json|\.mcp\.json)$/.test(r)
 const ESTADO_INDICE: Record<string, EstadoArchivo> = { M: 'INDEX_MODIFIED', A: 'INDEX_ADDED', D: 'INDEX_DELETED', R: 'INDEX_RENAMED', U: 'INDEX_ADDED', C: 'INDEX_COPIED' }
 const ESTADO_ARBOL: Record<string, EstadoArchivo> = { M: 'MODIFIED', D: 'DELETED', U: 'UNTRACKED', A: 'INTENT_TO_ADD', R: 'MODIFIED', C: 'MODIFIED' }
 const cambio = (a: EntradaVieja, grupo: Grupo): Cambio => {

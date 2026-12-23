@@ -25,7 +25,7 @@ export type Fuente = 'local' | 'git'
 
 const HASH = /^[a-f0-9]{40}$/
 const TOPE = 400_000
-const DE_PUZEL = /(^|\/)(\.puzel|\.opencode|\.claude|\.git)(\/|$)|^\.mcp\.json$|^opencode\.json$/i
+const DE_PUZEL = /(^|\/)(\.puzel|\.opencode|\.claude|\.codex|\.git)(\/|$)|^\.mcp\.json$|^opencode\.json$/i
 
 /** Una ruta de archivo de la app que se puede mirar en el historial (ni claves, ni datos, ni lo de Puzel). */
 export function rutaDeHistorial(r: unknown): string {

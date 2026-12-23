@@ -34,7 +34,7 @@ export async function dentro(agente: string, dirPedida: string, args: string[], 
   // lo que la app pudo dejar escrito para darle permisos o programas al asistente se hace de nuevo
   // en una carpeta tuya esos archivos son tuyos: no se borran ni se agregan; la IA igual queda encerrada en la carpeta
   if (!abierta) {
-    for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(dir, f), { recursive: true, force: true })
+    for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', '.codex', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(dir, f), { recursive: true, force: true })
     prepareProject(dir, agente, mcp)
   }
   // las reglas que la persona escribió para esta app: el asistente las recibe al abrir

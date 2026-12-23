@@ -20,7 +20,7 @@ export interface Version { id: string; cuando: string; texto: string; foto: bool
 export const REF = 'refs/puzel/puntos'
 const NO = ['node_modules/', '.venv/', 'venv/', '__pycache__/', '.next/', '.turbo/', '/dist/', '/datos/', '/.puzel/tmp/', '/.puzel/vista/', '.env', '.env.*', '!.env.ejemplo', '!.env.example', '*.db', '*.db-*', '*.sqlite*', '/.git/', '*.log', '**/.git', '**/.git/**', '']
 /** Lo de Puzel y de las IA que no es de la app: en el repositorio que crea Puzel no entra. */
-const DE_PUZEL = ['/.puzel/', '/.opencode/', '/.claude/', '/.mcp.json', '/opencode.json']
+const DE_PUZEL = INTERNOS.map((x) => (x.includes('json') ? `/${x}` : `/${x}/`))
 const base = (raiz: string, id: string) => join(raiz, '.puzel', 'versiones', id)
 const ID = /^[a-f0-9]{40}$/
 export const fuera = NO.filter((x) => x && !x.startsWith('!')).map((x) => `:(exclude,glob)${x.startsWith('/') ? x.slice(1).replace(/\/$/, '/**') : x.endsWith('/') ? `**/${x}**` : `**/${x}`}`)
@@ -137,7 +137,7 @@ const ultimoPunto = (raiz: string, id: string) => {
  * atrás no los deshace: si una IA dejó ahí un gancho o un servidor nuevo, sigue ahí. Por eso cada punto anota su huella y
  * «Volver a este momento» dice qué cambió desde entonces, sin borrar nada solo.
  */
-const CONFIG_IA = ['.claude', '.opencode', '.mcp.json', 'opencode.json']
+const CONFIG_IA = INTERNOS.filter((x) => x !== '.puzel')
 export interface CambioConfigIA { ruta: string; como: 'nuevo' | 'cambiado' | 'borrado' }
 export function huellasConfigIA(dir: string): Record<string, string> {
   const out: Record<string, string> = {}
@@ -263,7 +263,7 @@ export const cambio = (raiz: string, id: string, v: string): boolean => {
   if (!ID.test(v)) return true
   sinEnlaces(carpetaDe(raiz, id))
   anadir(raiz, id)
-  return git(raiz, id, ['diff', '--no-ext-diff', '--cached', '--name-only', v, '--', '.', ':(exclude).puzel', ':(exclude)opencode.json', ':(exclude).opencode', ':(exclude).mcp.json', ':(exclude).claude']) !== ''
+  return git(raiz, id, ['diff', '--no-ext-diff', '--cached', '--name-only', v, '--', '.', ...SIN_INTERNOS]) !== ''
 }
 
 /** Qué archivos cambiaron desde la versión anterior a la de ahora, y qué renglones son nuevos en uno. */
