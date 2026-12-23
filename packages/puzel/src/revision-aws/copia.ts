@@ -21,16 +21,28 @@ const masClaves = (s: string) =>
 const NOMBRE = /pass|secret|token|clave|contrasena|credential|api_?key|access_?key|private_?key|connection_?string|database_?url|sensitive["']?\s*[:=]\s*["']?true|noecho["']?\s*[:=]\s*["']?true/i
 const VALOR = /(?:^|[\s{,"'-])(?:default|default_?value|parameter_?value|value|valor)["']?\s{0,20}[:=]/i
 /** Una clave con su nombre cuyo valor sigue en los renglones de abajo. */
-const ABRE_VARIOS = /^[\s"'-]*[\w.-]{0,80}["']?\s{0,20}[:=]\s{0,20}(?:<<|(?:![\w!]{1,40}\s+)?[|>][-+\d]{0,3}\s*(?:#.*)?$)/
+const ABRE_VARIOS = /^([\s"'-]*[\w.-]{0,80}["']?\s{0,20}[:=])\s{0,20}(?:<<|(?:![\w!]{1,40}\s+)?[|>][-+\d]{0,3}\s*(?:#.*)?$)/
 /** Todo el valor es una referencia, un sí o no, o un número chico: ahí no hay una clave. */
 const NO_ES_CLAVE = /^\s*(?:"\$\{[^{}"]*\}"|!(?:Ref|GetAtt|ImportValue)\s+[\w.:-]+|(?:var|local|data|module|each|self)\.[\w.[\]"]+|["']?(?:true|false|null|\d{1,5})["']?)[\s,;}\]]*$/
 const ALCANCE = 200
 const sangria = (l: string) => /^[\s-]*/.exec(l)![0].length
-/** Cuántas llaves, corchetes y paréntesis quedan abiertos, sin contar los que van dentro de un texto. */
-function saldo(l: string): number {
-  const x = l.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '')
-  return (x.match(/[{[(]/g)?.length ?? 0) - (x.match(/[}\])]/g)?.length ?? 0)
+/** Cuántos quedan abiertos (llaves y corchetes, y los demás que se pidan), sin contar textos ni comentarios. */
+function saldo(l: string, abren = '{[', cierran = '}]'): number {
+  let n = 0
+  let comilla = ''
+  for (let i = 0; i < Math.min(l.length, 4000); i++) {
+    const x = l[i]!
+    if (comilla) {
+      if (x === '\\') i++
+      else if (x === comilla) comilla = ''
+    } else if (x === '"' || x === "'") comilla = x
+    else if ((x === '#' || (x === '/' && l[i + 1] === '/')) && (i === 0 || /\s/.test(l[i - 1]!))) break
+    else if (abren.includes(x)) n++
+    else if (cierran.includes(x)) n--
+  }
+  return n
 }
+const saldoValor = (l: string) => saldo(l, '{[(', '}])')
 
 /** El bloque donde está el renglón, por llaves (Terraform, JSON) y por sangría (YAML), con el renglón que lo abre. */
 function bloque(ls: string[], i: number): string {
@@ -44,7 +56,7 @@ function bloque(ls: string[], i: number): string {
     if ((d += saldo(l)) > 0) porLlaves = false
     if (l.trim() && sangria(l) < mia) porSangria = false
   }
-  for (let k = i + 1, d = 0; k < ls.length && k - i < ALCANCE; k++) {
+  for (let k = i + 1, d = Math.max(0, saldo(ls[i]!)); k < ls.length && k - i < ALCANCE; k++) {
     const l = ls[k]!.slice(0, 4000)
     if ((d += saldo(l)) < 0 || (l.trim() && sangria(l) < mia)) break
     r.push(l)
@@ -56,20 +68,21 @@ function valoresAparte(ls: string[]): string[] {
   for (let i = 0; i < ls.length; i++) {
     const l = ls[i]!
     if (l.length > 4000) continue
-    const m = VALOR.exec(l) ?? (NOMBRE.test(l) ? ABRE_VARIOS.exec(l) : null)
-    if (!m) continue
-    const fin = l.slice(0, m.index + m[0].length).search(/[:=][^:=]*$/) + 1
+    const v = VALOR.exec(l)
+    const varios = v || !NOMBRE.test(l) ? null : ABRE_VARIOS.exec(l)
+    if (!v && !varios) continue
+    const fin = v ? v.index + v[0].length : varios![1]!.length
     const valor = l.slice(fin)
-    if (NO_ES_CLAVE.test(valor) || !NOMBRE.test(bloque(ls, i))) continue
+    if (!varios && (NO_ES_CLAVE.test(valor) || !NOMBRE.test(bloque(ls, i)))) continue
     if (valor.trim()) r[i] = `${l.slice(0, fin)} ${TAPADO}`
     // lo que sigue del mismo valor: hasta la marca de cierre, mientras quede algo abierto, o con más sangría
     const marca = /<<[-~]?\s*["']?(\w+)/.exec(valor)?.[1]
-    let abierto = saldo(valor)
+    let abierto = saldoValor(valor)
     let k = i + 1
     for (; k < ls.length; k++) {
       const x = ls[k]!
       if (marca ? x.trim() === marca : abierto <= 0 && x.trim() && sangria(x) <= sangria(l)) break
-      abierto += saldo(x)
+      abierto += saldoValor(x)
       if (x.trim() && !/^[\s\]}),;]*$/.test(x)) r[k] = TAPADO
     }
     i = k - 1

@@ -98,13 +98,17 @@ describe('lo que ve la IA', () => {
   it('tapa valores escritos, no código que se llama parecido', () => {
     expect(sinClaves("const clave = `${Date.now()}.jpg`")).toContain('Date.now()')
     // el nombre en un renglón y el valor en otro: Terraform, JSON y YAML
-    for (const x of ["variable \"db_password\" {\n  type    = string\n  default = \"hunter2\"\n}", "variable \"db_password\" {\n  description = \"a\"\n  type = string\n  nullable = false\n  validation {\n    condition = true\n  }\n\n  default = \"hunter2\"\n}", "variable \"x\" {\n  sensitive = true\n  default = \"hunter2\"\n}", "{\n \"value\": \"hunter2\",\n \"name\": \"DB_PASSWORD\"\n}", "- Name: API_TOKEN\n  Value: hunter2", "- Value: con espacio, y coma hunter2\n  Name: API_TOKEN", "[{ \"name\": \"DB_PASS\", \"value\": \"a\\\"b hunter2\" }]", "variable \"api_token\" {\n  default = <<EOF\nabc\nhunter2\nEOF\n}", "variable \"tokens\" {\n  default = [\n    \"abc\",\n    \"hunter2\",\n  ]\n}", "- Name: API_TOKEN\n  Value: |\n    abc\n    hunter2\n- Name: OTRO", "DbPassword:\n  Type: String\n  Default: \"!hunter2\"", "variable \"db_password\" {\n  default = \"\u0024{var.x}hunter2\"\n}", "db_password: |\n  hunter2", "db_password = <<-EOF\n  abc\n  hunter2\nEOF\nx = 1", "variable \"tokens\" {\n  default = [ \"a]\",\n    \"b\", \"hunter2\" ]\n}", "- Name: API_TOKEN\n  Value: !Sub |  # nota\n    abc hunter2\n", "- Name: API_TOKEN\n  Value: \"abc\n    hunter2\"\n", "variable \"db_password\" {\n  default = join(\"\",\n    [\"hunt\", \"hunter2\"])\n}"]) {
+    for (const x of ["variable \"db_password\" {\n  type    = string\n  default = \"hunter2\"\n}", "variable \"db_password\" {\n  description = \"a\"\n  type = string\n  nullable = false\n  validation {\n    condition = true\n  }\n\n  default = \"hunter2\"\n}", "variable \"x\" {\n  sensitive = true\n  default = \"hunter2\"\n}", "{\n \"value\": \"hunter2\",\n \"name\": \"DB_PASSWORD\"\n}", "- Name: API_TOKEN\n  Value: hunter2", "- Value: con espacio, y coma hunter2\n  Name: API_TOKEN", "[{ \"name\": \"DB_PASS\", \"value\": \"a\\\"b hunter2\" }]", "variable \"api_token\" {\n  default = <<EOF\nabc\nhunter2\nEOF\n}", "variable \"tokens\" {\n  default = [\n    \"abc\",\n    \"hunter2\",\n  ]\n}", "- Name: API_TOKEN\n  Value: |\n    abc\n    hunter2\n- Name: OTRO", "DbPassword:\n  Type: String\n  Default: \"!hunter2\"", "variable \"db_password\" {\n  default = \"\u0024{var.x}hunter2\"\n}", "db_password: |\n  hunter2", "db_password: | # rotar: true\n  hunter2", "variable \"x\" {\n  default = \"hunter2\"\n  # 1) nota\n  sensitive = true\n}", "{ \"value\": [\n \"hunter2\"\n ], \"name\": \"TOKENS\" }", "db_password = <<-EOF\n  abc\n  hunter2\nEOF\nx = 1", "variable \"tokens\" {\n  default = [ \"a]\",\n    \"b\", \"hunter2\" ]\n}", "- Name: API_TOKEN\n  Value: !Sub |  # nota\n    abc hunter2\n", "- Name: API_TOKEN\n  Value: \"abc\n    hunter2\"\n", "variable \"db_password\" {\n  default = join(\"\",\n    [\"hunt\", \"hunter2\"])\n}"]) {
       const y = sinClaves(x)
       expect(y).not.toContain('hunter2')
       expect(y.split('\n').length).toBe(x.split('\n').length)
     }
     expect(sinClaves('- Name: API_TOKEN\n  Value: !Ref Token\n')).toContain('!Ref Token')
     expect(sinClaves('variable "region" {\n  default = "us-east-1"\n}')).toContain('us-east-1')
+    // un archivo hecho para hacerlo lento
+    const t0 = Date.now()
+    sinClaves('token\n' + `value = [${'"\\\\'.repeat(200_000)}\n`.repeat(3) + 'value: (\n'.repeat(20_000))
+    expect(Date.now() - t0).toBeLessThan(8000)
     expect(sinClaves('db_pass = "secreto1"\nmulti_az = false')).toBe('db_pass = "•••"\nmulti_az = false')
   })
   it('la rápida no tiene internet; las demás abren páginas (el proxy deja solo AWS); nadie tiene terminal', () => {
