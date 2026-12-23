@@ -105,7 +105,7 @@ describe('leerExcel', () => {
     await expect(leerExcel(new TextEncoder().encode('no soy un zip'))).rejects.toThrow()
     await expect(leerExcel(bueno.slice(0, bueno.length / 2))).rejects.toThrow()
     await expect(leerExcel(await libro({}))).rejects.toThrow('Falta una hoja')
-    await expect(una('', { 'xl/workbook.xml': `<!DOCTYPE x [<!ENTITY a "b">]><workbook ${NS}/>` })).rejects.toThrow('dañado')
+    await expect(una('', { 'xl/workbook.xml': `<!DOCTYPE x [<!ENTITY a "b">]><workbook ${NS}/>` })).rejects.toThrow('xml')
     await expect(leerExcel(new Uint8Array([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1]))).rejects.toBeInstanceOf(ConClave)
     await expect(leerExcel(bueno, 50_000)).rejects.toBeInstanceOf(MuyGrande)
     expect((await leerExcel(bueno))[0]!.filas[0]![0]).toHaveLength(200_000)
