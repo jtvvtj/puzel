@@ -38,7 +38,7 @@
   "cuentas.odoo.base": "Database (optional)",
   "cuentas.odoo.base_ayuda": "Only if your server has several",
   "cuentas.odoo.boton": "Test and connect",
-  "cuentas.odoo.clave_vencida": "Odoo no longer accepts the key. They last 3 months at most: create another one and add it in Connect.",
+  "cuentas.odoo.clave_vencida": "Odoo does not accept the key. Check that it is complete. If it is an old one, it may have expired: they last 3 months at most, and you need to add another one in Connect.",
   "cuentas.odoo.llave": "API key",
   "cuentas.odoo.mal_base": "The database name has no spaces or unusual characters.",
   "cuentas.odoo.mal_llave": "That does not look like an Odoo API key. Copy it again, complete and without spaces.",

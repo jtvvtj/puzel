@@ -3,7 +3,7 @@
  * la cuenta (con la dirección de vuelta de aquí) y después se entra en su página; Odoo usa una clave API. Lo que se
  * escribe va solo del formulario al motor: aquí no se recuerda ni vuelve.
  */
-import { useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, Check, Copy } from '@/components/icons'
 import { Dicho, entrada } from '@/components/piezas-ui'
 import { Button, Dialog } from '@/components/ui'
@@ -28,6 +28,11 @@ export function ConectarCrm({ servicio, vuelta, de, otras, alCerrar, alConectar 
   const [copiada, setCopiada] = useState(false)
   const odoo = servicio === 'odoo'
   const mal = odoo ? malOdoo : malEntrar
+  // el formulario es largo: lo que pasó se muestra sin que haya que buscarlo
+  const aviso = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (mal || espera) aviso.current?.scrollIntoView({ block: 'end' })
+  }, [mal, espera])
   const enviar = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
@@ -70,7 +75,7 @@ export function ConectarCrm({ servicio, vuelta, de, otras, alCerrar, alConectar 
         )}
         {mal && <Dicho>{mal}</Dicho>}
         {espera && <Dicho tono="azul" titulo={t('cuentas.entrar.esperando')}>{t('cuentas.entrar.navegador')}</Dicho>}
-        <div className="flex flex-wrap justify-end gap-2">
+        <div ref={aviso} className="flex flex-wrap justify-end gap-2">
           {espera && <Button size="md" type="button" onClick={parar}>{t('cuentas.entrar.parar')}</Button>}
           <Button size="md" variant="primary" type="submit" disabled={espera || probando}>{odoo ? t(probando ? 'correo.nueva.probando' : 'cuentas.odoo.boton') : t('cuentas.crm.boton', { nombre })}</Button>
         </div>

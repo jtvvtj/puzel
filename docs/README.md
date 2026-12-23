@@ -7,8 +7,7 @@
 | [crear.md](crear.md) | Crear una app sin programar |
 | [dos-ia.md](dos-ia.md) | Trabajos largos entre dos IA: si a una se le acaba el cupo, sigue la otra |
 | [ia-local.md](ia-local.md) | Usar una IA instalada en tu propio computador |
-| [notion.md](notion.md) | Conectar tu Notion |
-| [correo.md](correo.md) | Conectar tu correo: qué puede hacer la IA y qué riesgos tiene |
+| [crm.md](crm.md) | Consultar tu HubSpot, Salesforce u Odoo desde el chat, y qué riesgos tiene |
 | [reglas.md](reglas.md) | Las 273 reglas de calidad y de dónde salen (generada) |
 | [ciberseguridad.md](ciberseguridad.md) | Probar tu app antes de publicarla, y escribir tus propias reglas |
 | [resultados.md](resultados.md) | Con y sin Puzel, con sus límites |

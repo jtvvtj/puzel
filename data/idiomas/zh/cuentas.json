@@ -38,7 +38,7 @@
   "cuentas.odoo.base": "数据库（可选）",
   "cuentas.odoo.base_ayuda": "仅当服务器有多个数据库时填写",
   "cuentas.odoo.boton": "测试并连接",
-  "cuentas.odoo.clave_vencida": "Odoo 不再接受该密钥。密钥最长有效 3 个月：请新建一个，并在“连接”中填写。",
+  "cuentas.odoo.clave_vencida": "Odoo 不接受该密钥。请检查是否完整。如果是旧密钥，可能已过期：最长有效 3 个月，需要在“连接”中填写新的密钥。",
   "cuentas.odoo.llave": "API 密钥",
   "cuentas.odoo.mal_base": "数据库名称不能包含空格或特殊符号。",
   "cuentas.odoo.mal_llave": "这看起来不是 Odoo 的 API 密钥。请重新完整复制，不要包含空格。",

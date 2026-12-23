@@ -38,7 +38,7 @@
   "cuentas.odoo.base": "Base de datos (opcional)",
   "cuentas.odoo.base_ayuda": "Solo si tu servidor tiene varias",
   "cuentas.odoo.boton": "Probar y conectar",
-  "cuentas.odoo.clave_vencida": "Odoo ya no acepta la clave. Duran 3 meses como máximo: crea otra y ponla en Conectar.",
+  "cuentas.odoo.clave_vencida": "Odoo no acepta la clave. Revisa que esté completa. Si es antigua, puede haber vencido: duran 3 meses como máximo, y hay que poner otra en Conectar.",
   "cuentas.odoo.llave": "Clave API",
   "cuentas.odoo.mal_base": "El nombre de la base de datos no lleva espacios ni signos raros.",
   "cuentas.odoo.mal_llave": "Eso no parece una clave API de Odoo. Cópiala de nuevo, completa y sin espacios.",
