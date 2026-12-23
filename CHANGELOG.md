@@ -2,6 +2,11 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.10
+
+- **Conecta tu app con tu CRM o tu ERP.** En la Tienda de conexiones hay un tipo nuevo, «Clientes y gestión». Con un clic, tu app puede guardar en HubSpot o Salesforce a quien llena un formulario, o crear pedidos y ver el stock en Odoo. [Guía](docs/conexiones.md#tus-clientes-y-tu-gestión-crm-y-erp).
+- **Sin clientes repetidos ni datos pisados.** Si el correo ya existe, se usa ese cliente y solo se completa lo que faltaba.
+
 ## 0.7.9
 
 - **Las ventanas largas ya no se cortan.** En la Tienda de conexiones, las fichas con mucho texto se salían de la pantalla y no se podía bajar. Ahora se desplazan, y «Agregar a tu app» queda siempre a la vista. El arreglo vale para las demás ventanas de Puzel.

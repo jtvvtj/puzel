@@ -1,0 +1,4 @@
+{
+  "adaptador.hubspot.clave.llave": "Tu llave de servicio de HubSpot. Se crea en Development → Keys → Service keys → «Create service key», con los permisos crm.objects.contacts y crm.objects.deals, de lectura y de escritura (read y write). Es secreta: va solo en .env.",
+  "adaptador.hubspot.uso": "Desde tu servidor: guardarContacto({ correo, nombre, telefono }) guarda a quien llena un formulario y crearNegocio({ nombre, monto, contactoId }) anota una venta posible. Si el correo ya existe, no se repite: solo completa lo que estaba vacío. Guarda siempre el formulario en tu app antes de mandarlo; si el error dice reintentar, mándalo más tarde."
+}

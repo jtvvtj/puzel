@@ -1,5 +1,5 @@
 {
- "revisado": "2026-12-22",
+ "revisado": "2026-12-23",
  "nota": "Ícono público de cada sitio (el de la pestaña del navegador), solo para identificar el servicio en la Tienda y en Conectar. Si una empresa pide quitarlo: borrar su <id>.png y su línea aquí (docs/permisos-logos.md).",
  "iconos": {
   "2c2p": {
@@ -1197,6 +1197,14 @@
    "tono": null,
    "lado": 96
   },
+  "hubspot": {
+   "sitio": "https://www.hubspot.com/",
+   "icono": "https://www.hubspot.com/hubfs/HubSpot_Logos/HubSpot-Inversed-Favicon.png",
+   "fecha": "2026-12-23",
+   "via": "pedido",
+   "tono": null,
+   "lado": 288
+  },
   "hyperpay": {
    "sitio": "https://www.hyperpay.com/",
    "icono": "https://www.hyperpay.com/wp-content/uploads/2024/12/cropped-logo-2-192x192.png",
@@ -2207,6 +2215,14 @@
    "via": "navegador",
    "tono": null,
    "lado": 512
+  },
+  "salesforce": {
+   "sitio": "https://www.salesforce.com/",
+   "icono": "https://www.salesforce.com/c2/public/app/favicon.ico",
+   "fecha": "2026-12-23",
+   "via": "pedido",
+   "tono": null,
+   "lado": 32
   },
   "satispay": {
    "sitio": "https://www.satispay.com/",

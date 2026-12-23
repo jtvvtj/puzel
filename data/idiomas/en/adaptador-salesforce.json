@@ -1,0 +1,6 @@
+{
+  "adaptador.salesforce.clave.cliente_id": "The “Consumer Key” of your External Client App, in Setup. The app needs the “Client Credentials” flow turned on and a user to run it, allowed to read, create and edit Leads.",
+  "adaptador.salesforce.clave.cliente_secreto": "The “Consumer Secret” of the same External Client App. It is secret: it only goes in .env.",
+  "adaptador.salesforce.clave.url": "Your Salesforce domain: https://yourcompany.my.salesforce.com. It is in Setup → My Domain. It is not secret.",
+  "adaptador.salesforce.uso": "From your server: guardarProspecto({ correo, apellido, nombre, empresa, comentario }) saves whoever fills in a form as a Lead. If there is already an open one with that email it is not duplicated: only empty fields are filled in. Always save the form in your app before sending it; if the error says reintentar, send it later."
+}

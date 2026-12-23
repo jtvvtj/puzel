@@ -1,0 +1,4 @@
+{
+  "adaptador.hubspot.clave.llave": "Your HubSpot service key. Create it in Development → Keys → Service keys → “Create service key”, with the crm.objects.contacts and crm.objects.deals permissions, both read and write. It is secret: it only goes in .env.",
+  "adaptador.hubspot.uso": "From your server: guardarContacto({ correo, nombre, telefono }) saves whoever fills in a form, and crearNegocio({ nombre, monto, contactoId }) records a possible sale. If the email already exists it is not duplicated: only empty fields are filled in. Always save the form in your app before sending it; if the error says reintentar, send it later."
+}

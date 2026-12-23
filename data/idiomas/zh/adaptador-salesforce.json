@@ -1,0 +1,6 @@
+{
+  "adaptador.salesforce.clave.cliente_id": "你的 External Client App 的“Consumer Key”，在 Setup 中。该应用需要启用“Client Credentials”流程，并指定一个可以读取、创建和编辑潜在客户（Lead）的运行用户。",
+  "adaptador.salesforce.clave.cliente_secreto": "同一个 External Client App 的“Consumer Secret”。这是机密：只放在 .env 中。",
+  "adaptador.salesforce.clave.url": "你的 Salesforce 域名：https://yourcompany.my.salesforce.com。在 Setup → My Domain 中可以找到。不是机密。",
+  "adaptador.salesforce.uso": "在你的服务器上：guardarProspecto({ correo, apellido, nombre, empresa, comentario }) 把填写表单的人保存为潜在客户（Lead）。如果该邮箱已有未转化的潜在客户，不会重复创建，只补全空白字段。发送之前，请先把表单保存在你的应用里；如果错误带有 reintentar，就稍后再发送。"
+}

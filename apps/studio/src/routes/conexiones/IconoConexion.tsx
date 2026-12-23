@@ -24,6 +24,7 @@ export const COLOR_MONOGRAMA: Record<string, string> = {
   nube: 'bg-blue-700',
   automatizacion: 'bg-fuchsia-700',
   datos: 'bg-lime-700',
+  gestion: 'bg-indigo-700',
 }
 
 const SOBRAN = new Set(['de', 'del', 'en', 'con', 'para', 'por', 'via', 'vía', 'la', 'las', 'los', 'el', 'y', 'e', 'and', 'the', 'of', 'da', 'do', 'api', 'apis'])

@@ -107,6 +107,16 @@ export interface Llamada {
   at: number
 }
 
+/** Para que una respuesta de `extra` salga con otro estado que 200 (204 = sin cuerpo). */
+export class ConEstado {
+  estado: number
+  cuerpo: unknown
+  constructor(estado: number, cuerpo?: unknown) {
+    this.estado = estado
+    this.cuerpo = cuerpo
+  }
+}
+
 /** Los servicios de afuera, simulados: guardan lo que recibieron y pueden fallar a propósito. */
 export class Servicios {
   correos: Correo[] = []
@@ -152,7 +162,11 @@ export class Servicios {
       const [m, r] = k.split(' ')
       return m === req.method && (ruta === r || ruta.startsWith(`${r}/`) || ruta.startsWith(`${r}?`))
     })
-    if (propia) return void enviar(200, propia[1](cuerpo, ruta))
+    if (propia) {
+      const r = propia[1](cuerpo, ruta)
+      if (!(r instanceof ConEstado)) return void enviar(200, r)
+      return void (r.estado === 204 ? res.writeHead(204).end() : enviar(r.estado, r.cuerpo))
+    }
     if (servicio === 'correo' && req.method === 'POST') {
       this.correos.push({ para: String(cuerpo?.para ?? ''), asunto: String(cuerpo?.asunto ?? ''), texto: String(cuerpo?.texto ?? '') })
       return void enviar(202, { ok: true })

@@ -411,7 +411,7 @@ conexiones:
 
   - id: bling
     nombre: Bling (ERP)
-    categoria: facturacion
+    categoria: gestion
     paises: [BR]
     que_hace: "Sistema de gestión muy usado por tiendas chicas en Brasil: productos, stock, pedidos de marketplaces y emisión de NF-e. Tu app lee y escribe en la cuenta Bling del negocio."
     acceso: [oauth]
@@ -430,7 +430,7 @@ conexiones:
 
   - id: olist-erp-tiny
     nombre: Olist ERP (antes Tiny)
-    categoria: facturacion
+    categoria: gestion
     paises: [BR]
     que_hace: "Sistema de gestión para vendedores en línea: productos, pedidos, compras, stock y notas fiscales, conectado a muchos marketplaces."
     acceso: [oauth, api_clave]
@@ -449,7 +449,7 @@ conexiones:
 
   - id: omie
     nombre: Omie (ERP)
-    categoria: facturacion
+    categoria: gestion
     paises: [BR]
     que_hace: "ERP en la nube para pymes brasileñas: clientes, ventas, finanzas y notas fiscales. Tu app consulta y registra datos y recibe avisos por webhook."
     acceso: [api_clave]

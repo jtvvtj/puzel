@@ -487,6 +487,71 @@ conexiones:
       archivo: null
       correo: press@airtable.com
 
+  # ───────────── CLIENTES Y GESTIÓN (CRM y ERP, revisado 2026-12-23) ─────────────
+  - id: hubspot
+    nombre: HubSpot
+    categoria: gestion
+    paises: [global]
+    que_hace: "Un CRM: guarda a tus clientes y tus ventas posibles. Tu app puede anotar ahí a quien llena un formulario, sin repetirlo."
+    acceso: [api_clave, mcp_remoto]
+    pruebas: { gratis: si, como: "Con una cuenta gratis y contactos inventados. Tope: 100 pedidos cada 10 segundos y 250.000 al día." }
+    requisitos: "Cuenta de HubSpot y una llave de servicio, que crea un superadministrador. Si las cuentas gratis pueden crearla: sin confirmar."
+    docs: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/guide
+    condiciones: "Las apps privadas antiguas ya no se crean desde el 26 de octubre de 2026: se usan llaves de servicio. HubSpot recomienda cambiarlas cada 6 meses."
+    mcp: { tipo: remoto, donde: "https://mcp.hubspot.com", fuente: "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server" }
+    verificado: parcial
+    fuentes:
+      - https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/guide
+      - https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys.md
+      - https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca; se usa el ícono público de su sitio."
+      fuente: null
+      archivo: null
+
+  - id: odoo
+    nombre: Odoo
+    categoria: gestion
+    paises: [global]
+    que_hace: "Un ERP: ventas, clientes, inventario y contabilidad en un solo lugar. Tu app puede crear pedidos y ver el stock."
+    acceso: [api_clave]
+    pruebas: { gratis: si, como: "El Odoo de código abierto se instala gratis en tu computador y trae la misma conexión (Odoo 19 o más nuevo)." }
+    requisitos: "Odoo 19 o más nuevo y una clave API, que dura 3 meses como máximo. En los planes de Odoo, solo el «Custom» deja conectar otras apps."
+    docs: https://www.odoo.com/documentation/19.0/developer/reference/external_api.html
+    condiciones: "Community es de código abierto (LGPL-3); Enterprise y Odoo Online se pagan. Odoo reserva el stock al confirmar el pedido y lo descuenta al entregar."
+    verificado: parcial
+    fuentes:
+      - https://www.odoo.com/documentation/19.0/developer/reference/external_api.html
+      - https://www.odoo.com/pricing
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca; se usa el ícono público de su sitio."
+      fuente: null
+      archivo: null
+
+  - id: salesforce
+    nombre: Salesforce
+    categoria: gestion
+    paises: [global]
+    que_hace: "El CRM de muchas empresas grandes. Tu app puede guardar ahí, como prospecto, a quien llena un formulario."
+    acceso: [oauth, mcp_remoto]
+    pruebas: { gratis: si, como: "Con una cuenta de desarrollador (Developer Edition), gratis y aparte de la real. Tope: 15.000 pedidos al día." }
+    requisitos: "Una External Client App con «Client Credentials» y un usuario que la ejecuta. El plan debe permitir conectar otras apps: Enterprise o superior; en los más chicos: sin confirmar."
+    docs: https://developer.salesforce.com/docs/platform/api-rest/guide/dome-upsert.html
+    condiciones: "Desde Spring '26 se limita crear «Connected Apps» nuevas: se usan las External Client Apps. Los pedidos por día dependen del plan."
+    mcp: { tipo: remoto, donde: "https://api.salesforce.com/platform/mcp/v1", fuente: "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/sobject-reads.html" }
+    verificado: parcial
+    fuentes:
+      - https://developer.salesforce.com/docs/platform/api-rest/guide/dome-upsert.html
+      - https://help.salesforce.com/s/articleView?id=sf.meta_configure_client_credentials_flow_for_external_client_apps.htm&language=en_US&type=5
+      - https://help.salesforce.com/s/articleView?id=000389027&language=en_US&type=1
+    logo:
+      estado: sin_confirmar
+      regla: "No se revisó su página de marca; se usa el ícono público de su sitio."
+      fuente: null
+      archivo: null
+
   # ───────────── AUTOMATIZACIÓN ─────────────
   - id: n8n
     nombre: n8n

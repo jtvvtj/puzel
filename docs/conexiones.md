@@ -4,22 +4,34 @@ Lo que le puedes agregar a tu app: cobrar, mandar correos y mensajes, enviar paq
 
 | | |
 |---:|---|
-| **390** | servicios revisados en su página oficial. Lo que no se pudo confirmar ahí lo dice la ficha |
+| **392** | servicios revisados en su página oficial. Lo que no se pudo confirmar ahí lo dice la ficha |
 | **79** | países, más los que sirven en todo el mundo |
-| **48** | listos para «Agregar a tu app» con un clic |
-| **189** | se pueden probar gratis |
+| **51** | listos para «Agregar a tu app» con un clic |
+| **191** | se pueden probar gratis |
 
-Por tipo: 153 de pagos, 72 de boletas y facturas, 64 de envíos, 45 de ventas y tiendas, 24 de mensajes, 17 de datos y calendarios, 7 de IA, 4 de automatización, 2 de redes y 2 de nube.
+Por tipo: 153 de pagos, 66 de boletas y facturas, 64 de envíos, 45 de ventas y tiendas, 24 de mensajes, 17 de datos y calendarios, 7 de IA, 8 de clientes y gestión, 4 de automatización, 2 de redes y 2 de nube.
 
 ## «Agregar a tu app»
 
 Copia a tu app un archivo pequeño y probado, y anota qué claves hacen falta, **sin su valor**. Las claves de verdad las pones tú en el archivo `.env` de tu app: Puzel no las escribe, no las muestra y no se las pasa a la IA. Ojo: ese archivo está dentro de la carpeta que la IA sí ve.
 
-Cada uno de los 48 viene con un servicio de mentira para probarlo sin cuenta. Entre otros: Mercado Pago, Transbank Webpay, Flow, Khipu, Stripe, PayPal, Wompi, Conekta, Redsys, Mercado Libre, Shopify, Bsale, OpenFactura, WhatsApp Business, Telegram, Discord, Slack, Twilio, Gmail, Resend, Google Sheets, Google Calendar, Google Maps, Notion, Airtable, n8n, OpenRouter, Groq, Mistral y Google AI Studio. Para sumar uno: [adaptadores.md](adaptadores.md).
+Cada uno de los 51 viene con un servicio de mentira para probarlo sin cuenta. Entre otros: Mercado Pago, Transbank Webpay, Flow, Khipu, Stripe, PayPal, Wompi, Conekta, Redsys, Mercado Libre, Shopify, Bsale, OpenFactura, WhatsApp Business, Telegram, Discord, Slack, Twilio, Gmail, Resend, Google Sheets, Google Calendar, Google Maps, Notion, Airtable, n8n, OpenRouter, Groq, Mistral y Google AI Studio. Para sumar uno: [adaptadores.md](adaptadores.md).
+
+### Tus clientes y tu gestión (CRM y ERP)
+
+| Servicio | Qué puede hacer tu app |
+|---|---|
+| **HubSpot** | Guardar a quien llena un formulario y anotar una venta posible |
+| **Odoo** (19 o más nuevo) | Guardar clientes, crear pedidos sin repetirlos y ver el stock |
+| **Salesforce** | Guardar como prospecto a quien llena un formulario |
+
+- **No se repiten.** Si el correo ya está, se usa ese cliente. Tampoco se cambian sus datos: solo se completa lo que estaba vacío, porque en un formulario público cualquiera puede escribir el correo de otra persona.
+- **Si el servicio no contesta,** el error dice si se puede reintentar. Guarda siempre el formulario en tu app antes de mandarlo.
+- **Las llaves de Odoo duran 3 meses como máximo.** Anota cuándo renovar la tuya.
 
 ## Los que existen pero no tienen una conexión abierta
 
-Muchos servicios importantes (varias empresas de envíos, bancos, servicios del Estado) **sí se pueden conectar a una app, pero no lo dejan hacer a cualquiera**: la conexión se pide como empresa, con contrato, ejecutivo comercial, volumen mínimo o certificación. Puzel no los esconde: los muestra con la marca **«API con contrato de empresa»**, te dice **qué pedir y a quién**, y te ofrece **alternativas que sí puedes usar mientras tanto** (por ejemplo, un agregador de envíos). 173 de los 390 piden algún trámite así, y para 88 es la única forma.
+Muchos servicios importantes (varias empresas de envíos, bancos, servicios del Estado) **sí se pueden conectar a una app, pero no lo dejan hacer a cualquiera**: la conexión se pide como empresa, con contrato, ejecutivo comercial, volumen mínimo o certificación. Puzel no los esconde: los muestra con la marca **«API con contrato de empresa»**, te dice **qué pedir y a quién**, y te ofrece **alternativas que sí puedes usar mientras tanto** (por ejemplo, un agregador de envíos). 173 de los 392 piden algún trámite así, y para 88 es la única forma.
 
 <p align="center">
   <img src="../assets/capturas/api-con-contrato.webp" alt="Ficha de Chilexpress: existe, pero su conexión no es pública; qué pedir y a quién, y alternativas como Shipit, Enviame y Bsale" width="75%">
@@ -33,7 +45,7 @@ Los nombres y logos son de sus dueños; Puzel no está asociado con ellos. Un lo
 
 # La investigación detrás de la Tienda (2026-12-21)
 
-Catálogo: `data/conexiones/conexiones.yml` más las regiones de `data/conexiones/regiones/` (390 conexiones activas, tras unir las repetidas). Lo revisa `packages/puzel/src/conexiones.ts`
+Catálogo: `data/conexiones/conexiones.yml` más las regiones de `data/conexiones/regiones/` (392 conexiones activas, tras unir las repetidas). Lo revisa `packages/puzel/src/conexiones.ts`
 (prueba: `packages/puzel/test/conexiones.test.ts`). La pantalla es la **Tienda de conexiones** (`/conexiones`, en el menú
 «Para tu app»; código en `apps/studio/src/routes/conexiones/TiendaPage.tsx`), que el motor alimenta con `GET /conexiones`
 (`packages/puzel/src/conexiones-rutas.ts`). Las que tienen adaptador muestran «Agregar a tu app»: formato y paso a paso en

@@ -134,7 +134,7 @@ conexiones:
 
   - id: defontana
     nombre: Defontana
-    categoria: facturacion
+    categoria: gestion
     paises: [CL]
     que_hace: "ERP chileno en la nube (contabilidad, ventas, inventario y factura electrónica) que muchas pymes usan como sistema central."
     acceso: [acuerdo_comercial]
@@ -413,7 +413,7 @@ conexiones:
 
   - id: tango-gestion
     nombre: Tango Gestión (Axoft)
-    categoria: facturacion
+    categoria: gestion
     paises: [AR]
     que_hace: "El ERP más usado por pymes argentinas: bajar comprobantes en JSON y sincronizar con tiendas (Tango Tiendas)."
     acceso: [acuerdo_comercial]

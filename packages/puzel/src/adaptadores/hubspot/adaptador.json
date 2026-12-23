@@ -1,0 +1,9 @@
+{
+  "id": "hubspot",
+  "modulo": "modulo.ts",
+  "archivo": "hubspot.ts",
+  "claves": [
+    { "nombre": "HUBSPOT_LLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.hubspot.clave.llave" }
+  ],
+  "uso": "adaptador.hubspot.uso"
+}

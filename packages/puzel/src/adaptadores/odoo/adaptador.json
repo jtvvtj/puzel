@@ -1,0 +1,11 @@
+{
+  "id": "odoo",
+  "modulo": "modulo.ts",
+  "archivo": "odoo.ts",
+  "claves": [
+    { "nombre": "ODOO_URL", "obligatoria": true, "secreta": false, "explica": "adaptador.odoo.clave.url" },
+    { "nombre": "ODOO_LLAVE", "obligatoria": true, "secreta": true, "explica": "adaptador.odoo.clave.llave" },
+    { "nombre": "ODOO_BASE", "obligatoria": false, "secreta": false, "explica": "adaptador.odoo.clave.base" }
+  ],
+  "uso": "adaptador.odoo.uso"
+}

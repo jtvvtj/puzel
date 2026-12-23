@@ -846,26 +846,6 @@ conexiones:
       fuente: null
       archivo: null
 
-  - id: odoo
-    nombre: Odoo
-    categoria: facturacion
-    paises: [global]
-    que_hace: "ERP de código abierto muy usado en España y Europa: ventas, facturación, inventario, contabilidad y tienda."
-    acceso: [api_clave]
-    pruebas: { gratis: si, como: "Se instala gratis la versión Community en tu computador. En Odoo Online la API nueva (JSON-2) solo viene en el plan Custom." }
-    requisitos: "Clave de API del usuario. La API vieja XML-RPC/JSON-RPC quedó obsoleta y se retira en Odoo 22 (2028) y Online 21.1."
-    docs: https://www.odoo.com/documentation/latest/developer/reference/external_api.html
-    condiciones: "Community es LGPL-3; Enterprise y Online son de pago."
-    verificado: si
-    fuentes:
-      - https://www.odoo.com/documentation/latest/developer/reference/external_api.html
-      - https://www.odoo.com/documentation/master/developer/reference/external_rpc_api.html
-    logo:
-      estado: sin_confirmar
-      regla: "No se leyó página de marca."
-      fuente: null
-      archivo: null
-
   - id: xero
     nombre: Xero
     categoria: facturacion
