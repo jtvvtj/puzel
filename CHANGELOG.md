@@ -7,10 +7,12 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 - **Codex, como las demás IA.** Ya no está solo en la terminal: elígelo en el chat, en «Crear» y en «Seguir», con tu cuenta de ChatGPT. Sirve también la gratis, que tiene un cupo limitado. Ahí trabaja viendo solo la carpeta de tu app. En la terminal sigue viendo todo tu computador, y Puzel lo avisa.
 - **Menciona archivos con @.** En el chat, escribe `@` y elige un archivo de tu app. También hay un botón.
 - **Imágenes a la vista.** Lo que adjuntas, pegas o arrastras al chat se ve en chico antes de enviarlo y queda en la conversación. Con un clic se agranda.
+- **Documentos a la vista.** En «Archivos» puedes ver las páginas de un PDF, un Excel (`.xlsx`) o un CSV como tabla y un Word (`.docx`) con sus títulos, listas, tablas e imágenes. Son para mirar; el CSV se sigue editando como texto. En los `.md`, un botón cambia entre el texto y la vista previa. Puzel no ejecuta el código que traiga un documento ni carga nada de internet. No abre los `.xls` y `.doc` antiguos, y el tope es de 20 MB por documento.
+- **Adjuntos en orden.** En el chat, las imágenes van arriba y los archivos debajo, con un ícono según el tipo.
 - **La lista de IA, por programa:** OpenCode, Claude y Codex, cada uno en su grupo.
 - **La IA del chat conoce el menú de Puzel** y te dice en qué sección se hace cada cosa.
 - **Iniciar sesión desde Conectar.** Si a una IA le falta entrar a su cuenta, hay un botón que deja el comando escrito en la terminal. El estado cambia solo cuando entras.
-- **Arreglos:** en ventanas angostas el chat se salía por el borde; Conectar decía que faltaba entrar a Codex aunque ya hubieras entrado, y en el chat ahora también se puede deshacer cuando la IA borra un archivo.
+- **Arreglos:** en ventanas angostas el chat se salía por el borde; Conectar decía que faltaba entrar a Codex aunque ya hubieras entrado; al abrir una conversación larga, la última respuesta salía cortada, y en el chat ahora también se puede deshacer cuando la IA borra un archivo.
 
 ## 0.7.1
 

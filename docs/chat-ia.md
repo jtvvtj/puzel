@@ -44,7 +44,7 @@ Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una c
 
 - `packages/puzel/src/chat.ts`: sesiones por app en `<raiz>/.puzel/chats/<app>/`, eventos comunes (`usuario`, `texto`, `paso`, `cambio`, `permiso`, `fin`, `error`), rutas HTTP (`rutasChat`).
 - Lo que el programa guarda de sus conversaciones va en `<raiz>/.puzel/conversaciones/<app>-<programa>` (la misma carpeta que usa la terminal con Claude Code y OpenCode), así «Abrir en la terminal» puede seguir la misma conversación.
-- `apps/studio/src/escritorio/Chat.tsx`: el panel.
+- `apps/studio/src/escritorio/Chat.tsx`: el panel. Los adjuntos van en orden: imágenes arriba y archivos debajo, con un ícono según el tipo. Todavía no se puede adjuntar un PDF de fuera de la app.
 
 ## Carpetas de la persona («abiertas») y configuración que trae la app
 

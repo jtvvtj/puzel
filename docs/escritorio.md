@@ -34,12 +34,29 @@ Es un solo computador, así que sirve para comparar y no como promesa. La prueba
 | Página | Para qué |
 |---|---|
 | Tu código y tu app | El código a un lado y la app viva al otro |
-| Archivos | Ver y cambiar a mano. Guarda una versión antes y revisa después que la app siga armando |
+| Archivos | Ver y cambiar a mano. Guarda una versión antes y revisa después que la app siga armando. También muestra [documentos](#ver-documentos) |
 | Íconos y letras | Se ven puestos en tu app al instante, sin IA |
 | Probar un cambio | Lo hace en una copia. Comparas el antes y el después, y decides |
 | Versiones | Volver a cualquier momento, sin perder pedidos ni cuentas |
 | Ciberseguridad | Comprueba las reglas de tu tipo de app y, si lo autorizas, prueba una copia con agentes de IA |
 | Mi computador | Qué falta instalar. «Arreglarlo» deja el comando escrito en la terminal, y tú lo envías |
+
+### Ver documentos
+
+Abre el documento en «Archivos», como cualquier otro archivo de tu app.
+
+| Archivo | Cómo se ve | ¿Se edita ahí? |
+|---|---|---|
+| `.md` | Un botón cambia entre el texto y la vista previa | Sí |
+| PDF | Sus páginas, con acercar y alejar | No |
+| Excel (`.xlsx`) | Como tabla, con las hojas en pestañas. Solo los valores, sin gráficos | No |
+| CSV | Como tabla | Sí, como texto |
+| Word (`.docx`) | Títulos, listas, tablas e imágenes. No queda idéntico a Word | No |
+
+- Los `.xls` y `.doc` antiguos no se ven, y Puzel te lo dice.
+- Cada documento puede pesar hasta 20 MB.
+- Puzel no ejecuta el código que traiga un documento ni carga nada de internet para mostrarlo.
+- Al chat todavía no se puede adjuntar un PDF que esté fuera de tu app.
 
 ## Cerrar la ventana
 
