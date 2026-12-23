@@ -11,10 +11,11 @@ import { useT } from '@/lib/idioma'
 import { Selector, type OpcionSelector } from '@/components/Selector'
 
 export interface OpcionIA { agente: string; modelo: string; titulo: string; programa?: string }
-type Grupo = 'gratis' | 'plan' | 'cuenta' | 'uso'
-/** Igual que cobroDe (packages/puzel/src/gasto.ts). */
-export const grupoDe = (o: OpcionIA): Grupo => (o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' || o.agente === 'codex' ? 'cuenta' : 'uso')
-const ORDEN: Grupo[] = ['gratis', 'plan', 'cuenta', 'uso']
+type Grupo = 'gratis' | 'claude' | 'codex' | 'plan' | 'uso'
+/** Un grupo por programa; el de OpenCode va en dos, porque unos modelos son gratis y otros piden su plan. */
+export const grupoDe = (o: OpcionIA): Grupo => (o.modelo.endsWith('-free') ? 'gratis' : o.modelo.startsWith('opencode-go/') ? 'plan' : o.agente === 'claude' || o.agente === 'codex' ? o.agente : 'uso')
+/** La lista del plan es la más larga: va después, para que Claude y Codex no queden al fondo. */
+const ORDEN: Grupo[] = ['gratis', 'claude', 'codex', 'plan', 'uso']
 /** «DeepSeek V4.1 Flash, gratis» → «DeepSeek V4.1 Flash»: dentro de la lista, el encabezado ya dice cómo se paga. */
 const nombre = (o: OpcionIA) => o.titulo.split(/[,，]/)[0]!.trim()
 

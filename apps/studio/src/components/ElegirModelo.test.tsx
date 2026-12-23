@@ -11,12 +11,12 @@ const claude = ia('claude', 'haiku')
 
 afterEach(() => useIdioma.getState().poner('es'))
 
-describe('cómo se paga cada IA', () => {
-  it('Codex y Claude Code van con la cuenta; las de OpenCode, según el modelo', () => {
-    expect([codex, claude, ia('opencode', 'opencode/x-free'), ia('opencode', 'opencode-go/x'), ia('opencode', 'otro/x')].map(grupoDe)).toEqual(['cuenta', 'cuenta', 'gratis', 'plan', 'uso'])
+describe('cada IA en su grupo', () => {
+  it('Claude y Codex tienen el suyo; las de OpenCode, según el modelo', () => {
+    expect([codex, claude, ia('opencode', 'opencode/x-free'), ia('opencode', 'opencode-go/x'), ia('opencode', 'otro/x')].map(grupoDe)).toEqual(['codex', 'claude', 'gratis', 'plan', 'uso'])
   })
-  it('el nombre del grupo sirve para las dos: no nombra a ninguna', () => {
-    for (const x of Object.values(TEXTOS)) expect(x['pantalla-barrido.ia.cuenta']).not.toMatch(/claude|chatgpt|codex/i)
+  it('el nombre del grupo dice qué programa es, en los tres idiomas', () => {
+    for (const x of Object.values(TEXTOS)) for (const [g, n] of [['claude', /^Claude/], ['codex', /^Codex.*ChatGPT/], ['gratis', /^OpenCode/], ['plan', /^OpenCode Go/]] as const) expect(x[`pantalla-barrido.ia.${g}`]).toMatch(n)
   })
   it('lo que se descuenta con Codex es de la cuenta de ChatGPT, no de la de Claude', () => {
     for (const i of ['es', 'en', 'zh'] as const) {
