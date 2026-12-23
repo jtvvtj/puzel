@@ -4,7 +4,7 @@
  * emojis de bandera salen como dos letras.
  */
 import type { ComponentType, SVGProps } from 'react'
-import { Cloud, CreditCard, Database, Globe, LayoutGrid, MapIcon, MessagesSquare, ReceiptText, Share2, Sparkles, Store, Truck, Workflow } from '@/components/icons'
+import { Cloud, CreditCard, Database, Globe, LayoutGrid, MapIcon, MessagesSquare, ReceiptText, Share2, Sparkles, Store, Truck, UsersRound, Workflow } from '@/components/icons'
 import { cn } from '@/lib/cn'
 
 type Icono = ComponentType<SVGProps<SVGSVGElement>>
@@ -21,6 +21,7 @@ export const TIPOS: Record<string, { Icono: Icono; color: string }> = {
   nube: { Icono: Cloud, color: 'text-blue-600 dark:text-blue-400' },
   automatizacion: { Icono: Workflow, color: 'text-fuchsia-600 dark:text-fuchsia-400' },
   datos: { Icono: Database, color: 'text-lime-700 dark:text-lime-400' },
+  gestion: { Icono: UsersRound, color: 'text-indigo-600 dark:text-indigo-400' },
 }
 
 /** El ícono de un tipo («» = todos los tipos). Decorativo: el nombre del tipo va siempre escrito al lado. */

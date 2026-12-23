@@ -3,18 +3,25 @@
  * de revisar la llave:  if (/^\/servicios(\/|$)/.test(ruta)) return void rutasServicios(t.raiz, req, res, ruta)
  *
  *   GET  /servicios                     cuentas conectadas (sin pases) y qué servicios se conectan con un botón
- *   POST /servicios/conectar            {servicio, apodo, de?}  → {espera, url} (la página abre url en el navegador)
+ *   POST /servicios/odoo/conectar       {url, llave, base?, de?}: prueba y, si entra, guarda
+ *   POST /servicios/conectar            {servicio, apodo, de?, cliente?: {id, secreto?}}  → {espera, url} (la página abre url en el navegador)
  *   GET  /servicios/espera?id=          {fin: esperando | listo | fallo, problema}
  *   POST /servicios/desconectar         {cuenta}
  *   GET  /servicios/app?app=            la cuenta que usa esa app en cada servicio
  *   POST /servicios/app                 {app, servicio, cuenta: id | 'ninguna' | null}
+ *   GET  /servicios/correo              las cuentas personales (correo y Notion) y qué apps usan cada una
+ *   POST /servicios/correo/conectar     {proveedor, direccion, secreto, usuario?, imap?, smtp?}: prueba y, si entra, guarda
+ *   POST /servicios/correo/probar       {cuenta}
+ *   POST /servicios/correo/quitar-marca {app}: la persona quita «aquí se leyó tu correo» (correo-leido.ts)
  *   GET  /servicios/pendientes          lo que la IA quiere hacer y espera permiso
  *   POST /servicios/permiso             {id, si}
  *   GET  /servicios/registro?app=       lo último que la IA hizo con los servicios en esa app
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { appsQueLeyeron } from './correo-leido'
+import { VUELTA_CRM } from './crm'
 import { puenteDe } from './puente-servicios'
-import { cuentasDe } from './servicios-cuentas'
+import { cuentasDe, PERSONALES } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 async function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -41,13 +48,16 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
   try {
     // el puente escucha desde que se usa la primera vez (también lo abre servirTaller al partir)
     await p.servir()
-    if (GET && ruta === '/servicios') return json(200, { conectables: Object.keys(await c.servidores()), cuentas: c.lista() })
+    if (GET && ruta === '/servicios') return json(200, { conectables: Object.keys(await c.servidores()).filter((s) => !PERSONALES.has(s)), cuentas: c.lista().filter((x) => !PERSONALES.has(x.servicio)) })
     if (POST && ruta === '/servicios/conectar') {
       const x = await leer(req)
-      return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined))
+      return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined, x.cliente))
     }
     if (GET && ruta === '/servicios/espera') return json(200, c.espera(q.get('id') ?? ''))
-    if (POST && ruta === '/servicios/desconectar') return (await c.desconectar(texto((await leer(req)).cuenta)), json(200, { cuentas: c.lista() }))
+    if (POST && ruta === '/servicios/desconectar') {
+      const confirmado = await c.desconectar(texto((await leer(req)).cuenta))
+      return json(200, { cuentas: c.lista(), confirmado })
+    }
     if (GET && ruta === '/servicios/app') {
       const app = q.get('app') ?? ''
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
@@ -58,10 +68,21 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       c.elegir(app, texto(x.servicio), x.cuenta === null ? null : texto(x.cuenta))
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
     }
-    if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes() })
+    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.personales(), leidas: appsQueLeyeron(raiz), vuelta: VUELTA_CRM })
+    if (POST && ruta === '/servicios/correo/quitar-marca') {
+      const app = texto((await leer(req)).app)
+      if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) return json(400, { error: tr('servicios-gasto.cuentas.app_no_existe') })
+      return (p.olvidarLectura(app), json(200, { leidas: appsQueLeyeron(raiz) }))
+    }
+    if (POST && ruta === '/servicios/correo/conectar') return (await c.conectarCorreo(await leer(req)), json(200, { cuentas: c.personales() }))
+    if (POST && ruta === '/servicios/odoo/conectar') return json(200, { cuenta: (await c.conectarOdoo(await leer(req))).id })
+    if (POST && ruta === '/servicios/correo/probar') return (await c.probar(texto((await leer(req)).cuenta)), json(200, { bien: true }))
+    if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes(), leidas: appsQueLeyeron(raiz).map((l) => l.app) })
     if (POST && ruta === '/servicios/permiso') {
       const x = await leer(req)
-      return json(200, { hecho: p.decidir(texto(x.id), x.si === true) })
+      // la ventana se entera de la marca antes de que el correo llegue a la IA: desde ya frena la vista de esa app
+      const leera = x.si === true ? p.pendientes().filter((y) => y.id === x.id && y.tipo === 'leer').map((y) => y.app) : []
+      return json(200, { hecho: p.decidir(texto(x.id), x.si === true), leidas: [...new Set([...appsQueLeyeron(raiz).map((l) => l.app), ...leera])] })
     }
     if (GET && ruta === '/servicios/registro') return json(200, { registro: /^[a-z0-9][a-z0-9-]{0,60}$/.test(q.get('app') ?? '') ? p.registro(q.get('app')!) : [] })
     json(404, { error: tr('motor-barrido.pedido.no_existe') })

@@ -75,6 +75,7 @@
   "taller.aviso.tardo_demasiado": "The assistant took too long and I stopped it. What it had done was saved.",
   "taller.aviso.termino_sin_crear": "The assistant finished without creating anything (code {codigo}).",
   "taller.aviso.trabajando_app": "I'm still working on that app. Wait for it to finish.",
+  "taller.aviso.vista_solo_programa": "The AI read one of your accounts in this app. To view it without anything going out to the internet, open it in the Puzel desktop app. You can also remove the mark in Connect, “Your accounts”.",
   "taller.aviso.version_no_compila": "That version won't build.",
   "taller.aviso.version_no_existe": "That version doesn't exist.",
   "taller.aviso.ya_tienes_app": "You already have an app named {pid}. Rename it to try here.",

@@ -107,8 +107,8 @@ export function montarFalso(s: Servicios) {
 - Usa `Servicios` de `packages/puzel/src/comprobar/arnes.ts`: un servidor en 127.0.0.1 que anota cada llamada en
   `s.llamadas` (con cabeceras) y puede fallar a propósito con `s.modo[<primer tramo de la ruta>] = 'falla' | 'lento' |
   'cuelga' | 'basura'`. Los correos de mentira van a `s.correos`.
-- Las respuestas de `extra` salen siempre con estado 200: para imitar un error, devuelve el cuerpo de error del servicio
-  real (p. ej. `{ error_message: '…' }`) y que el módulo lo reconozca.
+- Las respuestas de `extra` salen con estado 200. Para imitar un error con su estado real, devuelve
+  `new ConEstado(404, { message: '…' })` (de `comprobar/arnes.ts`; 204 = sin cuerpo).
 - Revisa la clave de la cabecera mirando `s.llamadas.at(-1)?.h` y responde el error real si no calza.
 - Imita la forma real de las respuestas (mismos nombres de campos), copiada de la documentación oficial.
 - Para IA con formato OpenAI, Anthropic u Ollama también está `IaFalsa` en `perfiles/falsos/ia.ts`.

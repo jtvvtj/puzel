@@ -35,6 +35,12 @@ corre('pnpm', ['--filter', '@puzel/studio', 'build'])
 cpSync(join(raiz, 'apps/studio/dist'), join(t, 'studio'), { recursive: true })
 // solo los paquetes que el motor usa, con las versiones y huellas fijadas en instalador/motor/package-lock.json
 const fijos = JSON.parse(readFileSync(join(import.meta.dirname, 'motor/package.json'), 'utf8')) as { dependencies: Record<string, string> }
+// un paquete nuevo del motor que no esté en esa lista lo dejaría sin encender en el computador de la persona
+for (const p of ['puzel', 'exporter']) {
+  const pideP = Object.keys((JSON.parse(readFileSync(join(raiz, 'packages', p, 'package.json'), 'utf8')) as { dependencies?: Record<string, string> }).dependencies ?? {})
+  const sin = pideP.filter((n) => !n.startsWith('@puzel/') && !(n in fijos.dependencies))
+  if (sin.length) throw new Error(`packages/${p} usa ${sin.join(', ')}, y falta en instalador/motor/package.json: agrégalo y rehaz su package-lock.json.`)
+}
 for (const [n, v] of Object.entries(fijos.dependencies)) {
   const donde = ['packages/puzel', 'packages/exporter', '.'].map((d) => join(raiz, d, 'node_modules', n, 'package.json')).find((f) => existsSync(f))
   const probada = donde && (JSON.parse(readFileSync(donde, 'utf8')) as { version: string }).version
@@ -65,6 +71,9 @@ mkdirSync(prueba)
 const dijo = execFileSync(join(t, 'node/bin/node'), ['--import', 'tsx', '--input-type=module', '-e', "const { comando, entornoLimpio } = await import('./packages/puzel/src/comprobar/arnes.ts'); const { spawnSync } = await import('node:child_process'); const [c, a] = comando(process.argv[1], ['node', '-e', 'console.log(\"ENCERRADO\", require(\"fs\").readdirSync(process.env.PUZEL_MIRA).length)'], { red: false }); const r = spawnSync(c, a, { encoding: 'utf8', env: entornoLimpio({ PUZEL_MIRA: '/home' }) }); console.log(r.stdout, r.stderr)", prueba], { cwd: t, encoding: 'utf8', env: { PATH: '/usr/bin:/bin', HOME: process.env.HOME } })
 rmSync(prueba, { recursive: true, force: true })
 if (!dijo.includes('ENCERRADO')) throw new Error(`El motor no puede encerrar una app: ${dijo.trim()}`)
+// y tiene que cargar entero solo con sus paquetes: si falta uno, no enciende
+const carga = execFileSync(join(t, 'node/bin/node'), ['--import', 'tsx', '--input-type=module', '-e', "await import('./packages/puzel/src/taller.ts'); console.log('CARGA'); process.exit(0)"], { cwd: t, encoding: 'utf8' })
+if (!carga.includes('CARGA')) throw new Error(`El motor no carga: ${carga.trim()}`)
 }
 // nada de quien lo arma dentro del motor: ni su carpeta personal, ni sus correos, ni carpetas de trabajo, ni .git o .env
 const propio = [...new Set([

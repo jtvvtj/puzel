@@ -22,7 +22,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 - Ve la carpeta de la app, y en solo lectura Node, Puzel y su propio programa. No ve el resto de tu carpeta personal, los discos de Windows, Docker, tus terminales abiertas ni tus otros procesos.
 - Sale a internet solo por https y a direcciones públicas. No llega a los programas de tu computador (una base de datos local, por ejemplo) ni a tu red.
-- Recibe únicamente la clave del servicio que elegiste. De Claude Code y de Codex recibe solo un pase temporal, no el que renueva la sesión.
+- Recibe únicamente la clave del servicio que elegiste. De Claude Code y de Codex recibe solo un pase temporal, no el que renueva la sesión. En una app que puede leer tu correo no recibe ninguna.
 - Si trabajan dos IA ([guía](docs/dos-ia.md)), lo que una tarea no debe tocar queda cerrado para escribir, y la que planifica o revisa no puede escribir en la app.
 - Con una [IA de tu propio computador](docs/ia-local.md) no hay internet, salvo `registry.npmjs.org` si dejas que baje paquetes. La única puerta a tu computador es conversar con el modelo elegido: el pedido se arma de nuevo afuera del encierro, sin direcciones que el servidor pueda abrir. No recibe claves de ningún servicio.
 - Si el sistema no permite aislarlo, no arranca. `PUZEL_SIN_ENCIERRO=1` lo salta bajo tu responsabilidad.
@@ -35,6 +35,22 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 **«Revisar con las reglas de AWS»** (en Arquitectura) usa OpenCode encerrado sobre una copia de solo lectura, sin `.env` y con las claves que Puzel reconoce tapadas. No tiene terminal ni entra a tu cuenta de AWS, y su única salida a internet es el modelo y, si revisa a fondo, docs.aws.amazon.com.
 
+**Tu CRM o ERP** («Tus cuentas»: HubSpot, Salesforce u Odoo) sigue las reglas de cuidado que se explican abajo para el correo: cada app parte sin acceso, leer pide permiso en cada conversación y lo leído marca la app. La IA solo lee, con una lista cerrada de consultas ([crm.ts](packages/puzel/src/crm.ts), [odoo-lee.ts](packages/puzel/src/odoo-lee.ts)): cualquier otra se rechaza, aunque el servicio la ofrezca. La clave o la sesión queda en este computador y no llega a la IA.
+
+**Tu correo y tu Notion** (todavía no se ofrecen en la pantalla: falta probarlos con cuentas reales). El correo:
+
+- La contraseña de aplicación queda en este computador, en un archivo que solo lee tu usuario, fuera de tus apps. No llega a la pantalla, a los registros ni a la IA encerrada. Solo se conecta cifrado y con certificado válido.
+- Cada app parte sin acceso. Leer pide permiso en cada conversación y enviar pregunta siempre, con el mensaje entero, aunque el chat esté en «no preguntes nada». No existe forma de borrar, mover ni marcar.
+- Un correo puede traer órdenes escondidas para la IA. Lo que lee va como texto simple, entre marcas con un número al azar, y sin lo que el correo esconde a la vista. Eso ayuda, pero no es el freno. El freno es que no pueda sacar lo que leyó sin preguntarte:
+  - Antes de entregar el primer correo, Puzel marca la app entera ([correo-leido.ts](packages/puzel/src/correo-leido.ts)) y corta las conexiones que sus asistentes tenían abiertas. Si alguno no contesta, el correo no se entrega.
+  - Desde ahí, el chat, la terminal con encierro, «Crear» y «Seguir» de esa app te preguntan por cada sitio nuevo y por cada uso de otro servicio conectado, con el pedido entero a la vista. La marca queda guardada, y solo tú la quitas, en «Tus cuentas».
+  - Al modelo se llega por un filtro de Puzel ([salida-modelo.ts](packages/puzel/src/salida-modelo.ts)), que pone tu clave y rechaza cualquier otra. Deja solo pedir una respuesta: ni subir archivos ni las herramientas con que el servidor del modelo saldría a internet (buscar, abrir páginas, correr programas, imágenes por dirección).
+  - En el programa de escritorio, la vista de esa app no carga nada de internet, y antes de abrir un enlace te muestra la dirección completa. Si abres Puzel en un navegador, eso no se puede cuidar: ahí la IA no puede leer tu correo, y la vista de una app marcada no se abre.
+  - Si cambias de IA o de modelo en una conversación que pudo leer tu correo, la nueva parte de cero y el chat te lo dice. «Crear», «Seguir» y Dos IA nunca reciben tu correo ni esa conversación.
+  - Sacar una carpeta tuya de la lista no quita la marca, porque sus archivos siguen ahí: vuelve si la abres de nuevo.
+
+**Notion** sigue las mismas reglas que el correo: cada app parte sin acceso, leer pide permiso, lo leído marca la app y todo cambio pregunta con el pedido entero a la vista. La IA usa las herramientas del propio Notion. Para escribir vale solo una lista corta ([notion.ts](packages/puzel/src/notion.ts)): lo que Puzel no conoce se rechaza, igual que borrar, reemplazar una página entera, quitar columnas o mover páginas. Un cambio que apruebes sí puede cambiar textos. Al pedido se le quitan las letras que no se ven, así que lo que apruebas es lo que se manda. La sesión queda en el mismo archivo que la del correo, y al desconectar se anula en Notion.
+
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
 ## Qué no cubre
@@ -42,6 +58,12 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - El asistente puede leer la clave del servicio que elegiste y lo que le escribas: los necesita para trabajar. Como tiene internet, un asistente malicioso podría enviarlos a otro lado.
 - Puzel deja fuera los modelos de internet que Ollama y Jan muestran en su lista, pero no puede saber si otro programa tuyo reenvía los pedidos, ni si LM Studio usa un modelo de otro equipo tuyo (LM Link).
 - Puzel cuida los repositorios de Git de tu app, pero no revisa los que aparezcan nuevos dentro de `node_modules` al compilar. No corras Git dentro de esos paquetes.
+- Después de leer tu correo, la IA todavía podría escribir algo de él en los archivos de tu app. Si abres esa app en tu navegador, fuera de Puzel, o la publicas, podría mandarlo afuera. También lo podría leer otro asistente que abras sin encierro en esa carpeta. Mira los cambios antes.
+- Si permites un sitio, la IA puede mandarle cualquier cosa, no solo pedirle: Puzel ve a qué sitio va, no qué lleva. Un sitio donde cualquiera publica (GitHub, npm) también sirve para sacar datos.
+- Una IA engañada puede escribirte algo falso en el chat, o proponerte un envío que parece razonable. Lo que se envía es lo que ves, pero decides tú.
+- Lo leído queda en la conversación guardada en tu computador y pasa por el servicio de la IA que elegiste. Quitar la marca no lo borra.
+- En una app marcada, lo conversado con cada asistente se guarda en una carpeta que ese mismo asistente puede leer, aunque ahora use otro modelo. No se le manda, pero una IA engañada lo podría buscar ahí.
+- En la terminal sin encierro (Codex, o si lo apagas), el asistente ve todo tu computador, también el archivo con la contraseña de aplicación y las sesiones de tus servicios.
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.
 - Que Ciberseguridad no encuentre nada no significa que no haya fallas.

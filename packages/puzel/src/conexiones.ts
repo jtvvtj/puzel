@@ -9,7 +9,7 @@ import { parse } from 'yaml'
 import { z } from 'zod'
 import { PUZEL_ROOT } from './paths'
 
-export const CATEGORIAS = ['pagos', 'envios', 'mensajes', 'redes', 'ventas', 'facturacion', 'ia', 'nube', 'automatizacion', 'datos'] as const
+export const CATEGORIAS = ['pagos', 'envios', 'mensajes', 'redes', 'ventas', 'facturacion', 'ia', 'nube', 'automatizacion', 'datos', 'gestion'] as const
 export const ACCESOS = ['api_clave', 'oauth', 'mcp_remoto', 'mcp_local', 'programa_oficial', 'acuerdo_comercial'] as const
 /** permitido = su página de marca deja usarlo para nombrar una integración; pedir = hace falta permiso escrito;
  *  no_usar = la página lo prohíbe; sin_confirmar = no se pudo leer o no lo dice (se usa ícono neutro). */

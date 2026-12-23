@@ -1,0 +1,11 @@
+{
+  "id": "salesforce",
+  "modulo": "modulo.ts",
+  "archivo": "salesforce.ts",
+  "claves": [
+    { "nombre": "SALESFORCE_URL", "obligatoria": true, "secreta": false, "explica": "adaptador.salesforce.clave.url" },
+    { "nombre": "SALESFORCE_CLIENTE_ID", "obligatoria": true, "secreta": false, "explica": "adaptador.salesforce.clave.cliente_id" },
+    { "nombre": "SALESFORCE_CLIENTE_SECRETO", "obligatoria": true, "secreta": true, "explica": "adaptador.salesforce.clave.cliente_secreto" }
+  ],
+  "uso": "adaptador.salesforce.uso"
+}

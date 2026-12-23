@@ -27,7 +27,7 @@ It runs on your computer. There is no Puzel account and no server of ours in bet
 <tr>
 <td width="250" align="center"><h3>273</h3><sub>quality rules</sub><br><br></td>
 <td width="250" align="center"><h3>12,433</h3><sub>open source apps</sub><br><br></td>
-<td width="250" align="center"><h3>390</h3><sub>services to connect</sub><br><br></td>
+<td width="250" align="center"><h3>392</h3><sub>services to connect</sub><br><br></td>
 <td width="250" align="center"><h3>0</h3><sub>accounts with us</sub><br><br></td>
 </tr>
 </table>
@@ -156,7 +156,7 @@ The agents run on OpenCode, and what they see of the copy goes to the model you 
 
 ### Connection store
 
-Payments, shipping, invoices, messages: 390 services from 79 countries. 48 can be added to your app in one click, each with a simulated version to test without an account.
+Payments, shipping, invoices, messages: 392 services from 79 countries. 51 can be added to your app in one click, each with a simulated version to test without an account.
 
 For the rest, Puzel explains what you need. Some require a business contract, and it says so.
 <br clear="all">

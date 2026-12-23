@@ -13,6 +13,7 @@ import { delimiter, dirname, join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { t as tr } from './idioma'
 import type { Modelo } from './modelos'
+import { DIRECCION_MODELO } from './salida-modelo'
 
 export const QUIEN = { name: 'puzel', title: 'Puzel', version: '1' }
 /** El encierro es el de Puzel: Codex no arma otro adentro. */
@@ -61,16 +62,18 @@ export function programaCodex(path = process.env.PATH ?? ''): { exe: string; car
 }
 
 /** Su configuración adentro: sin lo que Puzel no usa (cada cosa alarga el pedido) y sin obedecer lo que traiga la carpeta. */
-export function configCodex(dir: string): string {
+export function configCodex(dir: string, alFiltro = false): string {
   const fuera = ['apps', 'browser_use', 'browser_use_external', 'computer_use', 'goals', 'hooks', 'image_generation', 'in_app_browser', 'plugins', 'remote_plugin', 'skill_mcp_dependency_install', 'tool_suggest', 'daemon_auto_start', 'daemon_updates']
   return [
     'check_for_update_on_startup = false',
     'project_doc_max_bytes = 0',
+    // con acceso al correo, el modelo se alcanza solo por el filtro de Puzel (salida-modelo.ts)
+    ...(alFiltro ? [`openai_base_url = "${DIRECCION_MODELO}/codex"`, `chatgpt_base_url = "${DIRECCION_MODELO}/"`, 'web_search = "disabled"'] : []),
     // ni la clave de API de quien entra con una: se queda en memoria
     'cli_auth_credentials_store = "ephemeral"',
     '[analytics]', 'enabled = false',
     '[history]', 'persistence = "none"',
-    '[features]', ...fuera.map((f) => `${f} = false`),
+    '[features]', ...fuera.map((f) => `${f} = false`), ...(alFiltro ? ['enable_request_compression = false'] : []),
     // las habilidades que trae la carpeta se ofrecían igual, aunque no sea de confianza; y cada ayudante gasta cupo aparte
     '[skills]', 'include_instructions = false',
     '[agents]', 'enabled = false',
@@ -123,6 +126,13 @@ export async function entradaCodex(renovar = false, env: NodeJS.ProcessEnv = pro
     a = b
   }
   return { type: 'chatgptAuthTokens', accessToken: a.tokens.access_token, chatgptAccountId: String(a.tokens.account_id ?? ''), chatgptPlanType: delPase(a.tokens.access_token).plan }
+}
+
+/** Un pase con la forma de uno de verdad, para el encierro: solo le sirve al filtro de esa sesión, que pone el verdadero. */
+export function entradaDeMentira(e: Entrada, pase: string): Entrada {
+  const parte = (x: object) => Buffer.from(JSON.stringify(x)).toString('base64url')
+  const claims = { exp: Math.floor(Date.now() / 1000) + 30 * 86_400, 'https://api.openai.com/auth': { chatgpt_plan_type: e.chatgptPlanType, chatgpt_account_id: 'puzel' } }
+  return { ...e, accessToken: `${parte({ alg: 'none' })}.${parte(claims)}.${pase}`, chatgptAccountId: 'puzel' }
 }
 
 export interface Pedido { id: number | string; method: string; params: any }

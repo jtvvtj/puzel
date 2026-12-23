@@ -1,0 +1,6 @@
+{
+  "adaptador.odoo.clave.base": "数据库名称。只有当你的 Odoo 服务器有多个数据库时才需要。不是机密。",
+  "adaptador.odoo.clave.llave": "Odoo 的 API 密钥。在“我的偏好 → 账户安全 → 新 API 密钥”中创建。建议使用一个只能查看销售和库存的单独用户。最长有效期为 3 个月：请记下何时更新。这是机密：只放在 .env 中。",
+  "adaptador.odoo.clave.url": "你的 Odoo 地址，使用 https，后面不加任何内容：https://yourcompany.odoo.com。不是机密。",
+  "adaptador.odoo.uso": "在你的服务器上：guardarCliente({ correo, nombre })、crearPedido({ clienteId, referencia, lineas: [{ codigo, cantidad }], confirmar }) 和 verStock([产品代码])。同一个 referencia 不会重复创建。确认订单时 Odoo 会预留库存，交货时才扣减。需要 Odoo 19 或更新版本；在 Odoo 的套餐中，包含在“Custom”里。"
+}

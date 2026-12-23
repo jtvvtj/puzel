@@ -53,6 +53,8 @@ export interface Levantada {
 }
 
 export interface OpcionesAtaque {
+  /** de qué app es, para saber si leyó el correo de la persona */
+  app?: { raiz: string; id: string }
   /** inyectable: cómo se lanza cada agente */
   lanzador?: LanzadorAgente
   /** inyectable: cómo se prepara la copia */
@@ -124,11 +126,13 @@ export function puenteApp(puerto: number): (carpeta: string) => Promise<() => vo
 }
 
 /** El lanzador real: un `opencode run --auto` encerrado, con permisos inline (bash sí, editar no: ataca por HTTP). */
-export function lanzarOpencode(modelo: string, puerto: number): LanzadorAgente {
+export function lanzarOpencode(modelo: string, puerto: number, app?: { raiz: string; id: string }): LanzadorAgente {
   const red = redDelModelo(modelo)
   return async (perfil, prompt, dirAgente, alCortar) => {
     const args = ['run', '--auto', '-m', modelo, '--format', 'json', '--title', `ciber ${perfil.nombre}`, prompt]
-    const e = await encerrarAgente(dirAgente, 'opencode', modelo, args, { enRed: puenteApp(puerto), solo: red.solo, archivos: red.archivos, alCortar })
+    // si esta app leyó el correo de la persona, a su modelo se llega por el filtro (salida-modelo.ts) y no derecho
+    const cuidado = app ? (await import('../puente-servicios')).cuidadoDelCorreo(app.raiz, app.id, 'ataque', 'opencode') : null
+    const e = await encerrarAgente(dirAgente, 'opencode', modelo, args, { enRed: puenteApp(puerto), app, cuidado, solo: cuidado ? [] : red.solo, archivos: red.archivos, alCortar })
     // ningún archivo suyo pasa de TOPE_DISCO; el total lo mira la vigilancia
     const h = spawn('prlimit', [`--fsize=${TOPE_DISCO}`, '--', e.cmd, ...e.args], {
       cwd: dirAgente,
@@ -350,7 +354,7 @@ export function lanzarAtaque(dirIn: string, plan: PlanAtaque, o: OpcionesAtaque 
       return guardar('cortado')
     }
     guardar('corriendo')
-    const lanzador = o.lanzador ?? lanzarOpencode(plan.modelo, arriba.puerto)
+    const lanzador = o.lanzador ?? lanzarOpencode(plan.modelo, arriba.puerto, o.app)
     // las reglas en falta de la última comprobación: para anotar cuál avisaba de cada hallazgo
     const est = readEstado(dir)?.reglas ?? {}
     const textos = new Map(reglas().map((r) => [r.n, r.regla]))

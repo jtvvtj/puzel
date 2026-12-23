@@ -21,7 +21,8 @@ import { abrirPuente, ADMIN, App, cerradas, comando, entornoLimpio, puedeEncerra
 import { codigoDe, enlacesDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
-import { entradaCodex, fallaCodex, modelosCodex, RED_CODEX } from './codex'
+import { entradaCodex, entradaDeMentira, fallaCodex, modelosCodex, RED_CODEX } from './codex'
+import { atenderCorte, leyoCorreo, quitarMarca } from './correo-leido'
 import { configDe, encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
 import { conGit } from './git-encierro'
 import { readEstado, updateEstado } from './estado'
@@ -321,6 +322,8 @@ interface Vista {
 export class Taller {
   private trabajos = new Map<string, ChildProcess>()
   private vistas = new Map<string, Vista>()
+  /** sin el programa de escritorio: cómo dejar de esperar que la app se marque (correo-leido.ts) */
+  private cortes = new Map<string, () => void>()
   private ocupados = new Set<string>()
   /** el ataque de ciberseguridad que corre en segundo plano dentro de este proceso (ciber/rutas.ts), si hay uno */
   vivo: { id: string; parar: () => void; hecho: Promise<unknown> } | null = null
@@ -1537,8 +1540,9 @@ export class Taller {
       borrarVersiones(this.raiz, id)
       quitar(this.raiz, id)
       olvidarApp(this.raiz, id)
+      // la marca de correo leído no se quita: los archivos siguen ahí (correo-leido.ts)
       const guarda = join(this.raiz, '.puzel')
-      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+      for (const f of [join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
     }
     if (this.prueba(id)) await this.dejarPrueba(id)
@@ -1549,7 +1553,8 @@ export class Taller {
     await rm(join(this.raiz, id), { recursive: true, force: true })
     // sus reglas propias se van con ella; las de su tipo y las de siempre quedan
     olvidarApp(this.raiz, id)
-    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+    quitarMarca(this.raiz, id)
+    for (const f of [this.aparte(id), join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
     return this.lista()
   }
   /** Hace algo con la app quieta: mientras dura, nadie la cambia (Mis reglas la compila y la prueba). */
@@ -1796,11 +1801,15 @@ export class Taller {
     const sigueEnPie = () => (JSON.parse(readFileSync(this.ficha(id), 'utf8')) as Proyecto).fase === 'trabajando'
     this.ocupados.add(id)
     try {
+      // si la app puede leer el correo de la persona, o ya lo leyó: la misma red cuidada que en el chat
+      const cuidado = process.env.PUZEL_SIN_ENCIERRO ? null : (await import('./puente-servicios')).cuidadoDelCorreo(this.raiz, id, 'crear', agente)
+      if (cuidado && agente === 'claude') args.push('--disallowedTools', 'WebSearch')
       // primero la sesión: si falta no se arma nada, y si se renovó, el encierro ya conoce el pase nuevo para ocultarlo
-      if (agente === 'codex') entrega = `${JSON.stringify({ entrada: await entradaCodex(), modelo, pedido, ...(soloLeer ? {} : { instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) }) })}\n`
+      const pase = agente === 'codex' ? await entradaCodex() : null
+      if (pase) entrega = `${JSON.stringify({ entrada: cuidado ? entradaDeMentira(pase, cuidado.pase) : pase, modelo, pedido, ...(soloLeer ? {} : { instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) }) })}\n`
       if (esLocal(modelo) && !existsSync(join(d, 'node_modules'))) this.exigePaquetes()
       const local = esLocal(modelo) ? await iaLocalDe(this.raiz).preparar(modelo) : undefined
-      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, soloLeer ? { local, soloLeer, ...(agente === 'codex' ? { solo: RED_CODEX } : {}) } : { local, noTocar: turno?.noTocar })
+      e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args, { app: { raiz: this.raiz, id }, cuidado, local, ...(soloLeer ? { soloLeer, ...(agente === 'codex' ? { solo: cuidado ? [] : RED_CODEX } : {}) } : { noTocar: turno?.noTocar }) })
     } catch (x) {
       if (!sigueEnPie()) return
       return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })
@@ -2050,8 +2059,26 @@ export class Taller {
   abrir(id: string) {
     // dos páginas pueden pedirla a la vez: se enciende una sola
     let p = this.abriendo.get(id)
-    if (!p) this.abriendo.set(id, (p = this.encender(id).finally(() => this.abriendo.delete(id))))
+    if (!p) this.abriendo.set(id, (p = (process.env.PUZEL_ESCRITORIO ? this.encender(id) : this.encenderSinPrograma(id)).finally(() => this.abriendo.delete(id))))
     return p
+  }
+  /**
+   * En un navegador corriente nada impide que la app mande afuera lo que la IA leyó de una cuenta: la vista cuidada es la
+   * del programa de escritorio. Aquí una app marcada no se abre, y se cierra si otro Puzel la marca mientras se mira.
+   */
+  private async encenderSinPrograma(id: string): Promise<ReturnType<Taller['ver']>> {
+    this.dir(id)
+    if (!this.cortes.has(id)) this.cortes.set(id, await atenderCorte(this.raiz, id, () => void this.apagar(id)).catch((e: Error) => Promise.reject(new Aviso(e.message))))
+    const cuidada = async () => {
+      if (!leyoCorreo(this.raiz, id)) return
+      await this.apagar(id)
+      throw new Aviso(tr('taller.aviso.vista_solo_programa'))
+    }
+    await cuidada()
+    const r = await this.encender(id)
+    // se pudo marcar mientras se encendía
+    await cuidada()
+    return r
   }
   private abriendo = new Map<string, Promise<ReturnType<Taller['ver']>>>()
   private async encender(id: string): Promise<ReturnType<Taller['ver']>> {
@@ -2143,6 +2170,8 @@ export class Taller {
   private async apagar(id: string) {
     const v = this.vistas.get(id)
     this.vistas.delete(id)
+    this.cortes.get(id)?.()
+    this.cortes.delete(id)
     await v?.app?.detener()
     if (v?.proceso) matar(v.proceso)
     v?.serv?.cerrar()

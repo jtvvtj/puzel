@@ -14,6 +14,7 @@ import { enumerar, localeDe, useIdioma, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
 import { IconoConexion } from './IconoConexion'
 import { Bandera, IconoTipo } from './tienda-visual'
+import { TusCuentas } from './TusCuentas'
 
 interface Clave { nombre: string; obligatoria: boolean; secreta: boolean; explica: string; forma?: number | null }
 export interface Conexion {
@@ -97,9 +98,13 @@ export function TiendaPage() {
   const abrir = (id?: string) => void ir({ to: '/conexiones', search: id ? { ver: id } : {}, replace: true })
   return (
     <Hoja titulo={t('tienda.titulo')} bajada={t('tienda.bajada')}>
-      <p className="text-muted-foreground">
-        {t('tienda.distinta_de_conectar')} <Link to="/conectar" className="text-enlace underline-offset-2 hover:underline">{t('tienda.ir_a_conectar')}</Link>
-      </p>
+      <TusCuentas />
+      <div>
+        <h2 className="text-lg font-semibold">{t('correo.cuentas.para_tu_app')}</h2>
+        <p className="text-muted-foreground">
+          {t('tienda.distinta_de_conectar')} <Link to="/conectar" className="text-enlace underline-offset-2 hover:underline">{t('tienda.ir_a_conectar')}</Link>
+        </p>
+      </div>
       {error && <Dicho der={<Button size="md" onClick={otraVez}>{t('tienda.reintentar')}</Button>}>{error}</Dicho>}
       {!datos && !error && <Espera>{t('tienda.cargando')}</Espera>}
       {datos && (

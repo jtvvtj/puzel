@@ -1,0 +1,6 @@
+{
+  "adaptador.salesforce.clave.cliente_id": "El «Consumer Key» de tu External Client App, en Setup. La app necesita el flujo «Client Credentials» activado y un usuario que la ejecuta, con permiso para leer, crear y editar prospectos (Leads).",
+  "adaptador.salesforce.clave.cliente_secreto": "El «Consumer Secret» de la misma External Client App. Es secreto: va solo en .env.",
+  "adaptador.salesforce.clave.url": "Tu dominio de Salesforce: https://tuempresa.my.salesforce.com. Está en Setup → My Domain. No es secreto.",
+  "adaptador.salesforce.uso": "Desde tu servidor: guardarProspecto({ correo, apellido, nombre, empresa, comentario }) guarda como prospecto (Lead) a quien llena un formulario. Si ya hay uno abierto con ese correo, no se repite: solo completa lo que estaba vacío. Guarda siempre el formulario en tu app antes de mandarlo; si el error dice reintentar, mándalo más tarde."
+}

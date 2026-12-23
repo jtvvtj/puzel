@@ -1,0 +1,4 @@
+{
+  "adaptador.hubspot.clave.llave": "你的 HubSpot 服务密钥（Service key）。在 Development → Keys → Service keys →“Create service key”中创建，并授予 crm.objects.contacts 和 crm.objects.deals 的读写权限（read 和 write）。这是机密：只放在 .env 中。",
+  "adaptador.hubspot.uso": "在你的服务器上：guardarContacto({ correo, nombre, telefono }) 保存填写表单的人，crearNegocio({ nombre, monto, contactoId }) 记录一笔潜在销售。如果邮箱已存在，不会重复创建，只补全空白字段。发送之前，请先把表单保存在你的应用里；如果错误带有 reintentar，就稍后再发送。"
+}
