@@ -9,10 +9,16 @@ import { pedirPropuesta } from '../src/mis-reglas/proponer'
 import { mcpCodex, servirTaller, sesionDe, Taller, traducir } from '../src/taller'
 
 const tmp = mkdtempSync(join(tmpdir(), 'puzel-taller-codex-'))
+// otras pruebas corren a la vez y también dejan carpetas temporales: aquí se cuentan solo las propias
+const TEMPORAL = process.env.TMPDIR
+process.env.TMPDIR = join(tmp, 't')
+mkdirSync(process.env.TMPDIR)
 const PATH = process.env.PATH!
 const CASA = process.env.CODEX_HOME
 afterAll(() => {
   process.env.PATH = PATH
+  if (TEMPORAL === undefined) delete process.env.TMPDIR
+  else process.env.TMPDIR = TEMPORAL
   if (CASA === undefined) delete process.env.CODEX_HOME
   else process.env.CODEX_HOME = CASA
 })
