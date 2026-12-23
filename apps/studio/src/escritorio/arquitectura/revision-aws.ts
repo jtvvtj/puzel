@@ -73,7 +73,7 @@ export function pedidoDe(p: Punto, t: (clave: string, v?: Variables) => string):
     t('revision-aws.pedido.problema', { x: dato(p.titulo) }),
     t('revision-aws.pedido.que', { x: dato(p.que) }),
     ...(p.arreglo ? [t('revision-aws.pedido.arreglo', { x: dato(p.arreglo) })] : []),
-    t('revision-aws.pedido.donde', { x: p.lugares.map((l) => `${l.archivo}:${l.linea}`).join(', ') }),
+    t('revision-aws.pedido.donde', { x: p.lugares.map((l) => `«${dato(l.archivo)}:${l.linea}»`).join(', ') }),
     ...(p.practicas.length ? [t('revision-aws.pedido.guia', { x: p.practicas.map((x) => `${x.id} ${x.url}`).join(', ') })] : []),
     '',
     t('revision-aws.pedido.no'),

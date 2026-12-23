@@ -4,7 +4,8 @@
  * las páginas, docs.aws.amazon.com. Puzel reparte, vigila el gasto y el tiempo, y comprueba todo lo que ella deja.
  */
 import { spawn } from 'node:child_process'
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
+import { chmodSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { tarifaDe } from '../ciber/enjambre'
@@ -17,6 +18,13 @@ import { BASE, bajarIndice, type Pilar } from './indice'
 import { hallazgosEscritos, indiceEscrito, paginaDe, pedidoRapida, pedidoTanda, repartir, SKILL, TRABAJO, type Tanda } from './pedido'
 import type { Motivo, PlanRevision, Punto, Practica, Revision } from './tipos'
 import { leerSalida, ordenar, porId, revisarSalida, sumar } from './validar'
+
+/** En esa carpeta también escribe la IA: un archivo nuevo que toma el lugar del otro no sigue un enlace que haya dejado. */
+function escribir(carpeta: string, nombre: string, texto: string) {
+  const f = join(carpeta, `.${randomUUID()}`)
+  writeFileSync(f, texto, { flag: 'wx' })
+  renameSync(f, join(carpeta, nombre))
+}
 
 const DOCS = new URL(BASE).hostname
 /** ningún archivo suyo pasa de esto */
@@ -176,8 +184,8 @@ export function lanzarRevision(dir: string, plan: PlanRevision, o: OpcionesRevis
       }
       const tandas = repartir(plan, pilares)
       const todas = new Set(tandas.flatMap((t) => t.partes.flatMap((p) => p.ids)))
-      writeFileSync(join(lugar.trabajo, 'indice.md'), indiceEscrito(pilares))
-      writeFileSync(join(lugar.trabajo, 'hallazgos.json'), '[]')
+      escribir(lugar.trabajo, 'indice.md', indiceEscrito(pilares))
+      escribir(lugar.trabajo, 'hallazgos.json', '[]')
       const contexto = { pilares, archivos: m.archivos, claves: [] as string[] }
       guardar({ estado: 'corriendo', alcance: { total: todas.size, paginas: 0 }, app: { huella: m.huella, archivos: m.archivos.size, cortado: m.cortado } })
 
@@ -193,13 +201,13 @@ export function lanzarRevision(dir: string, plan: PlanRevision, o: OpcionesRevis
         }
         for (const p of t.partes) {
           if (listos.has(p.archivo) || (lugar.conPaginas && !cierre)) continue
-          const j = leerSalida(join(lugar.trabajo, 'salida', p.archivo))
+          const j = lstatSync(join(lugar.trabajo, 'salida'), { throwIfNoEntry: false })?.isDirectory() ? leerSalida(join(lugar.trabajo, 'salida', p.archivo)) : null
           if (!j) continue
           listos.add(p.archivo)
           const leido = revisarSalida(j, contexto, { ids: new Set(p.ids), ...(lugar.conPaginas ? { leidas: abiertas } : {}) })
           sumar(practicas, puntos, leido, pilares)
           r.descartados += leido.descartados
-          writeFileSync(join(lugar.trabajo, 'hallazgos.json'), hallazgosEscritos(puntos))
+          escribir(lugar.trabajo, 'hallazgos.json', hallazgosEscritos(puntos))
         }
         r.alcance.paginas = abiertas.size
       }

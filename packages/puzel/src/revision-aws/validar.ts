@@ -65,7 +65,7 @@ function lugares(x: unknown, c: Contexto): Punto['lugares'] {
     // solo archivos que Puzel leyó de la app: «../», rutas absolutas o inventadas no están en la lista
     const a = c.archivos.get(archivo)
     const linea = Number(e.line)
-    if (!a || !Number.isInteger(linea) || linea < 1 || linea > lineasDe(a).length) continue
+    if (!a || /[\p{C}\u2028\u2029]/u.test(archivo) || !Number.isInteger(linea) || linea < 1 || linea > lineasDe(a).length) continue
     if (buenos.length < 5 && !buenos.some((y) => y.archivo === archivo && y.linea === linea)) buenos.push({ archivo, linea, extracto: corto(textoLinea(a, linea), 160) })
   }
   return buenos

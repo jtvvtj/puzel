@@ -21,7 +21,8 @@ export function sinClaves(texto: string): string {
     // una llave privada ocupa varios renglones: se tapan todos y se conservan los saltos
     .replace(/-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}[\s\S]*?(?:-{5}END [A-Z ]*PRIVATE KEY-{5}|$)/g, (x) => x.split('\n').map(() => TAPADO).join('\n'))
     .split('\n')
-    .map((l) => masClaves(tapar(l)))
+    // un renglón enorme es código armado, y buscar claves en él puede tardar minutos
+    .map((l) => (l.length > 4000 ? TAPADO : masClaves(tapar(l))))
     .join('\n')
 }
 
