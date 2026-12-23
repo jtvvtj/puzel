@@ -15,10 +15,15 @@ const ESCONDIDO = /(^|\/)(\.puzel|\.opencode|\.claude|\.git-credentials|\.netrc|
 const PESADA = /(^|\/)(node_modules|\.git|dist|\.next|\.turbo|\.vite)(\/|$)/
 const IMAGEN: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', ico: 'image/x-icon', avif: 'image/avif' }
 const TOPE_IMAGEN = 2_000_000
+/** Documentos: van enteros y los muestra la pantalla, solo para mirar. Los .xls y .doc de antes no se saben leer. */
+const DOCUMENTO = /^(pdf|xlsx|xlsm|docx)$/
+const ANTIGUO = /^(xls|doc)$/
+const DATOS = /^(csv|tsv)$/
+const TOPE_DOCUMENTO = 20_000_000
 const PORTADAS = ['src/app/page.tsx', 'app/page.tsx', 'src/page.tsx', 'src/pages/index.tsx', 'pages/index.tsx', 'src/routes/index.tsx', 'src/App.tsx', 'src/App.jsx', 'src/App.vue', 'src/main.tsx', 'index.html']
 
 export interface Entrada { nombre: string; ruta: string; carpeta: boolean; soloLectura: boolean }
-export interface Leido { texto: string; huella: string; soloLectura: boolean; binario?: boolean; imagen?: string }
+export interface Leido { texto: string; huella: string; soloLectura: boolean; binario?: boolean; imagen?: string; /** el documento entero, en base64 */ documento?: string }
 
 /** La ruta de verdad dentro de la app (sin «..», enlaces ni mayúsculas que engañen), o un error. */
 function adentro(dir: string, ruta: string): { f: string; r: string } {
@@ -87,7 +92,8 @@ function donde(dir: string, ruta: string): { f: string; r: string; tam: number }
   const { f, r } = adentro(dir, ruta)
   if (!existsSync(f) || !lstatSync(f).isFile()) throw new Error(tr('motor-barrido.archivo.no_esta'))
   const tam = statSync(f).size
-  if (tam > (IMAGEN[ext(r)] ? TOPE_IMAGEN : TOPE)) throw new Error(tr('motor-barrido.archivo.muy_grande'))
+  const e = ext(r)
+  if (tam > (IMAGEN[e] ? TOPE_IMAGEN : DOCUMENTO.test(e) || ANTIGUO.test(e) || DATOS.test(e) ? TOPE_DOCUMENTO : TOPE)) throw new Error(tr('motor-barrido.archivo.muy_grande'))
   return { f, r, tam }
 }
 const ext = (r: string) => r.split('/').pop()!.split('.').slice(1).pop()?.toLowerCase() ?? ''
@@ -106,7 +112,9 @@ export function leer(dir: string, ruta: string): Leido {
   const soloLectura = PESADA.test(r)
   const tipo = IMAGEN[ext(r)]
   if (tipo) return { texto: '', huella: huella(b), soloLectura: true, binario: true, imagen: `data:${tipo};base64,${b.toString('base64')}` }
-  const texto = comoTexto(b)
+  // un PDF puede ser puro texto por dentro: igual va como documento. Una planilla de texto muy larga, o que no está en UTF-8, se mira como tabla pero no se edita
+  const texto = DOCUMENTO.test(ext(r)) || (DATOS.test(ext(r)) && b.length > TOPE) ? null : comoTexto(b)
+  if (texto === null && (DOCUMENTO.test(ext(r)) || DATOS.test(ext(r)))) return { texto: '', huella: huella(b), soloLectura: true, binario: true, documento: b.toString('base64') }
   if (texto === null) return { texto: '', huella: huella(b), soloLectura: true, binario: true }
   return { texto, huella: huella(b), soloLectura }
 }
@@ -116,7 +124,7 @@ export const huellaDe = (dir: string, ruta: string) => huella(readFileSync(donde
 /** Si alguien (la IA, por ejemplo) lo cambió mientras estaba abierto, no se pisa. Devuelve la huella nueva. */
 export function escribir(dir: string, ruta: string, texto: string, eraHuella: string): string {
   const { f, r } = donde(dir, ruta)
-  if (PESADA.test(r)) throw new Error(tr('motor-barrido.archivo.solo_mirar'))
+  if (PESADA.test(r) || DOCUMENTO.test(ext(r))) throw new Error(tr('motor-barrido.archivo.solo_mirar'))
   if (texto.length > TOPE) throw new Error(tr('motor-barrido.archivo.texto_largo'))
   const b = readFileSync(f)
   if (comoTexto(b) === null) throw new Error(tr('motor-barrido.archivo.no_se_cambia'))

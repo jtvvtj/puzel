@@ -1,0 +1,21 @@
+{
+  "pantalla-documentos.abriendo": "Abriendo el documento…",
+  "pantalla-documentos.acercar": "Acercar",
+  "pantalla-documentos.al_ancho": "Ajustar al ancho",
+  "pantalla-documentos.alejar": "Alejar",
+  "pantalla-documentos.columnas_primeras": "Se muestran las primeras {n} columnas.",
+  "pantalla-documentos.como_se_ve": "Cómo ver {nombre}",
+  "pantalla-documentos.con_clave": "Este documento está protegido con contraseña. Ábrelo con su programa.",
+  "pantalla-documentos.danado": "No se pudo abrir: el archivo está dañado o no es del tipo que dice su nombre.",
+  "pantalla-documentos.filas_primeras": "Se muestran las primeras {n} filas.",
+  "pantalla-documentos.formato_antiguo": "Este formato es antiguo y no se puede ver aquí. Guárdalo como {nuevo} y sí se verá.",
+  "pantalla-documentos.hojas": "Hojas",
+  "pantalla-documentos.imagen_afuera": "Imagen de internet, no se carga aquí: {nombre}",
+  "pantalla-documentos.muy_grande": "Este documento es demasiado grande para verlo aquí.",
+  "pantalla-documentos.pagina": "Página {n} de {total}",
+  "pantalla-documentos.vacio": "Este documento está vacío.",
+  "pantalla-documentos.ver_tabla": "Tabla",
+  "pantalla-documentos.ver_texto": "Texto",
+  "pantalla-documentos.vista_previa": "Vista previa",
+  "pantalla-documentos.word_aviso": "Se ve el contenido, no el diseño exacto de Word."
+}

@@ -19,6 +19,9 @@ const TIPOS: [RegExp, string, string][] = [
   [/\.(sql|prisma)$/, 'DB', '#f55385'],
   [/\.(png|jpe?g|gif|webp|ico|avif|bmp)$/, '▣', '#a074c4'],
   [/\.svg$/, 'SVG', '#e37933'],
+  [/\.pdf$/, 'PDF', '#cc3e44'],
+  [/\.(xlsx?|xlsm|csv|tsv)$/, 'XLS', '#8dc149'],
+  [/\.docx?$/, 'DOC', '#519aba'],
   [/(^|\/)(\.env.*|\.gitignore|\.npmrc|\.editorconfig)$/, '⚙', '#6d8086'],
 ]
 export function IconoArchivo({ nombre }: { nombre: string }) {

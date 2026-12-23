@@ -15,6 +15,7 @@ import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
 import { arrobaEn, ID_LISTA, ListaArchivos, ponMencion, type Arroba } from './chat/Mencion'
+import { Ficha, partes } from './chat/Ficha'
 import { miniatura } from './chat/miniatura'
 
 type Ev<T extends EventoChat['tipo']> = Extract<EventoChat, { tipo: T }>
@@ -35,6 +36,8 @@ export interface ChatProps {
   className?: string
 }
 
+/** una imagen que se puede ver en chico */
+const conMini = (a: AdjuntoChat): a is Extract<AdjuntoChat, { tipo: 'imagen' }> & { mini: string } => a.tipo === 'imagen' && !!a.mini
 const PERMISOS: { id: Permisos; titulo: string }[] = [
   { id: 'cambios', get titulo() { return tr('pantalla-chat.chat.permisos.commandos') } },
   { id: 'preguntar', get titulo() { return tr('pantalla-chat.chat.permisos.cambios') } },
@@ -258,6 +261,9 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   const trabajando = !!c?.trabajando
   const otraTrabajando = !!l?.trabajando && l.trabajando !== conv
 
+  const yaEsta = adjuntos.some((a) => a.tipo === 'archivo' && a.ruta === archivoActual)
+  const ofrece = (!!archivoActual && !yaEsta) || !!renglones
+  const rutas = adjuntos.map((a) => (a.tipo === 'imagen' ? a.nombre : a.ruta))
   return (
     <section aria-label={t('pantalla-chat.chat.aria')} className={cn('flex h-full min-h-0 min-w-0 flex-col bg-fondo text-sm', encima && 'ring-2 ring-ring ring-inset', className)} onDragOver={(e) => e.dataTransfer.types.includes('Files') && (e.preventDefault(), e.stopPropagation(), setEncima(true))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setEncima(false)} onDrop={alSoltar}>
       <header className="flex items-center gap-1 bg-card px-2 py-1.5">
@@ -336,34 +342,42 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         )}
         {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">{t('pantalla-chat.chat.otra_respondiendo')}</p>}
         {(adjuntos.length > 0 || archivoActual || renglones) && (
-          <div className="mb-2 flex max-h-34 flex-wrap items-end gap-1.5 overflow-y-auto">
-            {adjuntos.map((a, i) => a.tipo === 'imagen' && a.mini ? (
-              <span key={i} className="relative">
-                <button type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => setGrande({ nombre: a.nombre, src: `data:${a.mime};base64,${a.datos}` })} className="block size-16 cursor-zoom-in overflow-hidden rounded-md bg-[var(--boton-gris)]">
-                  <img src={a.mini} alt="" draggable={false} className="size-full object-cover" />
-                </button>
-                <button type="button" className="absolute top-0.5 right-0.5 rounded bg-black/70 p-0.5 text-white hover:bg-black" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
-                  <L.X className="size-3" />
-                </button>
-              </span>
-            ) : (
-              <span key={i} className="inline-flex max-w-full items-center gap-1 rounded-md bg-[var(--boton-gris)] py-0.5 pr-1 pl-2 text-xs">
-                {a.tipo === 'imagen' ? <L.Image className="size-3.5 shrink-0" aria-hidden /> : <L.FileCode2 className="size-3.5 shrink-0" aria-hidden />}
-                <span className="truncate">{a.tipo === 'imagen' ? a.nombre : a.tipo === 'renglones' ? `${a.ruta} (${t('pantalla-chat.chat.renglones_adjunto', { desde: a.desde, hasta: a.hasta })})` : a.ruta}</span>
-                  <button type="button" className="rounded p-0.5 hover:bg-[var(--boton-gris-encima)]" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
-                  <L.X className="size-3" />
-                </button>
-              </span>
-            ))}
-            {archivoActual && !adjuntos.some((a) => a.tipo === 'archivo' && a.ruta === archivoActual) && (
-              <button type="button" className="inline-flex items-center gap-1 rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-xs text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground" onClick={() => agregar({ tipo: 'archivo', ruta: archivoActual })}>
-                <L.Plus className="size-3" aria-hidden /> {archivoActual.split('/').pop()}
-              </button>
+          // las imágenes arriba y los archivos juntos abajo
+          <div className="mb-2 max-h-40 space-y-1.5 overflow-y-auto">
+            {adjuntos.some(conMini) && (
+              <div className="flex flex-wrap gap-1.5">
+                {adjuntos.map((a, i) => conMini(a) && (
+                  <span key={i} className="relative">
+                    <button type="button" title={a.nombre} aria-label={t('pantalla-chat.chat.ver_imagen', { nombre: a.nombre })} onClick={() => setGrande({ nombre: a.nombre, src: `data:${a.mime};base64,${a.datos}` })} className="block size-16 cursor-zoom-in overflow-hidden rounded-md bg-[var(--boton-gris)]">
+                      <img src={a.mini} alt="" draggable={false} className="size-full object-cover" />
+                    </button>
+                    <button type="button" className="absolute top-0.5 right-0.5 rounded bg-black/70 p-0.5 text-white hover:bg-black" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
+                      <L.X className="size-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
             )}
-            {renglones && (
-              <button type="button" className="inline-flex items-center gap-1 rounded-md bg-[var(--boton-gris)] px-2 py-0.5 text-xs text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground" onClick={() => agregar({ tipo: 'renglones', ...renglones })}>
-                <L.Plus className="size-3" aria-hidden /> {t('pantalla-chat.chat.renglones', { desde: renglones.desde, hasta: renglones.hasta })}
-              </button>
+            {(adjuntos.some((a) => !conMini(a)) || ofrece) && (
+              <div className="flex flex-wrap gap-1.5">
+                {adjuntos.map((a, i) => !conMini(a) && (
+                  <Ficha key={i} ruta={a.tipo === 'imagen' ? a.nombre : a.ruta} todas={rutas} imagen={a.tipo === 'imagen'} extra={a.tipo === 'renglones' ? t('pantalla-chat.chat.renglones_adjunto', { desde: a.desde, hasta: a.hasta }) : undefined}>
+                    <button type="button" className="rounded p-0.5 hover:bg-[var(--boton-gris-encima)]" aria-label={t('pantalla-chat.chat.quitar_adjunto')} onClick={() => setAdjuntos((xs) => xs.filter((_, k) => k !== i))}>
+                      <L.X className="size-3" />
+                    </button>
+                  </Ficha>
+                ))}
+                {archivoActual && !yaEsta && (
+                  <button type="button" className="inline-flex items-center gap-1 rounded-md bg-[var(--boton-gris)] h-6 px-2 text-xs text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground" onClick={() => agregar({ tipo: 'archivo', ruta: archivoActual })}>
+                    <L.Plus className="size-3" aria-hidden /> {archivoActual.split('/').pop()}
+                  </button>
+                )}
+                {renglones && (
+                  <button type="button" className="inline-flex items-center gap-1 rounded-md bg-[var(--boton-gris)] h-6 px-2 text-xs text-muted-foreground hover:bg-[var(--boton-gris-encima)] hover:text-foreground" onClick={() => agregar({ tipo: 'renglones', ...renglones })}>
+                    <L.Plus className="size-3" aria-hidden /> {t('pantalla-chat.chat.renglones', { desde: renglones.desde, hasta: renglones.hasta })}
+                  </button>
+                )}
+              </div>
             )}
           </div>
         )}
@@ -459,7 +473,15 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder, onAgran
                     ))}
                   </div>
                 )}
-                {e.adjuntos.some((a) => !a.mini) && <p className="mt-1 text-xs text-muted-foreground">{e.adjuntos.filter((a) => !a.mini).map((a) => a.nombre).join(' · ')}</p>}
+                {e.adjuntos.some((a) => !a.mini) && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {e.adjuntos.map((a, i) => {
+                      if (a.mini) return null
+                      const x = partes(a.nombre)
+                      return <Ficha key={i} ruta={x.ruta} todas={e.adjuntos.map((y) => partes(y.nombre).ruta)} imagen={a.tipo === 'imagen'} extra={x.hasta ? t('pantalla-chat.chat.renglones_adjunto', { desde: x.desde!, hasta: x.hasta }) : undefined} />
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           )

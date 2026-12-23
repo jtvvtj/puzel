@@ -1,0 +1,21 @@
+{
+  "pantalla-documentos.abriendo": "正在打开文档…",
+  "pantalla-documentos.acercar": "放大",
+  "pantalla-documentos.al_ancho": "适应宽度",
+  "pantalla-documentos.alejar": "缩小",
+  "pantalla-documentos.columnas_primeras": "仅显示前 {n} 列。",
+  "pantalla-documentos.como_se_ve": "{nombre} 的查看方式",
+  "pantalla-documentos.con_clave": "此文档受密码保护，请使用相应的程序打开。",
+  "pantalla-documentos.danado": "无法打开：文件已损坏，或与其名称所示的类型不符。",
+  "pantalla-documentos.filas_primeras": "仅显示前 {n} 行。",
+  "pantalla-documentos.formato_antiguo": "这是旧格式，无法在此查看。请另存为 {nuevo} 后再打开。",
+  "pantalla-documentos.hojas": "工作表",
+  "pantalla-documentos.imagen_afuera": "来自互联网的图片，此处不加载：{nombre}",
+  "pantalla-documentos.muy_grande": "此文档太大，无法在此查看。",
+  "pantalla-documentos.pagina": "第 {n} 页，共 {total} 页",
+  "pantalla-documentos.vacio": "此文档为空。",
+  "pantalla-documentos.ver_tabla": "表格",
+  "pantalla-documentos.ver_texto": "文本",
+  "pantalla-documentos.vista_previa": "预览",
+  "pantalla-documentos.word_aviso": "此处显示内容，与 Word 的实际版式可能不同。"
+}

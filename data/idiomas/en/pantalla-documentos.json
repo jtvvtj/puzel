@@ -1,0 +1,21 @@
+{
+  "pantalla-documentos.abriendo": "Opening the document…",
+  "pantalla-documentos.acercar": "Zoom in",
+  "pantalla-documentos.al_ancho": "Fit to width",
+  "pantalla-documentos.alejar": "Zoom out",
+  "pantalla-documentos.columnas_primeras": "Showing the first {n} columns.",
+  "pantalla-documentos.como_se_ve": "How to view {nombre}",
+  "pantalla-documentos.con_clave": "This document is password-protected. Open it with its own app.",
+  "pantalla-documentos.danado": "Couldn't open it: the file is damaged or isn't the type its name says.",
+  "pantalla-documentos.filas_primeras": "Showing the first {n} rows.",
+  "pantalla-documentos.formato_antiguo": "This is an old format and can't be viewed here. Save it as {nuevo} and it will show.",
+  "pantalla-documentos.hojas": "Sheets",
+  "pantalla-documentos.imagen_afuera": "Image from the internet, not loaded here: {nombre}",
+  "pantalla-documentos.muy_grande": "This document is too large to view here.",
+  "pantalla-documentos.pagina": "Page {n} of {total}",
+  "pantalla-documentos.vacio": "This document is empty.",
+  "pantalla-documentos.ver_tabla": "Table",
+  "pantalla-documentos.ver_texto": "Text",
+  "pantalla-documentos.vista_previa": "Preview",
+  "pantalla-documentos.word_aviso": "This shows the content, not Word's exact layout."
+}

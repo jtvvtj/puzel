@@ -91,6 +91,31 @@ it('el explorador: carpetas reales una por una, sin claves ni enlaces, y lo pesa
   expect(h).toBe(leer(d, 'src/Boton.tsx').huella)
 })
 
+it('los documentos van enteros y solo para mirar; las planillas de texto se editan', () => {
+  const d = mkdtempSync(join(tmpdir(), 'puzel-documentos-'))
+  const pon = (f: string, t: string | Buffer) => writeFileSync(join(d, f), t)
+  const b = Buffer.from([0x50, 0x4b, 3, 4, 0, 0, 1])
+  for (const f of ['a.xlsx', 'a.docx', 'A.PDF']) {
+    pon(f, b)
+    expect(leer(d, f)).toMatchObject({ texto: '', soloLectura: true, binario: true, documento: b.toString('base64') })
+  }
+  pon('texto.pdf', '%PDF-1.4 puro texto')
+  expect(leer(d, 'texto.pdf').documento).toBeTruthy()
+  expect(() => escribir(d, 'texto.pdf', 'x', huellaDe(d, 'texto.pdf'))).toThrow()
+  // los de antes: se dice que no se ven, sin mandarlos
+  pon('viejo.xls', Buffer.alloc(500_000))
+  expect(leer(d, 'viejo.xls')).toMatchObject({ binario: true })
+  expect(leer(d, 'viejo.xls').documento).toBeUndefined()
+  pon('precios.csv', 'a;b\n1;2\n')
+  expect(leer(d, 'precios.csv')).toMatchObject({ texto: 'a;b\n1;2\n', soloLectura: false })
+  pon('larga.csv', 'a;b\n'.repeat(120_000))
+  expect(leer(d, 'larga.csv')).toMatchObject({ texto: '', soloLectura: true })
+  pon('latina.csv', Buffer.from('a\u00f1o;1', 'latin1'))
+  expect(leer(d, 'latina.csv').documento).toBeTruthy()
+  pon('enorme.pdf', Buffer.alloc(20_000_001))
+  expect(() => leer(d, 'enorme.pdf')).toThrow(/grande/)
+})
+
 it('el motor sirve el explorador: carpetas, búsqueda, huella y guardar sin perder lo de otro', async () => {
   const raiz = mkdtempSync(join(tmpdir(), 'puzel-explorador-http-'))
   const d = join(raiz, 'mia')

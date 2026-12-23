@@ -56,6 +56,9 @@ pnpm --filter @puzel/registry notices -- --check # falla si no están al día (l
 Fuente: `packages/registry/scripts/notices.ts`, que lee `items/*/library.json`, `items/*/LICENSE`, el `source` de cada
 `item.json` y las dependencias npm del registry.
 
+Los lectores de documentos de «Archivos» (pdf.js, mammoth, marked y DOMPurify) viajan dentro del programa. Sus licencias
+completas están en [`apps/studio/public/licencias/documentos.txt`](../apps/studio/public/licencias/documentos.txt).
+
 ## Tabla por librería
 
 La tabla siguiente la regenera el script; no la edites a mano.

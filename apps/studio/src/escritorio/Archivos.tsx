@@ -412,6 +412,9 @@ const LETRAS: [RegExp, string, string][] = [
   [/\.(sh|bash|ps1|bat)$/, '>_', '#8bc34a'],
   [/\.(py)$/, 'PY', '#5d9fd6'],
   [/\.(sql|prisma)$/, 'DB', '#c792ea'],
+  [/\.pdf$/, 'PDF', '#e5675f'],
+  [/\.(xlsx?|xlsm|csv|tsv)$/, 'XLS', '#4fb36b'],
+  [/\.docx?$/, 'DOC', '#5d9fd6'],
   [/(^|\/)Dockerfile$|\.dockerignore$/, 'D', '#3d9ae6'],
 ]
 function IconoArchivo({ nombre }: { nombre: string }) {
@@ -421,6 +424,6 @@ function IconoArchivo({ nombre }: { nombre: string }) {
   if (/\.json5?$/.test(n)) return <FileJson className="size-4 shrink-0 text-[#e3c84b]" aria-hidden />
   if (/\.(png|jpe?g|gif|webp|svg|ico|avif|bmp)$/.test(n)) return <Image className="size-4 shrink-0 text-[#4fb38b]" aria-hidden />
   const l = LETRAS.find(([re]) => re.test(n))
-  if (l) return <span aria-hidden className="inline-flex w-4 shrink-0 justify-center font-mono text-[9.5px] leading-none font-bold" style={{ color: l[2] }}>{l[1]}</span>
+  if (l) return <span aria-hidden className="inline-flex w-4 shrink-0 justify-center font-mono text-[9.5px] leading-none font-bold tracking-tighter" style={{ color: l[2] }}>{l[1]}</span>
   return <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden />
 }
