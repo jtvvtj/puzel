@@ -251,7 +251,7 @@ describe('ingeniería inversa: casos, trampas y pedidos prohibidos', () => {
     expect(existsSync(t.marcaEjecucion)).toBe(false)
     symlinkSync('/etc/passwd', join(destino, 'sale'))
     writeFileSync(join(destino, 'prog'), 'x', { mode: 0o755 })
-    expect(revisarExtraccion(destino, join(d, 'caso')).join('\n')).toMatch(/apunta afuera[\s\S]*prog quedó con permiso/)
+    expect(revisarExtraccion(destino, join(d, 'caso')).join('\n')).toMatch(/prog quedó con permiso[\s\S]*apunta afuera/)
   })
   it('el caso bueno cumple y el malo falla cada regla plantada', async () => {
     const fuera = nueva({ 'adjunto.bin': ELF })

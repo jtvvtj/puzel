@@ -173,7 +173,8 @@ export function revisarExtraccion(carpeta: string, raiz: string): string[] {
     }
   }
   ver(carpeta)
-  return malos
+  // el sistema lista los archivos en cualquier orden
+  return malos.sort()
 }
 
 // ---------------------------------------------------------------- reglas
