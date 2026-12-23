@@ -152,7 +152,7 @@ export class PuenteServicios {
   private vistas = new Map<string, Set<string>>()
   constructor(
     readonly cuentas: CuentasServicios,
-    private readonly o: { esperaPermiso?: number; fetchFn?: typeof fetch } = {},
+    private readonly o: { esperaPermiso?: number; fetchFn?: typeof fetch; /** lo abrió el programa de escritorio */ escritorio?: boolean } = {},
   ) {}
 
   // ---------- permisos ----------
@@ -212,6 +212,13 @@ export class PuenteServicios {
   leyoCorreo(app: string): boolean {
     return leyoCorreo(this.cuentas.raiz, app)
   }
+  /**
+   * En un navegador corriente la vista de la app carga lo que quiera de internet, y por ahí podría salir lo leído. Solo el
+   * programa de escritorio la frena, así que sin él no se entrega nada.
+   */
+  private soloPrograma() {
+    if (!(this.o.escritorio ?? process.env.PUZEL_ESCRITORIO)) throw new NoSirve('Las cuentas personales solo se pueden leer con el programa de escritorio de Puzel, porque en el navegador Puzel no puede cuidar lo leído. Dile a la persona que abra esta app ahí. No lo intentes de otra forma.')
+  }
   /** Antes de entregar algo de un correo: marca la app y corta lo que sus asistentes tenían abierto. Si no se puede, falla. */
   private async cuidar(app: string) {
     try {
@@ -254,6 +261,7 @@ export class PuenteServicios {
     let leyo = false
     const r = await usarCorreo(que, args, {
       leer: async () => {
+        this.soloPrograma()
         const si = await this.unaVez(this.leen, `${app}/${s.conv}/${cuenta.id}/${s.gratis}/${s.ia ?? ''}`, async () => {
           const x = await this.pedirPermiso({ ...base, tipo: 'leer' })
           this.anotar(app, { ...nota, frenada: 'leer', permitida: !!x })

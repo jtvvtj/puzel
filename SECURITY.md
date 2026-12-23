@@ -43,7 +43,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
   - Antes de entregar el primer correo, Puzel marca la app entera ([correo-leido.ts](packages/puzel/src/correo-leido.ts)) y corta las conexiones que sus asistentes tenían abiertas. Si alguno no contesta, el correo no se entrega.
   - Desde ahí, el chat, la terminal con encierro, «Crear» y «Seguir» de esa app te preguntan por cada sitio nuevo y por cada uso de otro servicio conectado, con el pedido entero a la vista. La marca queda guardada, y solo tú la quitas, en «Tus cuentas».
   - Al modelo se llega por un filtro de Puzel ([salida-modelo.ts](packages/puzel/src/salida-modelo.ts)), que pone tu clave y rechaza cualquier otra. Deja solo pedir una respuesta: ni subir archivos ni las herramientas con que el servidor del modelo saldría a internet (buscar, abrir páginas, correr programas, imágenes por dirección).
-  - En el programa de escritorio, la vista de esa app no carga nada de internet, y antes de abrir un enlace te muestra la dirección completa.
+  - En el programa de escritorio, la vista de esa app no carga nada de internet, y antes de abrir un enlace te muestra la dirección completa. Si abres Puzel en un navegador, eso no se puede cuidar: ahí la IA no puede leer tu correo, y la vista de una app marcada no se abre.
   - Si cambias de IA o de modelo en una conversación que pudo leer tu correo, la nueva parte de cero y el chat te lo dice. «Crear», «Seguir» y Dos IA nunca reciben tu correo ni esa conversación.
   - Sacar una carpeta tuya de la lista no quita la marca, porque sus archivos siguen ahí: vuelve si la abres de nuevo.
 
@@ -58,7 +58,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 - Si permites un sitio, la IA puede mandarle cualquier cosa, no solo pedirle: Puzel ve a qué sitio va, no qué lleva. Un sitio donde cualquiera publica (GitHub, npm) también sirve para sacar datos.
 - Una IA engañada puede escribirte algo falso en el chat, o proponerte un envío que parece razonable. Lo que se envía es lo que ves, pero decides tú.
 - Lo leído queda en la conversación guardada en tu computador y pasa por el servicio de la IA que elegiste. Quitar la marca no lo borra.
-- Si abres Puzel en un navegador y no con el programa de escritorio, la vista de la app sí puede cargar cosas de internet.
+- En una app marcada, lo conversado con cada asistente se guarda en una carpeta que ese mismo asistente puede leer, aunque ahora use otro modelo. No se le manda, pero una IA engañada lo podría buscar ahí.
 - En la terminal sin encierro (Codex, o si lo apagas), el asistente ve todo tu computador, también el archivo con la contraseña de aplicación y las sesiones de tus servicios.
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.

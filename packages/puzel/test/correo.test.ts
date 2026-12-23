@@ -150,7 +150,7 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     for (const a of ['mia', 'otra']) mkdirSync(join(raiz, a))
   })
   beforeEach(() => {
-    puente = new PuenteServicios(cuentas, { esperaPermiso: 300 })
+    puente = new PuenteServicios(cuentas, { esperaPermiso: 300, escritorio: true })
     rmSync(join(raiz, '.puzel', 'servicios', 'correo-leido.json'), { force: true })
     Object.assign(falso.st, { ordenes: [], enviados: [], agregados: [], rechaza: '' })
     falso.st.correos = [
@@ -377,6 +377,25 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     expect(puente.leyoCorreo('otra')).toBe(true)
     rmSync(f)
     soltar()
+  })
+
+  it('sin el programa de escritorio no pregunta ni entrega nada', async () => {
+    const { vio, soltar } = persona(() => true)
+    const suyo = puente
+    puente = new PuenteServicios(cuentas, { esperaPermiso: 300, escritorio: false })
+    const alla = persona(() => true)
+    try {
+      const usar = await ia('mia')
+      for (const que of ['buscar', 'carpetas']) {
+        const r = await usar(que)
+        expect([r.mal, r.dice.includes('programa de escritorio')], que).toEqual([true, true])
+      }
+      expect([vio, alla.vio, puente.leyoCorreo('mia')]).toEqual([[], [], false])
+    } finally {
+      puente = suyo
+      alla.soltar()
+      soltar()
+    }
   })
 
   it('una carpeta de la persona: sacarla de la lista no quita la marca, y vuelve al abrirla otra vez', () => {

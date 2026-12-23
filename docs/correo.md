@@ -50,6 +50,9 @@ Sigue así aunque cierres Puzel. Para quitarlo, entra a **Tus cuentas**, «Apps 
 - Lo que la IA lee pasa por la empresa de esa IA. Algunas gratis lo guardan y entrenan con él: Puzel te avisa antes.
 - Si permites un sitio, la IA puede mandarle datos. Puzel ve a qué sitio va, no qué lleva.
 - La IA puede dejar algo de tus correos en los archivos de tu app. Míralos antes de publicarla o de abrirla en tu navegador.
+- Leer el correo funciona solo en el programa de escritorio. Si abres Puzel en un navegador, la IA no lo puede leer, y la vista de una app marcada no se abre.
+- Si cambias de IA o de modelo a mitad de una conversación que leyó tu correo, la nueva parte de cero.
+- Sacar una carpeta tuya de la lista no quita su marca: vuelve si la abres de nuevo.
 - Fíjate siempre en la dirección a la que envías. Puzel avisa de las que se parecen a otra, pero no reconoce todos los engaños.
 - Codex en la terminal, y cualquier terminal sin encierro, ve todo tu computador, también esta clave.
 
