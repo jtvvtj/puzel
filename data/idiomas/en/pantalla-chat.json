@@ -13,6 +13,7 @@
   "pantalla-chat.chat.deshecho": "undone",
   "pantalla-chat.chat.detener": "Stop",
   "pantalla-chat.chat.detuviste": "You stopped it",
+  "pantalla-chat.chat.se_detuvo": "It stopped",
   "pantalla-chat.chat.dijo_no": "You said no.",
   "pantalla-chat.chat.dio_permiso": "You gave permission.",
   "pantalla-chat.chat.dolares": "${n}",

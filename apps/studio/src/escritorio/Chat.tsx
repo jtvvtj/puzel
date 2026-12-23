@@ -10,7 +10,7 @@ import { ElegirModelo } from '@/components/ElegirModelo'
 import { Selector } from '@/components/Selector'
 import { Button, Dialog } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { chat, sigueEnTerminal, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
+import { chat, sigueEnTerminal, terminoAhora, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type FinVisto, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
@@ -111,15 +111,23 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
 
   // al terminar una respuesta: la lista se ordena de nuevo y las pestañas se refrescan
   const ultimoFin = c?.eventos.findLast((e) => e.tipo === 'fin') as Ev<'fin'> | undefined
-  const finVisto = useRef<number | null>(null)
+  const finVisto = useRef<FinVisto | null>(null)
   useEffect(() => {
-    if (!ultimoFin) return
-    if (finVisto.current !== null && finVisto.current !== ultimoFin.n) {
-      cargar()
-      if (ultimoFin.archivos.length) onCambios?.(ultimoFin.archivos)
-    }
-    finVisto.current = ultimoFin.n
-  }, [ultimoFin, cargar, onCambios])
+    if (!c) return
+    const ahora = { conv: c.id, n: ultimoFin?.n ?? 0 }
+    const termino = terminoAhora(finVisto.current, ahora)
+    finVisto.current = ahora
+    if (!termino) return
+    cargar()
+    if (ultimoFin?.archivos.length) onCambios?.(ultimoFin.archivos)
+  }, [c?.id, ultimoFin, cargar, onCambios]) // eslint-disable-line react-hooks/exhaustive-deps
+  // otra conversación de esta app sigue trabajando: aquí no llega cuando termina, así que se pregunta hasta que se pueda escribir
+  const otra = !!l?.trabajando && l.trabajando !== conv
+  useEffect(() => {
+    if (!otra) return
+    const r = setInterval(cargar, 2000)
+    return () => clearInterval(r)
+  }, [otra, cargar])
 
   // se baja solo mientras la persona esté mirando lo último
   // al adjuntar, el pie crece y la conversación se achica; al abrirla, el texto termina de acomodarse: lo último que se leía sigue a la vista
@@ -260,7 +268,6 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
   }
   const responder = (id: string, si: boolean) => conv && void chat.permiso(app, conv, id, si).catch((e) => setError(textoDe(e)))
   const trabajando = !!c?.trabajando
-  const otraTrabajando = !!l?.trabajando && l.trabajando !== conv
 
   const yaEsta = adjuntos.some((a) => a.tipo === 'archivo' && a.ruta === archivoActual)
   const ofrece = (!!archivoActual && !yaEsta) || !!renglones
@@ -341,7 +348,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
             {error || errorConv || errorLista}
           </p>
         )}
-        {otraTrabajando && <p className="mb-2 px-1 text-muted-foreground">{t('pantalla-chat.chat.otra_respondiendo')}</p>}
+        {otra && <p className="mb-2 px-1 text-muted-foreground">{t('pantalla-chat.chat.otra_respondiendo')}</p>}
         {(adjuntos.length > 0 || archivoActual || renglones) && (
           // las imágenes arriba y los archivos juntos abajo
           <div className="mb-2 max-h-40 space-y-1.5 overflow-y-auto">
@@ -426,7 +433,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
                 <L.Square className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.detener')}
               </Button>
             ) : (
-              <Button size="sm" variant="primary" disabled={enviando || !!cargando || otraTrabajando || !programa || (!texto.trim() && !adjuntos.length)} onClick={() => void enviar()}>
+              <Button size="sm" variant="primary" disabled={enviando || !!cargando || otra || !programa || (!texto.trim() && !adjuntos.length)} onClick={() => void enviar()}>
                 <L.Send className="size-3.5" aria-hidden /> {t('pantalla-chat.chat.enviar')}
               </Button>
             )}
@@ -497,7 +504,7 @@ function Mensajes({ eventos, trabajando, onVer, onDeshacer, onResponder, onAgran
               {e.texto}
             </p>
           )
-        return e.tipo === 'fin' ? <Resumen key={e.n} f={e} /> : null
+        return e.tipo === 'fin' ? <Resumen key={e.n} f={e} fallo={eventos.some((x) => x.tipo === 'error' && x.turno === e.turno)} /> : null
       })}
       {trabajando && eventos.at(-1)?.turno === ultimoTurno && eventos.at(-1)?.tipo !== 'permiso' && (
         <p className="flex items-center gap-2 text-muted-foreground" role="status">
@@ -612,12 +619,12 @@ function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id
   )
 }
 /** El costo, solo si el programa lo informa: Codex usa el cupo de la cuenta y dice 0, que no es «gratis». */
-function Resumen({ f }: { f: Ev<'fin'> }) {
+function Resumen({ f, fallo }: { f: Ev<'fin'>; /** la detuvo Puzel, y arriba dice por qué: no fue la persona */ fallo: boolean }) {
   const t = useT()
-  const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), ...(f.costo > 0 ? [plata(f.costo)] : [])]
+  const partes = [f.detenido ? t(fallo ? 'pantalla-chat.chat.se_detuvo' : 'pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), ...(f.costo > 0 ? [plata(f.costo)] : [])]
   return (
     <p className="flex items-center gap-2 pt-1 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
-      <L.Check className="size-3.5" aria-hidden />
+      {!(f.detenido && fallo) && <L.Check className="size-3.5" aria-hidden />}
       {partes.join(' · ')}
     </p>
   )

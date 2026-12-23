@@ -113,6 +113,10 @@ export function useConversacion(app: string, conv: string | null) {
   return { c, error }
 }
 
+export interface FinVisto { conv: string; /** el último «terminó» de esa conversación; 0: todavía ninguno */ n: number }
+/** ¿Acaba de terminar una respuesta? Abrir una conversación con respuestas viejas no cuenta; la primera de una nueva, sí. */
+export const terminoAhora = (antes: FinVisto | null, ahora: FinVisto): boolean => antes?.conv === ahora.conv && ahora.n !== antes.n && ahora.n !== 0
+
 /** Las conversaciones de la app y qué IA hay. */
 export function useListaChat(app: string) {
   const [l, setL] = useState<ListaChat | null>(null)

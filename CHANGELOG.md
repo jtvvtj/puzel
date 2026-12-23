@@ -6,6 +6,8 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 
 - **«Dos IA» se lee más fácil.** Cada tarea dice primero, en una frase simple, qué vas a notar en tu app. Las instrucciones completas quedan a un clic y usan todo el ancho.
 - **El aviso de la lista ya no estorba.** No sale si ya estás en «Dos IA», y se quita apenas apruebas o descartas.
+- **El chat ya no queda bloqueado.** Después de la primera respuesta de una conversación, al abrir otra a veces decía que la IA seguía ocupada y no dejaba enviar.
+- **Si Puzel detiene a la IA, lo dice así.** Antes ponía «Lo detuviste», aunque no hubieras sido tú.
 
 ## 0.7.7
 
