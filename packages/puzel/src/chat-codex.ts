@@ -322,7 +322,7 @@ export class LectorCodex {
   }
   private paso(i: any): string {
     if (i.type === 'commandExecution') return frase('bash', { command: sinCarpeta(this.dir, deAdentro(String(i.command ?? ''))) }, this.dir)
-    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, {}, this.dir)
+    if (i.type === 'mcpToolCall') return frase(`${i.server}_${i.tool}`, i.arguments && typeof i.arguments === 'object' ? i.arguments : {}, this.dir)
     if (i.type === 'webSearch') return i.action?.type === 'openPage' && i.action.url ? frase('webfetch', { url: i.action.url }, this.dir) : frase('websearch', { query: i.query }, this.dir)
     const cs = cambiosDe(i)
     return frase(cs.length === 1 && cs[0]!.kind?.type === 'add' ? 'write' : 'edit', cs.length === 1 ? { file_path: cs[0]!.path } : {}, this.dir)

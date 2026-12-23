@@ -14,6 +14,7 @@ import { lstatSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { connect, createServer, type Server } from 'node:net'
 import { join } from 'node:path'
 import { abiertaDe, abiertas } from './abiertas'
+import { t as tr } from './idioma'
 import { carpetaSegura, escribirSeguro } from './servicios-cuentas'
 
 const carpetaDe = (raiz: string) => join(raiz, '.puzel', 'servicios')
@@ -76,7 +77,8 @@ const deApp = (app: string) => `s${createHash('sha256').update(app).digest('hex'
 
 /**
  * Se queda atento a que esta app lea un correo, para cortar en ese momento. Hay que llamarlo antes de dejar salir nada.
- * Si no se puede escuchar aquí, tampoco puede haber puente ni correo (su socket está en la misma carpeta).
+ * Si no se puede escuchar, falla: un asistente al que no se le puede avisar seguiría conectado después de que otro lea el
+ * correo, y nadie se enteraría. Quien llama no lo abre.
  */
 export async function atenderCorte(raiz: string, app: string, cortar: () => void): Promise<() => void> {
   const d = carpetaDe(raiz)
@@ -92,7 +94,7 @@ export async function atenderCorte(raiz: string, app: string, cortar: () => void
     })
     srv = await new Promise<Server | null>((ok) => s.once('error', () => ok(null)).listen(f, () => ok(s)))
   }
-  if (!srv) return () => {}
+  if (!srv) throw new Error(tr('correo.sin_corte', { carpeta: d }))
   srv.unref()
   return () => (srv.close(), rmSync(f, { force: true }))
 }

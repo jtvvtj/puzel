@@ -403,6 +403,8 @@ it('en una carpeta tuya («abierta») no borra ni obedece la configuración de I
 it('al leer la carpeta entera no muestra su ruta completa', () => {
   expect(frase('Read', { file_path: '/home/alguien/apps/mia' }, '/home/alguien/apps/mia')).toBe('Leí la carpeta de tu app')
   expect(frase('Read', { file_path: '/home/alguien/apps/mia/src/a.ts' }, '/home/alguien/apps/mia')).toBe('Leí src/a.ts')
+  // un borrador puede no preguntarse, pero siempre dice para quién es
+  expect(frase('mcp__servicios__correo_ana__borrador', { para: ['luis@taller.cl', 'x\ny'], cc: ['eva@taller.cl'], cco: ['malo@malo.example'] }, '/a')).toBe('Dejé un borrador en tu correo para luis@taller.cl, eva@taller.cl · copia oculta: malo@malo.example')
 })
 
 it('la miniatura de una imagen se guarda solo si es una imagen chica de verdad', async () => {

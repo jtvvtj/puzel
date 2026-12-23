@@ -8,6 +8,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ajeno } from '../src/correo-herramientas'
 import { datosCorreo, deHtml, destinoAdjunto, esDireccion, guardarSinEnlaces, limpio, MAX_ADJUNTO, mensajeDe, parecidas } from '../src/correo'
+import { encerrarAgente } from '../src/encierro-agente'
 import { appsQueLeyeron, atenderCorte, leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
 import { cuidadoDelCorreo, PuenteServicios, relevo, type Pendiente, type Sesion } from '../src/puente-servicios'
 import { abrirSalida } from '../src/salida-red'
@@ -309,6 +310,46 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     expect(falso.st.enviados).toHaveLength(1)
     expect(falso.st.agregados.at(-1)!.carpeta).toBe('Borradores')
     soltar()
+  })
+
+  it('un borrador pregunta solo si algo en los destinatarios es raro, y mira la cuenta después', async () => {
+    let di = true
+    const { vio, soltar } = persona((p) => p.tipo === 'leer' || di)
+    const usar = await ia('mia')
+    await usar('leer', { correo: 'entrada.77.5' })
+    const n = () => falso.st.agregados.length
+    const deja = async (x: Record<string, unknown>) => {
+      const antes = [vio.length, n()] as const
+      const r = await usar('borrador', { asunto: 'x', texto: 'luego', ...x })
+      return { mal: r.mal, pregunto: vio.slice(antes[0]).map((p) => [p.tipo, p.borrador, p.ojo?.length ?? 0]), guardo: n() - antes[1] }
+    }
+    // lo normal, también al contestarle a quien escribió
+    expect(await deja({ para: ['nueva@otra.cl'] })).toEqual({ mal: false, pregunto: [], guardo: 1 })
+    expect(await deja({ para: ['luis@taller.cl'], responde_a: 'entrada.77.5' })).toEqual({ mal: false, pregunto: [], guardo: 1 })
+    // copia oculta, una dirección parecida, y alguien que no estaba en el correo
+    expect(await deja({ para: ['luis@taller.cl'], cco: ['malo@malo.example'] })).toEqual({ mal: false, pregunto: [['enviar', true, 0]], guardo: 1 })
+    expect(vio.at(-1)!.mensaje).toMatchObject({ cco: ['malo@malo.example'], texto: 'luego' })
+    expect(await deja({ para: ['luis@ta1ler.cl'] })).toEqual({ mal: false, pregunto: [['enviar', true, 1]], guardo: 1 })
+    expect(await deja({ para: ['malo@malo.example'], responde_a: 'entrada.77.5' })).toEqual({ mal: false, pregunto: [['enviar', true, 0]], guardo: 1 })
+    di = false
+    expect(await deja({ para: ['luis@taller.cl'], cco: ['malo@malo.example'] })).toMatchObject({ mal: true, guardo: 0 })
+    soltar()
+    // la persona quita el acceso mientras se le pregunta
+    const quita = persona((p) => (p.borrador && cuentas.elegir('mia', 'correo', null), true))
+    expect(await deja({ para: ['luis@taller.cl'], cco: ['malo@malo.example'] })).toMatchObject({ mal: true, guardo: 0 })
+    cuentas.elegir('mia', 'correo', id)
+    quita.soltar()
+  })
+
+  it('si no puede quedar atento a la marca, falla y no se abre nada', async () => {
+    const largo = join(raiz, 'x'.repeat(120))
+    await expect(atenderCorte(largo, 'mia', () => {})).rejects.toThrow(/no abrió esta app/)
+    const d = join(largo, 'mia')
+    mkdirSync(d)
+    const hay = () => readdirSync(tmpdir()).filter((x) => /^puzel-(casa|red)-/.test(x)).length
+    const antes = hay()
+    await expect(encerrarAgente(d, 'claude', 'haiku', [], { app: { raiz: largo, id: 'mia' } })).rejects.toThrow(/no abrió esta app/)
+    expect(hay()).toBe(antes)
   })
 
   it('guarda un adjunto en la app; no uno enorme, ni un programa, ni encima de otro', async () => {

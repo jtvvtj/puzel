@@ -2068,7 +2068,7 @@ export class Taller {
    */
   private async encenderSinPrograma(id: string): Promise<ReturnType<Taller['ver']>> {
     this.dir(id)
-    if (!this.cortes.has(id)) this.cortes.set(id, await atenderCorte(this.raiz, id, () => void this.apagar(id)))
+    if (!this.cortes.has(id)) this.cortes.set(id, await atenderCorte(this.raiz, id, () => void this.apagar(id)).catch((e: Error) => Promise.reject(new Aviso(e.message))))
     const cuidada = async () => {
       if (!leyoCorreo(this.raiz, id)) return
       await this.apagar(id)

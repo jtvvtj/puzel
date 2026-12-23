@@ -21,6 +21,7 @@ interface Pendiente {
   detalle: string
   tipo?: 'leer' | 'enviar' | 'salida'
   mensaje?: Mensaje
+  borrador?: boolean
   sitio?: string
   ojo?: { es: string; parece: string }[]
   leyo?: boolean
@@ -54,11 +55,11 @@ export function PermisosServicios() {
     setEnviando(true)
     void pedir('/servicios/permiso', { id: p.id, si }).finally(() => (setLista((l) => l.filter((x) => x.id !== p.id)), setEnviando(false)))
   }
-  const titulo = p.tipo === 'leer' ? t('correo.permiso.leer_titulo') : p.tipo === 'enviar' ? t('correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
+  const titulo = p.tipo === 'leer' ? t('correo.permiso.leer_titulo') : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
   return (
     <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' ? 'max-w-2xl' : 'max-w-lg'}>
       <div key={p.id} className="space-y-4 px-6 pb-6">
-        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} ojo={p.ojo ?? []} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
+        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
           <>
             <p>
               {t('pantalla-chat.permisos.en_tu_app')} <strong>{p.app}</strong>{t('pantalla-chat.permisos.con_la_cuenta')} <strong>{t('pantalla-chat.permisos.apodo', { apodo: p.apodo })}</strong>{t('pantalla-chat.permisos.quiere_hacer')} <strong>{p.herramienta}</strong>{t('pantalla-chat.permisos.esto', { motivo: p.motivo })}
@@ -74,8 +75,8 @@ export function PermisosServicios() {
         )}
         <p className="text-sm text-muted-foreground">{t('pantalla-chat.permisos.espera')}</p>
         <div className="flex flex-wrap justify-end gap-2">
-          <Button size="md" disabled={quieta} onClick={() => responder(false)}>{t(p.tipo === 'enviar' ? 'correo.permiso.enviar_no' : 'pantalla-chat.comun.no')}</Button>
-          <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
+          <Button size="md" disabled={quieta} onClick={() => responder(false)}>{t(p.borrador ? 'correo.permiso.borrador_no' : p.tipo === 'enviar' ? 'correo.permiso.enviar_no' : 'pantalla-chat.comun.no')}</Button>
+          <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.borrador ? 'correo.permiso.borrador_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
         </div>
       </div>
     </Dialog>
@@ -107,13 +108,13 @@ function Dato({ nombre, children }: { nombre: string; children: ReactNode }) {
   )
 }
 /** El mensaje tal como se va a enviar, como texto simple: nada de lo que trae se interpreta. */
-function Enviar({ app, m, ojo }: { app: string; m: Mensaje; ojo: { es: string; parece: string }[] }) {
+function Enviar({ app, m, ojo, borrador }: { app: string; m: Mensaje; borrador?: boolean; ojo: { es: string; parece: string }[] }) {
   const t = useT()
   // al contestar, quien no estaba en ese correo se nombra: es el truco más común para desviar una respuesta
   const nuevos = m.responde?.de?.length ? [...m.para, ...m.cc, ...m.cco].filter((d) => !m.responde!.de!.includes(d.toLowerCase()) && !ojo.some((o) => o.es === d)) : []
   return (
     <>
-      <p className="text-muted-foreground">{t('correo.permiso.enviar', { app })}</p>
+      <p className="text-muted-foreground">{t(borrador ? 'correo.permiso.borrador' : 'correo.permiso.enviar', { app })}</p>
       {(ojo.length > 0 || nuevos.length > 0) && (
         <Dicho tono="aviso">
           {ojo.map((o) => <span key={o.es} className="block break-words">{t('correo.permiso.ojo_parecida', { es: o.es, parece: o.parece })}</span>)}
