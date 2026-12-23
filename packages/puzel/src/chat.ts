@@ -1,6 +1,6 @@
 /**
  * El chat con la IA a la derecha de «Archivos», como en Codex o Claude Desktop. Por dentro usa los programas de verdad
- * (Claude Code u OpenCode) encerrados en la carpeta de la app, y traduce lo que cuentan a un formato común:
+ * (Claude Code, OpenCode o Codex) encerrados en la carpeta de la app, y traduce lo que cuentan a un formato común:
  * texto, pasos («Leí page.tsx»), cambios con su diff, permisos, fin y errores. Ver docs/chat-ia.md.
  *
  * Lo que escribe la IA no es de fiar: los archivos que dice haber cambiado se leen con safeTarget (nada fuera de la app
@@ -10,13 +10,14 @@ import { spawn, type ChildProcess } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { isAbsolute, join, relative, sep } from 'node:path'
+import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe } from './abiertas'
 import { safeTarget } from './add'
 import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
 import { misReglasPara, NoSeGuarda } from './mis-reglas/datos'
-import { cobroDe, QUE_ES_EL_COBRO } from './gasto'
+import { abrirCodex } from './chat-codex'
+import { cobroDe, pagaPorUso, QUE_ES_EL_COBRO } from './gasto'
 import { t as tr } from './idioma'
 import type { AgentName } from './open'
 import type { Taller } from './taller'
@@ -71,25 +72,25 @@ export interface Ganchos {
 }
 
 const PIDE = 'Responde en el idioma en que te escriben, con palabras simples y sin jerga: la persona no programa. Explica en una o dos frases qué cambiaste y por qué.'
-const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']
-const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode' } as const
-const corto = (s: unknown, n: number) => {
+const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
+const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode', codex: '.codex/sessions' } as const
+export const corto = (s: unknown, n: number) => {
   const t = String(s ?? '').replace(/\s+/g, ' ').trim()
   return t.length > n ? `${t.slice(0, n - 1)}…` : t
 }
 /** como corto, pero respeta los renglones (diffs, salidas de comandos) */
 /** Lo que no cabe entero en la pregunta no se puede permitir: se rechaza aunque digan que sí. */
 const MOSTRABLE = 60_000
-const largos = new Set<string>()
-const muestra = (id: string, t: string) => (t.length > MOSTRABLE ? (largos.add(id), `${t.slice(0, 2000)}\n…\n${tr('chat.muestra.demasiado_largo')}`) : t)
-const recorte = (s: unknown, n: number) => {
+export const largos = new Set<string>()
+export const muestra = (id: string, t: string) => (t.length > MOSTRABLE ? (largos.add(id), `${t.slice(0, 2000)}\n…\n${tr('chat.muestra.demasiado_largo')}`) : t)
+export const recorte = (s: unknown, n: number) => {
   const t = String(s ?? '').trim()
   return t.length > n ? `${t.slice(0, n - 1)}…` : t
 }
-const nuevoId = (p: string) => `${p}${randomBytes(6).toString('hex')}`
+export const nuevoId = (p: string) => `${p}${randomBytes(6).toString('hex')}`
 
 /** Ruta que da la IA → relativa a la app (o '' si está fuera). */
-function relDe(dir: string, f: unknown): string {
+export function relDe(dir: string, f: unknown): string {
   const s = String(f ?? '')
   if (!s) return ''
   const r = isAbsolute(s) ? relative(dir, s) : s
@@ -172,7 +173,9 @@ export interface Salida {
   /** la referencia del error en los registros de OpenCode */
   ref?: string
   /** un cambio de archivo que hay que leer del disco */
-  cambio?: { id: string; archivo: string; patch: string; antes?: string | null }
+  cambio?: { id: string; archivo: string; patch: string; antes?: string | null; despues?: string | null; sinVuelta?: boolean }
+  /** cambió, pero no se puede mostrar (no es texto o es muy grande): igual cuenta */
+  toca?: string
   /** listo para recibir mensajes (OpenCode) */
   listo?: boolean
 }
@@ -403,12 +406,12 @@ function conPuente(e: Encerrado): Encerrado {
 
 // ---------- el programa corriendo ----------
 
-interface Programa {
+export interface Programa {
   enviar(texto: string, imagenes: { nombre: string; mime: string; datos: string }[]): Promise<void>
   permiso(id: string, si: boolean): void
   cerrar(): void
 }
-interface Abrir {
+export interface Abrir {
   dir: string
   agente: AgentName
   modelo: string
@@ -426,7 +429,7 @@ interface Abrir {
   /** cómo responde y las reglas que la persona escribió para la app */
   instruye: string
 }
-const matar = (h: ChildProcess) => {
+export const matar = (h: ChildProcess) => {
   if (!h.pid || h.exitCode !== null) return
   try {
     process.kill(-h.pid, 'SIGKILL')
@@ -436,16 +439,16 @@ const matar = (h: ChildProcess) => {
 }
 /** Dentro del encierro solo se ve la carpeta de la app y una carpeta personal nueva: la configuración de MCP va en esta. */
 const mcpAdentro = (o: Abrir) => (!o.mcpConfig ? undefined : process.env.PUZEL_SIN_ENCIERRO ? o.mcpConfig : '/tmp/casa/puzel-mcp.json')
-async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
+export async function lanzar(o: Abrir, args: string[], env: Record<string, string>): Promise<{ h: ChildProcess; e: Encerrado }> {
   const e0 = process.env.PUZEL_SIN_ENCIERRO
     ? sinEncerrar(o.agente, args, entornoAgente())
-    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, conserva: { de: o.guardada, en: CONVERSA[o.agente as 'claude' | 'opencode'] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
+    : await encerrarAgente(o.dir, o.agente, o.agente === 'opencode' ? '' : o.modelo, args, { elegido: o.modelo, conserva: { de: o.guardada, en: CONVERSA[o.agente] }, ...(o.servicios ? { enRed: o.servicios.enRed } : {}), ...(o.mcpConfig && o.agente === 'claude' ? { archivos: { 'puzel-mcp.json': readFileSync(o.mcpConfig, 'utf8') } } : {}) })
   const e = o.agente === 'opencode' ? conPuente(e0) : e0
   const h = spawn(e.cmd, e.args, { cwd: o.dir, detached: true, stdio: ['pipe', 'pipe', 'pipe'], env: { ...e.env, ...env, PWD: o.dir, PUZEL_ROOT: o.dir } })
   return { h, e }
 }
 /** Devuelve cómo olvidar lo dicho hasta ahora: un tropiezo de un mensaje anterior no explica el de este. */
-function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => void): () => void {
+export function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: string) => void): () => void {
   let cola = ''
   createInterface({ input: h.stdout! }).on('line', linea)
   h.stderr!.on('data', (x) => (cola = `${cola}${String(x)}`.slice(-12_000)))
@@ -717,7 +720,7 @@ export class Chats {
       Object.assign(c, q)
     }
     if (x.permisos !== undefined) c.permisos = this.permisos(x.permisos)
-    if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app)) throw new Aviso(tr('chat.enviar.tope_gasto'))
+    if (this.g.puedeGastar && pagaPorUso(c.agente, c.modelo) && !this.g.puedeGastar(app)) throw new Aviso(tr('chat.enviar.tope_gasto'))
     this.reglasDe(app)
     await this.g.antesDeMensaje?.(app)
     c.turno++
@@ -781,7 +784,7 @@ export class Chats {
     v.abriendo ??= (async () => {
       const c = this.leer(app, v.conv)
       // en las apps de Puzel se borra lo que la app pudo dejar escrito para darle permisos o programas al asistente.
-      // Las carpetas de la persona («abiertas») no se tocan: igual no se obedece (ver abrirClaude y abrirOpencode)
+      // Las carpetas de la persona («abiertas») no se tocan: igual no se obedece (ver abrirClaude, abrirOpencode y configCodex)
       if (!abiertaDe(this.t.raiz, app)) for (const f of CONFIG) rmSync(safeTarget(dir, f), { recursive: true, force: true })
       let mcpConfig: string | undefined
       // las cuentas de servicios llegan por el puente de Puzel (sin encierro no hay red propia: no van)
@@ -798,7 +801,7 @@ export class Chats {
         alSalir: (s) => this.alSalir(app, v, s),
         alCerrar: (cola) => this.alCerrar(app, v, cola),
       }
-      const p = v.agente === 'claude' ? await abrirClaude(o) : await abrirOpencode(o)
+      const p = await { claude: abrirClaude, opencode: abrirOpencode, codex: abrirCodex }[v.agente](o)
       if (this.vivos.get(app) !== v) {
         p.cerrar()
         throw new Error(tr('chat.programa.conversacion_cerrada'))
@@ -817,12 +820,13 @@ export class Chats {
     if (!t) return
     if (s.ev) this.emitir(app, c, s.ev)
     if (s.cambio) this.cambio(app, c, t, s.cambio)
+    if (s.toca) t.archivos.add(s.toca)
     if (s.error) this.emitir(app, c, { tipo: 'error', texto: limiteAgotado(s.error) ? tr('chat.error.uso_agotado') : s.error })
     if (s.costo) {
       t.costo += s.costo
       c.costo += s.costo
       this.g.anotarGasto?.(app, s.costo)
-      if (this.g.puedeGastar && cobroDe(c.agente, c.modelo) !== 'gratis' && !this.g.puedeGastar(app) && !s.fin) return this.cortar(app, tr('chat.error.tope_gasto_detenido'))
+      if (this.g.puedeGastar && pagaPorUso(c.agente, c.modelo) && !this.g.puedeGastar(app) && !s.fin) return this.cortar(app, tr('chat.error.tope_gasto_detenido'))
     }
     if (s.fin) void this.terminar(app, v, false)
   }
@@ -831,15 +835,18 @@ export class Chats {
     const archivo = relDe(dir, x.archivo)
     if (!archivo) return
     let despues: string | null = null
+    let borrado = false
     try {
       const f = safeTarget(dir, archivo)
-      if (existsSync(f) && statSync(f).isFile() && statSync(f).size < 2_000_000) despues = readFileSync(f, 'utf8')
+      borrado = !existsSync(f)
+      if (x.despues !== undefined) despues = x.despues
+      else if (existsSync(f) && statSync(f).isFile() && statSync(f).size < 2_000_000) despues = readFileSync(f, 'utf8')
     } catch {
       return
     }
     const antes = x.antes !== undefined ? x.antes : despues !== null && x.patch ? revertir(despues, x.patch) : undefined
     const h = hunks(x.patch)
-    const deshacible = antes !== undefined && despues !== null
+    const deshacible = !x.sinVuelta && antes !== undefined && (despues !== null || (borrado && antes !== null))
     if (deshacible) {
       const d = join(this.dirChats(app), `${c.id}.deshacer`)
       mkdirSync(d, { recursive: true, mode: 0o700 })
@@ -883,9 +890,12 @@ export class Chats {
     this.carpeta(app)
     const v = this.vivos.get(app)
     if (!v || v.conv !== conv || !v.turno) return this.ver(app, conv)
+    // se suelta antes de esperar: lo que ese programa alcance a decir ya no cuenta, y el mensaje que sigue abre otro
+    this.vivos.delete(app)
     v.prog?.cerrar()
     v.prog = null
     await this.terminar(app, v, true)
+    clearTimeout(v.reposo)
     return this.ver(app, conv)
   }
   permiso(app: string, conv: string, x: Record<string, unknown>) {
@@ -909,12 +919,15 @@ export class Chats {
     const f = join(this.dirChats(app), `${conv}.deshacer`, `${id}.json`)
     if (!ev || !id || !existsSync(f)) throw new Aviso(tr('chat.deshacer.no_puede'))
     if (ev.deshecho) throw new Aviso(tr('chat.deshacer.ya_deshecho'))
-    const d = JSON.parse(readFileSync(f, 'utf8')) as { archivo: string; antes: string | null; despues: string }
+    const d = JSON.parse(readFileSync(f, 'utf8')) as { archivo: string; antes: string | null; despues: string | null }
     const destino = safeTarget(dir, d.archivo)
     const ahora = existsSync(destino) ? readFileSync(destino, 'utf8') : null
     if (ahora !== d.despues) throw new Aviso(tr('chat.deshacer.cambio_despues', { archivo: d.archivo }))
     if (d.antes === null) rmSync(destino, { force: true })
-    else writeFileSync(destino, d.antes)
+    else {
+      mkdirSync(dirname(destino), { recursive: true })
+      writeFileSync(destino, d.antes)
+    }
     this.emitir(app, c, { ...ev, deshecho: true, deshacible: false }, ev.turno)
     this.guardar(app, c)
     rmSync(f, { force: true })

@@ -1,7 +1,7 @@
 /**
  * El chat con la IA, a la derecha de «Archivos», como en Codex o Claude Desktop: lo que escribes, lo que responde (con
  * formato y código con colores), los pasos que dio, los cambios en verde y rojo, y las preguntas de permiso.
- * Por dentro usa Claude Code u OpenCode encerrados en la carpeta de la app (packages/puzel/src/chat.ts).
+ * Por dentro usa Claude Code, OpenCode o Codex encerrados en la carpeta de la app (packages/puzel/src/chat.ts).
  */
 import { Fragment, useEffect, useMemo, useRef, useState, type ClipboardEvent, type ReactNode } from 'react'
 import * as L from '@/components/icons'
@@ -10,7 +10,7 @@ import { ElegirModelo } from '@/components/ElegirModelo'
 import { Selector } from '@/components/Selector'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/cn'
-import { chat, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
+import { chat, sigueEnTerminal, tituloDeChat, useConversacion, useListaChat, type AdjuntoChat, type EventoChat, type Permisos, type Programa } from '@/lib/chat'
 import { textoDe } from '@/lib/taller'
 import { EVENTO as EVENTO_BORRADOR, tomarBorrador } from '@/lib/borrador-chat'
 import { t as tr, useT, locale } from '@/lib/idioma'
@@ -206,7 +206,7 @@ export function Chat({ app, archivoActual, renglones, onVerEnArchivos, onDeshace
         <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.nueva_conversacion')} aria-label={t('pantalla-chat.chat.nueva_conversacion')} onClick={() => elegir(null)}>
           <L.Plus className="size-4" />
         </Button>
-        {onAbrirEnTerminal && (
+        {onAbrirEnTerminal && sigueEnTerminal(c?.agente ?? programa?.agente) && (
           <Button variant="ghost" size="icon-sm" title={t('pantalla-chat.chat.abrir_terminal')} aria-label={t('pantalla-chat.chat.abrir_terminal')} disabled={!c?.sesion} onClick={() => c && onAbrirEnTerminal({ agente: c.agente, modelo: c.modelo, sesion: c.sesion, conversacion: c.id })}>
             <L.Terminal className="size-4" />
           </Button>
@@ -461,9 +461,10 @@ function TarjetaPermiso({ p, onResponder }: { p: Ev<'permiso'>; onResponder: (id
     </div>
   )
 }
+/** El costo, solo si el programa lo informa: Codex usa el cupo de la cuenta y dice 0, que no es «gratis». */
 function Resumen({ f }: { f: Ev<'fin'> }) {
   const t = useT()
-  const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), plata(f.costo)]
+  const partes = [f.detenido ? t('pantalla-chat.chat.detuviste') : t('pantalla-chat.comun.listo'), f.archivos.length ? (f.archivos.length === 1 ? t('pantalla-chat.chat.cambio_uno') : t('pantalla-chat.chat.cambios_varios', { n: f.archivos.length })) : t('pantalla-chat.chat.sin_cambios'), f.segundos < 60 ? t('pantalla-chat.chat.segundos', { n: f.segundos }) : t('pantalla-chat.chat.minutos', { n: Math.round(f.segundos / 60) }), ...(f.costo > 0 ? [plata(f.costo)] : [])]
   return (
     <p className="flex items-center gap-2 pt-1 text-xs text-muted-foreground" title={f.archivos.join('\n')}>
       <L.Check className="size-3.5" aria-hidden />
@@ -476,10 +477,13 @@ function Resumen({ f }: { f: Ev<'fin'> }) {
 
 const LENGUAJE: Record<string, 'tsx' | 'css' | 'json' | 'bash'> = { css: 'css', json: 'json', bash: 'bash', sh: 'bash', shell: 'bash', console: 'bash' }
 function enLinea(t: string): ReactNode[] {
-  return t.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\(https?:\/\/[^)\s]+\))/g).map((p, i) => {
+  return t.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^\]\n]+\]\([^)\s]+\))/g).map((p, i) => {
     if (/^`[^`]+`$/.test(p)) return <code key={i} className="rounded bg-background px-1 py-0.5 font-mono text-[0.85em]">{p.slice(1, -1)}</code>
     if (/^\*\*[^*]+\*\*$/.test(p)) return <strong key={i}>{p.slice(2, -2)}</strong>
     const m = /^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/.exec(p)
+    // un enlace a un archivo de la app (así los nombra Codex): se muestra el nombre
+    const local = m ? null : /^\[([^\]]+)\]\([^)\s]+\)$/.exec(p)
+    if (local) return <code key={i} className="rounded bg-background px-1 py-0.5 font-mono text-[0.85em]">{local[1]}</code>
     if (m) return <a key={i} href={m[2]} target="_blank" rel="noreferrer noopener" className="text-enlace underline">{m[1]}</a>
     return <Fragment key={i}>{p}</Fragment>
   })

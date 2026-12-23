@@ -4,6 +4,7 @@ import { Chat, type ChatProps } from './Chat'
 import { Divisor } from './Divisor'
 import { hayEscritorio, pe } from './conexion'
 import { useVentanas } from './ventanas'
+import { sigueEnTerminal } from '@/lib/chat'
 import { useT } from '@/lib/idioma'
 
 const MIN = 300
@@ -28,9 +29,10 @@ export function usePanelIa(donde: string, abiertoAlPrincipio: boolean) {
   return { ...e, alternar: () => setE((x) => ({ ...x, abierto: !x.abierto })), abrir: () => setE((x) => ({ ...x, abierto: true })), ancho: e.ancho, ponerAncho: (ancho: number) => setE((x) => ({ ...x, ancho: Math.min(MAX, Math.max(MIN, ancho)) })) }
 }
 
-/** Seguir en la terminal la misma conversación: Claude con --resume; OpenCode escribiendo su comando en una terminal nueva. */
+/** Seguir en la terminal la misma conversación: Claude con --resume; OpenCode escribiendo su comando en una terminal nueva.
+ *  Codex no la encontraría (ver sigueEnTerminal): el chat no muestra el botón. */
 export async function abrirEnTerminal(x: { agente: string; modelo: string; sesion: string }) {
-  if (!hayEscritorio() || !/^[\w-]{1,80}$/.test(x.sesion)) return
+  if (!hayEscritorio() || !sigueEnTerminal(x.agente) || !/^[\w-]{1,80}$/.test(x.sesion)) return
   const v = useVentanas.getState()
   if (x.agente === 'claude') {
     const id = await v.abrir('seguir', { conversacion: x.sesion })

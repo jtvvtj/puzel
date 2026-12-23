@@ -31,6 +31,9 @@ export interface ConversacionChat {
   eventos: EventoChat[]
   trabajando: boolean
 }
+/** ¿La terminal puede seguir esta conversación? Claude Code y OpenCode guardan las suyas en la misma carpeta en el chat y en
+ *  la terminal (.puzel/conversaciones). Codex en la terminal usa la carpeta de la persona, y ahí la del chat no está. */
+export const sigueEnTerminal = (agente: string | undefined) => agente !== 'codex'
 export interface Programa { agente: string; programa: string; modelo: string; titulo: string; cobro: 'gratis' | 'plan' | 'cuenta' | 'uso'; queEs: string }
 export interface ListaChat {
   conversaciones: { id: string; titulo: string; cambiado: string; agente: string; modelo: string; costo: number }[]
