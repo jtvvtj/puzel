@@ -18,6 +18,6 @@ it('las páginas oficiales de «Tus cuentas» están en la lista fija', () => {
   expect(usa.length).toBeGreaterThan(10)
   for (const u of usa) expect(esOficial(u), u).toBe(true)
   const base = 'https://console.cloud.google.com/flows/enableapi?apiid='
-  for (const x of ['gmail.googleapis.com', 'gmail.googleapis.com,drive.googleapis.com&project=personal-mode-app']) expect(esOficial(base + x), x).toBe(true)
+  for (const x of ['gmail.googleapis.com', 'gmail.googleapis.com,gmailmcp.googleapis.com,drive.googleapis.com,drivemcp.googleapis.com&project=personal-mode-app']) expect(esOficial(base + x), x).toBe(true)
   for (const x of ['clave.example', 'gmail.googleapis.com&project=x&d=clave', 'gmail.googleapis.com&project=Clave1', 'gmail.googleapis.com#clave']) expect(esOficial(base + x), x).toBe(false)
 })

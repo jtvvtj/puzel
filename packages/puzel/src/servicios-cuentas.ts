@@ -16,7 +16,7 @@ import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { dirname, join } from 'node:path'
 import { datosCorreo, FallaCorreo, probarCorreo, type DatosCorreo, type OpcionesCorreo } from './correo'
-import { alcancesDe, clienteGoogle, direccionDelPase, FallaGoogle, GOOGLE_ENTRAR, GOOGLE_PASES, GOOGLE_REVOCAR, leerHasta, pedirGoogle, permisosDados, permisosPedidos, probarGoogle, type Api, type ClienteGoogle, type PermisosGoogle } from './google'
+import { alcancesDe, clienteGoogle, direccionDelPase, FallaGoogle, GOOGLE_ENTRAR, GOOGLE_PASES, GOOGLE_REVOCAR, leerHasta, pedirGoogle, permisosDados, permisosPedidos, probarGoogle, type Api, type Aprobar, type ClienteGoogle, type PermisosGoogle } from './google'
 import { t as tr } from './idioma'
 import { auth, discoverOAuthServerInfo, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
@@ -258,16 +258,16 @@ export class CuentasServicios {
     return !!r && (r.ok || r.status === 400)
   }
   /** Le pide algo a Google con el pase de esa cuenta. Si Google no lo acepta, lo renueva una vez. */
-  apiGoogle(id: string): Api {
-    return async (url, o) => {
+  apiGoogle(id: string, aprobar: Aprobar): Api {
+    return async (s, que, args, o) => {
       const pedir = this.o.fetchFn ?? fetch
       let malo = ''
       for (let n = 0; n < 2; n++) {
         let pase = (await this.vigente(id)).tokens!.access_token
         // otro pedido pudo renovarlo mientras tanto: solo se renueva si sigue siendo el que Google rechazó
         if (pase === malo) pase = (await this.vigente(id, true)).tokens!.access_token
-        const r = await pedirGoogle(pedir, pase, url, o)
-        if (r) return r
+        const r = await pedirGoogle(pedir, pase, s, que, args, aprobar, o)
+        if (r) return r.dio
         malo = pase
       }
       this.cambiar(id, (y) => (y.falta = true))
@@ -277,7 +277,7 @@ export class CuentasServicios {
   /** Prueba una cuenta personal sin leer nada de ella. */
   async probar(id: string): Promise<void> {
     const c = this.cuenta(id)
-    if (c?.google) return probarGoogle(this.apiGoogle(id), c.google.permisos)
+    if (c?.google) return probarGoogle(this.apiGoogle(id, () => Promise.reject(new FallaGoogle('pregunta'))), c.google.permisos)
     if (c?.tokens) return void (await this.vigente(id, true).catch(() => Promise.reject(new Problema(tr('servicios-gasto.cuentas.hay_que_entrar_de_nuevo')))))
     return this.probarCorreo(id)
   }

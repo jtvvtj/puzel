@@ -8,7 +8,7 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 - **Tú decides cada vez.** Leer pide permiso en cada conversación. Crear o cambiar una página pregunta siempre, con el pedido entero a la vista. No puede borrar ni reemplazar una página entera.
 - **El mismo freno que con el correo.** Desde que la IA lee algo tuyo, esa app queda con cuidado y te pregunta antes de conectarse a cada sitio nuevo.
 - **Sesiones al día.** Puzel renueva el acceso solo. Si venció o lo quitaste, te pide entrar de nuevo, y al desconectar también lo anula en Notion.
-- **Tu Google completo.** Correo, agenda, Drive y planillas, y eliges qué permites en cada uno. Entras con una llave gratis que creas en tu propio Google: Puzel te guía paso a paso y no hay un servidor nuestro en medio. Parte solo leyendo; crear un evento, escribir en una planilla o enviar un correo pregunta siempre, con todo a la vista. No puede borrar ni compartir. [Cómo se hace](docs/google.md).
+- **Tu Google completo.** Correo, agenda, Drive y planillas, y eliges qué permites en cada uno. Usa los servidores oficiales de Google para herramientas de IA, con una llave gratis que creas en tu propia cuenta: Puzel te guía paso a paso y no hay un servidor nuestro en medio. Parte solo leyendo; crear un evento, escribir en una planilla o enviar un correo pregunta siempre, con todo a la vista. No puede borrar, compartir ni bajar adjuntos de Gmail (con contraseña de aplicación sí). Al desconectar, te ofrece borrar lo que la IA leyó de ahí. [Cómo se hace](docs/google.md).
 
 ## 0.7.8
 

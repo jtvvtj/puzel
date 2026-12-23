@@ -290,8 +290,10 @@ const cuando = (x: unknown) => {
 /** Un buzón: lo mismo con contraseña de aplicación (IMAP, aquí) que con el permiso de Google (google.ts). */
 export interface Buzon {
   direccion: string
+  /** por aquí se ven los adjuntos, pero no se pueden bajar */
+  sinAdjuntos?: boolean
   /** total null: no se sabe cuántos hay */
-  buscar: (q: Busqueda) => Promise<{ total: number | null; correos: Resumen[] }>
+  buscar: (q: Busqueda) => Promise<{ total: number | null; correos: Resumen[]; /** cuántos no quiso mostrar el servicio */ ocultos?: number }>
   leer: (id: unknown) => Promise<Leido>
   /** lo que hace falta para contestar un correo en su mismo hilo; `de`: las direcciones que aparecen en él */
   hilo: (id: unknown) => Promise<{ asunto: string; messageId: string; de: string; hilo?: string }>
@@ -446,7 +448,7 @@ export const guardarAdjunto = (c: DatosCorreo, x: { id: unknown; n: unknown; dir
 // ---------- escribir ----------
 
 /** Un mensaje ya revisado. Lo que la persona ve al dar permiso es esto mismo, y esto mismo se envía. */
-export interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; /** a qué correo contesta, y quiénes estaban en él */ responde?: { asunto: string; messageId: string; de?: string[]; /** el hilo de Gmail */ hilo?: string } }
+export interface Mensaje { de: string; para: string[]; cc: string[]; cco: string[]; asunto: string; texto: string; /** a qué correo contesta, y quiénes estaban en él */ responde?: { asunto: string; messageId: string; de?: string[]; /** el id del correo, para el MCP de Gmail */ hilo?: string } }
 const MAX_PARA = 20
 const MAX_ENVIO = 20_000
 export function mensajeDe(de: string, x: Record<string, unknown>, responde?: Mensaje['responde']): Mensaje {

@@ -1,7 +1,8 @@
 /**
  * Entrar en Google con el permiso de la persona. Google pide que ella cree su propia llave (un «cliente») en
  * Google Cloud: aquí se la guía paso a paso. El archivo va del formulario al motor y no vuelve. Las páginas y los nombres
- * de los botones se revisaron el 23-dic-2026 en support.google.com/cloud/answer/15544987.
+ * de los botones se revisaron el 23-dic-2026 en support.google.com/cloud/answer/15544987 y en
+ * developers.google.com/workspace/guides/configure-mcp-servers.
  */
 import { useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight } from '@/components/icons'
@@ -16,12 +17,14 @@ interface De { id: string; apodo: string; permisos?: PermisosGoogle }
 
 /** Donde la persona ve y quita lo que tiene acceso a su cuenta. */
 export const QUITAR_GOOGLE = 'https://myaccount.google.com/connections'
-const PERSONAL = 'https://console.cloud.google.com/auth/overview/personal'
+/** Ya viene con «App de escritorio», la casilla de agente de IA (sin ella Google rechaza la sesión) y los servicios por encender. */
+const PERSONAL = 'https://console.cloud.google.com/auth/overview/personal?apis=ws,wsmcp,tasksmcp&clientType=desktop&isAgent=true'
 const AYUDA = 'https://support.google.com/cloud/answer/15544987'
 /** El otro camino, para quien usa más de una cuenta de Google con la misma llave. */
 const OTRO = { inicio: 'https://console.cloud.google.com/auth/overview', publico: 'https://console.cloud.google.com/auth/audience', clientes: 'https://console.cloud.google.com/auth/clients' }
-const APIS = { correo: 'gmail.googleapis.com', agenda: 'calendar-json.googleapis.com', drive: 'drive.googleapis.com', planillas: 'sheets.googleapis.com' }
-export const encender = (p: PermisosGoogle, proyecto: string) => `https://console.cloud.google.com/flows/enableapi?apiid=${PERMISOS_GOOGLE.filter((s) => p[s]).map((s) => APIS[s]).join(',')}${proyecto ? `&project=${proyecto}` : ''}`
+/** De cada servicio, el de siempre y el que usan las herramientas de IA: Google pide los dos. */
+const APIS = { correo: ['gmail', 'gmailmcp'], agenda: ['calendar-json', 'calendarmcp'], drive: ['drive', 'drivemcp'], planillas: ['sheets', 'sheetsmcp'] }
+export const encender = (p: PermisosGoogle, proyecto: string) => `https://console.cloud.google.com/flows/enableapi?apiid=${PERMISOS_GOOGLE.filter((s) => p[s]).flatMap((s) => APIS[s]).map((x) => `${x}.googleapis.com`).join(',')}${proyecto ? `&project=${proyecto}` : ''}`
 
 /** Una mirada rápida al archivo, para avisar antes de seguir. Lo revisa de verdad el motor. */
 export function mirarLlave(t: string): { proyecto: string } | 'web' | null {
@@ -79,6 +82,8 @@ export function ConectarGoogle({ de, alCerrar, alConectar }: { de?: De; alCerrar
                       <span className="text-sm">{t(`google.permiso.${s}_escribir`)}</span>
                     </label>
                   )}
+                  {s === 'correo' && permisos[s] && <p className="pl-8 text-sm text-muted-foreground">{t('google.permiso.sin_adjuntos')}</p>}
+                  {(s === 'agenda' || s === 'planillas') && permisos[s] === 'escribir' && <p className="pl-8 text-sm text-muted-foreground">{t(`google.permiso.${s}_ancho`)}</p>}
                 </li>
               ))}
             </ul>

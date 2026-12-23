@@ -10,7 +10,7 @@
 import { randomBytes } from 'node:crypto'
 import type { CallToolResult, Tool } from '@modelcontextprotocol/sdk/types.js'
 import { direccionesDe, DONDE, FallaCorreo, limpio, mensajeDe, NoSirve, renglon, type Buzon, type Donde, type Mensaje } from './correo'
-import { FallaGoogle, type Celda, type Evento } from './google'
+import { FallaGoogle, SIN_ADJUNTOS, type Celda, type Evento, type Pedido, type PideGoogle } from './google'
 
 const PARA = { type: 'array', items: { type: 'string' }, description: 'Direcciones simples: ["ana@ejemplo.com"]' }
 const MENSAJE = {
@@ -52,6 +52,8 @@ export interface Permisos {
   borrador: (m: Mensaje) => Promise<boolean>
   /** crear o escribir esto: se pregunta siempre */
   escribir: (a: Accion) => Promise<boolean>
+  /** Google pide su propia aprobación: se muestra lo que dice, junto a lo que se está por hacer */
+  google: (p: PideGoogle, muestra?: Pedido['muestra']) => Promise<boolean>
   /** ¿la app sigue teniendo acceso a esta cuenta? */
   sigue: () => boolean
   /** la carpeta de la app */
@@ -111,16 +113,17 @@ export async function usarCorreo(que: string, x: Record<string, unknown>, p: Per
     if (!(await p.leer())) return mal(NO)
     if (que === 'buscar') {
       const r = await cuenta().buscar({ texto: palabras(x.texto), de: palabras(x.de), asunto: palabras(x.asunto), desde: dia(x.desde), hasta: dia(x.hasta), sinLeer: x.sin_leer === true, donde: DONDE.includes(x.donde as Donde) ? (x.donde as Donde) : 'entrada', cuantos: Number(x.cuantos) || 10 })
-      if (!r.correos.length) return bien('No hay correos así.')
+      const ocultos = r.ocultos ? `\nGoogle no mostró ${r.ocultos} por ser spam, privados o sospechosos.` : ''
+      if (!r.correos.length) return bien(`No hay correos así.${ocultos}`)
       p.vio?.(r.correos.flatMap((m) => direccionesDe(m.de)))
-      return bien(`${r.total === null ? 'E' : `Hay ${r.total}; e`}stos son los ${r.correos.length} más nuevos.\n${ajeno(r.correos.map((m) => `id ${m.id} · ${m.fecha}${m.sinLeer ? ' · sin leer' : ''}${m.adjuntos ? ` · adjuntos: ${m.adjuntos}` : ''}\n  De: ${m.de}\n  Asunto: ${m.asunto}`).join('\n'))}`)
+      return bien(`${r.total === null ? 'E' : `Hay ${r.total}; e`}stos son los ${r.correos.length} más nuevos.\n${ajeno(r.correos.map((m) => `id ${m.id} · ${m.fecha}${m.sinLeer ? ' · sin leer' : ''}${m.adjuntos ? ` · adjuntos: ${m.adjuntos}` : ''}\n  De: ${m.de}\n  Asunto: ${m.asunto}`).join('\n'))}${ocultos}`)
     }
     if (que === 'leer') {
       const m = await cuenta().leer(x.correo)
       p.vio?.(direccionesDe(`${m.de}, ${m.responderA}, ${m.para}, ${m.cc}`))
       const cabeza = [['De', m.de], ['Responder a', m.responderA === m.de ? '' : m.responderA], ['Para', m.para], ['Copia', m.cc], ['Fecha', m.fecha], ['Asunto', m.asunto]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)
-      const adjuntos = m.adjuntos.length ? `\n\nAdjuntos:\n${m.adjuntos.slice(0, 50).map((a) => `${a.n}. ${a.nombre} (${a.tipo}, ${tamano(a.tamano)})`).join('\n')}` : ''
-      return bien(`${ajeno(`${cabeza.join('\n')}\n\n${m.texto || '(sin texto)'}${adjuntos}`)}${m.recortado ? '\nEl texto era muy largo y se cortó.' : ''}`)
+      const adjuntos = m.adjuntos.length ? `\n\nAdjuntos:\n${m.adjuntos.slice(0, 50).map((a) => `${a.n}. ${a.nombre} (${a.tipo}${a.tamano ? `, ${tamano(a.tamano)}` : ''})`).join('\n')}` : ''
+      return bien(`${ajeno(`${cabeza.join('\n')}\n\n${m.texto || '(sin texto)'}${adjuntos}`)}${m.recortado ? '\nEl texto era muy largo y se cortó.' : ''}${c.sinAdjuntos && m.adjuntos.length ? `\n${SIN_ADJUNTOS}` : ''}`)
     }
     if (que === 'guardar_adjunto') {
       const r = await cuenta().guardar({ id: x.correo, n: x.adjunto, dir: p.dir(), archivo: typeof x.archivo === 'string' ? x.archivo : '' })

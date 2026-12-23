@@ -14,7 +14,9 @@ import { abrirEnlace, Campo, ConectarNotion } from './ConectarNotion'
 import { IconoConexion, type ConIcono } from './IconoConexion'
 
 interface Cuenta { id: string; servicio: 'correo' | 'google' | 'notion'; apodo: string; falta: boolean; apps: string[]; permisos?: PermisosGoogle }
-interface Datos { cuentas: Cuenta[]; leidas: { app: string; cuando: string }[] }
+/** Conversaciones que leyeron de un Google que ya se desconectó. */
+interface PorBorrar { cuenta: string; apodo: string; apps: string[]; chats: number }
+interface Datos { cuentas: Cuenta[]; leidas: { app: string; cuando: string }[]; porBorrar: PorBorrar[] }
 type Proveedor = 'gmail' | 'icloud' | 'yahoo' | 'propio' | 'outlook'
 
 /** Las páginas oficiales: dónde se crea (y se borra) la contraseña de aplicación, y su ayuda. */
@@ -40,6 +42,8 @@ export function TusCuentas() {
   const [probando, setProbando] = useState('')
   /** la app a la que se le va a quitar el cuidado */
   const [soltar, setSoltar] = useState('')
+  /** se pregunta al desconectar, y después cuando ella quiera: nada se borra solo */
+  const [olvidar, setOlvidar] = useState<PorBorrar | null>(null)
   const [dicho, setDicho] = useState<{ bien: boolean; texto: string } | null>(null)
   const nombreApp = (id: string) => apps?.find((a) => a.id === id)?.nombre ?? id
   const probar = (c: Cuenta) => {
@@ -51,11 +55,16 @@ export function TusCuentas() {
   }
   const desconectar = (c: Cuenta) => {
     setSalir(null)
-    void pedir<{ confirmado: boolean }>('/servicios/desconectar', { cuenta: c.id }).then((r) => {
+    void pedir<{ confirmado: boolean; porBorrar: PorBorrar[] }>('/servicios/desconectar', { cuenta: c.id }).then((r) => {
       otraVez()
+      setOlvidar(r.porBorrar.find((x) => x.cuenta === c.id) ?? null)
       // se borró de aquí, pero el servicio no contestó: la persona lo puede quitar allá
       if (!r.confirmado) setDicho({ bien: false, texto: t(c.servicio === 'google' ? 'google.salir.sin_confirmar' : 'cuentas.salir.sin_confirmar_notion') })
     }, (e) => setDicho({ bien: false, texto: textoDe(e) }))
+  }
+  const borrarLeido = (x: PorBorrar) => {
+    setOlvidar(null)
+    void pedir('/servicios/google/borrar-leido', { cuenta: x.cuenta }).then(() => setDicho({ bien: true, texto: t('google.olvidar.listo') }), (e) => setDicho({ bien: false, texto: textoDe(e) })).finally(otraVez)
   }
   const cuentas = datos?.cuentas ?? []
   const oficialSalir = salir?.servicio === 'google' ? QUITAR_GOOGLE : salir?.servicio === 'correo' ? OFICIAL[deDireccion(salir.apodo)]?.crear : undefined
@@ -112,6 +121,29 @@ export function TusCuentas() {
           </Lista>
         </Caja>
       )}
+      {!!datos?.porBorrar.length && (
+        <Caja>
+          <Cabeza>{t('google.olvidar.caja')}</Cabeza>
+          <Lista>
+            {datos.porBorrar.map((x) => (
+              <Renglon key={x.cuenta} titulo={x.apodo} detalle={t('google.olvidar.en', { apps: enumerar(x.apps.map(nombreApp)) })}>
+                <Button size="md" aria-label={t('google.olvidar.aria', { cuenta: x.apodo })} onClick={() => setOlvidar(x)}>{t('google.olvidar.mirar')}</Button>
+              </Renglon>
+            ))}
+          </Lista>
+        </Caja>
+      )}
+      <Dialog open={!!olvidar} onClose={() => setOlvidar(null)} title={t('google.olvidar.titulo')} className="max-w-lg">
+        <div className="space-y-4 px-6 pb-6">
+          <p>{t('google.olvidar.por_que', { cuenta: olvidar?.apodo ?? '' })}</p>
+          <p>{t('google.olvidar.que', { apps: enumerar((olvidar?.apps ?? []).map(nombreApp)), n: olvidar?.chats ?? 0 })}</p>
+          <p className="text-muted-foreground">{t('google.olvidar.no_toca')}</p>
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button size="md" variant="primary" onClick={() => setOlvidar(null)}>{t('google.olvidar.dejar')}</Button>
+            <Button size="md" variant="danger" onClick={() => olvidar && borrarLeido(olvidar)}>{t('google.olvidar.borrar')}</Button>
+          </div>
+        </div>
+      </Dialog>
       <Dialog open={!!soltar} onClose={() => setSoltar('')} title={t('correo.leidas.confirma_titulo', { app: nombreApp(soltar) })} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
           <p>{t('correo.leidas.confirma')}</p>

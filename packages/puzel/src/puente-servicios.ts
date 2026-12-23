@@ -27,10 +27,12 @@ import { carpetaDe } from './abiertas'
 import { NoSirve, parecidas, porImap, sinOcultas, type Mensaje } from './correo'
 import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
 import { ajeno, HERRAMIENTAS_CORREO, mal, NO, REGLAS_AJENO, usarCorreo, YA_NO, type Accion, type Permisos, type Tema } from './correo-herramientas'
+import type { PideGoogle } from './google'
 import { herramientasGoogle, usarGoogle } from './google-herramientas'
 import type { Cuidado } from './encierro-agente'
 import { corto, permitidaNotion, rechazoNotion, soloLeeNotion } from './notion'
 import type { AgentName } from './open'
+import { anotarLectura } from './lecturas'
 import { nombreServidor } from './salida-red'
 import { carpetaSegura, CORREO, cuentasDe, GOOGLE, NOTION, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
 import { t as tr } from './idioma'
@@ -102,12 +104,14 @@ export interface Pendiente {
   /** qué pidió la IA, en corto, para que la persona decida */
   detalle: string
   cuando: string
-  /** los de las cuentas personales: leer, enviar un mensaje, crear o escribir algo o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
-  tipo?: 'leer' | 'enviar' | 'escribir' | 'salida'
+  /** los de las cuentas personales: leer, enviar un mensaje, crear o escribir algo, contestar lo que pregunta Google o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
+  tipo?: 'leer' | 'enviar' | 'escribir' | 'google' | 'salida'
   /** qué se quiere leer */
   tema?: Tema
   /** lo que se va a crear o escribir, entero */
   accion?: Accion
+  /** lo que pregunta Google, con sus palabras. `mensaje` o `accion`: lo que se está por hacer */
+  google?: PideGoogle
   /** el mensaje entero, tal como se va a enviar */
   mensaje?: Mensaje
   /** ese mensaje no se envía: queda en los borradores */
@@ -287,6 +291,8 @@ export class PuenteServicios {
           return x
         }, false)
         if (si) await this.cuidar(app)
+        // para poder ofrecer borrarlo cuando la desconecte
+        if (si && cuenta.servicio === GOOGLE) anotarLectura(this.cuentas.raiz, { cuenta: cuenta.id, apodo: cuenta.apodo, app, conv: s.conv, agente: s.ia === 'claude' || s.ia === 'codex' ? s.ia : 'opencode' })
         return (leyo ||= si) && si
       },
       enviar: (mensaje) => siempre('enviar', { tipo: 'enviar', mensaje }, [...mensaje.para, ...mensaje.cc, ...mensaje.cco]),
@@ -296,6 +302,7 @@ export class PuenteServicios {
         return mensaje.cco.length || dudosas(van).length || nuevos.length ? siempre('borrador', { tipo: 'enviar', mensaje, borrador: true }, van) : true
       },
       escribir: (accion) => siempre('escribir', { tipo: 'escribir', accion }, accion.que === 'evento' ? accion.invitados : []),
+      google: (google, muestra) => siempre('google', { tipo: 'google', google, ...muestra }, []),
       sigue: () => this.cuentas.usadas(app)[cuenta.servicio]?.id === cuenta.id,
       dir: () => carpetaDe(this.cuentas.raiz, app),
       vio: (d) => this.conocer(`${app}/${cuenta.id}`, d),
@@ -321,7 +328,7 @@ export class PuenteServicios {
     if (c.servicio === GOOGLE) {
       // los permisos se miran cada vez: la persona los puede cambiar
       const permisos = () => this.cuentas.cuenta(c.id)?.google?.permisos ?? {}
-      return { ...base, herramientas: () => herramientasGoogle(permisos()), usar: usar((que, args, p) => usarGoogle(que, args, permisos(), c.apodo, this.cuentas.apiGoogle(c.id), p)) }
+      return { ...base, herramientas: () => herramientasGoogle(permisos()), usar: usar((que, args, p) => usarGoogle(que, args, permisos(), c.apodo, (aprobar) => this.cuentas.apiGoogle(c.id, aprobar), p)) }
     }
     return null
   }

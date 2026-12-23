@@ -21,9 +21,10 @@ interface Pendiente {
   herramienta: string
   motivo: string
   detalle: string
-  tipo?: 'leer' | 'enviar' | 'escribir' | 'salida'
+  tipo?: 'leer' | 'enviar' | 'escribir' | 'google' | 'salida'
   tema?: 'correo' | 'agenda' | 'drive' | 'planillas' | 'notion'
   accion?: Evento | Planilla
+  google?: { dice: string; pregunta: string }
   mensaje?: Mensaje
   borrador?: boolean
   sitio?: string
@@ -60,11 +61,11 @@ export function PermisosServicios() {
     void pedir('/servicios/permiso', { id: p.id, si }).finally(() => (setLista((l) => l.filter((x) => x.id !== p.id)), setEnviando(false)))
   }
   const escribe = p.tipo === 'escribir' ? p.accion : undefined
-  const titulo = p.tipo === 'leer' ? t(`cuentas.leer.${p.tema ?? 'correo'}`) : escribe ? t(escribe.que === 'evento' ? 'google.evento.titulo' : 'google.planilla.titulo') : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
+  const titulo = p.google ? t('google.aprobar.titulo') : p.tipo === 'leer' ? t(`cuentas.leer.${p.tema ?? 'correo'}`) : escribe ? t(escribe.que === 'evento' ? 'google.evento.titulo' : 'google.planilla.titulo') : p.tipo === 'enviar' ? t(p.borrador ? 'correo.permiso.borrador_titulo' : 'correo.permiso.enviar_titulo') : p.tipo === 'salida' ? t('correo.permiso.salida_titulo', { sitio: p.sitio ?? '' }) : t('pantalla-chat.permisos.titulo', { servicio: p.servicio })
   return (
-    <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' || escribe ? 'max-w-2xl' : 'max-w-lg'}>
+    <Dialog open onClose={() => responder(false)} title={titulo} className={p.tipo === 'enviar' || escribe || p.google ? 'max-w-2xl' : 'max-w-lg'}>
       <div key={p.id} className="space-y-4 px-6 pb-6">
-        {p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : escribe?.que === 'evento' ? <Evento app={p.app} cuenta={p.apodo} e={escribe} ojo={p.ojo ?? []} /> : escribe ? <Planilla app={p.app} cuenta={p.apodo} x={escribe} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
+        {p.google ? <DeGoogle p={p} g={p.google} /> : p.tipo === 'leer' ? <Leer p={p} /> : p.tipo === 'enviar' && p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : escribe?.que === 'evento' ? <Evento app={p.app} cuenta={p.apodo} e={escribe} ojo={p.ojo ?? []} /> : escribe ? <Planilla app={p.app} cuenta={p.apodo} x={escribe} /> : p.tipo === 'salida' ? <Salida p={p} /> : (
           <>
             <p>
               {t('pantalla-chat.permisos.en_tu_app')} <strong>{p.app}</strong>{t('pantalla-chat.permisos.con_la_cuenta')} <strong>{t('pantalla-chat.permisos.apodo', { apodo: p.apodo })}</strong>{t('pantalla-chat.permisos.quiere_hacer')} <strong>{p.herramienta}</strong>{t('pantalla-chat.permisos.esto', { motivo: p.motivo })}
@@ -81,7 +82,7 @@ export function PermisosServicios() {
         <p className="text-sm text-muted-foreground">{t('pantalla-chat.permisos.espera')}</p>
         <div className="flex flex-wrap justify-end gap-2">
           <Button size="md" disabled={quieta} onClick={() => responder(false)}>{t(p.borrador ? 'correo.permiso.borrador_no' : p.tipo === 'enviar' ? 'correo.permiso.enviar_no' : 'pantalla-chat.comun.no')}</Button>
-          <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.borrador ? 'correo.permiso.borrador_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : escribe ? (escribe.que === 'evento' ? (escribe.invitados.length ? 'google.evento.si_invita' : 'google.evento.si') : 'google.planilla.si') : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
+          <Button size="md" variant="primary" disabled={quieta} onClick={() => responder(true)}>{t(p.google ? 'google.aprobar.si' : p.tipo === 'leer' ? 'correo.permiso.leer_si' : p.borrador ? 'correo.permiso.borrador_si' : p.tipo === 'enviar' ? 'correo.permiso.enviar_si' : escribe ? (escribe.que === 'evento' ? (escribe.invitados.length ? 'google.evento.si_invita' : 'google.evento.si') : 'google.planilla.si') : p.tipo === 'salida' ? 'correo.permiso.salida_si' : 'pantalla-chat.permisos.permitir_esta_vez')}</Button>
         </div>
       </div>
     </Dialog>
@@ -95,7 +96,7 @@ function Leer({ p }: { p: Pendiente }) {
       <p>{t('correo.permiso.leer', { app: p.app, cuenta: p.apodo })}</p>
       {(p.gratis === 'si' || p.gratis === 'quizas') && <Dicho tono="aviso">{t(`correo.permiso.gratis_${p.gratis}`)}</Dicho>}
       <ul className="list-disc space-y-1.5 pl-5">
-        <li>{t(`cuentas.puede.${p.tema ?? 'correo'}`)}</li>
+        <li>{t(p.servicio === 'google' && p.tema === 'correo' ? 'google.puede_correo' : `cuentas.puede.${p.tema ?? 'correo'}`)}</li>
         <li>{t(p.servicio === 'correo' ? 'correo.permiso.leer_no_puede' : p.servicio === 'google' ? 'google.no_puede' : 'cuentas.no_borra')}</li>
         <li>{t('correo.permiso.leer_despues')}</li>
         <li>{t('correo.permiso.leer_ia')}</li>
@@ -174,6 +175,17 @@ function Evento({ app, cuenta, e, ojo }: { app: string; cuenta: string; e: Event
         {e.invitados.length > 0 && <Dato nombre={t('google.evento.invitados')}>{e.invitados.map((d) => <span key={d} className="block font-semibold">{d}</span>)}</Dato>}
       </dl>
       {e.descripcion && <Entero nombre={t('google.evento.descripcion', { n: e.descripcion.length })}>{e.descripcion}</Entero>}
+    </>
+  )
+}
+/** Lo que pregunta Google antes de hacerlo, con sus palabras y como texto simple; abajo, lo mismo que la persona ya vio. */
+function DeGoogle({ p, g }: { p: Pendiente; g: { dice: string; pregunta: string } }) {
+  const t = useT()
+  return (
+    <>
+      <p>{t('google.aprobar.explica', { cuenta: p.apodo })}</p>
+      <Entero nombre={t('google.aprobar.dice')}>{[g.dice, g.pregunta].filter(Boolean).join('\n\n')}</Entero>
+      {p.mensaje ? <Enviar app={p.app} m={p.mensaje} borrador={p.borrador} ojo={p.ojo ?? []} /> : p.accion?.que === 'evento' ? <Evento app={p.app} cuenta={p.apodo} e={p.accion} ojo={p.ojo ?? []} /> : p.accion ? <Planilla app={p.app} cuenta={p.apodo} x={p.accion} /> : null}
     </>
   )
 }

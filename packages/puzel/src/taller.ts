@@ -2410,7 +2410,7 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
     if (!igual(String(req.headers['x-puzel-llave'] ?? ''), llave)) return void json(401, { error: tr('taller.http.falta_llave') })
     ponerIdioma(req.headers['x-puzel-idioma'])
     const ruta = new URL(req.url ?? '/', 'http://x').pathname
-    if (/^\/servicios(\/|$)/.test(ruta)) return void import('./servicios-rutas').then(({ rutasServicios }) => rutasServicios(t.raiz, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
+    if (/^\/servicios(\/|$)/.test(ruta)) return void Promise.all([import('./servicios-rutas'), import('./chat')]).then(([{ rutasServicios }, { chatsDe }]) => rutasServicios(t.raiz, req, res, ruta, (...x) => chatsDe(t).borrarLeidas(...x))).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))
     // la Tienda de conexiones: catálogo y «Agregar a tu app» (conexiones-rutas.ts)
     if (/^\/conexiones(\/|$)/.test(ruta)) return void import('./conexiones-rutas').then(({ rutasConexiones }) => rutasConexiones((app) => t.ver(app).carpeta, req, res, ruta, (r) => cuerpo(r))).then((hecho) => hecho || json(404, { error: tr('taller.aviso.no_existe') }), () => json(500, { error: tr('taller.http.algo_fallo') }))
     if (/^\/apps\/[a-z0-9-]+\/notas(\/|$)/.test(ruta)) return void import('./notas').then(({ rutasNotas }) => rutasNotas(t, req, res, ruta)).catch(() => json(500, { error: tr('taller.http.algo_fallo') }))

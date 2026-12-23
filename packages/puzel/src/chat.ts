@@ -145,8 +145,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo 
   const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
   if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
   if (/(?:^|_)notion_[a-z0-9]+__[\w-]+$/.test(nombre.toLowerCase())) return { que: 'notion', x: '' }
-  const deGoogle = /(?:^|_)google_[a-z0-9]+__(correo_(?:buscar|leer|adjunto|borrador|enviar)|agenda_(?:ver|crear)|drive_(?:buscar|leer|guardar)|planilla_(?:leer|escribir))$/.exec(nombre.toLowerCase())?.[1]
-  if (deGoogle) return { que: deGoogle === 'correo_adjunto' ? 'correo_guardar_adjunto' : deGoogle, x: deGoogle === 'correo_borrador' ? paraQuien(e, dijo) : '' }
+  const deGoogle = /(?:^|_)google_[a-z0-9]+__(correo_(?:buscar|leer|borrador|enviar)|agenda_(?:ver|crear)|drive_(?:buscar|leer|guardar)|planilla_(?:leer|escribir))$/.exec(nombre.toLowerCase())?.[1]
+  if (deGoogle) return { que: deGoogle, x: deGoogle === 'correo_borrador' ? paraQuien(e, dijo) : '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -758,6 +758,23 @@ export class Chats {
     rmSync(join(this.dirChats(app), `${conv}.deshacer`), { recursive: true, force: true })
     this.memoria.delete(`${app}/${conv}`)
     return this.lista(app)
+  }
+  /**
+   * Borra estos chats y lo que guardaron estos asistentes sobre la app: ahí queda, junto con lo demás, lo que leyeron de una
+   * cuenta (lecturas.ts). Los otros chats se siguen viendo, pero el asistente parte sin recordarlos.
+   */
+  borrarLeidas(app: string, convs: string[], agentes: AgentName[]) {
+    if (this.ocupado(app)) throw new Aviso(tr('chat.borrar.primero_deten'))
+    this.cerrarVivo(app)
+    for (const id of convs) if (existsSync(join(this.t.raiz, '.puzel', 'chats', app, `${id}.json`))) this.borrar(app, id)
+    for (const a of agentes) rmSync(conversacionDe(this.t.raiz, app, a), { recursive: true, force: true })
+    if (!existsSync(join(this.t.raiz, '.puzel', 'chats', app))) return
+    for (const { id } of this.lista(app).conversaciones) {
+      const c = this.leer(app, id)
+      if (!c.sesion || !agentes.includes(c.agente) || esLocal(c.modelo)) continue
+      c.sesion = ''
+      this.guardar(app, c)
+    }
   }
   private permisos(p: unknown): Permisos {
     return p === 'preguntar' || p === 'todo' ? p : 'cambios'

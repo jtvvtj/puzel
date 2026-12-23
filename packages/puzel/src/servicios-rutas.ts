@@ -10,6 +10,7 @@
  *   POST /servicios/app                 {app, servicio, cuenta: id | 'ninguna' | null}
  *   GET  /servicios/correo              las cuentas personales (correo, Google, Notion), qué se permitió y qué apps usan cada una
  *   POST /servicios/google/conectar     {cliente: el JSON de Google, permisos: {correo?, agenda?, drive?, planillas?: leer | escribir}, de?} → {espera, url}
+ *   POST /servicios/google/borrar-leido {cuenta}: los chats que leyeron de un Google ya desconectado (lecturas.ts)
  *   POST /servicios/correo/conectar     {proveedor, direccion, secreto, usuario?, imap?, smtp?}: prueba y, si entra, guarda
  *   POST /servicios/correo/probar       {cuenta}
  *   POST /servicios/correo/quitar-marca {app}: la persona quita «aquí se leyó tu correo» (correo-leido.ts)
@@ -20,7 +21,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { appsQueLeyeron } from './correo-leido'
 import { puenteDe } from './puente-servicios'
-import { cuentasDe, PERSONALES } from './servicios-cuentas'
+import { borrarLoLeido, porBorrar } from './lecturas'
+import { cuentasDe, GOOGLE, PERSONALES } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 async function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -37,7 +39,8 @@ async function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
 }
 const texto = (x: unknown) => (typeof x === 'string' ? x : '')
 
-export async function rutasServicios(raiz: string, req: IncomingMessage, res: ServerResponse, ruta: string): Promise<void> {
+export async function rutasServicios(raiz: string, req: IncomingMessage, res: ServerResponse, ruta: string, borrar?: Parameters<typeof borrarLoLeido>[2]): Promise<void> {
+  const deGoogle = () => porBorrar(raiz, c.personales().flatMap((x) => (x.servicio === GOOGLE ? [x.id, x.apodo] : [])))
   const json = (s: number, x: unknown) => void res.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }).end(JSON.stringify(x))
   const c = cuentasDe(raiz)
   const p = puenteDe(raiz)
@@ -53,10 +56,16 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined))
     }
     if (POST && ruta === '/servicios/google/conectar') return json(200, await c.conectarGoogle(await leer(req)))
+    if (POST && ruta === '/servicios/google/borrar-leido') {
+      const cuenta = texto((await leer(req)).cuenta)
+      // solo lo de una que ya se desconectó
+      if (borrar && deGoogle().some((x) => x.cuenta === cuenta)) borrarLoLeido(raiz, cuenta, borrar)
+      return json(200, { porBorrar: deGoogle() })
+    }
     if (GET && ruta === '/servicios/espera') return json(200, c.espera(q.get('id') ?? ''))
     if (POST && ruta === '/servicios/desconectar') {
       const confirmado = await c.desconectar(texto((await leer(req)).cuenta))
-      return json(200, { cuentas: c.lista(), confirmado })
+      return json(200, { cuentas: c.lista(), confirmado, porBorrar: deGoogle() })
     }
     if (GET && ruta === '/servicios/app') {
       const app = q.get('app') ?? ''
@@ -68,7 +77,7 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       c.elegir(app, texto(x.servicio), x.cuenta === null ? null : texto(x.cuenta))
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
     }
-    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.personales(), leidas: appsQueLeyeron(raiz) })
+    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.personales(), leidas: appsQueLeyeron(raiz), porBorrar: deGoogle() })
     if (POST && ruta === '/servicios/correo/quitar-marca') {
       const app = texto((await leer(req)).app)
       if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) return json(400, { error: tr('servicios-gasto.cuentas.app_no_existe') })
