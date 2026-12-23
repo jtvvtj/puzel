@@ -1538,7 +1538,7 @@ export class Taller {
       borrarVersiones(this.raiz, id)
       quitar(this.raiz, id)
       olvidarApp(this.raiz, id)
-      quitarMarca(this.raiz, id)
+      // la marca de correo leído no se quita: los archivos siguen ahí (correo-leido.ts)
       const guarda = join(this.raiz, '.puzel')
       for (const f of [join(guarda, 'versiones', id), join(guarda, 'servicios', 'apps', `${id}.json`), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
