@@ -100,15 +100,16 @@ export function Dialog({ open, onClose, title, description, children, footer, si
         <div
           className={cn(
             'flex flex-col overflow-hidden bg-popover text-popover-foreground shadow-[0_10px_40px_rgb(0_0_0/0.35)]',
-            side === 'center' && 'mx-auto mt-[12vh] w-[calc(100vw-2rem)] max-w-md rounded-2xl',
-            side === 'top' && 'mx-auto mt-[10vh] w-[calc(100vw-2rem)] max-w-2xl rounded-2xl',
+            // con tope de alto: si no, una ficha larga se sale de la ventana y no se puede bajar
+            side === 'center' && 'mx-auto mt-[12vh] max-h-[82dvh] w-[calc(100vw-2rem)] max-w-md rounded-2xl',
+            side === 'top' && 'mx-auto mt-[10vh] max-h-[84dvh] w-[calc(100vw-2rem)] max-w-2xl rounded-2xl',
             (side === 'left' || side === 'right') && 'h-full w-[min(88vw,22rem)]',
             side === 'left' && 'rounded-r-2xl',
             side === 'right' && 'rounded-l-2xl',
             className,
           )}
         >
-          <div className={cn('flex items-start gap-3 px-5 pt-4 pb-3', hideTitle && 'sr-only')}>
+          <div className={cn('flex shrink-0 items-start gap-3 px-5 pt-4 pb-3', hideTitle && 'sr-only')}>
             <div className="min-w-0 flex-1">
               <h2 id={titleId} className="text-base font-semibold tracking-tight">
                 {title}
@@ -124,7 +125,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
             </Button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
-          {footer && <div className="flex items-center justify-end gap-2 bg-muted/60 px-5 py-3">{footer}</div>}
+          {footer && <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 bg-muted/60 px-5 py-3">{footer}</div>}
         </div>
       )}
     </dialog>

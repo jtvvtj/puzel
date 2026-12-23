@@ -5,7 +5,7 @@
  * «Agregar a tu app» copia el adaptador a la app abierta (POST /conexiones/agregar; formato en docs/adaptadores.md).
  */
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { type ReactNode, useMemo, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, Search } from '@/components/icons'
 import { Dicho, entrada, Espera, Etiqueta, Hoja, useMiApp } from '@/components/piezas-ui'
 import { Selector } from '@/components/Selector'
@@ -247,10 +247,31 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
       (e) => (setMal(textoDe(e)), setYendo('')),
     )
   }
+  const cuerpo = useRef<HTMLDivElement>(null)
+  const respuesta = useRef<HTMLDivElement>(null)
+  // al pasar de una ficha a otra se parte desde arriba, y al agregar se muestra el resultado, que queda al final
+  useEffect(() => cuerpo.current?.parentElement?.scrollTo(0, 0), [c?.id])
+  useEffect(() => {
+    if (mal || listo) respuesta.current?.scrollIntoView({ block: 'nearest' })
+  }, [mal, listo])
+  const pie = c && (c.docs || c.adaptador) && (
+    <>
+      {c.docs && (
+        <Button size="md" variant={c.adaptador ? 'ghost' : 'primary'} onClick={() => abrirEnlace(c.docs!)}>
+          {c.adaptador ? t('tienda.docs_oficial') : t('tienda.ver_guia')} <ArrowUpRight />
+        </Button>
+      )}
+      {c.adaptador && (app ? (
+        <Button size="md" variant="primary" disabled={!!yendo} onClick={() => agregar(c.id)}>{yendo === c.id ? t('tienda.agregando') : t('tienda.agregar_a', { nombre: app.nombre })}</Button>
+      ) : (
+        <span className="text-sm text-muted-foreground">{t('tienda.sin_app')}</span>
+      ))}
+    </>
+  )
   return (
-    <Dialog open={!!c} onClose={() => (setMal(''), alCerrar())} title={c?.nombre ?? ''} className="max-w-2xl">
+    <Dialog open={!!c} onClose={() => (setMal(''), alCerrar())} title={c?.nombre ?? ''} className="max-w-2xl" footer={pie || undefined}>
       {c && (
-        <div className="space-y-5 px-6 pb-6">
+        <div ref={cuerpo} className="space-y-5 px-6 pb-6">
           <div className="flex items-start gap-3">
             <IconoConexion c={c} tam="lg" />
             <div className="min-w-0 space-y-2">
@@ -282,20 +303,12 @@ function Detalle({ c, todas, alAbrir, alCerrar }: { c: Conexion | null; todas: C
             </Parte>
           )}
           {c.verificado !== 'si' && <p className="text-sm text-muted-foreground">{t('tienda.detalle.sin_confirmar')}</p>}
-          {mal && <Dicho>{mal}</Dicho>}
-          {listo && <Listo r={listo} />}
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            {c.docs && (
-              <Button size="md" variant={c.adaptador ? 'ghost' : 'primary'} onClick={() => abrirEnlace(c.docs!)}>
-                {c.adaptador ? t('tienda.docs_oficial') : t('tienda.ver_guia')} <ArrowUpRight />
-              </Button>
-            )}
-            {c.adaptador && (app ? (
-              <Button size="md" variant="primary" disabled={!!yendo} onClick={() => agregar(c.id)}>{yendo === c.id ? t('tienda.agregando') : t('tienda.agregar_a', { nombre: app.nombre })}</Button>
-            ) : (
-              <span className="text-sm text-muted-foreground">{t('tienda.sin_app')}</span>
-            ))}
-          </div>
+          {(mal || listo) && (
+            <div ref={respuesta} className="space-y-5">
+              {mal && <Dicho>{mal}</Dicho>}
+              {listo && <Listo r={listo} />}
+            </div>
+          )}
         </div>
       )}
     </Dialog>

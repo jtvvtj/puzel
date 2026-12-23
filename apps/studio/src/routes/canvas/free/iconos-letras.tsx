@@ -82,7 +82,7 @@ function ProbarEnTuAppDe() {
   return (
     <>
       <button type="button" onClick={() => setAbierto(true)} className="self-start text-[12px] font-medium text-enlace hover:underline">{t('pantalla-lienzo.iconos.probar_app')}</button>
-      <Dialog open={abierto} onClose={() => setAbierto(false)} title={t('pantalla-lienzo.iconos.probar_titulo', { nombre: app.nombre })} className="!mt-[4vh] h-[90vh] !max-w-[1280px]">
+      <Dialog open={abierto} onClose={() => setAbierto(false)} title={t('pantalla-lienzo.iconos.probar_titulo', { nombre: app.nombre })} className="!mt-[4vh] h-[90vh] !max-h-[92dvh] !max-w-[1280px]">
         <div className="h-full">
           <Suspense fallback={<Espera />}>
             <LetrasEnMiApp />
