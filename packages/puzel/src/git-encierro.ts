@@ -49,7 +49,7 @@ function buscar(raiz: string, o: Busca, paquetes: boolean): string[] {
       continue
     }
     const hay = new Set(xs.map((x) => x.name))
-    if (d && hay.has('HEAD') && hay.has('objects') && hay.has('refs')) r.push(d.slice(0, -1))
+    if (d && hay.has('HEAD') && (hay.has('commondir') || (hay.has('objects') && hay.has('refs')))) r.push(d.slice(0, -1))
     for (const x of xs) {
       const rel = `${d}${x.name}`
       if (x.name === '.git') r.push(rel)
@@ -60,7 +60,10 @@ function buscar(raiz: string, o: Busca, paquetes: boolean): string[] {
 }
 /** Las subcarpetas que el índice de un repositorio da por repositorios: Git entra solo a esas. null: no se pudo leer. */
 function enlazados(git: string): string[] | null {
-  if (!estado(`${git}/index`)) return []
+  const s = estado(`${git}/index`)
+  if (!s) return []
+  // una tubería en su lugar dejaría a Puzel esperando para siempre
+  if (!s.isFile() || s.size > 256_000_000) return null
   // se lee desde un repositorio vacío: la configuración de la app no se usa
   const vacio = mkdtempSync(join(tmpdir(), 'puzel-git-'))
   try {
@@ -228,16 +231,14 @@ function porTurno<T>(c: string, hacer: () => T): T {
 const soloIguales = (a: [string, string][], b: [string, string][]) => a.filter(([x, t]) => b.some(([y, u]) => x === y && t === u))
 
 /**
- * Revisa todo lo que no estaba, menos lo que cuidan las que siguen trabajando (`ajenos`). Si algo no se puede arreglar,
- * arregla lo demás y falla: la nota queda y no se vuelve a empezar así.
+ * Revisa todo lo que no estaba, con todas las IA ya cerradas: una que siga viva podría cambiar una carpeta por un enlace
+ * a la mitad. Si algo no se puede arreglar, arregla lo demás y falla: la nota queda y no se vuelve a empezar así.
  */
-function revisar(raiz: string, antes: [string, string][], ajenos: [string, string][] = []): string[] {
+function revisar(raiz: string, antes: [string, string][]): string[] {
   const conocidos = new Map(antes)
-  const deOtras = new Map(ajenos)
   const o: Busca = { abre: true, mal: false }
   const sanados: string[] = []
   for (const [x, t] of repos(raiz, o)) {
-    if (deOtras.get(x) === t) continue
     try {
       const nuevo = conocidos.get(x) !== t
       if (nuevo ? sanar(`${raiz}/${x}`) : t.startsWith('carpeta') && (quitarDesvio(`${raiz}/${x}`, (f) => (renameSync(B(f), B(`${f}.retirado-${Date.now()}-${++cuenta}`)), sanados.push(texto(x)))), false)) sanados.push(texto(x))
@@ -280,6 +281,7 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
     // uno que manda a otra carpeta de la misma app: ahí la IA sí puede escribir (los de .git/modules ya van protegidos)
     const seDesvia = (x: string, t: string) => {
       if (t.startsWith('carpeta')) return false
+      if (t.startsWith('archivo') && !estado(`${raiz}/${x}`)?.isFile()) return true
       try {
         const a = t.startsWith('enlace') ? '.git' : (/^gitdir: (.+)$/m.exec(readFileSync(B(`${raiz}/${x}`), 'latin1'))?.[1] ?? '')
         if (!a) return true
@@ -303,10 +305,9 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
       return porTurno(c, () => {
         const n = leer(mia)
         const otras = notas().filter((x) => x.f !== mia && x.n && vive(x.n.quien))
-        // lo que las otras tienen protegido no se toca ahora: les queda anotado para el final, si a esta le faltaba
-        const suyos = otras.flatMap((x) => x.n!.antes)
+        // si otra sigue trabajando, revisa ella al final: le queda anotado lo que a esta le faltaba
         for (const x of otras) writeFileSync(x.f, JSON.stringify({ ...x.n!, antes: soloIguales(x.n!.antes, n?.antes ?? []) }))
-        const sanados = existsSync(dir) ? revisar(raiz, n?.antes ?? [], suyos) : []
+        const sanados = !otras.length && existsSync(dir) ? revisar(raiz, n?.antes ?? []) : []
         rmSync(mia, { force: true })
         return sanados
       })
