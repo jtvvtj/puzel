@@ -137,11 +137,11 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   let cerrarExtra = () => {}
   let git: ReturnType<typeof cuidarGit> | null = null
   const limpiar = () => {
-    cerrarExtra()
-    red.cerrar()
-    rmSync(casa, { recursive: true, force: true })
-    casas.delete(casa)
-    git?.soltar()
+    // cada paso por su cuenta: que uno falle no deja sin hacer los demás
+    for (const paso of [() => git?.soltar(), () => cerrarExtra(), () => red.cerrar(), () => (rmSync(casa, { recursive: true, force: true }), casas.delete(casa))])
+      try {
+        paso()
+      } catch {}
   }
   try {
     if (!o.soloLeer) git = cuidarGit(dir)

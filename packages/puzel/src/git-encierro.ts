@@ -23,24 +23,37 @@ const estado = (f: string) => lstatSync(B(f), { throwIfNoEntry: false })
 const raizDe = (dir: string) => crudo(realpathSync(dir))
 const hijos = (f: string) => readdirSync(B(f), { encoding: 'latin1' as BufferEncoding })
 
-/** Todos los .git de la carpeta, sin seguir enlaces. `abre`: a las carpetas que no se dejan leer se les da permiso. */
-function buscar(raiz: string, o: { abre: boolean; paquetes: boolean }): string[] {
+interface Busca { abre: boolean; /** algo no se pudo mirar */ mal: boolean }
+/**
+ * Todos los .git de la carpeta, sin seguir enlaces, y las carpetas que son un repositorio aunque no se llamen así. `abre`:
+ * a las que no se dejan leer se les da permiso; si ni así, se anota y se sigue con las demás.
+ */
+function buscar(raiz: string, o: Busca, paquetes: boolean): string[] {
   const r: string[] = []
   const quedan = ['']
+  const lista = (d: string) => readdirSync(B(`${raiz}/${d}`), { encoding: 'latin1' as BufferEncoding, withFileTypes: true })
   while (quedan.length) {
     const d = quedan.pop()!
-    let xs
+    let xs: ReturnType<typeof lista>
     try {
-      xs = readdirSync(B(`${raiz}/${d}`), { encoding: 'latin1' as BufferEncoding, withFileTypes: true })
+      try {
+        xs = lista(d)
+      } catch (e) {
+        if (!o.abre) throw e
+        chmodSync(B(`${raiz}/${d}`), 0o755)
+        xs = lista(d)
+      }
     } catch (e) {
       if (!o.abre) throw e
-      chmodSync(B(`${raiz}/${d}`), 0o755)
-      xs = readdirSync(B(`${raiz}/${d}`), { encoding: 'latin1' as BufferEncoding, withFileTypes: true })
+      o.mal = true
+      continue
     }
+    const hay = new Set(xs.map((x) => x.name))
+    if (d && hay.has('HEAD') && hay.has('objects') && hay.has('refs')) r.push(d.slice(0, -1))
     for (const x of xs) {
       const rel = `${d}${x.name}`
       if (x.name === '.git') r.push(rel)
-      else if (x.isDirectory() && (o.paquetes || x.name !== 'node_modules')) quedan.push(`${rel}/`)
+      else if (x.isDirectory() && (paquetes || x.name !== 'node_modules')) quedan.push(`${rel}/`)
     }
   }
   return r
@@ -53,31 +66,39 @@ function enlazados(git: string): string[] | null {
   try {
     for (const x of ['objects', 'refs']) mkdirSync(join(vacio, x))
     writeFileSync(join(vacio, 'HEAD'), 'ref: refs/heads/x\n')
-    const h = spawnSync('git', ['ls-files', '-s', '-z'], { encoding: 'latin1', timeout: 60_000, maxBuffer: 256_000_000, env: { PATH: process.env.PATH, GIT_DIR: vacio, GIT_INDEX_FILE: texto(`${git}/index`), GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' } })
+    writeFileSync(join(vacio, 'index'), readFileSync(B(`${git}/index`)))
+    const h = spawnSync('git', ['ls-files', '-s', '-z'], { encoding: 'latin1', timeout: 60_000, maxBuffer: 256_000_000, env: { PATH: process.env.PATH, GIT_DIR: vacio, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: '/dev/null' } })
     if (h.status !== 0) return null
     return h.stdout.split('\0').filter((l) => l.startsWith('160000 ')).map((l) => l.slice(l.indexOf('\t') + 1))
+  } catch {
+    return null
   } finally {
     rmSync(vacio, { recursive: true, force: true })
   }
 }
 /** Cada .git con qué es: si cambia, es otro. (Una carpeta o un archivo protegidos no se pueden borrar: su número no se repite.) */
 type Repos = Map<string, string>
-function repos(raiz: string, abre: boolean): Repos {
+function repos(raiz: string, o: Busca): Repos {
   const r: Repos = new Map()
   let paquetes = false
-  let quedan = buscar(raiz, { abre, paquetes })
+  const quedan = buscar(raiz, o, paquetes)
   while (quedan.length) {
     const x = quedan.pop()!
     if (r.has(x)) continue
-    const s = estado(`${raiz}/${x}`)
-    if (!s) continue
-    r.set(x, s.isDirectory() ? `carpeta:${s.ino}` : s.isSymbolicLink() ? `enlace:${readlinkSync(B(`${raiz}/${x}`), 'latin1' as BufferEncoding)}` : `archivo:${s.ino}`)
-    if (!s.isDirectory()) continue
-    if (abre) chmodSync(B(`${raiz}/${x}`), 0o755)
-    const suyos = enlazados(`${raiz}/${x}`)
-    if (suyos) quedan.push(...suyos.filter((y) => adentro(raiz, x.slice(0, -4) + y)).map((y) => `${x.slice(0, -4)}${y}/.git`))
-    else if (!abre) throw new Error('índice')
-    else if (!paquetes) quedan.push(...buscar(raiz, { abre, paquetes: (paquetes = true) }))
+    try {
+      const s = estado(`${raiz}/${x}`)
+      if (!s) continue
+      r.set(x, s.isDirectory() ? `carpeta:${s.ino}` : s.isSymbolicLink() ? `enlace:${readlinkSync(B(`${raiz}/${x}`), 'latin1' as BufferEncoding)}` : `archivo:${s.ino}`)
+      if (!s.isDirectory() || !/(^|\/)\.git$/.test(x)) continue
+      if (o.abre) chmodSync(B(`${raiz}/${x}`), 0o755)
+      const suyos = enlazados(`${raiz}/${x}`)
+      if (suyos) quedan.push(...suyos.filter((y) => adentro(raiz, x.slice(0, -4) + y)).map((y) => `${x.slice(0, -4)}${y}/.git`))
+      else if (!o.abre) throw new Error('índice')
+      else if (!paquetes) quedan.push(...buscar(raiz, o, (paquetes = true)))
+    } catch (e) {
+      if (!o.abre) throw e
+      o.mal = true
+    }
   }
   return r
 }
@@ -206,20 +227,25 @@ function porTurno<T>(c: string, hacer: () => T): T {
 }
 const soloIguales = (a: [string, string][], b: [string, string][]) => a.filter(([x, t]) => b.some(([y, u]) => x === y && t === u))
 
-/** Revisa todo lo que no estaba. Si algo no se puede arreglar, falla: la nota queda y no se vuelve a empezar así. */
-function revisar(raiz: string, antes: [string, string][]): string[] {
+/**
+ * Revisa todo lo que no estaba, menos lo que cuidan las que siguen trabajando (`ajenos`). Si algo no se puede arreglar,
+ * arregla lo demás y falla: la nota queda y no se vuelve a empezar así.
+ */
+function revisar(raiz: string, antes: [string, string][], ajenos: [string, string][] = []): string[] {
   const conocidos = new Map(antes)
+  const deOtras = new Map(ajenos)
+  const o: Busca = { abre: true, mal: false }
   const sanados: string[] = []
-  let mal = false
-  for (const [x, t] of repos(raiz, true)) {
+  for (const [x, t] of repos(raiz, o)) {
+    if (deOtras.get(x) === t) continue
     try {
       const nuevo = conocidos.get(x) !== t
       if (nuevo ? sanar(`${raiz}/${x}`) : t.startsWith('carpeta') && (quitarDesvio(`${raiz}/${x}`, (f) => (renameSync(B(f), B(`${f}.retirado-${Date.now()}-${++cuenta}`)), sanados.push(texto(x)))), false)) sanados.push(texto(x))
     } catch {
-      mal = true
+      o.mal = true
     }
   }
-  if (mal) throw new Error(tr('motor-barrido.encierro.git_raro'))
+  if (o.mal) throw new Error(tr('motor-barrido.encierro.git_raro'))
   return sanados
 }
 
@@ -246,7 +272,7 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
     }
     let antes: [string, string][]
     try {
-      antes = [...repos(raiz, false)]
+      antes = [...repos(raiz, { abre: false, mal: false })]
     } catch {
       throw raro()
     }
@@ -277,9 +303,10 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
       return porTurno(c, () => {
         const n = leer(mia)
         const otras = notas().filter((x) => x.f !== mia && x.n && vive(x.n.quien))
-        let sanados: string[] = []
-        if (otras.length) for (const o of otras) writeFileSync(o.f, JSON.stringify({ ...o.n!, antes: soloIguales(o.n!.antes, n?.antes ?? []) }))
-        else if (existsSync(dir)) sanados = revisar(raiz, n?.antes ?? [])
+        // lo que las otras tienen protegido no se toca ahora: les queda anotado para el final, si a esta le faltaba
+        const suyos = otras.flatMap((x) => x.n!.antes)
+        for (const x of otras) writeFileSync(x.f, JSON.stringify({ ...x.n!, antes: soloIguales(x.n!.antes, n?.antes ?? []) }))
+        const sanados = existsSync(dir) ? revisar(raiz, n?.antes ?? [], suyos) : []
         rmSync(mia, { force: true })
         return sanados
       })

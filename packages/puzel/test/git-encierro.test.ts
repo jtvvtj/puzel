@@ -123,7 +123,10 @@ it('nombres raros, carpetas cerradas y repositorios dentro de repositorios tambi
   mkdirSync(join(d, 'uno', 'node_modules'))
   malo('uno/node_modules/dos')
   git(join(d, 'uno'), 'update-index', '--add', '--cacheinfo', `160000,${'1'.repeat(40)},node_modules/dos`)
-  expect(c.soltar().length).toBe(4)
+  // uno que no se llama .git, pero lo es
+  git(d, 'init', '-q', '--bare', 'pelado')
+  writeFileSync(join(d, 'pelado', 'hooks', 'post-checkout'), 'x')
+  expect(c.soltar().length).toBe(5)
 })
 it('con dos a la vez, revisa la última, contra lo que había antes de las dos', () => {
   const d = app()
@@ -132,7 +135,11 @@ it('con dos a la vez, revisa la última, contra lo que había antes de las dos',
   writeFileSync(join(d, '.git', 'hooks', 'pre-commit'), 'x')
   const b = cuidarGit(d)
   expect(b.gits).toEqual(['.git'])
-  expect(a.soltar()).toEqual([])
+  // lo que solo hizo la primera se revisa enseguida; lo que la otra tiene protegido, al final
+  mkdirSync(join(d, 'solo-a'))
+  git(join(d, 'solo-a'), 'init', '-q')
+  writeFileSync(join(d, 'solo-a', '.git', 'hooks', 'pre-commit'), 'x')
+  expect(a.soltar()).toEqual(['solo-a/.git'])
   expect(existsSync(join(d, '.git', 'hooks', 'pre-commit'))).toBe(true)
   expect(b.soltar()).toEqual(['.git'])
   expect(existsSync(join(d, '.git', 'hooks'))).toBe(false)
