@@ -18,9 +18,7 @@ beforeAll(() => {
 const fs = require('node:fs'), rl = require('node:readline')
 fs.appendFileSync(${JSON.stringify(registro)}, 'claude ' + process.argv.slice(2).join(' ') + '\\n')
 const out = (o) => process.stdout.write(JSON.stringify(o) + '\\n')
-const siempre = process.argv.includes('default')
-// como el de verdad: con las reglas de Puzel pregunta por los ocultos aunque esté en acceptEdits
-const ocultos = process.argv.includes('--settings') && process.argv[process.argv.indexOf('--settings') + 1].includes('Edit(.*)')
+const pide = process.argv.includes('default')
 let total = 0, n = 0, espera = null
 const ses = process.argv.includes('--resume') ? process.argv[process.argv.indexOf('--resume') + 1] : 'ses-claude-1'
 rl.createInterface({ input: process.stdin }).on('line', (l) => {
@@ -35,7 +33,6 @@ rl.createInterface({ input: process.stdin }).on('line', (l) => {
   out({ type: 'stream_event', event: { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'mundo' } } })
   out({ type: 'assistant', message: { id: 'm' + n, content: [{ type: 'text', text: 'Hola mundo' }] } })
   const cual = /toca:(\\S+)/.exec(JSON.stringify(e.message.content).replace(/"/g, ' '))?.[1] ?? 'src/page.tsx'
-  const pide = siempre || (ocultos && cual.split('/').some((x) => x.startsWith('.')))
   const f = process.cwd() + '/' + cual
   const input = { file_path: f, old_string: 'viejo', new_string: 'nuevo' }
   out({ type: 'assistant', message: { id: 'h' + n, content: [{ type: 'tool_use', id: 't' + n, name: 'Edit', input }] } })
@@ -146,7 +143,7 @@ it('Claude Code: texto en vivo, pasos, cambio con diff, costo por mensaje, segui
   expect(ganchos).toEqual(['antes velas', 'despues velas src/page.tsx 0.01', 'antes velas', 'despues velas src/page.tsx 0.01'])
   const log = readFileSync(registro, 'utf8')
   expect(log).toContain('--permission-prompt-tool stdio')
-  expect(log).toContain('acceptEdits')
+  expect(log).toContain('--permission-mode default')
 
   // deshacer el último cambio; el primero ya no se puede (el archivo cambió después)
   const cambios = c.ver('velas', conv.id).eventos.filter((e): e is Extract<Evento, { tipo: 'cambio' }> => e.tipo === 'cambio')

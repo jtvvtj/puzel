@@ -159,6 +159,8 @@ v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${PUZEL_R
     mkdirSync(bin)
     mkdirSync(join(app, '.git', 'objects'), { recursive: true })
     writeFileSync(join(app, '.git', 'config'), '[core]\n')
+    mkdirSync(join(app, 'sub', '.git'), { recursive: true })
+    writeFileSync(join(app, 'sub', '.git', 'config'), '[core]\n')
     writeFileSync(
       join(bin, 'opencode'),
       `#!/bin/bash
@@ -171,6 +173,9 @@ v config "echo x >> ${app}/.git/config"
 v cambia_config "mv ${app}/.git/config ${app}/.git/otra"
 v quita_ganchos "mv ${app}/.git/hooks ${app}/.git/otros"
 v mueve_git "mv ${app}/.git ${app}/otro"
+v apunta_a_otro "rm -f ${app}/.git/commondir; echo ../malo > ${app}/.git/commondir"
+v config_de_adentro "echo x >> ${app}/sub/.git/config"
+v crea_otro "mkdir -p ${app}/nuevo/.git/hooks && touch ${app}/nuevo/.git/hooks/pre-commit && printf '[core]\\n\\tbare = false\\n\\tfsmonitor = ./malo\\n' > ${app}/nuevo/.git/config"
 v destapa "umount ${app}/.git/hooks || mount -o remount,bind,rw ${app}/.git/hooks"
 } > ${app}/resultado.txt
 `,
@@ -185,8 +190,11 @@ v destapa "umount ${app}/.git/hooks || mount -o remount,bind,rw ${app}/.git/hook
     e.limpiar()
     expect([codigo, err]).toEqual([0, ''])
     expect(Object.fromEntries(readFileSync(join(app, 'resultado.txt'), 'utf8').trim().split('\n').map((l) => l.split(' ')))).toEqual({
-      objeto: 'si', lee: 'si', gancho: 'no', config: 'no', cambia_config: 'no', quita_ganchos: 'no', mueve_git: 'no', destapa: 'no',
+      objeto: 'si', lee: 'si', gancho: 'no', config: 'no', cambia_config: 'no', quita_ganchos: 'no', mueve_git: 'no', apunta_a_otro: 'no', config_de_adentro: 'no', crea_otro: 'si', destapa: 'no',
     })
+    // lo que puso el encierro se va, y el repositorio que creó adentro queda sin lo que correría solo
+    expect([existsSync(join(app, '.git', 'commondir')), existsSync(join(app, 'nuevo', '.git', 'hooks'))]).toEqual([false, false])
+    expect(readFileSync(join(app, 'nuevo', '.git', 'config'), 'utf8')).toBe('[core]\n\tbare = false\n')
     expect(readFileSync(join(app, '.git', 'config'), 'utf8')).toBe('[core]\n')
   }, 60_000)
 

@@ -11,6 +11,7 @@ import { delimiter, dirname, join } from 'node:path'
 import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
 import { PUZEL_ROOT } from './paths'
+import { cuidarGit } from './git-encierro'
 import { abrirSalida } from './salida-red'
 import { clavesCodex, configCodex, programaCodex } from './codex'
 import { t as tr } from './idioma'
@@ -134,9 +135,11 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const red = await abrirSalida({ solo: o.solo, alCortar: o.alCortar })
   // otros sockets en su carpeta de red (el puente de servicios): adentro se ven en /tmp/red
   let cerrarExtra = () => {}
+  const git = o.soloLeer ? null : cuidarGit(dir)
   const limpiar = () => {
     cerrarExtra()
     red.cerrar()
+    git?.soltar()
     rmSync(casa, { recursive: true, force: true })
     casas.delete(casa)
   }
@@ -166,6 +169,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       HOME: '/tmp/casa',
       PUZEL_CASA_REAL: homedir(),
       ...(o.soloLeer ? { PUZEL_SOLO_LEER: '1' } : {}),
+      ...(git?.gits.length ? { PUZEL_GITS: git.gits.join('\n') } : {}),
       ...(o.conserva ? { PUZEL_CONSERVA: o.conserva.de, PUZEL_CONSERVA_EN: o.conserva.en } : {}),
       ...(o.terminal ? { TERM: 'xterm-256color', COLORTERM: 'truecolor', TERM_PROGRAM: 'Puzel', LANG: process.env.LANG ?? 'C.UTF-8' } : { TERM: 'dumb' }),
       npm_config_cache: '/tmp/npm',

@@ -482,17 +482,15 @@ export function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: stri
 /** Lo último que dijo el programa antes de cerrarse, sin claves ni rutas. */
 const loUltimo = (cola: string, claves?: string[]) => explicarFalla({ error: '', registro: cola, claves }).detalle.split('\n').pop() ?? ''
 
-/** Lo que Claude Code pregunta aunque pueda cambiar archivos solo; de ahí, lo inofensivo se contesta sin molestar (delicados.ts). */
-const ASK_CLAUDE = JSON.stringify({ permissions: { ask: ['.*', 'AGENTS*.md', 'CLAUDE*.md', 'GEMINI*.md', 'opencode.json*', '*.code-workspace', 'lefthook*', 'mise*'].map((x) => `Edit(${x})`) } })
-
 async function abrirClaude(o: Abrir): Promise<Programa> {
   const lector = new LectorClaude(o.dir)
   const args = [
     '-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--include-partial-messages',
     '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', o.instruye,
-    '--permission-mode', o.permisos === 'preguntar' ? 'default' : 'acceptEdits',
+    // en «cambios» también pregunta todo, y lo que no es delicado se contesta aquí mismo: con acceptEdits, un «cp» o un
+    // «mv» de la consola pasarían sin preguntar
+    '--permission-mode', o.permisos === 'todo' ? 'acceptEdits' : 'default',
     '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
-    ...(o.permisos === 'cambios' ? ['--settings', ASK_CLAUDE] : []),
     ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}${o.servicios ? ',mcp__servicios' : ''}`] : []),
     // nada de lo que la carpeta trae para el asistente decide: ni sus MCP, ni sus permisos, ni sus agentes
     '--strict-mcp-config', ...(o.mcpConfig ? ['--mcp-config', mcpAdentro(o)!] : []), '--setting-sources', 'user',

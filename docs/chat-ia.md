@@ -42,7 +42,9 @@ Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una c
 
 ## Archivos que siempre se preguntan
 
-En «Pregunta antes de correr comandos», los cambios normales se hacen sin preguntar. Los ocultos y los que leen las IA (`AGENTS.md`, `CLAUDE.md`, `opencode.json`…) sí se preguntan, igual para las tres: la regla está en `packages/puzel/src/delicados.ts`. Además, en el encierro `.git/hooks`, `.git/config`, `.git/modules` y `.git/worktrees` son solo para leer, y `.git` no se puede mover: Git corre lo que hay ahí en la terminal de la persona, ya fuera del encierro. Por eso, adentro no se puede cambiar la configuración del repositorio.
+En «Pregunta antes de correr comandos», los cambios normales se hacen sin preguntar. Los ocultos y los que leen las IA (`AGENTS.md`, `CLAUDE.md`, `opencode.json`…) sí se preguntan, igual para las tres: la regla está en `packages/puzel/src/delicados.ts`. Con Claude Code y OpenCode, Puzel contesta solo los cambios normales; un comando de la consola siempre se pregunta.
+
+Git corre lo que hay en `.git/hooks` y `.git/config` en la terminal de la persona, ya fuera del encierro. Por eso, adentro son solo para leer, en la app y en los repositorios que tenga dentro, y `.git` no se puede mover ni apuntar a otra parte. A un repositorio que la IA cree, al terminar se le quita lo que correría solo: queda al lado, con «retirado» en el nombre (`packages/puzel/src/git-encierro.ts`). Un efecto: adentro no se puede cambiar la configuración del repositorio.
 
 ## Cómo quedó en Puzel
 
