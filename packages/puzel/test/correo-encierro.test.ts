@@ -1,5 +1,5 @@
 /** Un asistente de mentira, encerrado de verdad, en una app que puede leer el correo: qué recibe y qué alcanza. */
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
@@ -91,6 +91,22 @@ describe.skipIf(!puedeEncerrar())('una app que puede leer el correo', () => {
       puenteDe(raiz).cerrar()
     }
   }, 60_000)
+
+  it('si no puede quedar atento a la marca, no abre a la IA y no deja nada', async () => {
+    // una ruta así de larga no admite sockets
+    const raiz = join(tmp, 'x'.repeat(120))
+    const d = join(raiz, 'mia')
+    mkdirSync(d, { recursive: true })
+    const suyo = join(tmp, 'temporal')
+    mkdirSync(suyo)
+    vi.stubEnv('TMPDIR', suyo)
+    try {
+      await expect(encerrarAgente(d, 'claude', 'haiku', [], { app: { raiz, id: 'mia' } })).rejects.toThrow(/no abrió esta app/)
+      expect(readdirSync(suyo)).toEqual([])
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
 
   it('sin correo todo sigue igual', async () => {
     const { visto, t } = taller('sin-correo', false)
