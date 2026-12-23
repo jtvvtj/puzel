@@ -97,6 +97,10 @@ describe('lo que ve la IA', () => {
   })
   it('tapa valores escritos, no código que se llama parecido', () => {
     expect(sinClaves("const clave = `${Date.now()}.jpg`")).toContain('Date.now()')
+    // el nombre en un renglón y el valor en otro: Terraform, JSON y YAML
+    for (const x of ['variable "db_password" {\n  type    = string\n  default = "hunter2"\n}', '{\n "value": "hunter2",\n "name": "DB_PASSWORD"\n}', '- Name: API_TOKEN\n  Value: hunter2', '[{ "name": "DB_PASS", "value": "hunter2" }]']) expect(sinClaves(x)).not.toContain('hunter2')
+    expect(sinClaves('- Name: API_TOKEN\n  Value: !Ref Token\n')).toContain('!Ref Token')
+    expect(sinClaves('variable "region" {\n  default = "us-east-1"\n}')).toContain('us-east-1')
     expect(sinClaves('db_pass = "secreto1"\nmulti_az = false')).toBe('db_pass = "•••"\nmulti_az = false')
   })
   it('la rápida no tiene internet; las demás abren páginas (el proxy deja solo AWS); nadie tiene terminal', () => {

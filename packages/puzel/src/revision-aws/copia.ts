@@ -15,15 +15,26 @@ const masClaves = (s: string) =>
     // un texto largo al azar entre comillas (las claves secretas de AWS tienen 40 letras)
     .replace(/(["'`])([A-Za-z0-9/+=_-]{32,})\1/g, (todo, c: string, x: string) => (/\d/.test(x) && /[a-z]/.test(x) && /[A-Z]/.test(x) ? `${c}${TAPADO}${c}` : todo))
 
+// Terraform, CloudFormation y ECS escriben el nombre y el valor aparte: variable "db_password" { default = "…" },
+// { "name": "DB_PASSWORD", "value": "…" }. Si cerca hay un nombre de clave, el valor se tapa, aunque alguno sobre.
+const NOMBRE = /pass|secret|token|clave|contrasena|credential|api_?key|access_?key|private_?key|connection_?string|database_?url/i
+const VALOR = /((?:^|[\s{,"'-])(?:default|default_?value|parameter_?value|value|valor)["']?\s{0,20}[:=]\s{0,20})("[^"\n]{1,2000}"|'[^'\n]{1,2000}'|[^\s"'{[,}][^\s,}]{0,2000})/gi
+const valoresAparte = (ls: string[]) =>
+  ls.map((l, i) => {
+    if (l.length > 4000 || !/default|value|valor/i.test(l) || !NOMBRE.test(ls.slice(Math.max(0, i - 4), i + 3).join('\n').slice(0, 20_000))) return l
+    // una referencia (var.x, ${…}, !Ref) no es una clave, y true, false o un número chico tampoco
+    return l.replace(VALOR, (todo, antes: string, v: string) => (/^["']?(\$\{|!|(var|local|data|module|aws_\w+|each|self|process\.env)\.|(true|false|null|\d{1,5})["']?$)/.test(v) ? todo : `${antes}${/^["']/.test(v) ? v[0] + TAPADO + v[0] : TAPADO}`))
+  })
+
 /** El mismo texto, con los mismos renglones, sin valores secretos. */
 export function sinClaves(texto: string): string {
-  return texto
+  const ls = texto
     // una llave privada ocupa varios renglones: se tapan todos y se conservan los saltos
     .replace(/-{5}BEGIN [A-Z ]*PRIVATE KEY-{5}[\s\S]*?(?:-{5}END [A-Z ]*PRIVATE KEY-{5}|$)/g, (x) => x.split('\n').map(() => TAPADO).join('\n'))
     .split('\n')
     // un renglón enorme es código armado, y buscar claves en él puede tardar minutos
     .map((l) => (l.length > 4000 ? TAPADO : masClaves(tapar(l))))
-    .join('\n')
+  return valoresAparte(ls).join('\n')
 }
 
 export interface Mirada { archivos: Map<string, Archivo>; huella: string; cortado: boolean; letras: number }
