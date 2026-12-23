@@ -44,6 +44,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
   - Desde ahí, el chat, la terminal con encierro, «Crear» y «Seguir» de esa app te preguntan por cada sitio nuevo y por cada uso de otro servicio conectado, con el pedido entero a la vista. La marca queda guardada, y solo tú la quitas, en «Tus cuentas».
   - Al modelo se llega por un filtro de Puzel ([salida-modelo.ts](packages/puzel/src/salida-modelo.ts)), que pone tu clave y rechaza cualquier otra. Deja solo pedir una respuesta: ni subir archivos ni las herramientas con que el servidor del modelo saldría a internet (buscar, abrir páginas, correr programas, imágenes por dirección).
   - En el programa de escritorio, la vista de esa app no carga nada de internet, y antes de abrir un enlace te muestra la dirección completa.
+  - Sacar una carpeta tuya de la lista no quita la marca, porque sus archivos siguen ahí: vuelve si la abres de nuevo.
 
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 

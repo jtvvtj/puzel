@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { anotar, carpetaValida, conversacionesDe } from '../src/abiertas'
+import { leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
 import { Taller } from '../src/taller'
 
 const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
@@ -53,6 +54,7 @@ it('abre una carpeta tuya donde está, guarda versiones aparte y al quitarla no 
   const acceso = join(t.raiz, '.puzel', 'servicios', 'apps', `${v.id}.json`)
   mkdirSync(dirname(acceso), { recursive: true })
   writeFileSync(acceso, '{"correo":"c1"}')
+  marcarLeido(t.raiz, v.id)
   await t.borrar(v.id, { confirmo: v.nombre })
   expect(suyas.filter((d) => existsSync(d))).toEqual([])
   expect(existsSync(acceso)).toBe(false)
@@ -60,6 +62,11 @@ it('abre una carpeta tuya donde está, guarda versiones aparte y al quitarla no 
   expect(readFileSync(join(mia, 'src', 'index.ts'), 'utf8')).toBe('export const hola = 1\n')
   expect(readFileSync(join(mia, 'AGENTS.md'), 'utf8')).toBe('mis instrucciones\n')
   expect(existsSync(join(mia, '.env'))).toBe(true)
+  // lo que la IA pudo dejar escrito de una cuenta sigue en la carpeta: al abrirla de nuevo sigue con cuidado
+  const otra = t.abrirCarpeta({ ruta: mia })
+  expect(leyoCorreo(t.raiz, otra.id)).toBe(true)
+  quitarMarca(t.raiz, otra.id)
+  await t.borrar(otra.id, { confirmo: otra.nombre })
 })
 
 it('una app nueva de Puzel no puede tomar el nombre de una carpeta abierta', () => {

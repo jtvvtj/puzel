@@ -8,7 +8,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ajeno } from '../src/correo-herramientas'
 import { datosCorreo, deHtml, destinoAdjunto, esDireccion, guardarSinEnlaces, limpio, MAX_ADJUNTO, mensajeDe, parecidas } from '../src/correo'
-import { atenderCorte, quitarMarca } from '../src/correo-leido'
+import { appsQueLeyeron, atenderCorte, leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
 import { cuidadoDelCorreo, PuenteServicios, relevo, type Pendiente, type Sesion } from '../src/puente-servicios'
 import { abrirSalida } from '../src/salida-red'
 import { CuentasServicios } from '../src/servicios-cuentas'
@@ -377,6 +377,29 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     expect(puente.leyoCorreo('otra')).toBe(true)
     rmSync(f)
     soltar()
+  })
+
+  it('una carpeta de la persona: sacarla de la lista no quita la marca, y vuelve al abrirla otra vez', () => {
+    const f = join(raiz, '.puzel', 'abiertas.json')
+    const lista = (...xs: [string, string][]) => writeFileSync(f, JSON.stringify(xs.map(([id, ruta]) => ({ id, ruta, nombre: id, creado: '' }))))
+    const leen = () => ['taller', 'taller-2', 'dentro', 'arriba', 'vecina', 'mia'].filter((x) => leyoCorreo(raiz, x))
+    try {
+      lista(['taller', '/home/ana/taller'])
+      marcarLeido(raiz, 'taller')
+      expect(leen()).toEqual(['taller'])
+      expect(appsQueLeyeron(raiz)).toMatchObject([{ app: 'taller' }])
+      lista()
+      expect([leen(), appsQueLeyeron(raiz)]).toEqual([[], []])
+      // con otro nombre, o desde una carpeta de más arriba o de más adentro, son los mismos archivos
+      lista(['taller-2', '/home/ana/taller'], ['dentro', '/home/ana/taller/web'], ['arriba', '/home/ana'], ['vecina', '/home/ana2/taller'])
+      expect(leen()).toEqual(['taller-2', 'dentro', 'arriba'])
+      expect(appsQueLeyeron(raiz).map((x) => x.app)).toEqual(['taller-2', 'dentro', 'arriba'])
+      // la persona sí la puede quitar
+      quitarMarca(raiz, 'taller-2')
+      expect(leen()).toEqual([])
+    } finally {
+      rmSync(f, { force: true })
+    }
   })
 
   it('antes de entregar un correo, cada asistente abierto de la app corta lo suyo; si uno no contesta, no se entrega', async () => {
