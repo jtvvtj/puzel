@@ -89,7 +89,7 @@ export function escribirEnApp(dir: string, rel: string, texto: string) {
 }
 
 // ---------------------------------------------------------------- evidencia
-const lineasDe = (a: Archivo): number[] => {
+export const lineasDe = (a: Archivo): number[] => {
   if (a.lineas) return a.lineas
   const xs = [0]
   for (let i = 0; i < a.texto.length; i++) if (a.texto.charCodeAt(i) === 10) xs.push(i + 1)

@@ -118,6 +118,8 @@ Your app as a jigsaw: accounts, permissions, emails, backups, pages. Tap a piece
 Puzel reads your code and draws two maps. **System design** shows how the parts talk to each other, and lets you follow a request step by step. **Infrastructure** shows where each part runs and its approximate monthly cost, from the providers' public prices.
 
 Each part points to the file it was found in. Anything you set up by hand, you can add yourself.
+
+If your app uses AWS, an AI can also review it against the [AWS Well-Architected](https://github.com/aws/agent-toolkit-for-aws) guide. It reads a copy of your code, never your AWS account, and tells you what to do first.
 <br clear="all">
 
 <img align="right" width="440" src="assets/capturas/en/revisar.webp" alt="The Review screen, with findings grouped by type and the file each one is in">

@@ -1,6 +1,6 @@
 # Ciberseguridad y Mis reglas
 
-Las dos secciones con que Puzel revisa tu app antes de publicarla. Llegaron en la versión 0.7.0.
+Cómo revisa Puzel tu app antes de publicarla.
 
 ## Ciberseguridad
 
@@ -15,6 +15,29 @@ También puede mirar tu sitio ya publicado, solo desde afuera y sin cambiar nada
 Que no encuentre nada no significa que no haya fallas. No prueba ataques para saturar el sitio, engaños a personas ni los servidores de tu proveedor. Si tu app maneja dinero o datos delicados, pide además la revisión de una persona experta.
 
 Cómo se encierra a los agentes y qué no cubre ese encierro: [SECURITY.md](../SECURITY.md).
+
+## Revisar con las reglas de AWS
+
+Si tu app usa AWS, en **Arquitectura** aparece el botón **Revisar con las reglas de AWS**. Una IA lee el código y la infraestructura de tu app y los compara con la guía [Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) de AWS, con el método que AWS publica para asistentes de IA.
+
+- **Rápida:** lo principal de todos los temas. La IA juzga con las preguntas de la guía, sin leer cada página.
+- **Un tema:** a fondo en uno, por ejemplo seguridad. Lee la página de cada buena práctica.
+- **Completa:** todos los temas a fondo.
+
+Antes de partir ves el costo aproximado y pones el máximo de gasto y de tiempo. Al llegar a uno, se detiene y te muestra lo que alcanzó a ver, dicho como revisión a medias. El gasto puede pasarse un poco, porque el modelo lo informa después de cada paso.
+
+El resultado va por orden: hacer primero, planificar y puede esperar. Cada punto dice qué pasa, por qué importa y en qué archivo está, con un enlace a la página de AWS. **Pedirle a la IA que lo arregle** deja el mensaje escrito en el chat; tú decides si lo envías.
+
+En una app de ejemplo de 5 archivos, con `hy4-flash`, la rápida tardó 3 minutos y costó cerca de US$ 0,01. Los costos de un tema y de la completa son cálculos, todavía sin medir.
+
+### Qué ve y qué no
+
+- Trabaja encerrada, con OpenCode, sobre una copia de solo lectura. No cambia tu app, no publica nada y no entra a tu cuenta de AWS.
+- No recibe los archivos `.env`, y Puzel tapa las claves que reconoce en el código. Alguna con un nombre raro puede pasar. Lo que lee viaja al modelo que elijas.
+- Solo sale a internet hacia el modelo y, si revisa a fondo, a docs.aws.amazon.com.
+- Puzel comprueba que las prácticas, los archivos y los renglones que nombra existan. Lo que no calza se descarta. No comprueba que tenga razón.
+- Es una revisión hecha por una IA: no es una certificación ni la hizo AWS. Lo configurado a mano en la consola de AWS no se ve en el código, y ahí dice «No se puede saber».
+- Se guarda en tu computador, fuera de la carpeta de la app.
 
 ## Mis reglas
 

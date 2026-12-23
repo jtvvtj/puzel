@@ -4,6 +4,7 @@ Lo más importante de cada versión. Los instaladores y sus huellas están en [V
 
 ## 0.7.3
 
+- **Revisar con las reglas de AWS.** Si tu app usa AWS, en Arquitectura hay un botón nuevo: una IA compara tu código y tu infraestructura con la guía Well-Architected de AWS y te dice qué hacer primero, en qué archivo está y qué página de AWS lo explica. Puede ser rápida, de un tema o completa, con el gasto y el tiempo máximos que tú pongas. Solo lee: no cambia tu app ni entra a tu cuenta de AWS. No es una certificación, y lo hecho a mano en la consola de AWS no se ve. [Cómo funciona](docs/ciberseguridad.md#revisar-con-las-reglas-de-aws).
 - **Más cuidado con los archivos ocultos.** En el chat, Claude Code, OpenCode y Codex preguntan antes de cambiar un archivo oculto (los que empiezan con punto) o uno que leen las IA, porque pueden correr solos más tarde. Los inofensivos, como `.gitignore`, no molestan. Y encerradas en tu app, las IA ya no pueden cambiar los ganchos ni la configuración de Git.
 
 ## 0.7.2

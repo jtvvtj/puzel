@@ -44,6 +44,14 @@ código como colección. Por eso:
 - Medidas, colores y comportamiento copiados de **Code - OSS** (<https://github.com/microsoft/vscode>, MIT) y textos de
   sus paquetes de idioma (**vscode-loc**, <https://github.com/microsoft/vscode-loc>, MIT).
 
+## Guía de AWS (botón «Revisar con las reglas de AWS»)
+
+- Skill **aws-well-architected-review** de [aws/agent-toolkit-for-aws](https://github.com/aws/agent-toolkit-for-aws)
+  (© Amazon.com, Inc. o sus filiales), licencia **Apache-2.0**. Copia fija en
+  [`packages/puzel/skills/aws-well-architected-review`](../packages/puzel/skills/aws-well-architected-review), con su
+  `LICENSE` y su `NOTICE`. Su `ORIGEN.md` dice la versión y qué se cambió.
+- Las páginas de la guía no se copian: se leen en docs.aws.amazon.com al revisar. Puzel no es de AWS.
+
 ## Avisos de terceros
 
 `THIRD_PARTY_NOTICES.md` (raíz) se genera con un script reproducible y determinista:

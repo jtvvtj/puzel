@@ -1484,6 +1484,8 @@ export class Taller {
   async borrar(id: string, x: Record<string, unknown>) {
     const p = this.leer(id)
     if (x.confirmo !== p.nombre) throw new Aviso(tr('taller.aviso.falta_confirmacion'))
+    // la revisión con las reglas de AWS se va con la app: se detiene y se olvida lo guardado
+    await (await import('./revision-aws/rutas')).olvidarRevision(this.raiz, id)
     // una carpeta tuya: solo sale de la lista. La carpeta no se toca
     if (p.abierta) {
       if (this.trabajos.has(id)) this.detener(id)
@@ -1933,8 +1935,9 @@ export class Taller {
     this.trabajos.clear()
     void import('./mis-reglas/proponer').then((p) => p.pararPropuestas())
     for (const id of [...this.vistas.keys()]) await this.cerrar(id)
-    // que alcance a guardar lo que encontró y a borrar la copia
-    if (vivo) await Promise.race([vivo.hecho.catch(() => {}), new Promise((ok) => setTimeout(ok, 5000).unref())])
+    // que alcancen a guardar lo que encontraron y a borrar su copia
+    const revisiones = import('./revision-aws/rutas').then((r) => r.pararRevisiones(this.raiz)).catch(() => {})
+    await Promise.race([Promise.all([vivo?.hecho.catch(() => {}), revisiones]), new Promise((ok) => setTimeout(ok, 5000).unref())])
   }
 
   async comparar(id: string): Promise<string> {
@@ -2198,6 +2201,11 @@ export function servirTaller(t: Taller, llave = randomBytes(24).toString('base64
       if (ciber && (GET === ['reglas', 'ataque', 'informe'].includes(ciber[2]!)) && (GET || req.method === 'POST')) {
         const { rutasCiber } = await import('./ciber/rutas')
         return json(200, await rutasCiber(t, ciber[1]!, ciber[2]!, GET ? Object.fromEntries(q) : await cuerpo(req)))
+      }
+      // «Revisar con las reglas de AWS» (revision-aws/rutas.ts)
+      if (m?.[2] === 'revision-aws' && (GET || req.method === 'POST')) {
+        const { rutasRevisionAws } = await import('./revision-aws/rutas')
+        return json(200, await rutasRevisionAws(t, m[1]!, GET, GET ? Object.fromEntries(q) : await cuerpo(req)))
       }
       // las reglas que escribe la persona (contrato en mis-reglas/tipos.ts)
       const mias = /^\/apps\/([a-z0-9-]+)\/mis-reglas(?:\/(crear|editar|quitar|proponer|aprobar|comprobar))?$/.exec(ruta)

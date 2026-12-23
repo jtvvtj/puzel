@@ -31,6 +31,8 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 **La sección Ciberseguridad** prueba una copia de tu app, en tu computador y con datos inventados, y solo si tú lo autorizas. Los agentes corren encerrados y usan OpenCode. Si además eliges revisar tu sitio publicado, antes tienes que demostrar que el dominio es tuyo, y Puzel solo lo mira desde afuera.
 
+**«Revisar con las reglas de AWS»** (en Arquitectura) usa OpenCode encerrado sobre una copia de solo lectura, sin `.env` y con las claves que Puzel reconoce tapadas. No tiene terminal ni entra a tu cuenta de AWS, y su única salida a internet es el modelo y, si revisa a fondo, docs.aws.amazon.com.
+
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
 ## Qué no cubre
