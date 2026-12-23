@@ -15,6 +15,13 @@ export function arrobaEn(texto: string, cursor: number): Arroba | null {
 }
 export const ponMencion = (texto: string, a: Arroba, ruta: string) => ({ texto: `${texto.slice(0, a.desde)}@${ruta} ${texto.slice(a.hasta).replace(/^ /, '')}`, cursor: a.desde + ruta.length + 2 })
 
+/** El que más se parece primero: con «package», package.json antes que package-lock.json. */
+export function ordena<T extends { nombre: string; ruta: string }>(xs: T[], busca: string): T[] {
+  if (!busca) return xs
+  const b = busca.toLowerCase()
+  const nota = (a: T) => [Number(!(b.includes('/') ? a.ruta : a.nombre).toLowerCase().startsWith(b)), a.ruta.split('/').length, a.nombre.length]
+  return [...xs].sort((a, c) => nota(a).map((n, i) => n - nota(c)[i]!).find((d) => d) ?? 0)
+}
 /** La lista. Las teclas las recibe el cuadro de texto, que nunca pierde el foco: por eso `alTeclear` se entrega hacia afuera. */
 export function ListaArchivos({ app, busca, actual, alElegir, alCerrar, alMarcar, teclas }: {
   app: string
@@ -38,7 +45,7 @@ export function ListaArchivos({ app, busca, actual, alElegir, alCerrar, alMarcar
     // sin nada escrito, los que tienen extensión: son casi todos, y salen primero los de más arriba
     const reloj = setTimeout(() => void pedir<{ encontrados: Archivo[] }>(`/apps/${app}/archivos?buscar=${encodeURIComponent(busca || '.')}`).then((x) => {
       if (!vivo) return
-      const xs = x.encontrados.filter((a) => !a.carpeta)
+      const xs = ordena(x.encontrados.filter((a) => !a.carpeta), busca)
       const abierto = xs.find((a) => a.ruta === actual)
       setR({ busca, hay: [...(abierto ? [abierto] : []), ...xs.filter((a) => a !== abierto)].slice(0, 40) })
       setI(0)
