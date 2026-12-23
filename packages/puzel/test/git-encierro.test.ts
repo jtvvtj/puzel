@@ -152,6 +152,7 @@ it('la carpeta de la app no puede quedar convertida en repositorio', () => {
   const d = app()
   const c = cuidarGit(d)
   git(d, 'init', '-q', '--bare', '.')
+  chmodSync(d, 0o555)
   expect(c.soltar()).toEqual(['HEAD'])
   expect(git(d, 'rev-parse', '--git-dir').status).not.toBe(0)
 })

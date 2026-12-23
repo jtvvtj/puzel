@@ -23,8 +23,9 @@ const estado = (f: string) => lstatSync(B(f), { throwIfNoEntry: false })
 const raizDe = (dir: string) => crudo(realpathSync(dir))
 const hijos = (f: string) => readdirSync(B(f), { encoding: 'latin1' as BufferEncoding })
 
-/** Git toma por repositorio cualquier carpeta con esto, aunque no se llame .git. */
-const esPelado = (hay: Set<string>) => hay.has('HEAD') && (hay.has('commondir') || (hay.has('objects') && hay.has('refs')))
+/** Git toma por repositorio cualquier carpeta con esto, aunque no se llame .git. En Windows y Mac da igual la mayúscula. */
+const nombres = (xs: string[]) => new Set(xs.map((x) => x.toLowerCase()))
+const esPelado = (hay: Set<string>) => hay.has('head') && (hay.has('commondir') || (hay.has('objects') && hay.has('refs')))
 interface Busca { abre: boolean; /** algo no se pudo mirar */ mal: boolean }
 /**
  * Todos los .git de la carpeta, sin seguir enlaces, y las carpetas que son un repositorio aunque no se llamen así. `abre`:
@@ -50,11 +51,11 @@ function buscar(raiz: string, o: Busca, paquetes: boolean): string[] {
       o.mal = true
       continue
     }
-    const hay = new Set(xs.map((x) => x.name))
+    const hay = nombres(xs.map((x) => x.name))
     if (d && esPelado(hay)) r.push(d.slice(0, -1))
     for (const x of xs) {
       const rel = `${d}${x.name}`
-      if (x.name === '.git') r.push(rel)
+      if (x.name.toLowerCase() === '.git') r.push(rel)
       else if (x.isDirectory() && (paquetes || x.name !== 'node_modules')) quedan.push(`${rel}/`)
     }
   }
@@ -94,7 +95,7 @@ function repos(raiz: string, o: Busca): Repos {
       const s = estado(`${raiz}/${x}`)
       if (!s) continue
       r.set(x, s.isDirectory() ? `carpeta:${s.ino}` : s.isSymbolicLink() ? `enlace:${readlinkSync(B(`${raiz}/${x}`), 'latin1' as BufferEncoding)}` : `archivo:${s.ino}`)
-      if (!s.isDirectory() || !/(^|\/)\.git$/.test(x)) continue
+      if (!s.isDirectory() || !/(^|\/)\.git$/i.test(x)) continue
       if (o.abre) chmodSync(B(`${raiz}/${x}`), 0o755)
       const suyos = enlazados(`${raiz}/${x}`)
       if (suyos) quedan.push(...suyos.filter((y) => adentro(raiz, x.slice(0, -4) + y)).map((y) => `${x.slice(0, -4)}${y}/.git`))
@@ -249,9 +250,16 @@ function revisar(raiz: string, antes: [string, string][]): string[] {
     }
   }
   // la carpeta de la app convertida ella misma en repositorio: sin HEAD deja de serlo
-  if (esPelado(new Set(hijos(raiz)))) {
-    renameSync(B(`${raiz}/HEAD`), B(`${raiz}/HEAD.retirado-${Date.now()}`))
-    sanados.push('HEAD')
+  try {
+    chmodSync(B(raiz), 0o755)
+    const xs = hijos(raiz)
+    if (esPelado(nombres(xs)))
+      for (const x of xs.filter((y) => y.toLowerCase() === 'head')) {
+        renameSync(B(`${raiz}/${x}`), B(`${raiz}/${x}.retirado-${Date.now()}`))
+        sanados.push(x)
+      }
+  } catch {
+    o.mal = true
   }
   if (o.mal) throw new Error(tr('motor-barrido.encierro.git_raro'))
   return sanados
@@ -298,7 +306,7 @@ export function cuidarGit(dir: string): { gits: string[]; soltar: () => string[]
         return true
       }
     }
-    if (suyos.length > MAXIMO || esPelado(new Set(hijos(raiz))) || antes.some(([x, t]) => /[\n\r]/.test(x) || crudo(texto(x)) !== x || seDesvia(x, t))) throw raro()
+    if (suyos.length > MAXIMO || esPelado(nombres(hijos(raiz))) || antes.some(([x, t]) => /[\n\r]/.test(x) || crudo(texto(x)) !== x || seDesvia(x, t))) throw raro()
     writeFileSync(mia, JSON.stringify({ quien: proceso(process.pid), antes } satisfies Nota), { mode: 0o600 })
     return suyos.map(texto)
   })
