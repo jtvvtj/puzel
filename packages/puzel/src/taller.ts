@@ -50,7 +50,7 @@ import { fijasQueVolvieron } from './ciber/repetir'
 import { conMisReglas, NoSeGuarda, olvidarApp, RESERVADOS } from './mis-reglas/datos'
 import { archivosDeVersion, archivosEntre, asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, diferenciaEntre, renglonesNuevos, reponerPunto, fotoDe, guardarVersion, versiones, volverA, type CambioConfigIA } from './versiones'
 import type { IA } from './equipo/cuaderno'
-import { cuidar } from './equipo/cuidado'
+import { carpetaCuidado, cuidar, retomarCuidado } from './equipo/cuidado'
 import type { FinTurno, Manos, MotorEquipo } from './equipo/motor'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
@@ -1638,8 +1638,9 @@ export class Taller {
       cuidar: async (id, v, noTocar) => {
         // al cerrarse, la app termina de escribir sus datos: eso no lo hizo la IA
         await this.cerrar(id)
-        return cuidar(this.dir(id), noTocar.length ? archivosDeVersion(this.raiz, id, v) : new Set(), noTocar)
+        return cuidar(this.dir(id), carpetaCuidado(this.raiz, id), v, noTocar.length ? archivosDeVersion(this.raiz, id, v) : new Set(), noTocar)
       },
+      retomarCuidado: (id, v, noTocar) => retomarCuidado(this.dir(id), carpetaCuidado(this.raiz, id), v, noTocar),
       lanzar: (id, ia, pedido, o) =>
         new Promise<FinTurno>((ok) => {
           const p = this.leer(id)
@@ -1668,6 +1669,7 @@ export class Taller {
         for (const l of ls) rmSync(join(d, l), { force: true })
         return ls
       },
+      existe: (id, r) => existsSync(join(this.dir(id), r)),
       archivos: (id, a, b) => archivosEntre(this.raiz, id, a, b),
       diferencia: (id, a, b) => diferenciaEntre(this.raiz, id, a, b),
       compilar,

@@ -78,7 +78,7 @@ const estadoCupo = z.strictObject({
   /** cuándo se cortó, si se supo así */
   corte: z.number().optional(),
 })
-const motivo = z.enum(['persona', 'gasto', 'turnos', 'trabada', 'plan', 'reinicio', 'ocupada', 'te_toca', 'error'])
+const motivo = z.enum(['persona', 'gasto', 'turnos', 'trabada', 'plan', 'reinicio', 'ocupada', 'te_toca', 'sin_base', 'datos_repuestos', 'error'])
 const cuaderno = z.strictObject({
   equipo: z.literal(1),
   app: z.string(),
@@ -175,6 +175,8 @@ export function guardarCuaderno(raiz: string, c: Cuaderno) {
 }
 export function olvidarCuaderno(raiz: string, id: string) {
   for (const f of [archivoDe(raiz, id), copiaDe(raiz, id)]) rmSync(f, { force: true })
+  // con qué comparar lo que no se debe tocar, y lo que se haya apartado (cuidado.ts)
+  rmSync(join(carpeta(raiz), id), { recursive: true, force: true })
 }
 
 export function nuevoCuaderno(x: { app: string; pedido: string; nueva?: boolean; a: IA; b: IA; opciones: Cuaderno['opciones']; buena: Medida; ahora: number }): Cuaderno {

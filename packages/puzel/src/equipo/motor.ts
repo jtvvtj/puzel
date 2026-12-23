@@ -4,7 +4,7 @@
  */
 import { t as tr } from '../idioma'
 import { anotarAgente, loLlevaOtro, soltarCandado, tomarCandado } from './candado'
-import { CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, olvidarCuaderno, type Cuaderno, type Final, type IA, type Intento, type Medida, type Papel, type Tarea } from './cuaderno'
+import { CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, olvidarCuaderno, type Cuaderno, type Final, type IA, type Intento, type Medida, type Motivo, type Papel, type Tarea } from './cuaderno'
 import type { Cuidado } from './cuidado'
 import { delAvisoClaude, leerCupo, type LeerCupo } from './cupo'
 import { aplicar, decidir, disponible, empeoro, type Evento, type Orden } from './director'
@@ -39,6 +39,9 @@ export interface Manos {
   quitarEnlaces(id: string): string[]
   /** lo que no se debe tocar y no está en esa versión (datos, claves): se cuida aparte. Cierra la app si estaba abierta */
   cuidar(id: string, version: string, noTocar: string[]): Promise<Cuidado>
+  /** lo mismo, con lo que se anotó antes de que se apagara. null: no hay con qué comparar */
+  retomarCuidado(id: string, version: string, noTocar: string[]): Cuidado | null
+  existe(id: string, ruta: string): boolean
   archivos(id: string, a: string, b: string): string[]
   diferencia(id: string, a: string, b: string): string
   compilar(id: string): Promise<{ compila: boolean; error: string }>
@@ -58,6 +61,9 @@ const eventoDe = (q: Quiere): Evento => (q.que === 'pasar' ? { tipo: 'pasar', a:
 const MAX_NOTA = 4000
 /** Lo que se crea solo al compilar no es un cambio de la IA. Los de instrucciones los saca Puzel al lanzarla. */
 const DE_PASO = /(\.tsbuildinfo|^(CLAUDE|AGENTS)\.md)$/
+
+/** `parar`: algo que la persona tiene que ver antes de seguir. */
+interface Medido { intento: Intento; tareas?: Tarea[]; veredicto?: Veredicto; parar?: { motivo: Motivo; tarea?: number; nota?: string } }
 
 export class MotorEquipo {
   private corriendo = new Map<string, Promise<void>>()
@@ -136,7 +142,7 @@ porque: this.porque(c),
   /** La persona vio la lista. Puede devolverla cambiada, y ahí lo que diga de «delicada» vale. */
   aprobar(id: string, x: Record<string, unknown>) {
     if (this.exige(id).estado !== 'por_aprobar') throw new NoSePuede(tr('equipo.aviso.nada_que_aprobar'))
-    const tareas = x.tareas === undefined ? undefined : leerTareas(x.tareas, true)
+    const tareas = x.tareas === undefined ? undefined : leerTareas(x.tareas, true, (r) => this.m.existe(id, r))
     if (tareas === null) throw new NoSePuede(tr('equipo.aviso.tareas_mal'))
     this.puede(id)
     this.anotar(id, { tipo: 'aprobado', ...(tareas ? { tareas } : {}) })
@@ -197,7 +203,7 @@ porque: this.porque(c),
     this.puede(id)
     const t = c.tareas.find((y) => y.id === Number(x.tarea))
     // la misma revisión que la lista entera, con esta sola (de qué depende no cambia)
-    const [como] = leerTareas([{ ...x, necesita: [] }], true) ?? []
+    const [como] = leerTareas([{ ...x, necesita: [] }], true, (r) => this.m.existe(id, r)) ?? []
     if (!t || !como || t.mia || !['por_hacer', 'devuelta'].includes(t.estado) || ['terminada', 'detenida', 'por_aprobar'].includes(c.estado)) throw new NoSePuede(tr('equipo.aviso.tareas_mal'))
     const { titulo, que, noTocar, comoSeSabe, delicada } = como
     this.anotar(id, { tipo: 'cambiar', tarea: t.id, como: { titulo, que, noTocar, comoSeSabe, delicada } })
@@ -224,7 +230,7 @@ porque: this.porque(c),
     }
   }
   private porque = (c: Cuaderno) =>
-    c.motivo ? tr(`equipo.motivo.${c.motivo.clave}`, { tarea: c.tareas.find((t) => t.id === c.motivo!.tarea)?.titulo ?? '' }) : c.estado === 'esperando' ? tr(c.espera ? 'equipo.espera.con_hora' : 'equipo.espera.sin_hora') : ''
+    c.motivo ? tr(`equipo.motivo.${c.motivo.clave}`, { tarea: c.tareas.find((t) => t.id === c.motivo!.tarea)?.titulo ?? '' }) : c.estado === 'esperando' ? tr(`equipo.espera.${disponible(c, 'b', this.o.ahora()) ? 'principal' : 'ninguna'}${c.espera ? '' : '_sin_hora'}`) : ''
   /** El botón «Detener» de siempre cortó a la IA: el equipo se pausa, no sigue con otra. */
   alDetener(id: string) {
     if (this.corriendo.has(id) && !this.quiere.has(id) && !this.cortando.has(id)) this.quiere.set(id, { que: 'pausa' })
@@ -327,9 +333,11 @@ porque: this.porque(c),
     let c = this.exige(id)
     if (c.enCurso) {
       // se apagó a la mitad: la IA ya no está, y de lo que alcanzó a hacer se cree solo lo que se mide
-      const { intento } = await this.medir(id, c, { corte: 'persona', error: '', dijo: '' }, 'reinicio')
+      const { enCurso } = c
+      const cuidado = this.m.retomarCuidado(id, enCurso.antes, c.tareas.find((t) => t.id === enCurso.tarea)?.noTocar ?? [])
+      const r = await this.medir(id, c, { corte: 'persona', error: '', dijo: '' }, cuidado, 'reinicio')
       if (this.cerrado) return
-      c = this.anotar(id, { tipo: 'fin', intento })
+      c = this.fin(id, r, cuidado)
     }
     if (reinicio && !c.opciones.retomarSola && (c.estado === 'planificando' || c.estado === 'trabajando')) this.anotar(id, { tipo: 'parar', motivo: 'reinicio' })
     for (;;) {
@@ -402,22 +410,27 @@ porque: this.porque(c),
     const nombre = this.m.nombreIA(ia)
     const app = this.m.app(id)
     const antes = this.m.version(id, tr('equipo.version.antes', { nombre, tarea: tarea?.titulo ?? tr('equipo.version.el_plan') }), '')
-    const mala = (que: string) => (c.plan.concat(tarea?.intentos ?? []).findLast((i) => i.que === que)?.final === 'respuesta_mala' ? 'no era el JSON pedido, o le faltaba algo' : '')
+    const mala = (que: string) => (c.plan.concat(tarea?.intentos ?? []).findLast((i) => i.que === que)?.final === 'respuesta_mala' ? 'no era el JSON pedido, le faltaba algo, o en "noTocar" había una ruta que no se entiende (solo * y **, y nombres de archivos que existen)' : '')
     const pedido =
       o.que === 'planificar' ? pedidoPlan(c, mala('planificar'))
       : o.que === 'revisar' ? pedidoRevisar(tarea!, this.m.diferencia(id, tarea!.desde ?? antes, tarea!.hasta ?? antes), mala('revisar'))
       : o.que === 'corregir' ? pedidoCorregir(c, tarea!)
       : pedidoHacer(c, tarea!)
-    const noTocar = tarea && o.que !== 'revisar' ? tarea.noTocar : []
-    const cuidado = await this.m.cuidar(id, antes, noTocar)
+    const cuidado = await this.m.cuidar(id, antes, tarea?.noTocar ?? [])
     if (this.cerrado) return false
+    // lo pidió mientras se preparaba: todavía no hay nada que cortar, así que no se lanza
+    if (this.quiere.has(id)) {
+      cuidado.olvidar()
+      return true
+    }
     // primero se anota y después se lanza: si se corta la luz justo aquí, se sabe que pudo haber alguien trabajando
     c = this.anotar(id, { tipo: 'lanzado', que: o.que, quien: o.quien, ...(tarea ? { tarea: tarea.id } : {}), antes, costo: app.costo, tokens: app.tokens })
     // se acabó el plan y el servicio sigue contestando, pero cobrando aparte (saldo, uso extra): eso no se dio permiso de gastar
     let sinPlan = false
     let terminado = false
     const cortar = () => {
-      if (sinPlan || this.quiere.has(id)) return
+      // también si la persona pidió algo a la vez: lo que se cobra aparte se corta igual, y después manda lo que pidió
+      if (sinPlan) return
       sinPlan = true
       this.cortando.add(id)
       this.m.cortar(id)
@@ -435,7 +448,7 @@ porque: this.porque(c),
       this.anotar(id, { tipo: 'cupo', quien: o.quien, cupo: q })
       if ((q.usado ?? 0) >= 100) cortar()
     }).catch(() => {}), this.o.cupo)
-    const f = await this.m.lanzar(id, ia, pedido, { soloLeer: o.que === 'planificar' || o.que === 'revisar', noTocar: cuidado.montar, queda: c.hastaCosto - c.costo, alPartir: (pid) => anotarAgente(this.m.raiz, id, pid), alDecir })
+    const f = await this.m.lanzar(id, ia, pedido, { soloLeer: o.que === 'planificar' || o.que === 'revisar', noTocar: o.que === 'revisar' ? [] : cuidado.montar, queda: c.hastaCosto - c.costo, alPartir: (pid) => anotarAgente(this.m.raiz, id, pid), alDecir })
     terminado = true
     clearInterval(mira)
     if (this.cerrado) return false
@@ -444,31 +457,87 @@ porque: this.porque(c),
     if (sinPlan && f.corte === 'persona' && !this.quiere.has(id)) f.corte = 'cupo'
     anotarAgente(this.m.raiz, id, null)
     if (f.corte === 'persona' && !this.quiere.has(id)) this.quiere.set(id, { que: 'pausa' })
-    const r = await this.medir(id, c, f, undefined, cuidado)
+    const r = await this.medir(id, c, f, cuidado)
     if (this.cerrado) return false
-    this.anotar(id, { tipo: 'fin', ...r })
+    this.fin(id, r, cuidado)
     return true
   }
-  /** Qué pasó de verdad. Lo que la IA dijo solo sirve para el plan y para la revisión, y si calza. */
-  private async medir(id: string, c: Cuaderno, f: FinTurno, porque?: Final, cuidado?: Cuidado): Promise<{ intento: Intento; tareas?: Tarea[]; veredicto?: Veredicto }> {
+  private fin(id: string, { parar, ...r }: Medido, cuidado: Cuidado | null): Cuaderno {
+    let c = this.anotar(id, { tipo: 'fin', ...r })
+    if (parar) {
+      // «pasar a la otra» seguiría sin que la persona lo viera
+      if (this.quiere.get(id)?.que === 'pasar') this.quiere.delete(id)
+      c = this.anotar(id, { tipo: 'parar', ...parar })
+    }
+    // recién ahora: si se apaga antes, al volver se compara de nuevo
+    cuidado?.olvidar()
+    return c
+  }
+  /**
+   * Qué pasó de verdad. Primero, y pase lo que pase después: se sacan los enlaces y se compara lo que Git no guarda. Si eso
+   * cambió, el intento no vale aunque todo lo demás falle o salga bien.
+   */
+  private async medir(id: string, c: Cuaderno, f: FinTurno, cuidado: Cuidado | null, porque?: Final): Promise<Medido> {
+    const tarea = c.tareas.find((t) => t.id === c.enCurso!.tarea)
+    const suya = tarea ? { tarea: tarea.id } : {}
+    let enlaces: string[] = []
+    let sinSaber = ''
+    try {
+      enlaces = this.m.quitarEnlaces(id)
+    } catch (x) {
+      sinSaber = String(x instanceof Error ? x.message : x)
+    }
+    let visto = { cambio: [] as string[], perdido: [] as string[], aparte: '' }
+    let comparo = false
+    try {
+      if (cuidado) {
+        visto = cuidado.revisar(!!porque)
+        comparo = true
+      }
+    } catch (x) {
+      sinSaber = String(x instanceof Error ? x.message : x)
+    }
+    const { cambio, perdido, aparte } = visto
+    const r: Medido = sinSaber ? { intento: this.vacio(id, c, f) } : await this.medirGit(id, c, f, enlaces, cambio, porque)
+    const i = r.intento
+    if (sinSaber) Object.assign(i, { compila: false, nota: sinSaber.slice(0, MAX_NOTA) })
+    if (cambio.length || perdido.length) {
+      Object.assign(i, {
+        final: 'toco_prohibido', compila: false, archivos: [...new Set([...i.archivos, ...cambio, ...perdido])].sort(),
+        nota: `Cambiaste archivos que no se podían tocar: ${[...new Set([...prohibidos(i.archivos, tarea?.noTocar ?? []), ...cambio, ...perdido])].join(', ')}. Se deshizo todo el intento${perdido.length ? `, menos esto, que Puzel no pudo reponer: ${perdido.join(', ')}` : ''}.`.slice(0, MAX_NOTA),
+      })
+      delete r.tareas
+      delete r.veredicto
+      // pudo cambiarlo la persona mientras estaba apagado, o no volvió a como estaba: que lo mire
+      if (porque || perdido.length) r.parar = { motivo: 'datos_repuestos', ...suya, nota: [cambio.join(', '), perdido.length ? tr('equipo.datos.perdido', { archivos: perdido.join(', ') }) : '', aparte ? tr('equipo.datos.aparte', { carpeta: aparte }) : ''].filter(Boolean).join('\n') }
+    } else if (tarea?.noTocar.length && !comparo) {
+      // sin con qué comparar no se sabe si tocó datos o claves: no se da por bueno
+      i.compila = false
+      if (i.final === 'bien') i.final = 'falla'
+      delete r.veredicto
+      r.parar = { motivo: 'sin_base', ...suya, nota: tarea.noTocar.join(', ') }
+    }
+    return r
+  }
+  private vacio(id: string, c: Cuaderno, f: FinTurno): Intento {
+    const e = c.enCurso!
+    const app = this.m.app(id)
+    return { que: e.que, quien: e.quien, ia: e.ia, empezo: e.empezo, termino: this.o.ahora(), antes: e.antes, despues: e.antes, archivos: [], compila: null, medida: null, costo: Math.max(0, app.costo - e.costoAntes), tokens: Math.max(0, app.tokens - e.tokensAntes), final: 'falla', nota: f.error.slice(0, MAX_NOTA) }
+  }
+  /** Lo que se ve en las versiones, y si compila y pasa las pruebas. Lo que la IA dijo solo sirve para el plan y para la revisión, y si calza. */
+  private async medirGit(id: string, c: Cuaderno, f: FinTurno, enlaces: string[], cambio: string[], porque?: Final): Promise<Medido> {
     const e = c.enCurso!
     const tarea = c.tareas.find((t) => t.id === e.tarea)
     const nombre = this.m.nombreIA(e.ia)
-    const i: Intento = { que: e.que, quien: e.quien, ia: e.ia, empezo: e.empezo, termino: this.o.ahora(), antes: e.antes, despues: e.antes, archivos: [], compila: null, medida: null, costo: 0, tokens: 0, final: 'falla', nota: f.error.slice(0, MAX_NOTA) }
-    const app = this.m.app(id)
-    i.costo = Math.max(0, app.costo - e.costoAntes)
-    i.tokens = Math.max(0, app.tokens - e.tokensAntes)
+    const i = this.vacio(id, c, f)
     const listo = (final: Final, nota = i.nota) => (Object.assign(i, { final, nota: nota.slice(0, MAX_NOTA) }), { intento: i })
     const cortes: Record<Exclude<FinTurno['corte'], ''>, Final> = { cupo: 'sin_cupo', gasto: 'gasto', falla: 'falla', persona: 'pausa' }
     const corte = porque ?? (f.corte && cortes[f.corte])
     try {
-      const enlaces = this.m.quitarEnlaces(id)
       // tras un reinicio, el punto lo pudo mover Puzel mismo mientras nadie trabajaba
       const movio = !porque && this.m.reponerPunto(id, e.antes)
       i.despues = this.m.version(id, tr(corte ? 'equipo.version.a_medias' : 'equipo.version.hizo', { tarea: tarea?.titulo ?? tr('equipo.version.el_plan') }), nombre)
       i.archivos = this.m.archivos(id, e.antes, i.despues).filter((a) => !DE_PASO.test(a))
-      // lo que Git no guarda no sale en las versiones: se compara aparte
-      const { cambio = [], perdido = [] } = cuidado?.revisar() ?? {}
       i.archivos = [...new Set([...i.archivos, ...cambio])].sort()
       const leia = e.que === 'planificar' || e.que === 'revisar'
       if (leia) {
@@ -477,7 +546,7 @@ porque: this.porque(c),
         if (corte) return listo(corte)
         if (i.archivos.length) return listo('toco_prohibido', i.archivos.join('\n'))
         if (e.que === 'planificar') {
-          const tareas = leerPlan(f.dijo)
+          const tareas = leerPlan(f.dijo, (r) => this.m.existe(id, r))
           return tareas ? { ...listo('bien'), tareas } : listo('respuesta_mala')
         }
         const veredicto = leerVeredicto(f.dijo)
@@ -487,7 +556,7 @@ porque: this.porque(c),
       if (movio || toco.length || enlaces.length) {
         // también si solo dejó enlaces: el intento entero se deshace
         i.compila = false
-        return listo('toco_prohibido', enlaces.length ? `Creaste enlaces simbólicos, y no se permiten: ${enlaces.join(', ')}. Se deshizo todo el intento.` : movio ? 'Cambiaste el historial de Git de la app (.git). No lo toques.' : `Cambiaste archivos que no se podían tocar: ${toco.join(', ')}. Se deshizo todo el intento${perdido.length ? `, menos esto, que Puzel no pudo reponer: ${perdido.join(', ')}` : ''}.`)
+        return listo('toco_prohibido', enlaces.length ? `Creaste enlaces simbólicos, y no se permiten: ${enlaces.join(', ')}. Se deshizo todo el intento.` : movio ? 'Cambiaste el historial de Git de la app (.git). No lo toques.' : `Cambiaste archivos que no se podían tocar: ${toco.join(', ')}. Se deshizo todo el intento.`)
       }
       if (corte) {
         if (i.archivos.length) {

@@ -36,10 +36,12 @@ cuida_git() {
   for f in hooks config config.worktree modules worktrees commondir; do if [[ -e $g/$f ]]; then solo_leer "$g/$f"; fi; done
 }
 if [[ -z ${PUZEL_SOLO_LEER:-} && -n ${PUZEL_GITS:-} ]]; then while IFS= read -r g; do cuida_git "$app/$g"; done <<< "$PUZEL_GITS"; fi
-# lo que esta tarea no debe tocar se ve, pero no se puede escribir. Un enlace no se sigue
+# lo que esta tarea no debe tocar se ve, pero no se puede escribir. Si algo está y no se puede cerrar (un enlace, otra
+# forma de escribir la ruta, un montaje que falla), no se parte
 if [[ -n ${PUZEL_NO_TOCAR:-} ]]; then
   while IFS= read -r r; do
-    if [[ -e $app/$r && $(realpath -- "$app/$r") == "$(realpath -- "$app")/$r" ]]; then mount --bind -- "$app/$r" "$app/$r"; mount -o remount,bind,ro -- "$app/$r"; fi
+    if [[ ! -e $app/$r && ! -L $app/$r ]]; then continue; fi
+    if [[ -L $app/$r || $(realpath -- "$app/$r") != "$(realpath -- "$app")/$r" ]] || ! mount --bind -- "$app/$r" "$app/$r" || ! mount -o remount,bind,ro -- "$app/$r"; then echo "no pude cerrar $r" >&2; exit 3; fi
   done <<< "$PUZEL_NO_TOCAR"
 fi
 # los hallazgos de Ciberseguridad los escribe Puzel: quien arregla la app no puede borrarlos ni cambiarlos

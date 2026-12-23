@@ -30,12 +30,22 @@ function json(dijo: string): unknown {
 
 /** Una ruta de «no tocar»: un archivo, una carpeta, o con * y **. Las que no se entienden no se botan calladas: el plan no vale. */
 const MAX_COMODINES = 6
-function rutas(x: unknown): string[] | null {
+/** ¿Existe esa ruta en la app? */
+export type Existe = (ruta: string) => boolean
+/** Otros programas leen { } ? [ ] ! y \\ como comodines, y calza() no: solo valen si son el nombre de algo que ya está («[id]» en Next). */
+function seEntiende(r: string, existe: Existe): boolean {
+  const ps = r.split('/')
+  const hasta = ps.findLastIndex((p) => /[{}?[\]!\\]/.test(p))
+  const antes = ps.slice(0, hasta + 1).join('/')
+  return hasta < 0 || (!antes.includes('*') && existe(antes))
+}
+function rutas(x: unknown, existe: Existe): string[] | null {
   if (x === undefined) return []
   if (!Array.isArray(x) || x.length > 30) return null
-  const rs = x.map((r) => texto(r, 200).replace(/^\.?\/+/, '').replace(/\/+$/, ''))
+// un renglón en blanco no dice nada. Lo demás queda escrito de una sola forma, la misma que entiende el encierro
+  const rs = x.map((r) => texto(r, 200)).filter((r, i) => r || typeof x[i] !== 'string').map((r) => r.split('/').filter((p) => p && p !== '.').join('/'))
   // «.» o «**» sería no tocar nada: la tarea no se podría hacer
-  return rs.every((r) => r && r !== '.' && !/^\*+(\/\*+)*$/.test(r) && !r.split('/').includes('..') && (r.match(/\*+/g)?.length ?? 0) <= MAX_COMODINES) ? rs : null
+  return rs.every((r) => r && !r.includes('\n') && !/^\*+(\/\*+)*$/.test(r) && !r.split('/').includes('..') && (r.match(/\*+/g)?.length ?? 0) <= MAX_COMODINES && seEntiende(r, existe)) ? rs : null
 }
 /**
  * ¿Esa ruta es lo que dice el patrón, o está adentro? Sin expresiones regulares: varios comodines contra una ruta larga
@@ -69,12 +79,12 @@ export function calza(ruta: string, patron: string): boolean {
 export const prohibidos = (archivos: string[], noTocar: string[]): string[] => archivos.filter((a) => noTocar.some((r) => calza(a, r)))
 
 /** Las tareas de un plan, o null si algo no calza. `persona`: las edita ella, y lo que diga de delicada vale. */
-export function leerTareas(x: unknown, persona = false): Tarea[] | null {
+export function leerTareas(x: unknown, persona = false, existe: Existe = () => false): Tarea[] | null {
   if (!Array.isArray(x) || !x.length || x.length > MAX_TAREAS) return null
   const ts: Tarea[] = []
   for (const [i, t] of x.entries()) {
     if (!t || typeof t !== 'object') return null
-    const [titulo, que, comoSeSabe, noTocar] = [texto(t.titulo, 120), texto(t.que, 3000), texto(t.comoSeSabe, 1000), rutas(t.noTocar)]
+    const [titulo, que, comoSeSabe, noTocar] = [texto(t.titulo, 120), texto(t.que, 3000), texto(t.comoSeSabe, 1000), rutas(t.noTocar, existe)]
     const necesita = t.necesita ?? []
     // solo tareas de más arriba: así nunca se esperan en círculo
     if (!titulo || !que || !comoSeSabe || !noTocar || !Array.isArray(necesita) || !necesita.every((n) => Number.isInteger(n) && n >= 1 && n <= i)) return null
@@ -84,7 +94,7 @@ export function leerTareas(x: unknown, persona = false): Tarea[] | null {
   }
   return ts
 }
-export const leerPlan = (dijo: string): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas)
+export const leerPlan = (dijo: string, existe?: Existe): Tarea[] | null => leerTareas((json(dijo) as { tareas?: unknown } | undefined)?.tareas, false, existe)
 
 export interface Veredicto { veredicto: 'aprueba' | 'corrige' | 'devuelve'; porque: string }
 export function leerVeredicto(dijo: string): Veredicto | null {
@@ -106,7 +116,7 @@ ${cita(c.pedido)}
 Reglas:
 - De 1 a ${MAX_TAREAS} tareas, en orden. Al terminar cada una la app tiene que compilar y funcionar.
 - "que": qué hacer, concreto, con los archivos o las partes de la app.
-- "noTocar": rutas (desde esta carpeta) que esa tarea no debe cambiar. [] si no hay.
+- "noTocar": rutas (desde esta carpeta) que esa tarea no debe cambiar, tal como se llaman. Como comodines sirven solo * y **. [] si no hay.
 - "comoSeSabe": algo que se pueda ver o probar.
 - "delicada": true si toca cuentas, pagos, permisos o datos guardados.
 - "necesita": los números de las tareas anteriores sin las que no se puede hacer. La primera es la 1.

@@ -6,7 +6,7 @@ Para trabajos largos. Eliges dos: la **principal**, que hace el plan, trabaja y 
 
 1. Prende **«Trabajar con dos IA»** al crear una app, al pedir un cambio en «Tu app» o en «Seguir» si algo quedó a medias. También está en el menú, en **Dos IA**.
 2. Elige la principal, la de repuesto y el tope de gasto.
-3. La principal mira tu app y propone una lista de tareas, sin cambiar nada. Puedes cambiarlas, quitar, agregar o moverlas. Aprieta **«Aprobar y empezar»**.
+3. La principal mira tu app y propone una lista de tareas, sin cambiar nada. Si no tiene cupo, la propone la de repuesto. Puedes cambiarlas, quitar, agregar o moverlas. Aprieta **«Aprobar y empezar»**.
 4. Trabajan de a una, nunca las dos a la vez. Después de cada tarea, Puzel compila la app, la prueba y guarda una versión.
 5. Puzel te avisa cuando terminan o cuando te necesitan.
 

@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
@@ -382,4 +382,83 @@ it('«Seguir» con dos: parte de lo que quedó a medias. Y una tarea se puede to
   x.m.marcar('cafe', { tarea: 1, como: 'aprobada' })
   e = await x.hasta(quieto)
   expect([e.estado, e.tareas[0].porPersona, x.pedido().includes('Agrega un mapa')]).toEqual(['terminada', true, true])
+}), 60_000)
+
+const DATOS = tarea('uno', { noTocar: ['datos'] })
+const ponDatos = (x: Caso, t = 'pedidos') => (mkdirSync(join(x.d, 'datos'), { recursive: true }), writeFileSync(join(x.d, 'datos/app.db'), t))
+const leeDatos = (x: Caso) => readFileSync(join(x.d, 'datos/app.db'), 'utf8')
+
+it('lo que no se debía tocar se compara aunque después falle Git, y nunca queda por bueno', () => conDos('cuida-siempre', async (x) => {
+  ponDatos(x)
+  x.a({ plan: [DATOS], hacer: { 1: `${escribe('src/uno.txt')}; sleep 60` } })
+  await empezar(x)
+  await x.hasta(() => x.hay('src/uno.txt'))
+  // como si se hubiera saltado el encierro, y con un repositorio escondido que hace fallar cada paso de Git
+  ponDatos(x, 'otra cosa')
+  mkdirSync(join(x.d, 'src/sub/.git'), { recursive: true })
+  ;(x.t as any).trabajos.get('cafe').kill('SIGKILL')
+  const e = await x.hasta((y) => y.tareas[0].intentos.length > 0)
+  expect(e.tareas[0].intentos[0]).toMatchObject({ final: 'toco_prohibido', compila: false, archivos: ['datos/app.db'] })
+  await x.hasta(quieto)
+  expect([leeDatos(x), x.ver().tareas[0].estado]).toEqual(['pedidos', 'por_hacer'])
+}), 60_000)
+
+it('se apaga a la mitad de una tarea con datos: al volver compara, repone y avisa; sin con qué comparar, se detiene', () => conDos('cuida-reinicio', async (x) => {
+  ponDatos(x)
+  const en = join(x.t.raiz, '.puzel', 'equipo', 'cafe')
+  x.a({ plan: [DATOS], hacer: { 1: `${escribe('src/uno.txt')}; sleep 60` } })
+  await empezar(x, { retomarSola: true })
+  const apaga = async (mientras: () => void) => {
+    await x.hasta((y) => y.enCurso?.que === 'hacer' && x.hay('src/uno.txt'))
+    await x.t.cerrarTodo()
+    mientras()
+    await x.otroPuzel().retomarEquipos()
+    return x.hasta((y) => quieto(y) && !y.enCurso)
+  }
+  let e = await apaga(() => ponDatos(x, 'cambiado'))
+  expect([e.estado, e.motivo.clave, leeDatos(x)]).toEqual(['pausada', 'datos_repuestos', 'pedidos'])
+  expect(e.tareas[0].intentos.at(-1)).toMatchObject({ final: 'toco_prohibido', archivos: expect.arrayContaining(['datos/app.db']) })
+  const aparte = readdirSync(en).filter((f) => f.startsWith('apartado-'))
+  expect([aparte.length, e.motivo.nota.includes(aparte[0]), readFileSync(join(en, aparte[0]!, 'datos/app.db'), 'utf8'), existsSync(join(en, 'base.json'))]).toEqual([1, true, 'cambiado', false])
+  x.m.seguir('cafe')
+  e = await apaga(() => rmSync(join(en, 'base.json')))
+  expect([e.estado, e.motivo.clave, e.tareas[0].estado, e.tareas[0].empezada, x.hay('src/uno.txt')]).toEqual(['pausada', 'sin_base', 'por_hacer', false, false])
+}), 60_000)
+
+it('si la persona pide pausar mientras se prepara el turno, no se lanza a nadie', () => conDos('pausa-antes', async (x) => {
+  x.a({ plan: [tarea('uno')], hacer: { 1: escribe('src/uno.txt') } })
+  await x.m.empezar('cafe', { ...DOS, pedido: 'algo' })
+  await x.hasta(quieto)
+  const manos = (x.m as any).m
+  const cuidar = manos.cuidar
+  manos.cuidar = async (...a: unknown[]) => { const c = await cuidar(...a); x.m.pausar('cafe'); return c }
+  x.m.aprobar('cafe', {})
+  const e = await x.hasta(quieto)
+  expect([e.estado, e.motivo.clave, e.tareas[0].intentos, x.hay('src/uno.txt')]).toEqual(['pausada', 'persona', [], false])
+}), 60_000)
+
+it('se acabó el plan y se cobra aparte: se corta aunque haya un pedido de la persona pendiente', () => conDos('corta-igual', async (x) => {
+  x.a({ plan: [tarea('uno')], hacer: { 1: `${escribe('src/uno.txt')}; sleep 60` } })
+  await empezar(x)
+  await x.hasta(() => x.hay('src/uno.txt'))
+  // el pedido quedó anotado y no alcanzó a cortarla
+  ;(x.m as any).quiere.set('cafe', { que: 'pausa' })
+  x.cupo.claude = { usado: 100, vuelve: x.reloj.t + 3_600_000, seguro: true }
+  const e = await x.hasta(quieto)
+  expect([e.estado, e.motivo.clave, e.tareas[0].intentos.length]).toEqual(['pausada', 'persona', 1])
+}), 60_000)
+
+it('la principal casi sin cupo al planificar: propone la lista la de repuesto, y se dice a quién se espera', () => conDos('planifica-b', async (x) => {
+  x.cupo.claude = { usado: 99, vuelve: x.reloj.t + 3_600_000, seguro: true }
+  x.b({ plan: [tarea('uno', { delicada: true })] })
+  await x.m.empezar('cafe', { ...DOS, pedido: 'algo' })
+  let e = await x.hasta(quieto)
+  expect([e.estado, e.plan.map((i: any) => [i.quien, i.final])]).toEqual(['por_aprobar', [['b', 'bien']]])
+  x.m.aprobar('cafe', {})
+  e = await x.hasta((y) => y.estado === 'esperando' && quieto(y))
+  expect([e.porque.includes('principal'), e.porque.includes('Ninguna')]).toEqual([true, false])
+  x.cupo.opencode = { usado: 100, vuelve: x.reloj.t + 7_200_000, seguro: true }
+  x.m.seguir('cafe')
+  e = await x.hasta((y) => y.estado === 'esperando' && quieto(y) && !y.b.disponible)
+  expect(e.porque).toContain('Ninguna')
 }), 60_000)

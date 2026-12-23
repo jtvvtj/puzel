@@ -86,13 +86,19 @@ function teToca(c: Cuaderno): Orden | null {
   return t ? { hacer: 'parar', motivo: 'te_toca', tarea: t.id } : null
 }
 
+/** La primera hora en que vuelve alguna de esas. null: ninguna lo dijo. */
+function masCerca(c: Cuaderno, quienes: Papel[], ahora: number): number | null {
+  const horas = quienes.flatMap((p) => { const x = c.cupo[p]?.vuelve; return x !== undefined && x + MARGEN > ahora ? [x + MARGEN] : [] })
+  return horas.length ? Math.min(...horas) : null
+}
 function siguiente(c: Cuaderno, ahora: number): Orden {
   if (c.costo >= c.hastaCosto) return { hacer: 'parar', motivo: 'gasto' }
   if (c.turnos >= c.hastaTurnos) return { hacer: 'parar', motivo: 'turnos' }
   const [hayA, hayB] = [disponible(c, 'a', ahora), disponible(c, 'b', ahora)]
   if (c.estado === 'planificando') {
-    const quien: Papel | null = c.forzada && hayB ? 'b' : hayA ? 'a' : null
-    if (!quien) return { hacer: 'esperar', hasta: c.cupo.a?.vuelve ? c.cupo.a.vuelve + MARGEN : null }
+    // la lista la aprueba la persona: si la principal no puede, sirve la que proponga la de repuesto
+    const quien: Papel | null = c.forzada && hayB ? 'b' : hayA ? 'a' : hayB ? 'b' : null
+    if (!quien) return { hacer: 'esperar', hasta: masCerca(c, ['a', 'b'], ahora) }
     return cuenta(c.plan.slice(c.planPerdonados), quien) >= MAX_FALLOS ? { hacer: 'parar', motivo: 'plan' } : { hacer: 'lanzar', que: 'planificar', quien }
   }
   if (c.tareas.every((t) => t.estado === 'aprobada')) return { hacer: 'terminar' }
@@ -103,8 +109,7 @@ function siguiente(c: Cuaderno, ahora: number): Orden {
   const deA = c.tareas.some((t) => t.estado === 'sin_revisar' || puedeEmpezar(c, t))
   if (!deA && teToca(c)) return teToca(c)!
   // la de repuesto solo cuenta para la hora si al volver tendría algo que hacer
-  const horas = [c.cupo.a?.vuelve, ...(deB ? [c.cupo.b?.vuelve] : [])].flatMap((x) => (x !== undefined && x + MARGEN > ahora ? [x + MARGEN] : []))
-  return { hacer: 'esperar', hasta: horas.length ? Math.min(...horas) : null }
+  return { hacer: 'esperar', hasta: masCerca(c, deB ? ['a', 'b'] : ['a'], ahora) }
 }
 
 /** Qué sigue. Con algo en curso, nunca nada: jamás dos IA a la vez en la misma carpeta. */

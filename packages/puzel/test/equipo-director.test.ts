@@ -1,11 +1,11 @@
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { loLlevaOtro, soltarCandado, tomarCandado } from '../src/equipo/candado'
 import { archivoDe, CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, type Cuaderno, type Final, type Intento } from '../src/equipo/cuaderno'
-import { cuidar } from '../src/equipo/cuidado'
+import { cuidar, retomarCuidado } from '../src/equipo/cuidado'
 import { deGo, delAvisoClaude, delCodex, delUsoClaude, leerCupo } from '../src/equipo/cupo'
 import { aplicar, decidir, type Evento } from '../src/equipo/director'
 import { calza, esDelicada, leerPlan, leerTareas, leerVeredicto, prohibidos } from '../src/equipo/pedidos'
@@ -265,23 +265,61 @@ it('los comodines de «no tocar» calzan bien, y ninguno deja a Puzel calculando
   expect(leerTareas([{ ...t, noTocar: ['*a*a*a*a*a*a'] }])).not.toBeNull()
   expect(leerTareas([{ ...t, noTocar: ['*a*a*a*a*a*a*a'] }])).toBeNull()
 })
-it('lo que Git no guarda: se sabe si cambió, y se repone', () => {
+it('lo que Git no guarda: se sabe si cambió, y se repone. También después de un reinicio', () => {
   const d = mkdtempSync(join(tmpdir(), 'puzel-cuidar-'))
+  const en = join(mkdtempSync(join(tmpdir(), 'puzel-base-')), '.puzel', 'equipo', 'cafe')
   const pon = (f: string, x: string) => (mkdirSync(dirname(join(d, f)), { recursive: true }), writeFileSync(join(d, f), x))
   const lee = (f: string) => readFileSync(join(d, f), 'utf8')
+  const nada = { cambio: [], perdido: [], aparte: '' }
   pon('.env', 'CLAVE=1'), pon('datos/app.db', 'pedidos'), pon('datos/fotos/1.png', 'foto'), pon('src/a.ts', 'a'), pon('otro.db', 'x'), pon('node_modules/p/.env', 'x')
-  const c = cuidar(d, new Set(['src/a.ts']), ['**/.env', 'datos', 'src', 'no-existe'])
+  chmodSync(join(d, '.env'), 0o600)
+  const no = ['**/.env', 'datos', 'src', 'no-existe']
+  const c = cuidar(d, en, V(1), new Set(['src/a.ts']), no)
   expect(c.montar).toEqual(['datos', 'src', '.env'])
-  expect(c.revisar()).toEqual({ cambio: [], perdido: [] })
-  pon('.env', 'CLAVE=2'), pon('datos/nuevo.db', 'n'), pon('otro.db', 'y'), pon('src/a.ts', 'b'), rmSync(join(d, 'datos/fotos'), { recursive: true })
-  // lo que sí guarda Git (src/a.ts) lo miden las versiones, y otro.db no se pidió cuidar
-  expect(c.revisar()).toEqual({ cambio: ['.env', 'datos/fotos/1.png', 'datos/nuevo.db'], perdido: [] })
-  expect([lee('.env'), lee('datos/fotos/1.png'), existsSync(join(d, 'datos/nuevo.db')), lee('src/a.ts')]).toEqual(['CLAVE=1', 'foto', false, 'b'])
-  // uno muy grande no se guarda en memoria: se dice que no se pudo reponer
+  // las copias traen claves: solo para esta persona
+  const modo = (f: string) => statSync(join(en, f)).mode & 0o777
+  expect([modo('.'), modo('base.json'), modo('copias'), ...readdirSync(join(en, 'copias')).map((x) => modo(`copias/${x}`))]).toEqual([0o700, 0o600, 0o700, 0o600, 0o600, 0o600])
+  expect(c.revisar()).toEqual(nada)
+  chmodSync(join(d, '.env'), 0o644)
+  expect([c.revisar().cambio, statSync(join(d, '.env')).mode & 0o777]).toEqual([['.env'], 0o600])
+  const cambia = () => (pon('.env', 'CLAVE=2'), chmodSync(join(d, '.env'), 0o000), pon('datos/nuevo.db', 'n'), pon('src/a.ts', 'b'), rmSync(join(d, 'datos/fotos'), { recursive: true }))
+  const vuelta = () => [lee('.env'), lee('datos/fotos/1.png'), existsSync(join(d, 'datos/nuevo.db')), lee('src/a.ts')]
+  cambia()
+  // lo que sí guarda Git (src/a.ts) lo miden las versiones
+  expect(c.revisar()).toEqual({ ...nada, cambio: ['.env', 'datos/fotos/1.png', 'datos/nuevo.db'] })
+  expect(vuelta()).toEqual(['CLAVE=1', 'foto', false, 'b'])
+  // se apagó: otro Puzel lo compara con lo que quedó en el disco, y no pisa lo que había
+  cambia()
+  const r = retomarCuidado(d, en, V(1), no)!.revisar(true)
+  expect([r.cambio, r.perdido, vuelta()]).toEqual([['.env', 'datos/fotos/1.png', 'datos/nuevo.db'], [], ['CLAVE=1', 'foto', false, 'b']])
+  expect([readFileSync(join(r.aparte, '.env'), 'utf8'), readFileSync(join(r.aparte, 'datos/nuevo.db'), 'utf8')]).toEqual(['CLAVE=2', 'n'])
+  // la de otro turno, otra lista o dañada no sirve; sin nada que cuidar no hace falta
+  expect([retomarCuidado(d, en, V(2), no), retomarCuidado(d, en, V(1), ['datos']), retomarCuidado(d, en, V(2), [])?.revisar()]).toEqual([null, null, nada])
+  // una copia cambiada no se usa
+  writeFileSync(join(en, 'copias', '0'), 'otra cosa')
+  pon('.env', 'CLAVE=3')
+  expect(c.revisar().perdido).toEqual(['.env'])
+  c.olvidar()
+  expect([retomarCuidado(d, en, V(1), no), readdirSync(en).every((x) => x.startsWith('apartado-'))]).toEqual([null, true])
+  // de uno muy grande no se guarda copia: se dice que no se pudo reponer
   pon('datos/grande.db', 'x'.repeat(2_100_000))
-  const g = cuidar(d, new Set(), ['datos'])
+  const g = cuidar(d, en, V(3), new Set(), ['datos'])
   pon('datos/grande.db', 'y'.repeat(2_100_000))
-  expect(g.revisar()).toEqual({ cambio: ['datos/grande.db'], perdido: ['datos/grande.db'] })
+  expect(g.revisar()).toMatchObject({ cambio: ['datos/grande.db'], perdido: ['datos/grande.db'] })
+})
+it('«no tocar»: se escribe de una sola forma, y lo que no se entiende no vale', () => {
+  const lee = (noTocar: string[], hay: string[] = []) => leerTareas([{ titulo: 'x', que: 'x', comoSeSabe: 'x', noTocar }], false, (r) => hay.includes(r))?.[0]!.noTocar ?? null
+  expect(lee(['./datos//', 'a/./b//c', '/.env', '', ' '])).toEqual(['datos', 'a/b/c', '.env'])
+  for (const mala of ['a/../b', '..', '.', './/', 'a\nb', 'src/{a,b}.ts', 'a?.ts', 'src/[ab].ts', '!src', 'src\\a.ts']) expect([mala, lee([mala])]).toEqual([mala, null])
+  expect(lee(['app/[id]', 'app/[id]/*.ts'], ['app/[id]'])).toEqual(['app/[id]', 'app/[id]/*.ts'])
+  expect(lee(['*/[id]'], ['*/[id]'])).toBeNull()
+})
+it('si la principal no puede planificar, planifica la de repuesto; se espera solo si no puede ninguna', () => {
+  const c = nuevoCuaderno({ app: 'cafe', pedido: 'algo', a: { agente: 'claude', modelo: 'opus' }, b: { agente: 'opencode', modelo: 'x' }, opciones: { tope: 1, delicadasConB: false, retomarSola: false }, buena: { reglas: null, detalles: 0 }, ahora: T0 })
+  const cupo = (quien: 'a' | 'b', h: number): Evento => ({ tipo: 'cupo', quien, cupo: { usado: 99, vuelve: T0 + h * H, seguro: true } })
+  expect(sigue(con(c, cupo('a', 3)))).toEqual({ hacer: 'lanzar', que: 'planificar', quien: 'b' })
+  expect(sigue(con(c, cupo('b', 3)))).toMatchObject({ quien: 'a' })
+  expect(sigue(con(c, cupo('a', 3), cupo('b', 2)))).toEqual({ hacer: 'esperar', hasta: T0 + 2 * H + M })
 })
 it('la que toma la persona no la hace ninguna IA; cuando solo queda eso, se avisa', () => {
   let c = con(trabajo([{}, {}, { necesita: [1] }]), { tipo: 'marcar', tarea: 1, como: 'mia' })

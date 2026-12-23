@@ -152,9 +152,10 @@ function Empezar({ a, otro, mal, ocupado, hacer }: Partes & { a: Resumen; /** ya
 function PorAprobar({ e, mal, ocupado, hacer }: Partes & { e: Equipo }) {
   const t = useT()
   const [lista, cambiar] = useState<Borrador[]>(() => borrador(e.tareas))
+  const propuso = e[e.plan.findLast((i) => i.final === 'bien')?.quien ?? 'a'].nombre
   return (
     <>
-      <Encabezado titulo={t('pantalla-equipo.aprobar.titulo')} bajada={t('pantalla-equipo.aprobar.bajada', { nombre: e.a.nombre })}>
+      <Encabezado titulo={t('pantalla-equipo.aprobar.titulo')} bajada={t('pantalla-equipo.aprobar.bajada', { nombre: propuso })}>
         <button type="button" disabled={ocupado} onClick={() => window.confirm(t('pantalla-equipo.aprobar.descartar_confirmar')) && void hacer('detener')} className={BOTON_GRIS}>{t('pantalla-equipo.aprobar.descartar')}</button>
         <button type="button" disabled={ocupado || !lista.every(completa)} onClick={() => void hacer('aprobar', { tareas: paraMotor(lista) })} className={BOTON_AZUL}><Play /> {t('pantalla-equipo.aprobar.empezar')}</button>
       </Encabezado>
@@ -231,7 +232,6 @@ function Andando({ e, mal, ocupado, hacer }: Partes & { e: Equipo }) {
         {e.estado === 'esperando' && e.espera !== null && (
           <Dicho tono="azul" titulo={t('pantalla-equipo.espera.vuelve', { hora: hora(e.espera, ahora, loc) })}>
             {t(e.opciones.retomarSola ? 'pantalla-equipo.espera.sola' : 'pantalla-equipo.espera.tu')}
-            {e.b.disponible && e.tareas.length > 0 && ` ${t('pantalla-equipo.espera.b_ya')}`}
             {seDuerme && hayEscritorio() && ` ${t('pantalla-equipo.espera.se_duerme', { n: MAX_VELA / 3_600_000 })}`}
           </Dicho>
         )}

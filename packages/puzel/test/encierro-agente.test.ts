@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import { createServer as servidorWeb, request } from 'node:http'
 import type { AddressInfo } from 'node:net'
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { syncBuiltinESMExports } from 'node:module'
 import os, { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -229,5 +229,26 @@ v escribe_cache "touch /tmp/npm/x"
       otro_cortado: 'si', npm_cortado: 'si', sin_proxy: 'no', nombres: 'no', cache_comun: 'no', escribe_cache: 'si',
     })
     expect(cortados).toEqual(['example.com', 'registry.npmjs.org'])
+  }, 60_000)
+
+  it('si algo que no se debe tocar está y no se puede cerrar, no parte', async () => {
+    const bin = join(tmp, 'bin-no-tocar')
+    const app = join(tmp, 'app-no-tocar')
+    for (const d of [bin, app, join(app, 'datos')]) mkdirSync(d)
+    writeFileSync(join(app, 'datos', 'a.db'), 'pedidos')
+    symlinkSync('datos', join(app, 'enlace'))
+    writeFileSync(join(bin, 'opencode'), '#!/bin/bash\necho x > partio.txt\necho mala > datos/a.db\nexit 0\n')
+    chmodSync(join(bin, 'opencode'), 0o755)
+    process.env.PATH = `${bin}:${antes.PATH}`
+    const corre = async (noTocar: string[]) => {
+      rmSync(join(app, 'partio.txt'), { force: true })
+      const e = await encerrarAgente(app, 'opencode', 'opencode-go/hy4-flash', [], { noTocar })
+      const h = spawn(e.cmd, e.args, { cwd: app, env: e.env, stdio: 'ignore', timeout: 60_000 })
+      const codigo = await new Promise((ok) => h.on('close', ok))
+      e.limpiar()
+      return [codigo === 0, existsSync(join(app, 'partio.txt')), readFileSync(join(app, 'datos', 'a.db'), 'utf8')]
+    }
+    expect(await corre(['datos', 'no-existe'])).toEqual([true, true, 'pedidos'])
+    for (const mala of ['enlace', 'enlace/a.db', './datos', 'datos//a.db']) expect([mala, await corre([mala])]).toEqual([mala, [false, false, 'pedidos']])
   }, 60_000)
 })
