@@ -2,6 +2,7 @@ import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileS
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
+import { conversacionDe, conversacionesDe } from '../src/abiertas'
 import { ponerLetra } from '../src/pintar'
 import { Taller } from '../src/taller'
 
@@ -97,8 +98,14 @@ it('reintentar repite la app que se eligió: la IA no parte con una carpeta vac�
   writeFileSync(f, JSON.stringify(vieja))
   expect(() => t.continuar(id)).toThrow('inventaría')
   await expect(t.borrar(id, {})).rejects.toThrow('confirmación')
+  // lo conversado se va con ella, también lo de una IA de este computador; lo de otra app de nombre parecido, no
+  const suyas = conversacionesDe(t.raiz, id)
+  expect(suyas).toContain(join(t.raiz, '.puzel', 'conversaciones', `${id}-opencode-local`))
+  const ajena = conversacionDe(t.raiz, `${id}-2`, 'opencode', true)
+  for (const d of [...suyas, ajena]) mkdirSync(d, { recursive: true })
   expect(await t.borrar(id, { confirmo: 'Mía' })).toEqual([])
   expect([existsSync(join(t.raiz, id)), existsSync(f)]).toEqual([false, false])
+  expect([suyas.filter((d) => existsSync(d)), existsSync(ajena)]).toEqual([[], true])
 })
 
 it('entiende qué app quiere la persona con sus palabras, o dice que no le quedó claro', async () => {

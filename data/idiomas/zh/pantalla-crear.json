@@ -9,7 +9,7 @@
   "pantalla-crear.abrir.no_pude_leer": "我无法读取那个文件夹。试试「打开文件夹」按钮。",
   "pantalla-crear.abrir.toast_abrido": "我已打开 {nombre}。",
   "pantalla-crear.borrar.abierta_enfasis": "里面的东西都不会被删除",
-  "pantalla-crear.borrar.abierta_fin": "。它只是不再显示在 Puzel 中，Puzel 单独保存的版本也一样。你随时可以重新打开它。",
+  "pantalla-crear.borrar.abierta_fin": "。它不再显示在 Puzel 中，Puzel 单独保存的版本和你在聊天中的对话会被删除。你随时可以重新打开它。",
   "pantalla-crear.borrar.abierta_inicio": "这是你的文件夹：",
   "pantalla-crear.borrar.borrando": "正在删除…",
   "pantalla-crear.borrar.borrar_aria": "删除 {nombre}",

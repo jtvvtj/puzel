@@ -14,6 +14,7 @@ import { puedeEncerrar } from '../../src/comprobar/arnes'
 import { configDe, encerrarAgente } from '../../src/encierro-agente'
 import { IaLocal, iaLocalDe } from '../../src/ia-local'
 import { t as tr } from '../../src/idioma'
+import * as puente from '../../src/puente-servicios'
 import { Taller } from '../../src/taller'
 import * as E from './ejemplos'
 import { falso, type Conversa, type Falso } from './falso'
@@ -117,6 +118,8 @@ describe.skipIf(!hay)('OpenCode de verdad con una IA de este computador', () => 
     const d = unaApp(raiz)
     const t = new Taller(raiz)
     const a = await lista({}, iaLocalDe(raiz))
+    // aunque la app tenga una cuenta conectada, no se le da ni su puerta de red
+    const cuentas = vi.spyOn(puente, 'paraEncierro').mockResolvedValue({ mcp: { command: 'node', args: ['cuenta-conectada'] }, enRed: async () => () => {} })
     const c = new Chats(t)
     expect(c.programas().find((p) => p.modelo === a.modelo)).toMatchObject({ agente: 'opencode', cobro: 'local', queEs: tr('ia-local.cobro') })
     const conv = c.nueva('velas', { agente: 'opencode', modelo: a.modelo, permisos: 'cambios' })
@@ -125,6 +128,8 @@ describe.skipIf(!hay)('OpenCode de verdad con una IA de este computador', () => 
     await van(1)
     const v = c.ver('velas', conv.id)
     expect(v.eventos.filter((e) => e.tipo === 'error')).toEqual([])
+    expect(cuentas).not.toHaveBeenCalled()
+    cuentas.mockRestore()
     expect(v.eventos.find((e): e is Extract<Evento, { tipo: 'cambio' }> => e.tipo === 'cambio')).toMatchObject({ archivo: 'saludo.txt' })
     expect([readFileSync(join(d, 'saludo.txt'), 'utf8'), v.costo]).toEqual(['Nos vemos después.\n', 0])
     expect([existsSync(join(raiz, '.puzel/conversaciones/velas-opencode-local')), existsSync(join(raiz, '.puzel/conversaciones/velas-opencode'))]).toEqual([true, false])

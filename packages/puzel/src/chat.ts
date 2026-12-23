@@ -12,7 +12,7 @@ import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSy
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { createInterface } from 'node:readline'
-import { abiertaDe, carpetaDe } from './abiertas'
+import { abiertaDe, carpetaDe, conversacionDe } from './abiertas'
 import { safeTarget } from './add'
 import { cambioTranquilo } from './delicados'
 import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
@@ -835,7 +835,8 @@ export class Chats {
       if (!abiertaDe(this.t.raiz, app)) for (const f of CONFIG) rmSync(safeTarget(dir, f), { recursive: true, force: true })
       let mcpConfig: string | undefined
       // las cuentas de servicios llegan por el puente de Puzel (sin encierro no hay red propia: no van)
-      const servicios = process.env.PUZEL_SIN_ENCIERRO ? null : await import('./puente-servicios').then((p) => p.paraEncierro(this.t.raiz, app)).catch(() => null)
+      // y a una IA de este computador no se le dan: serían una salida a internet
+      const servicios = process.env.PUZEL_SIN_ENCIERRO || esLocal(v.modelo) ? null : await import('./puente-servicios').then((p) => p.paraEncierro(this.t.raiz, app)).catch(() => null)
       if (this.g.mcp || servicios) {
         const [command, ...args] = this.g.mcp ?? []
         mcpConfig = join(this.dirChats(app), 'mcp.json')
@@ -843,7 +844,7 @@ export class Chats {
       }
       // lo conversado con la IA de este computador se guarda aparte: las otras, que son de internet, no lo ven
       const local = esLocal(v.modelo) ? await iaLocalDe(this.t.raiz).preparar(v.modelo) : undefined
-      const guardada = join(this.t.raiz, '.puzel', 'conversaciones', `${app}-${v.agente}${local ? '-local' : ''}`)
+      const guardada = conversacionDe(this.t.raiz, app, v.agente, !!local)
       mkdirSync(guardada, { recursive: true, mode: 0o700 })
       const o: Abrir = {
         dir, agente: v.agente, modelo: v.modelo, permisos: v.permisos, sesion: c.sesion, guardada, mcp: this.g.mcp, mcpConfig, instruye: [PIDE, menuParaIa(!!abiertaDe(this.t.raiz, app)), v.reglas].filter(Boolean).join('\n\n'), ...(servicios ? { servicios } : {}), ...(local ? { local } : {}),
@@ -989,6 +990,11 @@ export class Chats {
     clearTimeout(v.reposo)
     clearInterval(v.latido)
     v.prog?.cerrar()
+  }
+  /** La app se va: se cierra lo que esté corriendo y no queda nada en la memoria. */
+  olvidar(app: string) {
+    this.cerrar(app)
+    for (const k of [...this.memoria.keys()]) if (k.startsWith(`${app}/`)) this.memoria.delete(k)
   }
   /** Cierra todo (al cerrar Puzel o si el taller va a trabajar en la app). */
   cerrar(app?: string) {

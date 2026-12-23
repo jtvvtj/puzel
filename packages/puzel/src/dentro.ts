@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process'
 import { mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { abiertas } from './abiertas'
+import { abiertas, conversacionDe } from './abiertas'
 import { safeTarget } from './add'
 import { encerrarAgente } from './encierro-agente'
 import { misReglasPara } from './mis-reglas/datos'
@@ -39,7 +39,7 @@ export async function dentro(agente: string, dirPedida: string, args: string[], 
   }
   // las reglas que la persona escribió para esta app: el asistente las recibe al abrir
   const reglas = misReglasPara(raiz, abierta?.id ?? basename(dir))
-  const guardada = join(raiz, '.puzel', 'conversaciones', `${abierta?.id ?? basename(dir)}-${agente}`)
+  const guardada = conversacionDe(raiz, abierta?.id ?? basename(dir), agente)
   mkdirSync(guardada, { recursive: true, mode: 0o700 })
   // las cuentas de servicios que usa esta app (Vercel, Supabase…) llegan por el puente de Puzel, sin la sesión
   const serv = await import('./puente-servicios').then((p) => p.paraEncierro(raiz, abierta?.id ?? basename(dir))).catch(() => null)

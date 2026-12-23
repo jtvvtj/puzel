@@ -9,7 +9,7 @@
   "pantalla-crear.abrir.no_pude_leer": "I couldn't read that folder. Try the \"Open a folder\" button.",
   "pantalla-crear.abrir.toast_abrido": "I opened {nombre}.",
   "pantalla-crear.borrar.abierta_enfasis": "nothing in it is deleted",
-  "pantalla-crear.borrar.abierta_fin": ". It just stops showing in Puzel, along with the versions Puzel saved separately. You can open it again whenever you want.",
+  "pantalla-crear.borrar.abierta_fin": ". It stops showing in Puzel, and the versions Puzel saved separately and your chat about it are deleted. You can open it again whenever you want.",
   "pantalla-crear.borrar.abierta_inicio": "It's a folder of yours:",
   "pantalla-crear.borrar.borrando": "Deleting…",
   "pantalla-crear.borrar.borrar_aria": "Delete {nombre}",

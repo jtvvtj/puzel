@@ -38,7 +38,9 @@ Si usas otro puerto, otro programa compatible con OpenAI o una clave, escríbelo
 - Hacia el programa de tu IA pasa una sola cosa: conversar con el modelo que elegiste. No puede bajar, crear ni borrar modelos, ni pedirle que abra direcciones.
 - No recibe tus claves de otros servicios. Si tu programa pide una clave, Puzel la guarda en tu computador (solo tu usuario la lee) y la agrega afuera: la IA no la ve.
 - Lo que conversas con ella se guarda aparte. Si cambias a una IA de internet, la conversación parte de nuevo y no se le manda lo anterior.
-- Si conectaste cuentas de servicios (Vercel, Supabase…) a esa app, también puede usarlas, con tus mismos permisos.
+- No usa las cuentas que conectaste (Vercel, Supabase…): serían una salida a internet. Para eso, elige otra IA.
+- Si la desactivas, o cambias la dirección o la clave, lo que esté haciendo se corta en el momento.
+- Si borras la app, también se borra lo que conversaste con ella.
 
 **¿De verdad no sale de tu equipo?** Ollama y Jan muestran en su lista modelos que corren en internet: Puzel los deja fuera y lo vuelve a comprobar antes de cada trabajo. Hay tres casos que no puede ver:
 

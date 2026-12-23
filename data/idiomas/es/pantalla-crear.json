@@ -9,7 +9,7 @@
   "pantalla-crear.abrir.no_pude_leer": "No pude leer esa carpeta. Prueba con el botón «Abrir una carpeta».",
   "pantalla-crear.abrir.toast_abrido": "Abrí {nombre}.",
   "pantalla-crear.borrar.abierta_enfasis": "no se borra nada de ella",
-  "pantalla-crear.borrar.abierta_fin": ". Solo deja de aparecer en Puzel, junto con las versiones que Puzel guardó aparte. Puedes abrirla de nuevo cuando quieras.",
+  "pantalla-crear.borrar.abierta_fin": ". Deja de aparecer en Puzel, y se borran las versiones que Puzel guardó aparte y lo que conversaste en su chat. Puedes abrirla de nuevo cuando quieras.",
   "pantalla-crear.borrar.abierta_inicio": "Es una carpeta tuya:",
   "pantalla-crear.borrar.borrando": "Borrando…",
   "pantalla-crear.borrar.borrar_aria": "Borrar {nombre}",

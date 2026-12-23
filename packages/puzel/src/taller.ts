@@ -29,7 +29,7 @@ import { explicarFalla, sinSecretos, sumarRegistro } from './falla-asistente'
 import { fold } from './lexicon'
 import { CLAUDE, modelosOpencode, type Modelo } from './modelos'
 import { esLocal, iaLocalDe, modelosLocales } from './ia-local'
-import { AGENT_LABEL, AGENTS, detectAgents, prepareProject, type AgentName } from './open'
+import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
 import { diagnosticar, enSimple, presupuestar, soloRasgos, type Diagnostico } from './diagnostico'
 import { anotarMedida, arreglos, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, pagaPorUso, preguntaTope, QUE_ES_EL_COBRO, resumen, TOPE, type Gasto } from './gasto'
 import type { Preparada, TipoBase } from './partir'
@@ -43,7 +43,7 @@ import { fotoDeSitio, hecha, hechas, imagenDelReadme } from './hechas'
 import { Puzel } from './index'
 import { mapaDe, queFalta, revisarApp } from './pantallas'
 import { buscar as buscarArchivos, escribir, huellaDe, leer as leerArchivo, listar, portada } from './archivos'
-import { abiertaDe, abiertas, anotar, quitar } from './abiertas'
+import { abiertaDe, abiertas, anotar, conversacionesDe, quitar } from './abiertas'
 import { paquetesDeclarados, paqueteQueFalta, paquetesSinInstalar } from './paquetes-app'
 import { Vigia } from './vigia'
 import { correr as correrGit, GitError } from './git'
@@ -1527,6 +1527,8 @@ export class Taller {
     // la revisión con las reglas de AWS se va con la app: se detiene y se olvida lo guardado
     await (await import('./revision-aws/rutas')).olvidarRevision(this.raiz, id)
     await (await this.conEquipo()).olvidar(id)
+    // el chat se cierra antes: si no, volvería a escribir lo que se va a borrar
+    ;(await import('./chat')).chatsDe(this).olvidar(id)
     // una carpeta tuya: solo sale de la lista. La carpeta no se toca
     if (p.abierta) {
       if (this.trabajos.has(id)) this.detener(id)
@@ -1536,7 +1538,7 @@ export class Taller {
       quitar(this.raiz, id)
       olvidarApp(this.raiz, id)
       const guarda = join(this.raiz, '.puzel')
-      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...AGENTS.map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
     }
     if (this.prueba(id)) await this.dejarPrueba(id)
@@ -1547,7 +1549,7 @@ export class Taller {
     await rm(join(this.raiz, id), { recursive: true, force: true })
     // sus reglas propias se van con ella; las de su tipo y las de siempre quedan
     olvidarApp(this.raiz, id)
-    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...AGENTS.map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...conversacionesDe(this.raiz, id), this.ficha(id)]) await rm(f, { recursive: true, force: true })
     return this.lista()
   }
   /** Hace algo con la app quieta: mientras dura, nadie la cambia (Mis reglas la compila y la prueba). */

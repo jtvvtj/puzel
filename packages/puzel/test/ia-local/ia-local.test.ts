@@ -1,5 +1,5 @@
 /** La IA del propio computador: encontrarla, dejar fuera la de internet y pasar solo lo que es conversar. */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createServer, request } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { connect } from 'node:net'
@@ -269,6 +269,28 @@ describe('activarla, elegirla y usarla', () => {
     expect(dos.pedidos.some((x) => x.clave)).toBe(false)
     expect(readFileSync(f, 'utf8')).not.toContain('secreta')
     await expect(ia.ponerPropia('127.0.0.1:1', 'con\r\nsalto: x')).rejects.toThrow(tr('ia-local.direccion.clave_rara'))
+  })
+  it.each([
+    ['desactivarla', (ia: IaLocal) => ia.activar(false)],
+    ['cambiar la clave', (ia: IaLocal, d: string) => ia.ponerPropia(d, 'nueva')],
+    ['quitar la dirección', (ia: IaLocal) => ia.quitarPropia()],
+  ])('%s corta lo abierto y no deja abrir lo que se estaba preparando', async (_n, cambia) => {
+    const f = await levanta(E.deOtro)
+    const ia = nueva([])
+    await ia.activar(true)
+    const d = `127.0.0.1:${f.puerto}`
+    await ia.ponerPropia(d, '')
+    const id = `local/otro-${f.puerto}/mi-modelo`
+    const [abierta, antes, durante] = [0, 1, 2].map(() => mkdtempSync(join(tmp, 'red-'))) as [string, string, string]
+    const p = await ia.preparar(id)
+    await p.enRed(abierta)
+    // justo mientras se abre la puerta
+    const abriendo = expect(p.enRed(durante)).rejects.toThrow(tr('ia-local.falla.cambio'))
+    const cambiando = cambia(ia, d)
+    await abriendo
+    await cambiando
+    await expect(p.enRed(antes)).rejects.toThrow(tr('ia-local.falla.cambio'))
+    expect([abierta, antes, durante].map((x) => existsSync(join(x, 'ia.sock')))).toEqual([false, false, false])
   })
   it('un archivo de ajustes roto o que es un enlace parte de cero', () => {
     const raiz = mkdtempSync(join(tmp, 'roto-'))

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, expect, it } from 'vitest'
-import { anotar, carpetaValida } from '../src/abiertas'
+import { anotar, carpetaValida, conversacionesDe } from '../src/abiertas'
 import { Taller } from '../src/taller'
 
 const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
@@ -47,7 +47,10 @@ it('abre una carpeta tuya donde está, guarda versiones aparte y al quitarla no 
   expect(t.ver(v.id).versiones.length).toBe(1)
   // lo que es solo para apps de Puzel no corre
   await expect(Promise.resolve().then(() => t.esAbierta(v.id))).resolves.toBe(true)
+  const suyas = conversacionesDe(t.raiz, v.id)
+  for (const d of suyas) mkdirSync(d, { recursive: true })
   await t.borrar(v.id, { confirmo: v.nombre })
+  expect(suyas.filter((d) => existsSync(d))).toEqual([])
   expect(t.lista().map((p) => p.id)).not.toContain(v.id)
   expect(readFileSync(join(mia, 'src', 'index.ts'), 'utf8')).toBe('export const hola = 1\n')
   expect(readFileSync(join(mia, 'AGENTS.md'), 'utf8')).toBe('mis instrucciones\n')

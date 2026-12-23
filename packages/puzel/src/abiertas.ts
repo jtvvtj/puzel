@@ -6,6 +6,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, realpathSync, renameSyn
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve, sep } from 'node:path'
 import { t as tr } from './idioma'
+import { AGENTS, type AgentName } from './open'
 
 export interface Abierta { id: string; ruta: string; nombre: string; creado: string }
 const archivo = (raiz: string) => join(raiz, '.puzel', 'abiertas.json')
@@ -22,6 +23,11 @@ export function abiertas(raiz: string): Abierta[] {
 export const abiertaDe = (raiz: string, id: string): Abierta | null => abiertas(raiz).find((a) => a.id === id) ?? null
 /** La carpeta de una app: la anotada si es de afuera, o la de siempre dentro de ~/Puzel. */
 export const carpetaDe = (raiz: string, id: string): string => abiertaDe(raiz, id)?.ruta ?? join(raiz, id)
+
+/** Donde cada programa guarda lo conversado sobre una app. Lo de una IA de este computador va aparte: las de internet no lo ven. */
+export const conversacionDe = (raiz: string, id: string, agente: AgentName, local = false) => join(raiz, '.puzel', 'conversaciones', `${id}-${agente}${local ? '-local' : ''}`)
+/** Todo lo conversado sobre una app: lo que muestra el chat y lo que guarda cada programa. Se va con ella al borrarla. */
+export const conversacionesDe = (raiz: string, id: string): string[] => [join(raiz, '.puzel', 'chats', id), ...AGENTS.flatMap((a) => [conversacionDe(raiz, id, a), conversacionDe(raiz, id, a, true)])]
 
 const dentroDe = (p: string, de: string) => p === de || p.startsWith(de.endsWith(sep) ? de : de + sep)
 /** Que no sea todo el disco, tu carpeta personal entera ni carpetas del sistema. */

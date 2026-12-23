@@ -69,6 +69,8 @@ export class IaLocal {
   private llavePuente = ''
   /** las puertas abiertas a IA que están trabajando: al desactivar se cierran */
   private puertas = new Set<() => void>()
+  /** cambia al desactivar y al cambiar la dirección o la clave: lo que se preparó antes ya no vale */
+  private generacion = 0
   private buscando: Promise<void> | null = null
   private buscado = 0
   private probando: { id: string; h: ChildProcess | null; parar: boolean } | null = null
@@ -119,13 +121,16 @@ export class IaLocal {
 
   // ---------- elegir y buscar ----------
 
+  /** Lo que se estaba usando (o preparando) con los ajustes de antes se corta. */
+  private cortar() {
+    this.generacion++
+    for (const cerrar of [...this.puertas]) cerrar()
+  }
   async activar(si: boolean) {
+    if (!si) this.cortar()
     this.guardar({ activa: si })
     if (si) await this.buscar()
-    else {
-      this.pararPrueba()
-      for (const cerrar of [...this.puertas]) cerrar()
-    }
+    else this.pararPrueba()
   }
   permitirPaquetes(si: boolean) {
     this.guardar({ paquetes: si })
@@ -139,10 +144,12 @@ export class IaLocal {
     if (!d) throw new NoDisponible(tr('ia-local.direccion.no_es_de_aqui'))
     const c = typeof clave === 'string' ? clave.trim() : ''
     if (c.length > 500 || /[^\x21-\x7e]/.test(c)) throw new NoDisponible(tr('ia-local.direccion.clave_rara'))
+    this.cortar()
     this.guardar({ propia: { direccion: direccionDe(d), clave: c } })
     await this.buscar()
   }
   async quitarPropia() {
+    this.cortar()
     this.guardar({ propia: null, servidores: this.g.servidores.filter((s) => !s.propio) })
     await this.buscar()
   }
@@ -208,6 +215,10 @@ export class IaLocal {
    * sepa usar herramientas y que le quepa el trabajo. Si algo no calza, se dice qué hacer (NoDisponible).
    */
   async preparar(modelo: string, alCortar?: (que: string) => void): Promise<IaPreparada> {
+    const g = this.generacion
+    const vigente = () => {
+      if (g !== this.generacion) throw new NoDisponible(tr('ia-local.falla.cambio'))
+    }
     const s = this.g.servidores.find((x) => modelo.startsWith(`local/${x.id}/`))
     if (!this.g.activa) throw new NoDisponible(tr('ia-local.falla.desactivada'))
     // sin encierro la IA vería todo el computador, y «no sale de tu equipo» no se podría cumplir
@@ -251,7 +262,14 @@ export class IaLocal {
         provider: { local: { npm: '@ai-sdk/openai-compatible', name: 'IA de este computador', options: { baseURL: `http://127.0.0.1:${PUERTO_ADENTRO}/v1`, apiKey: 'puzel', headerTimeout: false, chunkTimeout: 900_000 }, models: { [pide]: { name: m.nombre, tool_call: true, limit: { context: contexto, output: Math.min(8192, Math.floor(contexto / 4)) } } } } },
       },
       enRed: async (carpeta) => {
+        vigente()
         const quita = await abrirFiltro(carpeta, { por, pide, real, clave, alCortar })
+        try {
+          vigente()
+        } catch (e) {
+          quita()
+          throw e
+        }
         const cerrar = () => (this.puertas.delete(cerrar), quita())
         this.puertas.add(cerrar)
         return cerrar
