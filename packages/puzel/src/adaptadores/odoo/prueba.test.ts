@@ -91,6 +91,8 @@ describe('adaptador Odoo', () => {
     expect((await falla(verStock(['PAN-01'], f.env))).message).toMatch(/instala la app Inventario/)
     f.estado.responder = new ConEstado(403, { name: 'odoo.exceptions.AccessError', message: 'x' })
     expect((await falla(verStock(['PAN-01'], f.env))).message).toMatch(/permiso/)
+    f.estado.responder = new ConEstado(404, { name: 'odoo.exceptions.MissingError', message: 'Record does not exist or has been deleted.' })
+    expect((await falla(verStock(['PAN-01'], f.env))).message).toMatch(/ya no existe/)
     f.estado.responder = new ConEstado(404, null)
     expect((await falla(verStock(['PAN-01'], f.env))).message).toMatch(/Odoo 19/)
   })

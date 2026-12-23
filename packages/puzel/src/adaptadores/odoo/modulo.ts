@@ -46,6 +46,7 @@ function explicar(estado: number, j: { name?: string; message?: string } | null)
   const msg = String(j?.message ?? '').slice(0, 200)
   if (estado === 401) return 'Odoo no aceptó la llave: revisa ODOO_LLAVE en .env. Las llaves de Odoo duran 3 meses como máximo: si venció, crea otra.'
   if (estado === 403) return 'Odoo: el usuario de la llave no tiene permiso para esto. Dale acceso a Ventas, Contactos o Inventario, según lo que uses.'
+  if (/MissingError/.test(String(j?.name ?? ''))) return 'Odoo: ese cliente, producto o pedido ya no existe (¿lo borraron en Odoo?). Vuelve a guardarlo e intenta de nuevo.'
   if (estado === 404) return 'Odoo no encontró esa función. Se necesita Odoo 19 o más nuevo, con Ventas (y con Inventario para el stock); si tu servidor tiene varias bases, pon ODOO_BASE.'
   if (estado === 429) return 'Odoo: demasiados pedidos seguidos. Intenta en unos segundos.'
   if (/free_qty|qty_available/.test(msg)) return 'Odoo: para ver el stock instala la app Inventario en tu Odoo.'
