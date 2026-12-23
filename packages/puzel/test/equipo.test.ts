@@ -596,3 +596,20 @@ it('la IA de este computador puede ser cualquiera de las dos, y no tiene cupo qu
 it('con la IA de este computador, preguntar el cupo no inventa ni sale a ninguna parte', async () => {
   expect(await leerCupo('opencode', 'local/ollama-11434/qwen3:8b')).toEqual({ seguro: false })
 })
+
+it('una tarea corregida después de otras y devuelta: se saca solo lo suyo, lo de las otras queda', () => conDos('tramos', async (x) => {
+  const listo = di('opencode', 'listo')
+  const v = (tarea: number, veredicto: string, porque = '') => ({ tarea, veredicto, porque })
+  x.a({
+    plan: [tarea('uno'), tarea('dos'), tarea('tres')],
+    varias: di('claude', JSON.stringify({ veredictos: [v(1, 'corrige', 'Falta algo'), v(2, 'aprueba'), v(3, 'aprueba')] })),
+    revisar: `if [ -f src/corregido.txt ]; then ${di('claude', '{"veredicto":"devuelve","porque":"No sirve"}')}; else ${di('claude', '{"veredicto":"aprueba","porque":""}')}; fi`,
+  })
+  const hacer = (n: string) => `${escribe(`src/${n}.txt`)}; ${listo}`
+  x.b({ hacer: { 1: `if grep -q "No sirve" pedido.log; then ${escribe('src/rehecha.txt')}; else ${escribe('src/uno.txt')}; fi; ${listo}`, 2: hacer('dos'), 3: hacer('tres') }, corregir: `${escribe('src/corregido.txt')}; ${listo}` })
+  await empezar(x, { forma: 'orquestacion' })
+  const e = await x.hasta(quieto)
+  expect([e.estado, estados(e)]).toEqual(['terminada', ['aprobada', 'aprobada', 'aprobada']])
+  expect(e.tareas[0].intentos.map((i: any) => `${i.quien} ${i.que}`)).toEqual(['b hacer', 'a revisar', 'b corregir', 'a revisar', 'b hacer', 'a revisar'])
+  expect(['uno', 'corregido', 'dos', 'tres', 'rehecha'].map((n) => x.hay(`src/${n}.txt`))).toEqual([false, false, true, true, true])
+}), 60_000)

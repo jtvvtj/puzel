@@ -55,6 +55,8 @@ const tarea = z.strictObject({
   /** cómo estaba la app antes de esta tarea y cómo quedó al terminarla: lo que se revisa y lo que se deshace */
   desde: version.optional(),
   hasta: version.optional(),
+  /** lo mismo por partes: entre una y otra pudieron trabajar otras tareas, y lo de ellas no se revisa ni se deshace con esta */
+  tramos: z.array(z.tuple([version, version])).optional(),
   /** quedó a medias y compila: se sigue desde ahí */
   empezada: z.boolean(),
   /** lo de ahora no sirve: a qué versión volver. `siempre`: aunque siga la misma IA */

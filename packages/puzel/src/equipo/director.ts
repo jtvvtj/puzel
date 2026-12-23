@@ -57,6 +57,20 @@ const cuenta = (xs: Intento[], quien: Papel) => xs.filter((i) => i.quien === qui
 /** Las fallas de una IA en una tarea desde que la persona dijo que siguiera. Revisar y hacer se cuentan aparte. */
 const fallos = (t: Tarea, quien: Papel, que: Que) => cuenta(t.intentos.slice(t.perdonados).filter((i) => i.que === que), quien)
 
+/** Las partes de la app que son de esta tarea, en orden. Los cuadernos de antes tienen una sola. */
+export const tramosDe = (t: Tarea): [string, string][] => t.tramos ?? (t.desde && t.hasta ? [[t.desde, t.hasta]] : [])
+/** Lo que hizo este intento, con los malos que venían encadenados, se queda. */
+function suma(t: Tarea, i: Intento) {
+  const de = t.rota?.volver ?? i.antes
+  if (de === i.despues) return
+  // un cuaderno de antes, con la tarea a medias
+  if (!t.tramos && t.desde && !t.hasta) return void (t.tramos = [[t.desde, i.despues]])
+  const xs = [...tramosDe(t)]
+  const u = xs.at(-1)
+  // seguido del anterior (o encima de él): es el mismo tramo
+  t.tramos = u && (u[1] === de || u[0] === de) ? [...xs.slice(0, -1), [u[0], i.despues]] : [...xs, [de, i.despues]]
+}
+
 /** Las últimas veces que la principal fue a corregirla no cambió nada. Otra clase de falla no cuenta. */
 const nadaQueCambiar = (t: Tarea) => {
   const xs = t.intentos.slice(t.perdonados).filter((i) => i.que === 'corregir' && i.quien === 'a').slice(-MAX_FALLOS)
@@ -174,6 +188,12 @@ export function decidir(c: Cuaderno, ahora: number): Orden {
 export const empeoro = (antes: Medida, ahora: Medida): boolean =>
   ahora.detalles > antes.detalles || (!!antes.reglas && (!ahora.reglas || (ahora.reglas.total === antes.reglas.total ? ahora.reglas.cumple < antes.reglas.cumple : ahora.reglas.total - ahora.reglas.cumple > antes.reglas.total - antes.reglas.cumple)))
 
+/** Dónde partió lo que quedó a medias, si nadie más trabajó después. */
+const aMedias = (t: Tarea, i: Intento) => {
+  const u = t.tramos?.at(-1)
+  return t.tramos ? (u?.[1] === i.antes ? u[0] : undefined) : t.desde
+}
+
 function terminaTarea(c: Cuaderno, t: Tarea, i: Intento, v?: Veredicto) {
   t.intentos.push(i)
   if (i.que === 'revisar') {
@@ -187,6 +207,7 @@ function terminaTarea(c: Cuaderno, t: Tarea, i: Intento, v?: Veredicto) {
   }
   const corrige = i.que === 'corregir'
   if (i.final === 'bien') {
+    suma(t, i)
     t.hasta = i.despues
     if (i.medida) c.buena = i.medida
     t.empezada = false
@@ -208,11 +229,12 @@ function terminaTarea(c: Cuaderno, t: Tarea, i: Intento, v?: Veredicto) {
   if (!i.archivos.length && !malo && i.compila !== false) return
   // primera versión mala de la cadena: hasta ahí se vuelve, aunque después haya más intentos encima. Si este no cambió
   // nada y aun así está malo, lo malo venía de lo que quedó a medias
-  const volver = t.rota?.volver ?? (malo && !i.archivos.length ? t.desde : undefined) ?? i.antes
+  const volver = t.rota?.volver ?? (malo && !i.archivos.length ? aMedias(t, i) : undefined) ?? i.antes
   if (malo) t.rota = { volver, siempre: false }
   else if (i.final === 'toco_prohibido' || !i.compila || t.rota) t.rota = { volver, siempre: true }
   else {
     // se cortó, pero compila: se sigue desde ahí
+    suma(t, i)
     if (corrige) t.hasta = i.despues
     else t.empezada = true
   }
@@ -248,7 +270,10 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
         const t = una(e.tarea)
         t.estado = 'en_curso'
         // si no queda nada de un intento anterior, la tarea parte de aquí: al deshacerla no se lleva lo de otras
-        if (!t.desde || (!t.empezada && !t.rota)) t.desde = e.antes
+        if (!t.desde || (!t.empezada && !t.rota)) {
+          t.desde = e.antes
+          t.tramos = []
+        }
       }
       break
     }
@@ -276,6 +301,8 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
     }
     case 'regresado': {
       const t = una(e.tarea)
+      // si se volvió a antes de lo que estaba a medias, eso ya no está
+      if (t.tramos && t.tramos.at(-1)?.[0] === t.rota?.volver) t.tramos.pop()
       if (t.rota?.volver === t.desde) t.empezada = false
       delete t.rota
       break
@@ -289,6 +316,7 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
         Object.assign(t, { estado: 'devuelta', empezada: false, devoluciones: t.devoluciones + 1 })
         delete t.desde
         delete t.hasta
+        delete t.tramos
       }
       break
     }

@@ -7,7 +7,7 @@ import { anotarAgente, loLlevaOtro, soltarCandado, tomarCandado } from './candad
 import { CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, olvidarCuaderno, type Cuaderno, type Final, type IA, type Intento, type Medida, type Motivo, type Papel, type Tarea } from './cuaderno'
 import type { Cuidado } from './cuidado'
 import { delAvisoClaude, leerCupo, type LeerCupo } from './cupo'
-import { aplicar, decidir, disponible, empeoro, type Evento, type Orden } from './director'
+import { aplicar, decidir, disponible, empeoro, type Evento, type Orden, tramosDe } from './director'
 import { archivosDe, leerPlan, leerTareas, leerVeredicto, leerVeredictos, pedidoCorregir, pedidoHacer, pedidoPlan, pedidoRevisar, pedidoRevisarVarias, prohibidos, type Veredicto } from './pedidos'
 
 /** Cómo terminó el programa de una IA. `corte`: '' si terminó solo y sin error. */
@@ -390,7 +390,7 @@ export class MotorEquipo {
         if (!this.cerrado) this.anotar(id, { tipo: 'regresado', tarea: o.tarea })
         return true
       case 'deshacer': {
-        const bien = !!tarea?.desde && !!tarea.hasta && (await this.quitar(id, tarea.desde, tarea.hasta, c.buena))
+        const bien = !!tarea && (await this.quitar(id, tramosDe(tarea), c.buena))
         if (!this.cerrado) this.anotar(id, { tipo: 'deshecho', tarea: o.tarea, bien })
         return true
       }
@@ -398,11 +398,20 @@ export class MotorEquipo {
         return this.turno(id, c, o, tarea)
     }
   }
+  private difDe = (id: string, t: Tarea) => tramosDe(t).map(([x, y]) => this.m.diferencia(id, x, y)).join('\n')
   /** Saca una tarea. Si sin ella la app no compila, todo vuelve a como estaba y se corrige encima. */
-  private async quitar(id: string, desde: string, hasta: string, buena: Medida): Promise<boolean> {
+  private async quitar(id: string, tramos: [string, string][], buena: Medida): Promise<boolean> {
+    if (!tramos.length) return false
     const antes = this.m.version(id, tr('equipo.version.antes_deshacer'), '')
-    if (!(await this.m.deshacer(id, desde, hasta))) return false
-    if ((await this.m.compilar(id)).compila) return true
+    // lo último primero, y solo lo suyo: lo que otras tareas hicieron en medio se queda
+    let bien = true
+    let saco = false
+    for (const [desde, hasta] of tramos.toReversed()) {
+      if (!(bien = await this.m.deshacer(id, desde, hasta))) break
+      saco = true
+    }
+    if (bien && (await this.m.compilar(id)).compila) return true
+    if (!bien && !saco) return false
     await this.m.regresar(id, antes, buena)
     return false
   }
@@ -419,8 +428,8 @@ export class MotorEquipo {
     const mala = (que: string) => (c.plan.concat(tarea?.intentos ?? []).findLast((i) => i.que === que)?.final === 'respuesta_mala' ? 'no era el JSON pedido, le faltaba algo, o en "noTocar" había una ruta que no se entiende (solo * y **, y nombres de archivos que existen)' : '')
     const pedido =
       o.que === 'planificar' ? pedidoPlan(c, mala('planificar'))
-      : o.tareas ? pedidoRevisarVarias(suyas.map((t) => ({ t, diferencia: this.m.diferencia(id, t.desde ?? antes, t.hasta ?? antes) })))
-      : o.que === 'revisar' ? pedidoRevisar(tarea!, this.m.diferencia(id, tarea!.desde ?? antes, tarea!.hasta ?? antes), mala('revisar'))
+      : o.tareas ? pedidoRevisarVarias(suyas.map((t) => ({ t, diferencia: this.difDe(id, t) })))
+      : o.que === 'revisar' ? pedidoRevisar(tarea!, this.difDe(id, tarea!), mala('revisar'))
       : o.que === 'corregir' ? pedidoCorregir(c, tarea!)
       : pedidoHacer(c, tarea!)
     const cuidado = await this.m.cuidar(id, antes, noTocarDe(suyas))
@@ -609,7 +618,7 @@ export class MotorEquipo {
         return listo(corte)
       }
       // dijo «listo» y no cambió nada: no cuenta, salvo que terminara de mirar algo que ya estaba empezado
-      const deAntes = tarea!.empezada && !!tarea!.desde && this.m.archivos(id, tarea!.desde, i.despues).some((a) => !DE_PASO.test(a))
+      const deAntes = tarea!.empezada && tramosDe({ ...tarea!, hasta: tarea!.hasta ?? i.despues }).some(([x, y]) => this.m.archivos(id, x, y).some((a) => !DE_PASO.test(a)))
       if (!i.archivos.length && !(e.que === 'hacer' && deAntes)) return listo('sin_cambios', 'No cambiaste ningún archivo. Si la tarea parece ya hecha, revisa cómo se sabe que quedó bien y completa lo que falte.')
       const r = await this.m.comprobar(id, tarea!.titulo)
       Object.assign(i, { compila: r.compila, medida: r.compila ? r.medida : null })
