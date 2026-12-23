@@ -8,6 +8,9 @@
  *   POST /servicios/desconectar         {cuenta}
  *   GET  /servicios/app?app=            la cuenta que usa esa app en cada servicio
  *   POST /servicios/app                 {app, servicio, cuenta: id | 'ninguna' | null}
+ *   GET  /servicios/correo              las cuentas de correo de la persona y qué apps usan cada una
+ *   POST /servicios/correo/conectar     {proveedor, direccion, secreto, usuario?, imap?, smtp?}: prueba y, si entra, guarda
+ *   POST /servicios/correo/probar       {cuenta}
  *   GET  /servicios/pendientes          lo que la IA quiere hacer y espera permiso
  *   POST /servicios/permiso             {id, si}
  *   GET  /servicios/registro?app=       lo último que la IA hizo con los servicios en esa app
@@ -58,6 +61,9 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       c.elegir(app, texto(x.servicio), x.cuenta === null ? null : texto(x.cuenta))
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
     }
+    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.correos() })
+    if (POST && ruta === '/servicios/correo/conectar') return (await c.conectarCorreo(await leer(req)), json(200, { cuentas: c.correos() }))
+    if (POST && ruta === '/servicios/correo/probar') return (await c.probarCorreo(texto((await leer(req)).cuenta)), json(200, { bien: true }))
     if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes() })
     if (POST && ruta === '/servicios/permiso') {
       const x = await leer(req)

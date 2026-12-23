@@ -12,7 +12,7 @@ import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
 import { PUZEL_ROOT } from './paths'
 import { cuidarGit } from './git-encierro'
-import { abrirSalida } from './salida-red'
+import { abrirSalida, type OpcionesSalida } from './salida-red'
 import { clavesCodex, configCodex, programaCodex } from './codex'
 import { esLocal, type IaPreparada } from './ia-local'
 import { t as tr } from './idioma'
@@ -121,7 +121,7 @@ export interface Encerrado {
 }
 /** La configuración de OpenCode de quien lo lanza, más la que pide el encierro. */
 export const configDe = (e: Encerrado, suya: Record<string, unknown>) => JSON.stringify({ ...suya, ...e.config })
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; local?: IaPreparada ; /** partes de la carpeta en las que no puede escribir (rutas desde ella; las que no existan se saltan) */ noTocar?: string[]; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; local?: IaPreparada ; /** partes de la carpeta en las que no puede escribir (rutas desde ella; las que no existan se saltan) */ noTocar?: string[]; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void; vigila?: OpcionesSalida['vigila'] } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(noAisla())
   // una IA de este computador no lleva claves de nadie y su única puerta es la del filtro; sin eso no se lanza
   const local = o.local
@@ -141,7 +141,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   // la caché de npm la comparten los demás asistentes: a uno con la red cerrada le serviría para dejarles algo
   const cache = solo ? join(casa, '.npm') : join(homedir(), '.cache', 'puzel', 'npm')
   mkdirSync(cache, { recursive: true })
-  const red = await abrirSalida({ solo, alCortar: o.alCortar })
+  const red = await abrirSalida({ solo, alCortar: o.alCortar, vigila: o.vigila })
   // otros sockets en su carpeta de red (el puente de servicios): adentro se ven en /tmp/red
   const extras: (() => void)[] = []
   let git: ReturnType<typeof cuidarGit> | null = null

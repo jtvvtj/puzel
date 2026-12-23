@@ -4,6 +4,7 @@
  * Esa carpeta la escribe el asistente, así que de este lado nunca se lee ni se escribe en ella: solo se le vuelve a prestar.
  */
 import { spawn } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 import { mkdirSync, readFileSync, realpathSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
@@ -42,16 +43,23 @@ export async function dentro(agente: string, dirPedida: string, args: string[], 
   const guardada = conversacionDe(raiz, abierta?.id ?? basename(dir), agente)
   mkdirSync(guardada, { recursive: true, mode: 0o700 })
   // las cuentas de servicios que usa esta app (Vercel, Supabase…) llegan por el puente de Puzel, sin la sesión
-  const serv = await import('./puente-servicios').then((p) => p.paraEncierro(raiz, abierta?.id ?? basename(dir))).catch(() => null)
+  const id = abierta?.id ?? basename(dir)
+  const p = await import('./puente-servicios')
+  const conv = `terminal-${randomBytes(6).toString('hex')}`
+  const cuidado = p.cuidadoDelCorreo(raiz, id, conv, agente)
+  // en la terminal de OpenCode la persona cambia de modelo cuando quiere: puede ser uno gratis
+  const serv = await p.paraEncierro(raiz, id, { conv, gratis: agente === 'claude' ? 'no' : 'quizas', vigilada: !!cuidado }).catch(() => null)
   const servConfig: Record<string, string> = serv && agente === 'claude' ? { 'servicios-mcp.json': JSON.stringify({ mcpServers: { servicios: serv.mcp } }) } : {}
   const e = await encerrarAgente(dir, agente, '', [...(serv && agente === 'claude' ? ['--mcp-config', '/tmp/casa/servicios-mcp.json'] : []), ...(reglas && agente === 'claude' ? ['--append-system-prompt', reglas] : []), ...args], {
     terminal: true,
     ...(serv ? { enRed: serv.enRed } : {}),
+    ...(cuidado ? { vigila: cuidado.vigila } : {}),
     conserva: { de: guardada, en: CONVERSA[agente] },
     // Claude Code pregunta el color y si confía en la carpeta la primera vez: ya va contestado
     ...(agente === 'claude' ? { archivos: { '.claude.json': JSON.stringify({ theme: 'dark', hasCompletedOnboarding: true, projects: { [dir]: { hasTrustDialogAccepted: true, enabledMcpjsonServers: ['puzel'] } } }), ...servConfig } } : reglas ? { archivos: { 'mis-reglas.md': reglas } } : {}),
   })
   if ((serv || reglas) && agente === 'opencode') e.env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ ...(reglas ? { instructions: ['/tmp/casa/mis-reglas.md'] } : {}), ...(serv ? { mcp: { servicios: { type: 'local', command: [serv.mcp.command, ...serv.mcp.args], enabled: true, timeout: 600_000 } } } : {}) })
+  Object.assign(e.env, cuidado?.env)
   // Ctrl+C es para el asistente, no para esto que lo cuida
   process.on('SIGINT', () => {})
   // si la terminal se cierra de golpe, el asistente se cierra con ella
