@@ -21,6 +21,18 @@ for i in "${!prestado[@]}"; do pon "/media/$i" "${prestado[i]}"; mount -o remoun
 pon /media/app "$app"
 # quien solo viene a mirar no puede escribir en ella, ni con un comando
 if [[ -n ${PUZEL_SOLO_LEER:-} ]]; then mount -o remount,bind,ro "$app"; fi
+# Git corre los ganchos y lo que diga su configuración en la terminal de la persona, ya fuera de aquí: la IA los lee y no
+# los cambia. La carpeta .git se monta sobre sí misma para que tampoco pueda moverla y poner otra en su lugar.
+if [[ -e $app/.git && ! -L $app/.git ]]; then
+  mount --bind "$app/.git" "$app/.git"
+  if [[ -d $app/.git ]]; then
+    if [[ ! -e $app/.git/hooks && ! -L $app/.git/hooks && -z ${PUZEL_SOLO_LEER:-} ]]; then mkdir "$app/.git/hooks"; fi
+    for f in hooks config config.worktree modules worktrees; do
+      if [[ -L $app/.git/$f ]]; then echo "no pude proteger .git/$f" >&2; exit 3; fi
+      if [[ -e $app/.git/$f ]]; then mount --bind "$app/.git/$f" "$app/.git/$f"; mount -o remount,bind,ro "$app/.git/$f"; fi
+    done
+  else mount -o remount,bind,ro "$app/.git"; fi
+fi
 # los hallazgos de Ciberseguridad los escribe Puzel: quien arregla la app no puede borrarlos ni cambiarlos
 if [[ -d $app/.puzel/ataques && ! -L $app/.puzel && ! -L $app/.puzel/ataques ]]; then mount --bind "$app/.puzel/ataques" "$app/.puzel/ataques"; mount -o remount,bind,ro "$app/.puzel/ataques"; fi
 pon /media/casa /tmp/casa; pon /media/cache /tmp/npm; pon /media/red /tmp/red; mount -o remount,bind,ro /tmp/red

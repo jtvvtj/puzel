@@ -206,7 +206,7 @@ Puzel doesn't guess what a good app looks like. It compares yours with apps of t
 | | Compared with | What you get |
 |---|---|---|
 | **Features** | 40 well-known products, by type | What they offer and yours doesn't have yet |
-| **Code** | 220 large open source programs, such as Mastodon, Discourse and Signal | Rules, each linked to the exact lines that solve it |
+| **Code** | 220 large open source programs, such as Mastodon, Discourse and Signal | Rules, most of them linked to the exact lines that solve them |
 | **Infrastructure** | 3,335 open source apps, sorted into 143 setups | How apps like yours are hosted, and what each setup costs per month |
 
 <details>

@@ -18,7 +18,9 @@ beforeAll(() => {
 const fs = require('node:fs'), rl = require('node:readline')
 fs.appendFileSync(${JSON.stringify(registro)}, 'claude ' + process.argv.slice(2).join(' ') + '\\n')
 const out = (o) => process.stdout.write(JSON.stringify(o) + '\\n')
-const pide = process.argv.includes('default')
+const siempre = process.argv.includes('default')
+// como el de verdad: con las reglas de Puzel pregunta por los ocultos aunque esté en acceptEdits
+const ocultos = process.argv.includes('--settings') && process.argv[process.argv.indexOf('--settings') + 1].includes('Edit(.*)')
 let total = 0, n = 0, espera = null
 const ses = process.argv.includes('--resume') ? process.argv[process.argv.indexOf('--resume') + 1] : 'ses-claude-1'
 rl.createInterface({ input: process.stdin }).on('line', (l) => {
@@ -32,7 +34,9 @@ rl.createInterface({ input: process.stdin }).on('line', (l) => {
   out({ type: 'stream_event', event: { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'Hola ' } } })
   out({ type: 'stream_event', event: { type: 'content_block_delta', index: 0, delta: { type: 'text_delta', text: 'mundo' } } })
   out({ type: 'assistant', message: { id: 'm' + n, content: [{ type: 'text', text: 'Hola mundo' }] } })
-  const f = process.cwd() + '/src/page.tsx'
+  const cual = /toca:(\\S+)/.exec(JSON.stringify(e.message.content).replace(/"/g, ' '))?.[1] ?? 'src/page.tsx'
+  const pide = siempre || (ocultos && cual.split('/').some((x) => x.startsWith('.')))
+  const f = process.cwd() + '/' + cual
   const input = { file_path: f, old_string: 'viejo', new_string: 'nuevo' }
   out({ type: 'assistant', message: { id: 'h' + n, content: [{ type: 'tool_use', id: 't' + n, name: 'Edit', input }] } })
   const seguir = (r) => {
@@ -68,7 +72,7 @@ const s = http.createServer(async (q, r) => {
     const b = await cuerpo(q)
     r.writeHead(204).end()
     k++
-    const S = 'ses_falsa', f = process.cwd() + '/src/page.tsx'
+    const S = 'ses_falsa', f = process.cwd() + '/' + (/toca:(\\S+)/.exec(b.parts[0].text)?.[1] ?? 'src/page.tsx')
     ev({ type: 'message.updated', properties: { sessionID: S, info: { id: 'msg_u', role: 'user', sessionID: S } } })
     ev({ type: 'message.part.updated', properties: { sessionID: S, part: { id: 'prt_u', messageID: 'msg_u', sessionID: S, type: 'text', text: b.parts[0].text } } })
     ev({ type: 'session.status', properties: { sessionID: S, status: { type: 'busy' } } })
@@ -83,7 +87,7 @@ const s = http.createServer(async (q, r) => {
       ev({ type: 'message.updated', properties: { sessionID: S, info: { id: 'msg_a' + k, role: 'assistant', sessionID: S, cost: 0 } } })
       ev({ type: 'session.idle', properties: { sessionID: S } })
     }
-    if (pide) { esperando = hacer; ev({ type: 'permission.asked', properties: { id: 'per_' + k, sessionID: S, permission: 'edit', patterns: ['src/page.tsx'], metadata: { filepath: f, diff: '-viejo\\n+nuevo' } } }) }
+    if (pide) { esperando = hacer; ev({ type: 'permission.asked', properties: { id: 'per_' + k, sessionID: S, permission: 'edit', patterns: [f.slice(process.cwd().length + 1)], metadata: { filepath: f, diff: '-viejo\\n+nuevo' } } }) }
     else hacer('once')
     return
   }
@@ -179,6 +183,31 @@ it('Claude Code: pide permiso y respeta el «No»; el tope de gasto no deja empe
   await expect(c.enviar('velas', conv.id, { texto: 'más' })).rejects.toThrow('tope de gasto')
   c.cerrar()
 }, 30_000)
+
+it('en «cambios» lo normal no se pregunta y lo delicado sí, con Claude Code y con OpenCode', async () => {
+  for (const [agente, modelo] of [['claude', 'haiku'], ['opencode', 'opencode/muse-ember-1.1-free']] as const) {
+    const raiz = join(tmp, `delicados-${agente}`)
+    const d = unaApp(raiz)
+    writeFileSync(join(d, '.envrc'), 'viejo\n')
+    writeFileSync(join(d, '.gitignore'), 'viejo\n')
+    const c = new Chats(new Taller(raiz))
+    const conv = c.nueva('velas', { agente, modelo, permisos: 'cambios' })
+    const van = (t: string) => c.ver('velas', conv.id).eventos.filter((e) => e.tipo === t).length
+    await c.enviar('velas', conv.id, { texto: 'cambia toca:src/page.tsx' })
+    await esperar(() => van('fin') === 1)
+    await c.enviar('velas', conv.id, { texto: 'cambia toca:.gitignore' })
+    await esperar(() => van('fin') === 2)
+    expect([agente, van('permiso'), readFileSync(join(d, 'src', 'page.tsx'), 'utf8'), readFileSync(join(d, '.gitignore'), 'utf8')]).toEqual([agente, 0, 'nuevo\n', 'nuevo\n'])
+    await c.enviar('velas', conv.id, { texto: 'cambia toca:.envrc' })
+    await esperar(() => van('permiso') === 1)
+    const p = c.ver('velas', conv.id).eventos.find((e) => e.tipo === 'permiso')! as Extract<Evento, { tipo: 'permiso' }>
+    expect(p.frase).toBe('¿Puedo cambiar .envrc?')
+    c.permiso('velas', conv.id, { permiso: p.id, si: false })
+    await esperar(() => van('fin') === 3)
+    expect(readFileSync(join(d, '.envrc'), 'utf8')).toBe('viejo\n')
+    c.cerrar()
+  }
+}, 60_000)
 
 it('OpenCode serve: por el puente llegan texto, permiso, cambio y fin; «No» no cambia nada', async () => {
   const raiz = join(tmp, 'opencode')

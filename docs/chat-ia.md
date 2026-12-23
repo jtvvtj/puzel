@@ -40,6 +40,10 @@ Probado el 2026-12-22 con Codex 0.179.0, dentro del encierro. Funciona con una c
 - Uso: entrega tokens y porcentaje del cupo, no dólares.
 - En la terminal es distinto: ahí Codex no va encerrado y guarda sus conversaciones en la carpeta de la persona. Por eso el chat no muestra «Abrir en la terminal» cuando la conversación es de Codex.
 
+## Archivos que siempre se preguntan
+
+En «Pregunta antes de correr comandos», los cambios normales se hacen sin preguntar. Los ocultos y los que leen las IA (`AGENTS.md`, `CLAUDE.md`, `opencode.json`…) sí se preguntan, igual para las tres: la regla está en `packages/puzel/src/delicados.ts`. Además, en el encierro `.git/hooks`, `.git/config`, `.git/modules` y `.git/worktrees` son solo para leer, y `.git` no se puede mover: Git corre lo que hay ahí en la terminal de la persona, ya fuera del encierro. Por eso, adentro no se puede cambiar la configuración del repositorio.
+
 ## Cómo quedó en Puzel
 
 - `packages/puzel/src/chat.ts`: sesiones por app en `<raiz>/.puzel/chats/<app>/`, eventos comunes (`usuario`, `texto`, `paso`, `cambio`, `permiso`, `fin`, `error`), rutas HTTP (`rutasChat`).

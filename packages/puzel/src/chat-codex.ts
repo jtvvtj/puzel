@@ -10,10 +10,10 @@ import { constants } from 'node:fs'
 import { lstat, open, readdir, readlink } from 'node:fs/promises'
 import { join } from 'node:path'
 import { safeTarget } from './add'
-import { CONFIG, corto, frase, lanzar, largos, matar, muestra, nuevoId, pregunta, recorte, relDe, vigilar, type Abrir, type Programa, type Salida } from './chat'
+import { cambioTranquilo } from './delicados'
+import { corto, frase, lanzar, largos, matar, muestra, nuevoId, pregunta, recorte, relDe, vigilar, type Abrir, type Programa, type Salida } from './chat'
 import { CAJA, ClienteCodex, clavesCodex, entradaCodex, fallaCodex, type Pedido } from './codex'
 import { elFinal, explicarFalla } from './falla-asistente'
-import { INTERNOS } from './git'
 import { t as tr } from './idioma'
 import { SALTAR } from './perfiles/detectar'
 import { bloquesDe } from './scm'
@@ -458,18 +458,7 @@ export async function abrirCodex(o: Abrir): Promise<Programa> {
     pendientes.set(id, responde)
     o.alSalir({ ev: { tipo: 'permiso', id, frase, detalle: muestra(id, detalle) } })
   }
-  // lo de estas carpetas puede correr solo después, en la terminal de la persona o al abrir la app (un gancho de Git, una tarea del editor): se pregunta
-  const delicadas = new Set([...CONFIG, ...INTERNOS, '.git', '.githooks', '.husky', '.vscode', '.idea', '.cursor', '.devcontainer', '.envrc'].map((x) => x.toLowerCase()))
-  const delicada = (rel: string) => rel.toLowerCase().split(/[\\/]/).some((x) => delicadas.has(x))
-  const adentro = (c: CambioCodex) =>
-    [c.path, c.kind?.move_path].filter((x) => x).every((x) => {
-      const rel = relDe(o.dir, x)
-      try {
-        return !!rel && !delicada(rel) && !!safeTarget(o.dir, rel) // ni a través de un enlace
-      } catch {
-        return false
-      }
-    })
+  const adentro = (c: CambioCodex) => cambioTranquilo(o.dir, [c.path, ...(c.kind?.move_path ? [c.kind.move_path] : [])], relDe)
   const pide = (q: Pedido) => {
     const p = q.params
     const decide = (si: boolean) => cliente.contesta(q.id, { decision: si ? 'accept' : 'decline' })

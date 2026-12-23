@@ -14,6 +14,7 @@ import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe } from './abiertas'
 import { safeTarget } from './add'
+import { cambioTranquilo } from './delicados'
 import { encerrarAgente, sinEncerrar, type Encerrado } from './encierro-agente'
 import { misReglasPara, NoSeGuarda } from './mis-reglas/datos'
 import { abrirCodex } from './chat-codex'
@@ -91,7 +92,7 @@ export function menuParaIa(suya = false): string {
     `${M('ajustes')}`,
   ].filter(Boolean).join('; ')}. Si te preguntan dónde se hace algo, o conviene hacerlo ahí, nombra la sección. Tú no puedes abrirlas ni ver lo que muestran: no digas que lo hiciste. Lo que puedas resolver aquí, resuélvelo aquí.`
 }
-export const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
+const CONFIG = ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', '.codex', 'AGENTS.md']
 const CONVERSA = { claude: '.claude/projects', opencode: '.local/share/opencode', codex: '.codex/sessions' } as const
 export const corto = (s: unknown, n: number) => {
   const t = String(s ?? '').replace(/\s+/g, ' ').trim()
@@ -481,6 +482,9 @@ export function vigilar(h: ChildProcess, e: Encerrado, o: Abrir, linea: (l: stri
 /** Lo último que dijo el programa antes de cerrarse, sin claves ni rutas. */
 const loUltimo = (cola: string, claves?: string[]) => explicarFalla({ error: '', registro: cola, claves }).detalle.split('\n').pop() ?? ''
 
+/** Lo que Claude Code pregunta aunque pueda cambiar archivos solo; de ahí, lo inofensivo se contesta sin molestar (delicados.ts). */
+const ASK_CLAUDE = JSON.stringify({ permissions: { ask: ['.*', 'AGENTS*.md', 'CLAUDE*.md', 'GEMINI*.md', 'opencode.json*', '*.code-workspace', 'lefthook*', 'mise*'].map((x) => `Edit(${x})`) } })
+
 async function abrirClaude(o: Abrir): Promise<Programa> {
   const lector = new LectorClaude(o.dir)
   const args = [
@@ -488,6 +492,7 @@ async function abrirClaude(o: Abrir): Promise<Programa> {
     '--permission-prompt-tool', 'stdio', '--model', o.modelo, '--append-system-prompt', o.instruye,
     '--permission-mode', o.permisos === 'preguntar' ? 'default' : 'acceptEdits',
     '--tools', 'Bash,Read,Write,Edit,Glob,Grep,WebFetch,WebSearch,TodoWrite',
+    ...(o.permisos === 'cambios' ? ['--settings', ASK_CLAUDE] : []),
     ...(o.permisos === 'todo' ? ['--allowedTools', `Bash,WebFetch,WebSearch${o.mcp ? ',mcp__puzel' : ''}${o.servicios ? ',mcp__servicios' : ''}`] : []),
     // nada de lo que la carpeta trae para el asistente decide: ni sus MCP, ni sus permisos, ni sus agentes
     '--strict-mcp-config', ...(o.mcpConfig ? ['--mcp-config', mcpAdentro(o)!] : []), '--setting-sources', 'user',
@@ -495,12 +500,19 @@ async function abrirClaude(o: Abrir): Promise<Programa> {
   ]
   const { h, e } = await lanzar(o, args, {})
   const escribir = (x: object) => h.stdin!.writable && h.stdin!.write(`${JSON.stringify(x)}\n`)
+  const responde = (id: string, response: object) => escribir({ type: 'control_response', response: { subtype: 'success', request_id: id, response } })
   const pendientes = new Map<string, Record<string, unknown>>()
   vigilar(h, e, o, (l) => {
     for (const s of lector.leer(l)) {
       if (s.ev?.tipo === 'permiso') {
         try {
-          pendientes.set(s.ev.id, JSON.parse(l).request?.input ?? {})
+          const q = JSON.parse(l).request
+          const entrada = q?.input ?? {}
+          if (o.permisos === 'cambios' && /^(Edit|Write)$/.test(q?.tool_name) && cambioTranquilo(o.dir, [entrada.file_path], relDe)) {
+            responde(s.ev.id, { behavior: 'allow', updatedInput: entrada })
+            continue
+          }
+          pendientes.set(s.ev.id, entrada)
         } catch {}
       }
       o.alSalir(s)
@@ -517,16 +529,19 @@ async function abrirClaude(o: Abrir): Promise<Programa> {
       if (!entrada) return
       pendientes.delete(id)
       if (largos.delete(id)) si = false
-      escribir({ type: 'control_response', response: { subtype: 'success', request_id: id, response: si ? { behavior: 'allow', updatedInput: entrada } : { behavior: 'deny', message: 'La persona dijo que no. Pregúntale qué prefiere.' } } })
+      responde(id, si ? { behavior: 'allow', updatedInput: entrada } : { behavior: 'deny', message: 'La persona dijo que no. Pregúntale qué prefiere.' })
     },
     cerrar: () => matar(h),
   }
 }
 
+/** Los archivos de un permiso de OpenCode: uno, o la lista de un parche con sus destinos. */
+const rutasDe = (m: any): string[] => (Array.isArray(m?.files) ? m.files.flatMap((f: any) => [f?.filePath ?? '', ...(f?.movePath ? [f.movePath] : [])]) : m?.filepath ? [m.filepath] : [])
+
 async function abrirOpencode(o: Abrir): Promise<Programa> {
   const lector = new LectorOpencode(o.dir)
   const modo = o.permisos === 'todo' ? 'allow' : 'ask'
-  const permission = { external_directory: 'deny', edit: o.permisos === 'preguntar' ? 'ask' : 'allow', bash: modo, webfetch: modo }
+  const permission = { external_directory: 'deny', edit: modo, bash: modo, webfetch: modo }
   const { h, e } = await lanzar(o, ['serve', '--hostname', '127.0.0.1', '--port', '0', '--print-logs', '--log-level', 'ERROR'], {
     // el opencode.json de la carpeta no se lee: la configuración es solo la de Puzel
     OPENCODE_DISABLE_PROJECT_CONFIG: '1',
@@ -550,6 +565,9 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
       return
     }
     if (typeof x?.r === 'number') return void (espera.get(x.r)?.(x), espera.delete(x.r))
+    // en «cambios» OpenCode pregunta todo, y lo que no es delicado se contesta aquí mismo
+    const p = x?.e?.type === 'permission.asked' ? x.e.properties : null
+    if (o.permisos === 'cambios' && p?.permission === 'edit' && p.sessionID === lector.sesion && cambioTranquilo(o.dir, rutasDe(p.metadata), relDe)) return contesta(String(p.id), 'once')
     for (const s of lector.leer(x?.e)) (s.listo ? (clearTimeout(reloj), listo()) : o.alSalir(s.error ? { ...s, error: enClaro(s.error, s.ref) } : s))
   })
   const pedir = (m: string, p: string, b?: object) =>
@@ -558,6 +576,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
       espera.set(r, (x) => (x.s >= 200 && x.s < 300 ? ok(x.b) : no(new Error(enClaro(typeof x.b === 'string' && x.b ? x.b : (x.b?.data?.message ?? x.b?.message ?? tr('chat.opencode.respondio', { status: x.s })), x.b?.data?.ref)))))
       h.stdin!.write(`${JSON.stringify({ r, m, p, b })}\n`)
     })
+  const contesta = (id: string, reply: 'once' | 'reject') => void pedir('POST', `/permission/${encodeURIComponent(id)}/reply`, { reply }).catch(() => {})
   await ya
   const sesion = o.sesion ? await pedir('GET', `/session/${encodeURIComponent(o.sesion)}`).then((s) => String(s?.id ?? ''), () => '') : ''
   lector.sesion = sesion || String((await pedir('POST', '/session', {}))?.id ?? '')
@@ -574,7 +593,7 @@ async function abrirOpencode(o: Abrir): Promise<Programa> {
     },
     permiso(id, si) {
       if (largos.delete(id)) si = false
-      void pedir('POST', `/permission/${encodeURIComponent(id)}/reply`, { reply: si ? 'once' : 'reject' }).catch(() => {})
+      contesta(id, si ? 'once' : 'reject')
     },
     cerrar: () => matar(h),
   }

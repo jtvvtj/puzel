@@ -153,6 +153,43 @@ v encierra_adentro "unshare -Urmpi --fork --kill-child --mount-proc -n ${PUZEL_R
     expect(existsSync(casa)).toBe(false)
   }, 90_000)
 
+  it('Git se puede usar, pero sus ganchos y su configuración no se cambian ni se reemplazan', async () => {
+    const bin = join(tmp, 'bin-git')
+    const app = join(tmp, 'app-git')
+    mkdirSync(bin)
+    mkdirSync(join(app, '.git', 'objects'), { recursive: true })
+    writeFileSync(join(app, '.git', 'config'), '[core]\n')
+    writeFileSync(
+      join(bin, 'opencode'),
+      `#!/bin/bash
+v() { if eval "$2" >/dev/null 2>&1; then echo "$1 si"; else echo "$1 no"; fi; }
+{
+v objeto "touch ${app}/.git/objects/x"
+v lee "cat ${app}/.git/config"
+v gancho "touch ${app}/.git/hooks/pre-commit"
+v config "echo x >> ${app}/.git/config"
+v cambia_config "mv ${app}/.git/config ${app}/.git/otra"
+v quita_ganchos "mv ${app}/.git/hooks ${app}/.git/otros"
+v mueve_git "mv ${app}/.git ${app}/otro"
+v destapa "umount ${app}/.git/hooks || mount -o remount,bind,rw ${app}/.git/hooks"
+} > ${app}/resultado.txt
+`,
+    )
+    chmodSync(join(bin, 'opencode'), 0o755)
+    process.env.PATH = `${bin}:${antes.PATH}`
+    const e = await encerrarAgente(app, 'opencode', 'opencode-go/hy4-flash', [])
+    const h = spawn(e.cmd, e.args, { env: e.env, stdio: ['ignore', 'ignore', 'pipe'], timeout: 60_000 })
+    let err = ''
+    h.stderr.on('data', (x) => (err += x))
+    const codigo = await new Promise((ok) => h.on('close', ok))
+    e.limpiar()
+    expect([codigo, err]).toEqual([0, ''])
+    expect(Object.fromEntries(readFileSync(join(app, 'resultado.txt'), 'utf8').trim().split('\n').map((l) => l.split(' ')))).toEqual({
+      objeto: 'si', lee: 'si', gancho: 'no', config: 'no', cambia_config: 'no', quita_ganchos: 'no', mueve_git: 'no', destapa: 'no',
+    })
+    expect(readFileSync(join(app, '.git', 'config'), 'utf8')).toBe('[core]\n')
+  }, 60_000)
+
   it('con la red cerrada llega solo a los servidores de su lista, y se sabe qué más pidió', async () => {
     const bin = join(tmp, 'bin-solo')
     const app = join(tmp, 'app-solo')

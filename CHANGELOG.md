@@ -2,6 +2,10 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.3
+
+- **Más cuidado con los archivos ocultos.** En el chat, Claude Code, OpenCode y Codex preguntan antes de cambiar un archivo oculto (los que empiezan con punto) o uno que leen las IA, porque pueden correr solos más tarde. Los inofensivos, como `.gitignore`, no molestan. Y encerradas en tu app, las IA ya no pueden cambiar los ganchos ni la configuración de Git.
+
 ## 0.7.2
 
 - **Codex, como las demás IA.** Ya no está solo en la terminal: elígelo en el chat, en «Crear» y en «Seguir», con tu cuenta de ChatGPT. Sirve también la gratis, que tiene un cupo limitado. Ahí trabaja viendo solo la carpeta de tu app. En la terminal sigue viendo todo tu computador, y Puzel lo avisa.
