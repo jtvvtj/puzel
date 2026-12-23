@@ -24,7 +24,7 @@ const json = <T>(f: string) => JSON.parse(readFileSync(join(raiz, f), 'utf8')) a
 const TILDES = /[áéíóúñ¿¡]/i
 const HAN = /\p{Script=Han}/u
 /** Lo que se escribe igual en los tres idiomas: marcas, licencias, y palabras que el inglés comparte con el español. */
-const IGUALES = new Set(['3D', 'App', 'Boilerplate', 'Color', 'Copyleft (GPL)', 'Dashboard', 'Figma', 'Forks', 'Freemium', 'Horizontal', 'Layout', 'No', 'OpenSSF Scorecard', 'Ranking', 'Releases', 'Tablet', 'Template', 'Vertical', 'Vertical → horizontal (≥ tablet)', 'Web', 'Webhooks', '{zoom}% (auto)'])
+const IGUALES = new Set(['3D', 'App', 'Boilerplate', 'Color', 'Copyleft (GPL)', 'Dashboard', 'Drive', 'Figma', 'Forks', 'Freemium', 'Horizontal', 'Layout', 'No', 'OpenSSF Scorecard', 'Ranking', 'Releases', 'Tablet', 'Template', 'Vertical', 'Vertical → horizontal (≥ tablet)', 'Web', 'Webhooks', '{zoom}% (auto)'])
 
 afterEach(() => useIdioma.getState().poner('es'))
 const en = <T>(idioma: 'es' | 'en' | 'zh', hacer: () => T): T => {
@@ -33,7 +33,7 @@ const en = <T>(idioma: 'es' | 'en' | 'zh', hacer: () => T): T => {
 }
 
 describe('las secciones nuevas están traducidas, no copiadas del español', () => {
-  const SECCIONES = ['reglas-apps', 'piezas-categorias', 'pantalla-barrido', 'motor-barrido', 'motor-arquitectura', 'motor-empresa', 'chat-pasos', 'correo', 'recursos', 'recursos-tema', 'lienzo-editor', 'lienzo-bloques', 'lienzo-ayuda', 'revision-aws', 'pantalla-equipo', 'equipo']
+  const SECCIONES = ['reglas-apps', 'piezas-categorias', 'pantalla-barrido', 'motor-barrido', 'motor-arquitectura', 'motor-empresa', 'chat-pasos', 'correo', 'cuentas', 'recursos', 'recursos-tema', 'lienzo-editor', 'lienzo-bloques', 'lienzo-ayuda', 'revision-aws', 'pantalla-equipo', 'equipo']
   for (const s of SECCIONES)
     it(s, () => {
       const [e, i, z] = (['es', 'en', 'zh'] as const).map((x) => json<Record<string, string>>(`data/idiomas/${x}/${s}.json`))

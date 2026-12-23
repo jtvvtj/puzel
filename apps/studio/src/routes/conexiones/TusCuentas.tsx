@@ -1,17 +1,18 @@
 /**
- * «Tus cuentas», arriba en la Tienda y también en «Conectar»: el correo de la persona, para que la IA del chat lo use
- * cuando ella se lo pida. No es el «Gmail» de la Tienda, que es para que la app mande correos.
+ * «Tus cuentas», arriba en la Tienda y también en «Conectar»: el correo de la persona y su Notion, para que la IA
+ * del chat los use cuando ella se lo pida. No es el «Gmail» de la Tienda, que es para que la app mande correos.
  * La contraseña solo va del formulario al motor, que la prueba antes de guardarla: aquí no se recuerda ni vuelve.
  */
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ArrowUpRight } from '@/components/icons'
 import { Cabeza, Caja, Dicho, entrada, Lista, Renglon, useMiApp } from '@/components/piezas-ui'
 import { Button, Dialog } from '@/components/ui'
 import { enumerar, locale, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
+import { abrirEnlace, Campo, ConectarNotion } from './ConectarNotion'
 import { IconoConexion, type ConIcono } from './IconoConexion'
 
-interface Cuenta { id: string; apodo: string; falta: boolean; apps: string[] }
+interface Cuenta { id: string; servicio: 'correo' | 'notion'; apodo: string; falta: boolean; apps: string[] }
 interface Datos { cuentas: Cuenta[]; leidas: { app: string; cuando: string }[] }
 type Proveedor = 'gmail' | 'icloud' | 'yahoo' | 'propio' | 'outlook'
 
@@ -24,13 +25,15 @@ const OFICIAL: Partial<Record<Proveedor, { crear: string; ayuda: string }>> = {
 const NOMBRE = { gmail: 'Gmail', icloud: 'iCloud', yahoo: 'Yahoo', outlook: 'Outlook, Hotmail' }
 const deDireccion = (d: string): Proveedor => (/@(gmail|googlemail)\.com$/i.test(d) ? 'gmail' : /@(icloud|me|mac)\.com$/i.test(d) ? 'icloud' : /@(yahoo|ymail|rocketmail|myyahoo)\./i.test(d) ? 'yahoo' : 'propio')
 const icono = (p: Proveedor, nombre: string): ConIcono => ({ nombre, categoria: 'mensajes', icono: p === 'gmail' ? 'gmail.png' : null })
-const abrirEnlace = (u: string) => (window.puzelEscritorio?.abrirEnlace ? window.puzelEscritorio.abrirEnlace(u) : void window.open(u, '_blank', 'noopener,noreferrer'))
+const iconoDe = (c: Cuenta): ConIcono => (c.servicio === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: null } : icono(deDireccion(c.apodo), c.apodo))
 
 export function TusCuentas() {
   const t = useT()
   const { apps } = useMiApp()
   const { datos, error, otraVez } = useDatos<Datos>('/servicios/correo')
   const [nueva, setNueva] = useState<{ direccion: string } | null>(null)
+  /** entrar en Notion; con `de`, otra vez en la misma cuenta */
+  const [entrar, setEntrar] = useState<{ de?: Cuenta } | null>(null)
   const [eligiendo, setEligiendo] = useState('')
   const [salir, setSalir] = useState<Cuenta | null>(null)
   const [probando, setProbando] = useState('')
@@ -42,11 +45,27 @@ export function TusCuentas() {
     setDicho(null)
     setProbando(c.id)
     void pedir('/servicios/correo/probar', { cuenta: c.id })
-      .then(() => setDicho({ bien: true, texto: t('correo.cuentas.funciona', { cuenta: c.apodo }) }), (e) => setDicho({ bien: false, texto: textoDe(e) }))
+      .then(() => setDicho({ bien: true, texto: t(c.servicio === 'correo' ? 'correo.cuentas.funciona' : 'cuentas.funciona', { cuenta: nombreDe(c) }) }), (e) => setDicho({ bien: false, texto: textoDe(e) }))
       .finally(() => (setProbando(''), otraVez()))
   }
+  const desconectar = (c: Cuenta) => {
+    setSalir(null)
+    void pedir<{ confirmado: boolean }>('/servicios/desconectar', { cuenta: c.id }).then((r) => {
+      otraVez()
+      // se borró de aquí, pero el servicio no contestó: la persona lo puede quitar allá
+      if (!r.confirmado) setDicho({ bien: false, texto: t('cuentas.salir.sin_confirmar_notion') })
+    }, (e) => setDicho({ bien: false, texto: textoDe(e) }))
+  }
   const cuentas = datos?.cuentas ?? []
-  const oficialSalir = salir && OFICIAL[deDireccion(salir.apodo)]
+  const oficialSalir = salir?.servicio === 'correo' ? OFICIAL[deDireccion(salir.apodo)]?.crear : undefined
+  const nombreDe = (c: Cuenta) => (c.servicio === 'notion' ? `Notion · ${c.apodo}` : c.apodo)
+  const deNuevo = (c: Cuenta) => (c.servicio === 'correo' ? setNueva({ direccion: c.apodo }) : setEntrar({ de: c }))
+  const detalle = (c: Cuenta) => {
+    const usan = c.apps.length ? t('correo.cuentas.lo_usan', { apps: enumerar(c.apps.map(nombreApp)) }) : t('correo.cuentas.sin_apps')
+    if (c.falta) return t(c.servicio === 'correo' ? 'correo.cuentas.falta' : 'cuentas.falta')
+    return usan
+  }
+  const conectada = (id: string) => (setNueva(null), setEntrar(null), otraVez(), setEligiendo(id))
   return (
     <>
       <div>
@@ -65,9 +84,9 @@ export function TusCuentas() {
               </Renglon>
             )}
             {cuentas.map((c) => (
-              <Renglon key={c.id} antes={<IconoConexion c={icono(deDireccion(c.apodo), c.apodo)} tam="sm" />} titulo={c.apodo} detalle={c.falta ? t('correo.cuentas.falta') : c.apps.length ? t('correo.cuentas.lo_usan', { apps: enumerar(c.apps.map(nombreApp)) }) : t('correo.cuentas.sin_apps')}>
+              <Renglon key={c.id} antes={<IconoConexion c={iconoDe(c)} tam="sm" />} titulo={nombreDe(c)} detalle={detalle(c)}>
                 <span className="flex flex-wrap gap-2">
-                  {c.falta ? <Button size="md" variant="primary" onClick={() => setNueva({ direccion: c.apodo })}>{t('correo.cuentas.poner_de_nuevo')}</Button> : <Button size="md" variant={c.apps.length ? 'outline' : 'primary'} aria-label={t('correo.cuentas.elegir_apps_aria', { cuenta: c.apodo })} onClick={() => setEligiendo(c.id)}>{t('correo.cuentas.elegir_apps')}</Button>}
+                  {c.falta ? <Button size="md" variant="primary" onClick={() => deNuevo(c)}>{t(c.servicio === 'correo' ? 'correo.cuentas.poner_de_nuevo' : 'cuentas.entrar_de_nuevo')}</Button> : <Button size="md" variant={c.apps.length ? 'outline' : 'primary'} aria-label={t('correo.cuentas.elegir_apps_aria', { cuenta: c.apodo })} onClick={() => setEligiendo(c.id)}>{t('correo.cuentas.elegir_apps')}</Button>}
                   <Button size="md" disabled={!!probando} aria-label={t('correo.cuentas.probar_aria', { cuenta: c.apodo })} onClick={() => probar(c)}>{t(probando === c.id ? 'correo.cuentas.probando' : 'correo.cuentas.probar')}</Button>
                   <Button size="md" variant="ghost" aria-label={t('correo.cuentas.desconectar_aria', { cuenta: c.apodo })} onClick={() => setSalir(c)}>{t('correo.cuentas.desconectar')}</Button>
                 </span>
@@ -101,16 +120,17 @@ export function TusCuentas() {
           </div>
         </div>
       </Dialog>
-      {nueva && <Nueva direccion={nueva.direccion} alCerrar={() => setNueva(null)} alConectar={(id) => (setNueva(null), otraVez(), setEligiendo(id))} />}
+      {nueva && <Nueva direccion={nueva.direccion} alCerrar={() => setNueva(null)} alElegir={() => (setNueva(null), setEntrar({}))} alConectar={conectada} />}
+      {entrar && <ConectarNotion de={entrar.de} otras={cuentas.filter((c) => c.servicio === 'notion').length} alCerrar={() => (setEntrar(null), otraVez())} alConectar={conectada} />}
       <ElegirApps cuentas={cuentas} id={eligiendo} alCambiar={otraVez} alCerrar={() => setEligiendo('')} />
-      <Dialog open={!!salir} onClose={() => setSalir(null)} title={t('correo.salir.titulo', { cuenta: salir?.apodo ?? '' })} className="max-w-lg">
+      <Dialog open={!!salir} onClose={() => setSalir(null)} title={t('correo.salir.titulo', { cuenta: salir ? nombreDe(salir) : '' })} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
-          <p>{t('correo.salir.explica')}</p>
-          <p className="text-muted-foreground">{t('correo.salir.ademas')}</p>
+          <p>{t(salir?.servicio === 'correo' ? 'correo.salir.explica' : 'cuentas.salir.explica')}</p>
+          <p className="text-muted-foreground">{t(salir?.servicio === 'correo' ? 'correo.salir.ademas' : 'cuentas.salir.notion')}</p>
           <div className="flex flex-wrap justify-end gap-2">
-            {oficialSalir && <Button size="md" variant="ghost" onClick={() => abrirEnlace(oficialSalir.crear)}>{t('correo.nueva.abrir')} <ArrowUpRight /></Button>}
+            {oficialSalir && <Button size="md" variant="ghost" onClick={() => abrirEnlace(oficialSalir)}>{t('correo.nueva.abrir')} <ArrowUpRight /></Button>}
             <Button size="md" onClick={() => setSalir(null)}>{t('pantalla-conectar-hechas.comun.dejarla')}</Button>
-            <Button size="md" variant="danger" onClick={() => (salir && void pedir('/servicios/desconectar', { cuenta: salir.id }).then(otraVez, (e) => setDicho({ bien: false, texto: textoDe(e) })), setSalir(null))}>{t('correo.cuentas.desconectar')}</Button>
+            <Button size="md" variant="danger" onClick={() => salir && desconectar(salir)}>{t('correo.cuentas.desconectar')}</Button>
           </div>
         </div>
       </Dialog>
@@ -128,7 +148,7 @@ function ElegirApps({ cuentas, id, alCambiar, alCerrar }: { cuentas: Cuenta[]; i
   const poner = (app: string, si: boolean) => {
     setMal('')
     setYendo(app)
-    void pedir('/servicios/app', { app, servicio: 'correo', cuenta: si ? id : null }).then(alCambiar, (e) => setMal(textoDe(e))).finally(() => setYendo(''))
+    void pedir('/servicios/app', { app, servicio: c!.servicio, cuenta: si ? id : null }).then(alCambiar, (e) => setMal(textoDe(e))).finally(() => setYendo(''))
   }
   return (
     <Dialog open={!!c} onClose={alCerrar} title={t('correo.apps.titulo', { cuenta: c?.apodo ?? '' })} className="max-w-lg">
@@ -138,7 +158,7 @@ function ElegirApps({ cuentas, id, alCambiar, alCerrar }: { cuentas: Cuenta[]; i
         {apps?.length === 0 && <p>{t('correo.apps.ninguna')}</p>}
         <ul className="max-h-[45vh] space-y-1 overflow-y-auto">
           {apps?.map((a) => {
-            const otra = cuentas.find((x) => x.id !== id && x.apps.includes(a.id))
+            const otra = cuentas.find((x) => x.id !== id && x.servicio === c?.servicio && x.apps.includes(a.id))
             return (
               <li key={a.id}>
                 <label className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-accent">
@@ -158,18 +178,8 @@ function ElegirApps({ cuentas, id, alCambiar, alCerrar }: { cuentas: Cuenta[]; i
   )
 }
 
-function Campo({ nombre, ayuda, children }: { nombre: string; ayuda?: string; children: ReactNode }) {
-  return (
-    <label className="block min-w-0 space-y-1.5">
-      <span className="block font-semibold">{nombre}</span>
-      {ayuda && <span className="block text-sm text-muted-foreground">{ayuda}</span>}
-      {children}
-    </label>
-  )
-}
-
 /** Primero cuál correo es; después, los pasos de ese y el formulario. */
-function Nueva({ direccion, alCerrar, alConectar }: { direccion: string; alCerrar: () => void; alConectar: (id: string) => void }) {
+function Nueva({ direccion, alCerrar, alElegir, alConectar }: { direccion: string; alCerrar: () => void; alElegir: () => void; alConectar: (id: string) => void }) {
   const t = useT()
   const [p, setP] = useState<Proveedor | null>(direccion ? deDireccion(direccion) : null)
   const [mal, setMal] = useState('')
@@ -200,15 +210,15 @@ function Nueva({ direccion, alCerrar, alConectar }: { direccion: string; alCerra
         <div className="space-y-3 px-6 pb-6">
           <p className="text-muted-foreground">{t('correo.nueva.cual')}</p>
           <ul className="space-y-1.5">
-            {(['gmail', 'icloud', 'yahoo', 'propio', 'outlook'] as const).map((k) => {
-              const nombre = k === 'propio' ? t('correo.nueva.propio') : NOMBRE[k]
+            {(['notion', 'gmail', 'icloud', 'yahoo', 'propio', 'outlook'] as const).map((k) => {
+              const nombre = k === 'propio' ? t('correo.nueva.propio') : k === 'notion' ? 'Notion' : NOMBRE[k]
               return (
                 <li key={k}>
-                  <button type="button" onClick={() => setP(k)} className="flex w-full items-center gap-3 rounded-lg bg-fondo px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-                    <IconoConexion c={icono(k, nombre)} tam="sm" />
+                  <button type="button" onClick={() => (k === 'notion' ? alElegir() : setP(k))} className="flex w-full items-center gap-3 rounded-lg bg-fondo px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                    <IconoConexion c={k === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: null } : icono(k, nombre)} tam="sm" />
                     <span className="min-w-0">
                       <span className="block font-semibold">{nombre}</span>
-                      <span className="block text-sm text-muted-foreground">{t(k === 'propio' ? 'correo.nueva.propio_detalle' : k === 'outlook' ? 'correo.nueva.outlook_detalle' : 'correo.nueva.con_clave')}</span>
+                      <span className="block text-sm text-muted-foreground">{t(k === 'notion' ? 'cuentas.notion.opcion' : k === 'propio' ? 'correo.nueva.propio_detalle' : k === 'outlook' ? 'correo.nueva.outlook_detalle' : 'correo.nueva.con_clave')}</span>
                     </span>
                   </button>
                 </li>

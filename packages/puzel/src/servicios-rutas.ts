@@ -8,7 +8,7 @@
  *   POST /servicios/desconectar         {cuenta}
  *   GET  /servicios/app?app=            la cuenta que usa esa app en cada servicio
  *   POST /servicios/app                 {app, servicio, cuenta: id | 'ninguna' | null}
- *   GET  /servicios/correo              las cuentas de correo de la persona y qué apps usan cada una
+ *   GET  /servicios/correo              las cuentas personales (correo y Notion) y qué apps usan cada una
  *   POST /servicios/correo/conectar     {proveedor, direccion, secreto, usuario?, imap?, smtp?}: prueba y, si entra, guarda
  *   POST /servicios/correo/probar       {cuenta}
  *   POST /servicios/correo/quitar-marca {app}: la persona quita «aquí se leyó tu correo» (correo-leido.ts)
@@ -19,7 +19,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { appsQueLeyeron } from './correo-leido'
 import { puenteDe } from './puente-servicios'
-import { cuentasDe } from './servicios-cuentas'
+import { cuentasDe, PERSONALES } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 async function leer(req: IncomingMessage): Promise<Record<string, unknown>> {
@@ -46,13 +46,16 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
   try {
     // el puente escucha desde que se usa la primera vez (también lo abre servirTaller al partir)
     await p.servir()
-    if (GET && ruta === '/servicios') return json(200, { conectables: Object.keys(await c.servidores()), cuentas: c.lista() })
+    if (GET && ruta === '/servicios') return json(200, { conectables: Object.keys(await c.servidores()).filter((s) => !PERSONALES.has(s)), cuentas: c.lista().filter((x) => !PERSONALES.has(x.servicio)) })
     if (POST && ruta === '/servicios/conectar') {
       const x = await leer(req)
       return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined))
     }
     if (GET && ruta === '/servicios/espera') return json(200, c.espera(q.get('id') ?? ''))
-    if (POST && ruta === '/servicios/desconectar') return (await c.desconectar(texto((await leer(req)).cuenta)), json(200, { cuentas: c.lista() }))
+    if (POST && ruta === '/servicios/desconectar') {
+      const confirmado = await c.desconectar(texto((await leer(req)).cuenta))
+      return json(200, { cuentas: c.lista(), confirmado })
+    }
     if (GET && ruta === '/servicios/app') {
       const app = q.get('app') ?? ''
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
@@ -63,14 +66,14 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       c.elegir(app, texto(x.servicio), x.cuenta === null ? null : texto(x.cuenta))
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
     }
-    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.correos(), leidas: appsQueLeyeron(raiz) })
+    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.personales(), leidas: appsQueLeyeron(raiz) })
     if (POST && ruta === '/servicios/correo/quitar-marca') {
       const app = texto((await leer(req)).app)
       if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) return json(400, { error: tr('servicios-gasto.cuentas.app_no_existe') })
       return (p.olvidarLectura(app), json(200, { leidas: appsQueLeyeron(raiz) }))
     }
-    if (POST && ruta === '/servicios/correo/conectar') return (await c.conectarCorreo(await leer(req)), json(200, { cuentas: c.correos() }))
-    if (POST && ruta === '/servicios/correo/probar') return (await c.probarCorreo(texto((await leer(req)).cuenta)), json(200, { bien: true }))
+    if (POST && ruta === '/servicios/correo/conectar') return (await c.conectarCorreo(await leer(req)), json(200, { cuentas: c.personales() }))
+    if (POST && ruta === '/servicios/correo/probar') return (await c.probar(texto((await leer(req)).cuenta)), json(200, { bien: true }))
     if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes(), leidas: appsQueLeyeron(raiz).map((l) => l.app) })
     if (POST && ruta === '/servicios/permiso') {
       const x = await leer(req)

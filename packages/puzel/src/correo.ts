@@ -286,6 +286,31 @@ const cuando = (x: unknown) => {
   return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 16).replace('T', ' ')
 }
 
+/** Un buzón: lo que se puede hacer con él, sin importar por dónde se llega. */
+export interface Buzon {
+  direccion: string
+  buscar: (q: Busqueda) => Promise<{ total: number; correos: Resumen[] }>
+  leer: (id: unknown) => Promise<Leido>
+  /** lo que hace falta para contestar un correo en su mismo hilo; `de`: las direcciones que aparecen en él */
+  hilo: (id: unknown) => Promise<{ asunto: string; messageId: string; de: string }>
+  guardar: (x: { id: unknown; n: unknown; dir: string; archivo: string }) => Promise<{ archivo: string; tamano: number }>
+  borrador: (m: Mensaje) => Promise<void>
+  /** devuelve las direcciones que el servidor no aceptó */
+  enviar: (m: Mensaje) => Promise<{ rechazadas: string[] }>
+}
+export const porImap = (c: DatosCorreo, o: OpcionesCorreo = {}): Buzon => ({
+  direccion: c.direccion,
+  buscar: (q) => buscarCorreos(c, q, o),
+  leer: (id) => leerCorreo(c, id, o),
+  hilo: async (id) => {
+    const h = await hiloDe(c, id, o)
+    return { ...h, de: h.de.join(', ') }
+  },
+  guardar: (x) => guardarAdjunto(c, x, o),
+  borrador: (m) => dejarBorrador(c, m, o),
+  enviar: (m) => enviarCorreo(c, m, o),
+})
+
 export interface Busqueda { texto?: string; de?: string; asunto?: string; desde?: string; hasta?: string; sinLeer?: boolean; donde?: Donde; cuantos?: number }
 export const buscarCorreos = (c: DatosCorreo, q: Busqueda, o: OpcionesCorreo = {}): Promise<{ total: number; correos: Resumen[] }> =>
   conImap(c, o, async (i) => {
