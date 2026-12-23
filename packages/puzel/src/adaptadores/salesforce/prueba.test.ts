@@ -34,6 +34,13 @@ describe('adaptador Salesforce', () => {
     expect(f.leads[0]).toMatchObject({ LastName: 'Rojas Díaz', Phone: '111', Company: 'Sin empresa' })
     expect(f.leads).toHaveLength(2)
   })
+  it('escribir un campo con otras mayúsculas no sirve para pisarlo', async () => {
+    const antes = { ...f.leads[0]! }
+    await guardarProspecto({ correo: 'ana@ejemplo.cl', apellido: 'x', otros: { leadsource: 'Otro', city: 'Arica' } }, {}, f.env)
+    expect(f.leads[0]).toMatchObject({ LeadSource: antes.LeadSource, LastName: antes.LastName, city: 'Arica' })
+    expect(f.leads[0]).not.toHaveProperty('leadsource')
+    await expect(guardarProspecto({ correo: 'ana@ejemplo.cl', apellido: 'x', otros: { City: 'a', city: 'b' } }, {}, f.env)).rejects.toThrow(/no se puede mandar/)
+  })
   it('dos envíos a la vez crean un solo prospecto', async () => {
     const rs = await Promise.all([1, 2, 3].map(() => guardarProspecto({ correo: 'doble@ejemplo.cl', apellido: 'D' }, {}, f.env)))
     expect(rs.filter((r) => r.nuevo)).toHaveLength(1)
@@ -76,7 +83,7 @@ describe('adaptador Salesforce', () => {
     const n = s.llamadas.length
     await expect(guardarProspecto({ correo: 'a', apellido: 'A' }, {}, f.env)).rejects.toThrow(/correo/)
     await expect(guardarProspecto({ correo: 'a@b.cl', apellido: ' ' }, {}, f.env)).rejects.toThrow(/apellido/)
-    for (const k of ['Id', 'email', 'OwnerId', 'Name FROM Lead', 'a-b']) await expect(guardarProspecto({ correo: 'a@b.cl', apellido: 'A', otros: { [k]: 'x' } }, {}, f.env), k).rejects.toThrow(/no se puede mandar/)
+    for (const k of ['Id', 'email', 'OwnerId', 'Name FROM Lead', 'a-b', 'lastname', 'PHONE', 'Company']) await expect(guardarProspecto({ correo: 'a@b.cl', apellido: 'A', otros: { [k]: 'x' } }, {}, f.env), k).rejects.toThrow(/no se puede mandar/)
     await expect(guardarProspecto({ correo: 'a@b.cl', apellido: 'A' }, {}, { ...f.env, SALESFORCE_CLIENTE_ID: '' })).rejects.toThrow(/faltan SALESFORCE_CLIENTE_ID/)
     expect(s.llamadas.length).toBe(n)
     expect(direccion({ SALESFORCE_URL: 'https://mi-empresa.my.salesforce.com/' })).toBe('https://mi-empresa.my.salesforce.com')

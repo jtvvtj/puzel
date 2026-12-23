@@ -143,8 +143,11 @@ export async function guardarProspecto(p: Prospecto, o: { reemplazar?: boolean }
     if (t) datos[campo] = t
   }
   if (!datos.LastName) throw new ErrorSalesforce('Salesforce: el prospecto necesita un apellido.')
+  // Salesforce no distingue mayúsculas en los nombres: «lastname» es el mismo campo que LastName
+  const usados = new Set(['id', 'email', 'ownerid', 'isconverted', 'lastname', 'firstname', 'company', 'phone', 'description'])
   for (const [campo, v] of Object.entries(p.otros ?? {})) {
-    if (!/^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(campo) || /^(id|email|ownerid|isconverted)$/i.test(campo)) throw new ErrorSalesforce(`Salesforce: «${campo.slice(0, 40)}» no se puede mandar en «otros».`)
+    if (!/^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(campo) || usados.has(campo.toLowerCase())) throw new ErrorSalesforce(`Salesforce: «${campo.slice(0, 40)}» no se puede mandar en «otros».`)
+    usados.add(campo.toLowerCase())
     const t = texto(v, `el campo ${campo}`, 5000)
     if (t) datos[campo] = t
   }
@@ -159,7 +162,10 @@ export async function guardarProspecto(p: Prospecto, o: { reemplazar?: boolean }
       return { id: n.id, nuevo: true }
     }
     if (!/^[A-Za-z0-9]{15,18}$/.test(ya.Id)) throw new ErrorSalesforce('Salesforce respondió algo inesperado.')
-    const cambia = Object.fromEntries(Object.entries(datos).filter(([k, v]) => (o.reemplazar ? ya[k] !== v : !ya[k])))
+    const antes = new Map(Object.entries(ya).map(([k, v]) => [k.toLowerCase(), v]))
+    // solo se completa lo que Salesforce dice que está vacío; si no mandó el campo, no se toca
+    const vacio = (k: string) => antes.has(k.toLowerCase()) && [null, ''].includes(antes.get(k.toLowerCase()) as string | null)
+    const cambia = Object.fromEntries(Object.entries(datos).filter(([k, v]) => (o.reemplazar ? antes.get(k.toLowerCase()) !== v : vacio(k))))
     if (Object.keys(cambia).length) await pedir(env, 'PATCH', `/sobjects/Lead/${ya.Id}`, cambia)
     return { id: ya.Id, nuevo: false }
   })

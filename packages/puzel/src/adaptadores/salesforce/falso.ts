@@ -5,6 +5,7 @@
 import { ConEstado, type Servicios } from '../../comprobar/arnes'
 
 export const CLIENTE = 'cliente-falso', SECRETO = 'secreto-falso'
+const OFICIALES = ['Id', 'LastName', 'FirstName', 'Company', 'Phone', 'Description', 'LeadSource', 'City']
 type Lead = Record<string, unknown> & { Id: string }
 
 export function montarFalso(s: Servicios) {
@@ -27,7 +28,11 @@ export function montarFalso(s: Servicios) {
     if (!m) return err(400, 'MALFORMED_QUERY', q)
     const correo = m[2]!.replace(/\\(.)/g, '$1')
     const campos = m[1]!.split(', ')
-    const records = leads.filter((l) => l.Email === correo && !l.IsConverted).slice(0, 1).map((l) => Object.fromEntries(campos.map((k) => [k, l[k] ?? null])))
+    const records = leads.filter((l) => l.Email === correo && !l.IsConverted).slice(0, 1).map((l) => Object.fromEntries(campos.map((k) => {
+      // como el de verdad: no distingue mayúsculas y responde con el nombre oficial del campo
+      const oficial = [...OFICIALES, ...Object.keys(l)].find((x) => x.toLowerCase() === k.toLowerCase()) ?? k
+      return [oficial, l[oficial] ?? null]
+    })))
     return { totalSize: records.length, done: true, records }
   }
   s.extra['POST /services/data/v65.0/sobjects/Lead'] = (c: Record<string, unknown>) => {

@@ -142,7 +142,21 @@ export interface Pedido {
   confirmar?: boolean
 }
 
-/** Crea el pedido de venta. Si ya estaba (misma referencia y cliente), devuelve ese; si faltaba confirmarlo, lo confirma. */
+/** ¿La cotización que ya está tiene justo lo que se pide ahora? (Odoo manda el producto como [id, nombre]) */
+function mismasLineas(pide: { product_id: number; product_uom_qty: number; price_unit?: number }[], hay: Registro[]) {
+  const quedan = [...hay]
+  for (const l of pide) {
+    const i = quedan.findIndex((x) => (Array.isArray(x.product_id) ? x.product_id[0] : x.product_id) === l.product_id && Math.abs(Number(x.product_uom_qty) - l.product_uom_qty) < 0.005 && (l.price_unit === undefined || Math.abs(Number(x.price_unit) - l.price_unit) < 0.005))
+    if (i < 0) return false
+    quedan.splice(i, 1)
+  }
+  return !quedan.length
+}
+
+/**
+ * Crea el pedido de venta. Si ya estaba (misma referencia y cliente), devuelve ese; si faltaba confirmarlo, lo confirma.
+ * Si la cotización que estaba tiene otros productos, cantidades o precios, avisa con un error y no la toca.
+ */
 export async function crearPedido(p: Pedido, env: Env = process.env): Promise<{ id: number; numero: string; confirmado: boolean; nuevo: boolean }> {
   if (!esId(p?.clienteId)) throw new ErrorOdoo('Odoo: clienteId es el id que devuelve guardarCliente.')
   const referencia = texto(p.referencia, 'la referencia', 100)
@@ -157,7 +171,8 @@ export async function crearPedido(p: Pedido, env: Env = process.env): Promise<{ 
   return deAUno(`pedido:${p.clienteId}:${referencia}`, async () => {
     let o = await leer([['client_order_ref', '=', referencia], ['partner_id', '=', p.clienteId], ['state', '!=', 'cancel']])
     const nuevo = !o
-    if (!o) {
+    let confirmado = o?.state === 'sale' || o?.state === 'done'
+    if (!confirmado) {
       const codigos = [...new Set(p.lineas.map((l) => l.codigo.trim()))]
       const productos = await buscar(env, 'product.product', [['default_code', 'in', codigos]], ['default_code'], 1000)
       const ids = new Map<string, number>()
@@ -167,17 +182,19 @@ export async function crearPedido(p: Pedido, env: Env = process.env): Promise<{ 
       }
       const falta = codigos.filter((c) => !ids.has(c))
       if (falta.length) throw new ErrorOdoo(`Odoo: no hay ningún producto con el código ${falta.slice(0, 5).map((c) => `«${c}»`).join(', ')}.`)
-      const id = primero(await llamar<number[]>(env, 'sale.order', 'create', {
-        vals_list: [{
-          partner_id: p.clienteId,
-          client_order_ref: referencia,
-          // [0, 0, {…}] es la forma de Odoo de decir «agrega esta línea»
-          order_line: p.lineas.map((l) => [0, 0, { product_id: ids.get(l.codigo.trim()), product_uom_qty: l.cantidad, ...(l.precio === undefined ? {} : { price_unit: l.precio }) }]),
-        }],
-      }))
-      o = (await leer([['id', '=', id]])) ?? { id, name: '', state: 'draft' }
+      const lineas = p.lineas.map((l) => ({ product_id: ids.get(l.codigo.trim())!, product_uom_qty: l.cantidad, ...(l.precio === undefined ? {} : { price_unit: l.precio }) }))
+      if (o) {
+        // ya había una cotización con esa referencia: si no es de lo mismo, nunca se confirma ni se da por buena
+        const hay = await buscar(env, 'sale.order.line', [['order_id', '=', o.id], ['display_type', '=', false]], ['product_id', 'product_uom_qty', 'price_unit'], 1000)
+        if (!mismasLineas(lineas, hay)) throw new ErrorOdoo(`Odoo: la referencia «${referencia}» ya está en ${String(o.name || 'otro pedido')}, con otros productos, cantidades o precios. Usa otra referencia o corrige esa cotización en Odoo.`)
+      } else {
+        // [0, 0, {…}] es la forma de Odoo de decir «agrega esta línea»
+        const id = primero(await llamar<number[]>(env, 'sale.order', 'create', { vals_list: [{ partner_id: p.clienteId, client_order_ref: referencia, order_line: lineas.map((l) => [0, 0, l]) }] }))
+        o = (await leer([['id', '=', id]])) ?? { id, name: '', state: 'draft' }
+        confirmado = o.state === 'sale' || o.state === 'done'
+      }
     }
-    let confirmado = o.state === 'sale' || o.state === 'done'
+    if (!o) throw new ErrorOdoo('Odoo respondió algo inesperado. Intenta más tarde.', true)
     if (p.confirmar && !confirmado) {
       await llamar(env, 'sale.order', 'action_confirm', { ids: [o.id] })
       confirmado = true

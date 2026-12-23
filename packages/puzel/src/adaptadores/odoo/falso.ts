@@ -12,6 +12,7 @@ export function montarFalso(s: Servicios) {
   const tablas: Record<string, Fila[]> = {
     'res.partner': [],
     'sale.order': [],
+    'sale.order.line': [],
     'product.product': [
       { id: 7, default_code: 'PAN-01', name: 'Pan amasado', qty_available: 10, free_qty: 8 },
       { id: 8, default_code: 'QUE-01', name: 'Queso', qty_available: 0, free_qty: 0 },
@@ -34,6 +35,9 @@ export function montarFalso(s: Servicios) {
       return c.vals_list.map((v: Record<string, unknown>) => {
         const f: Fila = { id: ++n, ...v, ...(modelo === 'res.partner' ? { email_normalized: v.email } : { name: `S000${n}`, state: 'draft' }) }
         t.push(f)
+        for (const [, , l] of (v.order_line ?? []) as [number, number, Record<string, any>][]) {
+          tablas['sale.order.line']!.push({ id: ++n, order_id: f.id, display_type: false, price_unit: 1000, ...l, product_id: [l.product_id, 'x'] })
+        }
         return f.id
       })
     const filas = t.filter((f) => c.ids.includes(f.id))

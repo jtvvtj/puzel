@@ -63,6 +63,15 @@ describe('adaptador Odoo', () => {
     expect(await crearPedido(p, f.env)).toMatchObject({ confirmado: true, nuevo: false })
     expect(pedidos().filter((x) => x.client_order_ref === 'web-3')).toMatchObject([{ state: 'sale' }])
   })
+  it('la misma referencia con otra cosa no confirma la cotización vieja', async () => {
+    const p = { clienteId: clientes()[0]!.id, referencia: 'web-4', lineas: [{ codigo: 'PAN-01', cantidad: 1, precio: 500 }] }
+    await crearPedido(p, f.env)
+    const pan = p.lineas[0]!
+    for (const lineas of [[{ ...pan, cantidad: 2 }], [{ ...pan, precio: 1 }], [{ codigo: 'QUE-01', cantidad: 1 }], [pan, pan], [pan, { codigo: 'QUE-01', cantidad: 1 }]])
+      expect(await falla(crearPedido({ ...p, lineas, confirmar: true }, f.env))).toMatchObject({ reintentar: false, message: expect.stringMatching(/ya está en S\d+, con otros/) })
+    expect(pedidos().filter((x) => x.client_order_ref === 'web-4')).toMatchObject([{ state: 'draft' }])
+    expect(await crearPedido({ ...p, confirmar: true }, f.env)).toMatchObject({ nuevo: false, confirmado: true })
+  })
   it('un código que no existe o está repetido se avisa y no crea nada', async () => {
     const n = pedidos().length, base = { clienteId: 1, referencia: 'x' }
     await expect(crearPedido({ ...base, lineas: [{ codigo: 'NADA', cantidad: 1 }] }, f.env)).rejects.toThrow(/ningún producto con el código «NADA»/)
