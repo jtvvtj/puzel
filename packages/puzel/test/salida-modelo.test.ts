@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { request, type IncomingHttpHeaders } from 'node:http'
 import { createServer } from 'node:https'
-import type { AddressInfo } from 'node:net'
+import { createServer as tcp, type AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
@@ -14,8 +14,10 @@ const llego: { host: string; url: string; headers: IncomingHttpHeaders; cuerpo: 
 let responde: { codigo: number; headers: Record<string, string>; cuerpo: string }
 const srv = createServer({ key: c.key, cert: c.cert }, (q, r) => {
   let cuerpo = ''
-  q.on('data', (x) => (cuerpo += x)).on('end', () => (llego.push({ host: q.headers.host!, url: q.url!, headers: q.headers, cuerpo }), r.writeHead(responde.codigo, responde.headers).end(responde.cuerpo)))
+  q.on('data', (x) => (cuerpo += x)).on('end', () => void (llego.push({ host: q.headers.host!, url: q.url!, headers: q.headers, cuerpo }), callado || r.writeHead(responde.codigo, responde.headers).end(responde.cuerpo)))
 })
+/** el servidor recibe el pedido y no contesta nunca */
+let callado = false
 const dir = mkdtempSync(join(tmpdir(), 'puzel-modelo-'))
 const PASE = 'puzel-pase'
 const VERDAD = 'CLAVE-DE-VERDAD'
@@ -23,15 +25,16 @@ beforeAll(() => new Promise<void>((ok) => void srv.listen(0, '127.0.0.1', ok)))
 afterAll(() => (srv.close(), rmSync(dir, { recursive: true, force: true })))
 beforeEach(() => {
   llego.length = 0
+  callado = false
   responde = { codigo: 200, headers: { 'content-type': 'text/event-stream', 'set-cookie': 'a=b' }, cuerpo: 'data: hola\n\n' }
 })
-async function con(programa: OpcionesModelo['programa'], f: (pide: (ruta: string, x?: { headers?: Record<string, string>; cuerpo?: unknown; metodo?: string }) => Promise<{ codigo: number; dice: string; headers: IncomingHttpHeaders }>) => Promise<void>, mas: Partial<OpcionesModelo> = {}) {
+async function con(programa: OpcionesModelo['programa'], f: (pide: (ruta: string, x?: { headers?: Record<string, string> | null; cuerpo?: unknown; metodo?: string }) => Promise<{ codigo: number; dice: string; headers: IncomingHttpHeaders }>) => Promise<void>, mas: Partial<OpcionesModelo> = {}) {
   const cerrar = await abrirModelo(dir, { programa, pase: PASE, credencial: ({ usado }) => ({ [usado]: usado === 'authorization' ? `Bearer ${VERDAD}` : VERDAD }), prueba: { ca: c.cert, puerto: (srv.address() as AddressInfo).port }, ...mas })
   try {
     await f((path, x = {}) =>
       new Promise((ok, no) => {
         const datos = x.cuerpo === undefined ? (path.includes('/responses') ? '{"model":"m","input":[]}' : path.includes('enerateContent') ? '{"contents":[]}' : '{"model":"m","messages":[]}') : Buffer.isBuffer(x.cuerpo) || typeof x.cuerpo === 'string' ? x.cuerpo : JSON.stringify(x.cuerpo)
-        const q = request({ agent: false, socketPath: join(dir, 'modelo.sock'), method: x.metodo ?? 'POST', path, headers: { authorization: `Bearer ${PASE}`, 'content-type': 'application/json', ...x.headers } }, (r) => {
+        const q = request({ agent: false, socketPath: join(dir, 'modelo.sock'), method: x.metodo ?? 'POST', path, headers: x.headers === null ? {} : { authorization: `Bearer ${PASE}`, 'content-type': 'application/json', ...x.headers } }, (r) => {
           let dice = ''
           r.on('data', (b) => (dice += b)).on('end', () => ok({ codigo: r.statusCode!, dice, headers: r.headers }))
         })
@@ -154,4 +157,32 @@ it('OpenCode: el plan Go y el común, la palabra «public» solo sin cuenta, y l
   }, { credencial })
   await con('opencode', async (pide) => expect((await pide('/opencode/inference/openai/v1/chat/completions', { headers: { authorization: 'Bearer public' } })).codigo).toBe(200), { credencial, publico: true })
   expect(catalogoAlFiltro('{"api":"https://opencode.ai/zen/v1"}')).toBe('{"api":"http://127.0.0.1:47199/opencode/zen/v1"}')
+})
+
+it('un servicio que no contesta termina en un error claro, también sin cuenta y al pedir la lista de modelos', async () => {
+  const topes = { conectar: 2000, empezar: 300 }
+  const gratis = { headers: { authorization: 'Bearer public' }, cuerpo: { model: 'hy4-flash-free', messages: [], stream: true } }
+  callado = true
+  await con('opencode', async (pide) => {
+    const r = await pide('/opencode/inference/openai/v1/chat/completions', gratis)
+    // 424: OpenCode no lo vuelve a pedir solo
+    expect([r.codigo, llego.length]).toEqual([424, 1])
+    expect(JSON.parse(r.dice).error.message).toBe('El servicio de esta IA no contestó a tiempo. Inténtalo de nuevo o elige otra IA.')
+  }, { publico: true, topes })
+  await con('opencode', async (pide) => expect((await pide('/catalogo/api.json', { metodo: 'GET', headers: null })).codigo).toBe(424), { publico: true, topes: { conectar: 300, empezar: 60_000 } })
+  // acepta la conexión y no saluda
+  const mudo = tcp((s) => void s.on('error', () => {}))
+  await new Promise<void>((ok) => void mudo.listen(0, '127.0.0.1', ok))
+  const puerto = (mudo.address() as AddressInfo).port
+  await con('opencode', async (pide) => expect((await pide('/opencode/inference/openai/v1/chat/completions', gratis)).codigo).toBe(424), { publico: true, topes: { conectar: 300, empezar: 60_000 }, prueba: { ca: c.cert, puerto } })
+  mudo.close()
+  // nadie escucha ahí
+  await con('opencode', async (pide) => {
+    const r = await pide('/opencode/inference/openai/v1/chat/completions', gratis)
+    expect(r.codigo).toBe(502)
+    expect(r.dice).toContain('No se pudo hablar con el servicio de esta IA')
+  }, { publico: true, topes, prueba: { ca: c.cert, puerto: 1 } })
+  // si ya empezó a contestar, puede tardar lo que quiera entre palabra y palabra
+  callado = false
+  await con('opencode', async (pide) => expect((await pide('/opencode/inference/openai/v1/chat/completions', gratis)).dice).toBe('data: hola\n\n'), { publico: true, topes })
 })

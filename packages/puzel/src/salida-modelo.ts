@@ -33,7 +33,12 @@ export interface OpcionesModelo {
   publico?: boolean
   /** solo para las pruebas: un servidor de mentira en este computador */
   prueba?: { ca: string; puerto: number }
+  /** hasta cuándo se espera (ms): conectar, y que el servidor empiece a contestar */
+  topes?: { conectar: number; empezar: number }
 }
+
+/** Empezar a contestar puede tardar varios minutos: hay modelos que piensan antes de la primera palabra. */
+const TOPES = { conectar: 20_000, empezar: 5 * 60_000 }
 
 /** Por dónde se le habla a cada servidor. La ruta se compara entera, ya sin parámetros. */
 const RUTAS: Record<Programa, { metodo: 'GET' | 'POST'; de: RegExp; host: string; a: (ruta: string) => string }[]> = {
@@ -152,7 +157,10 @@ async function leer(q: IncomingMessage): Promise<Buffer | null> {
 export async function abrirModelo(carpeta: string, o: OpcionesModelo): Promise<() => void> {
   const no = (r: ServerResponse, codigo: number, porque: string) => {
     if (r.headersSent) return void r.destroy()
-    const message = `Puzel no dejó pasar este pedido al modelo: ${porque}.`
+    decir(r, codigo, `Puzel no dejó pasar este pedido al modelo: ${porque}.`)
+  }
+  const decir = (r: ServerResponse, codigo: number, message: string) => {
+    if (r.headersSent) return void r.destroy()
     r.writeHead(codigo, { 'content-type': 'application/json', 'x-should-retry': 'false' }).end(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message } }))
   }
   const atender = async (q: IncomingMessage, r: ServerResponse) => {
@@ -189,17 +197,30 @@ export async function abrirModelo(carpeta: string, o: OpcionesModelo): Promise<(
     if (!catalogo) Object.assign(headers, await o.credencial({ usado: claves[0]!, go: /^\/opencode\/(inference|zen)\/go\//.test(camino) }))
     if (datos) headers['content-length'] = datos.length
     const p = request({ host: o.prueba ? '127.0.0.1' : ruta.host, port: o.prueba?.puerto ?? 443, servername: ruta.host, ...(o.prueba ? { ca: o.prueba.ca } : {}), method: q.method, path: `${ruta.a(camino)}${params ? `?${params}` : ''}`, headers: { ...headers, host: ruta.host } }, async (a) => {
+      clearTimeout(reloj)
       a.on('error', () => r.destroy())
       const codigo = a.statusCode ?? 502
       if (codigo >= 300 && codigo < 400) return a.resume(), no(r, 502, 'el servidor quiso mandarlo a otra parte')
       const vuelven = Object.fromEntries(Object.entries(a.headers).filter(([k]) => VUELVEN.test(k)))
       if (!catalogo) return void (r.writeHead(codigo, vuelven), r.flushHeaders(), a.pipe(r))
+      a.setTimeout(o.topes?.conectar ?? TOPES.conectar, () => a.destroy())
       const t = await leer(a).catch(() => null)
       if (!t) return no(r, 502, 'no llegó la lista de modelos')
       r.writeHead(codigo, { 'content-type': 'application/json' }).end(catalogoAlFiltro(t.toString('utf8')))
     })
-    p.on('error', () => no(r, 502, 'el servidor del modelo no contesta'))
-    r.on('close', () => p.destroy())
+    // sin esto, un servidor que acepta y se queda callado deja a la persona esperando sin saber por qué
+    const { conectar, empezar } = o.topes ?? TOPES
+    // 424: OpenCode insiste solo con 408, 409, 429 y 5xx, y volver a esperar lo mismo no ayuda
+    const rendirse = () => (decir(r, 424, 'El servicio de esta IA no contestó a tiempo. Inténtalo de nuevo o elige otra IA.'), p.destroy())
+    let reloj = setTimeout(rendirse, conectar)
+    p.on('socket', (s) => {
+      const ya = () => (clearTimeout(reloj), (reloj = setTimeout(rendirse, catalogo ? conectar : empezar)))
+      // una conexión que se vuelve a usar ya está lista
+      if (s.connecting) s.once('secureConnect', ya)
+      else ya()
+    })
+    p.on('error', () => (clearTimeout(reloj), r.destroyed || r.writableEnded || decir(r, 502, 'No se pudo hablar con el servicio de esta IA. Revisa tu conexión a internet.')))
+    r.on('close', () => (clearTimeout(reloj), p.destroy()))
     p.end(datos ?? undefined)
   }
   const srv = createServer({ maxHeaderSize: 64 * 1024 }, (q, r) => {
