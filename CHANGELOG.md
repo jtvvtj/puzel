@@ -2,6 +2,10 @@
 
 Lo más importante de cada versión. Los instaladores y sus huellas están en [Versiones](https://github.com/jtvvtj/puzel/releases).
 
+## 0.7.9
+
+- **Las ventanas largas ya no se cortan.** En la Tienda de conexiones, las fichas con mucho texto se salían de la pantalla y no se podía bajar. Ahora se desplazan, y «Agregar a tu app» queda siempre a la vista. El arreglo vale para las demás ventanas de Puzel.
+
 ## 0.7.8
 
 - **«Dos IA» se lee más fácil.** Cada tarea dice primero, en una frase simple, qué vas a notar en tu app. Las instrucciones completas quedan a un clic y usan todo el ancho.
