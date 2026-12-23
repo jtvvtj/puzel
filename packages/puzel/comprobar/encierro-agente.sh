@@ -47,8 +47,7 @@ if [[ -d $app/.puzel/ataques && ! -L $app/.puzel && ! -L $app/.puzel/ataques ]];
 pon /media/casa /tmp/casa; pon /media/cache /tmp/npm; pon /media/red /tmp/red; mount -o remount,bind,ro /tmp/red
 # las conversaciones de la terminal: la carpeta personal es nueva, así que el camino hasta aquí es de fiar
 if [[ -n ${PUZEL_CONSERVA:-} ]]; then pon /media/conserva "/tmp/casa/$PUZEL_CONSERVA_EN"; fi
-unset PUZEL_CONSERVA PUZEL_CONSERVA_EN PUZEL_SOLO_LEER PUZEL_GITS
-unset PUZEL_CONSERVA PUZEL_CONSERVA_EN PUZEL_SOLO_LEER PUZEL_NO_TOCAR
+unset PUZEL_CONSERVA PUZEL_CONSERVA_EN PUZEL_SOLO_LEER PUZEL_GITS PUZEL_NO_TOCAR
 umount -l /media; mount -t tmpfs tmpfs /media
 cd "$app"
 # se sueltan los permisos del espacio de nombres: no puede desmontar lo anterior
