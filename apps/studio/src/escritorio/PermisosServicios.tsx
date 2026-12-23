@@ -20,7 +20,7 @@ interface Pendiente {
   motivo: string
   detalle: string
   tipo?: 'leer' | 'enviar' | 'salida'
-  tema?: 'correo' | 'notion'
+  tema?: 'correo' | 'notion' | 'hubspot' | 'salesforce' | 'odoo'
   mensaje?: Mensaje
   borrador?: boolean
   sitio?: string
@@ -92,7 +92,7 @@ function Leer({ p }: { p: Pendiente }) {
       {(p.gratis === 'si' || p.gratis === 'quizas') && <Dicho tono="aviso">{t(`correo.permiso.gratis_${p.gratis}`)}</Dicho>}
       <ul className="list-disc space-y-1.5 pl-5">
         <li>{t(`cuentas.puede.${p.tema ?? 'correo'}`)}</li>
-        <li>{t(p.servicio === 'correo' ? 'correo.permiso.leer_no_puede' : 'cuentas.no_borra')}</li>
+        <li>{t(p.servicio === 'correo' ? 'correo.permiso.leer_no_puede' : p.servicio === 'notion' ? 'cuentas.no_borra' : 'cuentas.crm.solo_lee')}</li>
         <li>{t('correo.permiso.leer_despues')}</li>
         <li>{t('correo.permiso.leer_ia')}</li>
       </ul>

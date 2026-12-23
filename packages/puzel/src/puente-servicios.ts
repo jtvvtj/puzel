@@ -28,10 +28,12 @@ import { NoSirve, parecidas, porImap, sinOcultas, type Mensaje } from './correo'
 import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
 import { ajeno, HERRAMIENTAS_CORREO, mal, NO, REGLAS_AJENO, usarCorreo, YA_NO, type Permisos, type Tema } from './correo-herramientas'
 import type { Cuidado } from './encierro-agente'
+import { CRM, permitidaCrm } from './crm'
 import { corto, permitidaNotion, rechazoNotion, soloLeeNotion } from './notion'
+import { HERRAMIENTAS_ODOO, usarOdoo } from './odoo-lee'
 import type { AgentName } from './open'
 import { nombreServidor } from './salida-red'
-import { carpetaSegura, CORREO, cuentasDe, NOTION, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
+import { carpetaSegura, CORREO, cuentasDe, NOTION, ODOO, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 /** Lo que hace el programa de adentro del encierro: une su entrada y salida con el socket del relevo. */
@@ -137,7 +139,23 @@ const MAX_VISTAS = 500
 const MAX_POR_VEZ = 50
 /** Lo más largo que se muestra (y por eso, lo más largo que se deja pasar) de un pedido a un servicio. */
 const MAX_DETALLE = 20_000
-const MAX_NOTION = 60_000
+const MAX_AJENO = 60_000
+/** Cómo se trata cada cuenta personal que va por el MCP de su propio servicio. */
+interface Reglas {
+  tema: Tema
+  corto: (n: string) => string
+  permitida: (t: Tool) => boolean
+  soloLee: (t: Tool) => boolean
+  rechazo: (t: Tool, args: Record<string, unknown>) => string | null
+}
+const REGLAS: Readonly<Record<string, Reglas>> = {
+  [NOTION]: { tema: 'notion', corto, permitida: permitidaNotion, soloLee: soloLeeNotion, rechazo: rechazoNotion },
+  ...Object.fromEntries(Object.entries(CRM).map(([id, c]): [string, Reglas] => [id, {
+    tema: id as Tema, corto: (n) => n, permitida: (t) => permitidaCrm(id, t), soloLee: () => true,
+    rechazo: (t) => (permitidaCrm(id, t) ? null : `Desde Puzel, en ${c.nombre} solo se puede leer. Dile a la persona que lo haga ella.`),
+  }])),
+}
+const reglasDe = (servicio: string): Reglas | undefined => (Object.hasOwn(REGLAS, servicio) ? REGLAS[servicio] : undefined)
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
 
 interface Conectada { cuenta: CuentaVisible; nombre: string; cliente: Client | null; herramientas: Tool[] | null; error: string }
@@ -314,40 +332,42 @@ export class PuenteServicios {
         const d = this.cuentas.cuenta(c.id)?.correo
         return d ? porImap(d, this.cuentas.opcionesCorreo) : null
       })) }
+    if (c.servicio === ODOO)
+      return { ...base, herramientas: () => HERRAMIENTAS_ODOO, usar: usar((que, args, p) => usarOdoo(que, args, p('odoo'), () => this.cuentas.cuenta(c.id)?.odoo ?? null, this.cuentas.pedirOdoo, () => this.cuentas.vencida(c.id))) }
     return null
   }
 
   /**
-   * Notion, por su MCP. Todo lo que contesta va marcado como ajeno. Lo que solo lee va con el permiso de la
-   * conversación; lo demás se muestra entero y se pregunta cada vez. Qué se puede y qué no: notion.ts.
+   * Notion o un CRM, por su MCP. Todo lo que contesta va marcado como ajeno. Lo que solo lee va con el permiso de la
+   * conversación; lo demás se muestra entero y se pregunta cada vez. Qué se puede y qué no: notion.ts y crm.ts.
    */
-  private conNotion(app: string, s: Sesion, x: Conectada, t: Tool, args: Record<string, unknown>): Promise<CallToolResult> {
+  private porMcp(app: string, s: Sesion, x: Conectada, t: Tool, args: Record<string, unknown>, g: Reglas): Promise<CallToolResult> {
     return this.conPersonal(app, s, x.cuenta, t.name, args, async (permisosDe) => {
-      const p = permisosDe('notion')
+      const p = permisosDe(g.tema)
       // ya viene sin letras que no se ven: lo revisado, lo mostrado y lo enviado son este mismo
       const pedido = JSON.stringify(args)
-      const rechazo = rechazoNotion(t, args)
+      const rechazo = g.rechazo(t, args)
       if (rechazo) return mal(rechazo)
       if (!p.sigue()) return mal(YA_NO)
       try {
         // también al escribir: lo que contesta trae cosas de sus páginas
         if (!(await p.leer())) return mal(NO)
-        if (!soloLeeNotion(t)) {
+        if (!g.soloLee(t)) {
           if (pedido.length > MAX_DETALLE) return mal('Ese pedido es muy largo para que la persona lo revise. Hazlo más corto.')
           const si = await this.pedirPermiso({ app, servicio: x.nombre, apodo: x.cuenta.apodo, herramienta: t.annotations?.title ?? t.name, motivo: tr('motor-barrido.permiso.cambia'), detalle: JSON.stringify(args, null, 2), leyo: true })
-          this.anotar(app, { servicio: NOTION, cuenta: x.cuenta.apodo, herramienta: t.name, frenada: 'escribir', permitida: !!si })
+          this.anotar(app, { servicio: x.cuenta.servicio, cuenta: x.cuenta.apodo, herramienta: t.name, frenada: 'escribir', permitida: !!si })
           if (!si) return mal(NO)
         }
         if (!p.sigue()) return mal(YA_NO)
         await this.cuentas.vigente(x.cuenta.id)
         const r = (await x.cliente!.callTool({ name: t.name, arguments: args })) as CallToolResult
         // un error lo redacta el servicio, y puede traer cualquier cosa: solo se dice que no resultó
-        if (r.isError) return mal('Notion no aceptó ese pedido. Revisa que lo que enviaste calce con lo que pide la herramienta.')
+        if (r.isError) return mal(`${x.nombre} no aceptó ese pedido. Revisa que lo que enviaste calce con lo que pide la herramienta.`)
         const dice = (Array.isArray(r.content) ? r.content : []).flatMap((c) => (c.type === 'text' ? [c.text] : [])).join('\n')
-        return { content: [{ type: 'text', text: `${ajeno(dice.slice(0, MAX_NOTION) || '(sin texto)', 'NOTION')}${dice.length > MAX_NOTION ? '\nEra muy largo y se cortó.' : ''}` }] }
+        return { content: [{ type: 'text', text: `${ajeno(dice.slice(0, MAX_AJENO) || '(sin texto)', x.cuenta.servicio.toUpperCase())}${dice.length > MAX_AJENO ? '\nEra muy largo y se cortó.' : ''}` }] }
       } catch (e) {
         if (e instanceof NoSirve) return mal(e.message)
-        return mal(/entrar de nuevo|401|unauthor/i.test(String(e)) || this.cuentas.cuenta(x.cuenta.id)?.falta ? `La cuenta «${x.cuenta.apodo}» de Notion necesita que entres de nuevo en Puzel (Conectar).` : 'Notion respondió con un problema.')
+        return mal(/entrar de nuevo|401|unauthor/i.test(String(e)) || this.cuentas.cuenta(x.cuenta.id)?.falta ? `La cuenta «${x.cuenta.apodo}» de ${x.nombre} necesita que entres de nuevo en Puzel (Conectar).` : `${x.nombre} respondió con un problema.`)
       }
     })
   }
@@ -427,8 +447,8 @@ export class PuenteServicios {
     srv.setRequestHandler(ListToolsRequestSchema, async () => {
       const tools: Tool[] = []
       for (const [pre, x] of con) {
-        const notion = x.cuenta.servicio === NOTION
-        for (const t of await abrir(x)) if (!notion || permitidaNotion(t)) tools.push({ ...t, name: `${pre}${notion ? corto(t.name) : t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
+        const g = reglasDe(x.cuenta.servicio)
+        for (const t of await abrir(x)) if (!g || g.permitida(t)) tools.push({ ...t, name: `${pre}${g ? g.corto(t.name) : t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
       }
       for (const c of propias) for (const t of c.herramientas()) tools.push({ ...t, name: `${c.pre}${t.name}`, description: `[Cuenta personal ${c.apodo}] ${t.description}` })
       return { tools }
@@ -444,10 +464,10 @@ export class PuenteServicios {
       const malo = (t: string): CallToolResult => ({ isError: true, content: [{ type: 'text', text: t }] })
       if (!x || !pre) return malo('Esa herramienta no existe. Pide la lista de nuevo.')
       const herramienta = nombre.slice(pre.length)
-      const notion = x.cuenta.servicio === NOTION
-      const t = (await abrir(x)).find((h) => (notion ? corto(h.name) : h.name) === herramienta)
+      const g = reglasDe(x.cuenta.servicio)
+      const t = (await abrir(x)).find((h) => (g ? g.corto(h.name) : h.name) === herramienta)
       if (!t) return malo(x.error || 'Esa herramienta no existe. Pide la lista de nuevo.')
-      if (notion) return JSON.parse(ocultar(JSON.stringify(await this.conNotion(app, sesion, x, t, args)))) as CallToolResult
+      if (g) return JSON.parse(ocultar(JSON.stringify(await this.porMcp(app, sesion, x, t, args, g)))) as CallToolResult
       const base = { servicio: x.cuenta.servicio, cuenta: x.cuenta.apodo, herramienta, campos: Object.keys(args).slice(0, 20) }
       // después de leer un correo, también lo que solo lee puede llevar datos afuera (una dirección, una búsqueda)
       const leyo = this.leyoCorreo(app)

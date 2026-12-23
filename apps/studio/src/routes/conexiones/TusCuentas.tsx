@@ -1,6 +1,6 @@
 /**
- * «Tus cuentas», arriba en la Tienda y también en «Conectar»: el correo de la persona y su Notion, para que la IA
- * del chat los use cuando ella se lo pida. No es el «Gmail» de la Tienda, que es para que la app mande correos.
+ * «Tus cuentas», arriba en la Tienda y también en «Conectar»: el CRM o ERP de la persona (y su correo y su Notion, que
+ * todavía no se ofrecen: ver OPCIONES), para que la IA del chat los use cuando ella se lo pida. No es el «Gmail» de la Tienda, que es para que la app mande correos.
  * La contraseña solo va del formulario al motor, que la prueba antes de guardarla: aquí no se recuerda ni vuelve.
  */
 import { useState, type FormEvent } from 'react'
@@ -9,12 +9,15 @@ import { Cabeza, Caja, Dicho, entrada, Lista, Renglon, useMiApp } from '@/compon
 import { Button, Dialog } from '@/components/ui'
 import { enumerar, locale, useT } from '@/lib/idioma'
 import { pedir, textoDe, useDatos } from '@/lib/taller'
+import { ConectarCrm, CRMS, esCrm, type Crm } from './ConectarCrm'
 import { abrirEnlace, Campo, ConectarNotion } from './ConectarNotion'
 import { IconoConexion, type ConIcono } from './IconoConexion'
 
-interface Cuenta { id: string; servicio: 'correo' | 'notion'; apodo: string; falta: boolean; apps: string[] }
-interface Datos { cuentas: Cuenta[]; leidas: { app: string; cuando: string }[] }
+interface Cuenta { id: string; servicio: 'correo' | 'notion' | Crm; apodo: string; falta: boolean; apps: string[] }
+interface Datos { vuelta: string; cuentas: Cuenta[]; leidas: { app: string; cuando: string }[] }
 type Proveedor = 'gmail' | 'icloud' | 'yahoo' | 'propio' | 'outlook'
+/** Lo que se ofrece para conectar. El correo y Notion están hechos y esperan su prueba con cuentas reales. */
+const OPCIONES: readonly (Proveedor | 'notion' | Crm)[] = ['hubspot', 'salesforce', 'odoo']
 
 /** Las páginas oficiales: dónde se crea (y se borra) la contraseña de aplicación, y su ayuda. */
 const OFICIAL: Partial<Record<Proveedor, { crear: string; ayuda: string }>> = {
@@ -25,15 +28,16 @@ const OFICIAL: Partial<Record<Proveedor, { crear: string; ayuda: string }>> = {
 const NOMBRE = { gmail: 'Gmail', icloud: 'iCloud', yahoo: 'Yahoo', outlook: 'Outlook, Hotmail' }
 const deDireccion = (d: string): Proveedor => (/@(gmail|googlemail)\.com$/i.test(d) ? 'gmail' : /@(icloud|me|mac)\.com$/i.test(d) ? 'icloud' : /@(yahoo|ymail|rocketmail|myyahoo)\./i.test(d) ? 'yahoo' : 'propio')
 const icono = (p: Proveedor, nombre: string): ConIcono => ({ nombre, categoria: 'mensajes', icono: p === 'gmail' ? 'gmail.png' : null })
-const iconoDe = (c: Cuenta): ConIcono => (c.servicio === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: null } : icono(deDireccion(c.apodo), c.apodo))
+const iconoAparte = (s: 'notion' | Crm): ConIcono => (s === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: null } : { nombre: CRMS[s].nombre, categoria: 'gestion', icono: CRMS[s].icono })
+const iconoDe = (c: Cuenta): ConIcono => (c.servicio === 'correo' ? icono(deDireccion(c.apodo), c.apodo) : iconoAparte(c.servicio))
 
 export function TusCuentas() {
   const t = useT()
   const { apps } = useMiApp()
   const { datos, error, otraVez } = useDatos<Datos>('/servicios/correo')
   const [nueva, setNueva] = useState<{ direccion: string } | null>(null)
-  /** entrar en Notion; con `de`, otra vez en la misma cuenta */
-  const [entrar, setEntrar] = useState<{ de?: Cuenta } | null>(null)
+  /** entrar en Notion o en un CRM; con `de`, otra vez en la misma cuenta */
+  const [entrar, setEntrar] = useState<{ servicio: 'notion' | Crm; de?: Cuenta } | null>(null)
   const [eligiendo, setEligiendo] = useState('')
   const [salir, setSalir] = useState<Cuenta | null>(null)
   const [probando, setProbando] = useState('')
@@ -53,13 +57,13 @@ export function TusCuentas() {
     void pedir<{ confirmado: boolean }>('/servicios/desconectar', { cuenta: c.id }).then((r) => {
       otraVez()
       // se borró de aquí, pero el servicio no contestó: la persona lo puede quitar allá
-      if (!r.confirmado) setDicho({ bien: false, texto: t('cuentas.salir.sin_confirmar_notion') })
+      if (!r.confirmado) setDicho({ bien: false, texto: c.servicio === 'notion' ? t('cuentas.salir.sin_confirmar_notion') : t('cuentas.salir.sin_confirmar', { nombre: esCrm(c.servicio) ? CRMS[c.servicio].nombre : c.apodo }) })
     }, (e) => setDicho({ bien: false, texto: textoDe(e) }))
   }
   const cuentas = datos?.cuentas ?? []
   const oficialSalir = salir?.servicio === 'correo' ? OFICIAL[deDireccion(salir.apodo)]?.crear : undefined
-  const nombreDe = (c: Cuenta) => (c.servicio === 'notion' ? `Notion · ${c.apodo}` : c.apodo)
-  const deNuevo = (c: Cuenta) => (c.servicio === 'correo' ? setNueva({ direccion: c.apodo }) : setEntrar({ de: c }))
+  const nombreDe = (c: Cuenta) => (c.servicio === 'notion' ? `Notion · ${c.apodo}` : esCrm(c.servicio) ? `${CRMS[c.servicio].nombre} · ${c.apodo}` : c.apodo)
+  const deNuevo = (c: Cuenta) => (c.servicio === 'correo' ? setNueva({ direccion: c.apodo }) : setEntrar({ servicio: c.servicio, de: c }))
   const detalle = (c: Cuenta) => {
     const usan = c.apps.length ? t('correo.cuentas.lo_usan', { apps: enumerar(c.apps.map(nombreApp)) }) : t('correo.cuentas.sin_apps')
     if (c.falta) return t(c.servicio === 'correo' ? 'correo.cuentas.falta' : 'cuentas.falta')
@@ -120,13 +124,14 @@ export function TusCuentas() {
           </div>
         </div>
       </Dialog>
-      {nueva && <Nueva direccion={nueva.direccion} alCerrar={() => setNueva(null)} alElegir={() => (setNueva(null), setEntrar({}))} alConectar={conectada} />}
-      {entrar && <ConectarNotion de={entrar.de} otras={cuentas.filter((c) => c.servicio === 'notion').length} alCerrar={() => (setEntrar(null), otraVez())} alConectar={conectada} />}
+      {nueva && <Nueva direccion={nueva.direccion} alCerrar={() => setNueva(null)} alElegir={(servicio) => (setNueva(null), setEntrar({ servicio }))} alConectar={conectada} />}
+      {entrar && esCrm(entrar.servicio) && <ConectarCrm servicio={entrar.servicio} vuelta={datos?.vuelta ?? ''} de={entrar.de} otras={cuentas.filter((c) => c.servicio === entrar.servicio).length} alCerrar={() => (setEntrar(null), otraVez())} alConectar={conectada} />}
+      {entrar?.servicio === 'notion' && <ConectarNotion de={entrar.de} otras={cuentas.filter((c) => c.servicio === 'notion').length} alCerrar={() => (setEntrar(null), otraVez())} alConectar={conectada} />}
       <ElegirApps cuentas={cuentas} id={eligiendo} alCambiar={otraVez} alCerrar={() => setEligiendo('')} />
       <Dialog open={!!salir} onClose={() => setSalir(null)} title={t('correo.salir.titulo', { cuenta: salir ? nombreDe(salir) : '' })} className="max-w-lg">
         <div className="space-y-4 px-6 pb-6">
           <p>{t(salir?.servicio === 'correo' ? 'correo.salir.explica' : 'cuentas.salir.explica')}</p>
-          <p className="text-muted-foreground">{t(salir?.servicio === 'correo' ? 'correo.salir.ademas' : 'cuentas.salir.notion')}</p>
+          <p className="text-muted-foreground">{salir && esCrm(salir.servicio) ? t('cuentas.salir.crm', { nombre: CRMS[salir.servicio].nombre }) : t(salir?.servicio === 'correo' ? 'correo.salir.ademas' : 'cuentas.salir.notion')}</p>
           <div className="flex flex-wrap justify-end gap-2">
             {oficialSalir && <Button size="md" variant="ghost" onClick={() => abrirEnlace(oficialSalir)}>{t('correo.nueva.abrir')} <ArrowUpRight /></Button>}
             <Button size="md" onClick={() => setSalir(null)}>{t('pantalla-conectar-hechas.comun.dejarla')}</Button>
@@ -179,7 +184,7 @@ function ElegirApps({ cuentas, id, alCambiar, alCerrar }: { cuentas: Cuenta[]; i
 }
 
 /** Primero cuál correo es; después, los pasos de ese y el formulario. */
-function Nueva({ direccion, alCerrar, alElegir, alConectar }: { direccion: string; alCerrar: () => void; alElegir: () => void; alConectar: (id: string) => void }) {
+function Nueva({ direccion, alCerrar, alElegir, alConectar }: { direccion: string; alCerrar: () => void; alElegir: (servicio: 'notion' | Crm) => void; alConectar: (id: string) => void }) {
   const t = useT()
   const [p, setP] = useState<Proveedor | null>(direccion ? deDireccion(direccion) : null)
   const [mal, setMal] = useState('')
@@ -210,15 +215,16 @@ function Nueva({ direccion, alCerrar, alElegir, alConectar }: { direccion: strin
         <div className="space-y-3 px-6 pb-6">
           <p className="text-muted-foreground">{t('correo.nueva.cual')}</p>
           <ul className="space-y-1.5">
-            {(['notion', 'gmail', 'icloud', 'yahoo', 'propio', 'outlook'] as const).map((k) => {
-              const nombre = k === 'propio' ? t('correo.nueva.propio') : k === 'notion' ? 'Notion' : NOMBRE[k]
+            {OPCIONES.map((k) => {
+              const aparte = k === 'notion' || esCrm(k)
+              const nombre = k === 'propio' ? t('correo.nueva.propio') : k === 'notion' ? 'Notion' : esCrm(k) ? CRMS[k].nombre : NOMBRE[k]
               return (
                 <li key={k}>
-                  <button type="button" onClick={() => (k === 'notion' ? alElegir() : setP(k))} className="flex w-full items-center gap-3 rounded-lg bg-fondo px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
-                    <IconoConexion c={k === 'notion' ? { nombre: 'Notion', categoria: 'datos', icono: null } : icono(k, nombre)} tam="sm" />
+                  <button type="button" onClick={() => (aparte ? alElegir(k) : setP(k))} className="flex w-full items-center gap-3 rounded-lg bg-fondo px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                    <IconoConexion c={aparte ? iconoAparte(k) : icono(k, nombre)} tam="sm" />
                     <span className="min-w-0">
                       <span className="block font-semibold">{nombre}</span>
-                      <span className="block text-sm text-muted-foreground">{t(k === 'notion' ? 'cuentas.notion.opcion' : k === 'propio' ? 'correo.nueva.propio_detalle' : k === 'outlook' ? 'correo.nueva.outlook_detalle' : 'correo.nueva.con_clave')}</span>
+                      <span className="block text-sm text-muted-foreground">{t(aparte ? `cuentas.${k}.opcion` : k === 'propio' ? 'correo.nueva.propio_detalle' : k === 'outlook' ? 'correo.nueva.outlook_detalle' : 'correo.nueva.con_clave')}</span>
                     </span>
                   </button>
                 </li>

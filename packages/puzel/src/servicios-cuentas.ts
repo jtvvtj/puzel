@@ -15,6 +15,8 @@ import { createServer, type Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { dirname, join } from 'node:path'
 import { datosCorreo, FallaCorreo, probarCorreo, type DatosCorreo, type OpcionesCorreo } from './correo'
+import { CRM, clienteCrm, esCrm, HUBSPOT, PUERTO_VUELTA, SALESFORCE, VUELTA_CRM } from './crm'
+import { datosOdoo, FallaOdoo, probarOdoo, type DatosOdoo } from './odoo-lee'
 import { t as tr } from './idioma'
 import { auth, discoverOAuthServerInfo, UnauthorizedError, type OAuthClientProvider, type OAuthDiscoveryState } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { OAuthClientInformationMixed, OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js'
@@ -39,6 +41,8 @@ export interface Cuenta {
   falta?: boolean
   /** solo en las de correo: servidores y contraseña de aplicación */
   correo?: DatosCorreo
+  /** solo en las de Odoo: su dirección y la clave API */
+  odoo?: DatosOdoo
 }
 /** Lo que ve la pantalla: sin pases. */
 export interface CuentaVisible { id: string; servicio: string; apodo: string; clave: string; creada: string; falta: boolean }
@@ -46,8 +50,9 @@ export type Eleccion = string | 'ninguna'
 /** El correo de la persona, entre los servicios. */
 export const CORREO = 'correo'
 export const NOTION = 'notion'
+export const ODOO = 'odoo'
 /** Las cuentas con cosas de la persona: cada app parte sin acceso, leer pide permiso y deja la app con cuidado. */
-export const PERSONALES: ReadonlySet<string> = new Set([CORREO, NOTION])
+export const PERSONALES: ReadonlySet<string> = new Set([CORREO, NOTION, HUBSPOT, SALESFORCE, ODOO])
 /** El MCP oficial de Notion: registro automático, PKCE y revocación (developers.notion.com/guides/mcp/build-mcp-client, 23-dic-2026). */
 const SERVIDOR_NOTION: Servidor = { nombre: 'Notion', url: 'https://mcp.notion.com/mcp' }
 
@@ -63,7 +68,7 @@ export async function servidoresConOAuth(): Promise<Record<string, Servidor>> {
       .filter(([, m]) => m.tipo === 'remote' && m.auth === 'OAuth' && !!m.url)
       .map(([id, m]) => [id, { nombre: m.nombre.replace(/\s*\(.*\)$/, ''), url: m.url! }]),
   )
-  return { ...deInfra, [NOTION]: SERVIDOR_NOTION }
+  return { ...deInfra, [NOTION]: SERVIDOR_NOTION, ...Object.fromEntries(Object.entries(CRM).map(([id, c]) => [id, { nombre: c.nombre, url: c.url }])) }
 }
 
 export const claveDe = (apodo: string) =>
@@ -145,7 +150,7 @@ export class CuentasServicios {
     return this.leer().find((c) => c.id === id)
   }
   lista(): CuentaVisible[] {
-    return this.leer().map((c) => ({ id: c.id, servicio: c.servicio, apodo: c.apodo, clave: c.clave, creada: c.creada, falta: !!c.falta || !(c.servicio === CORREO ? c.correo : c.tokens) }))
+    return this.leer().map((c) => ({ id: c.id, servicio: c.servicio, apodo: c.apodo, clave: c.clave, creada: c.creada, falta: !!c.falta || !(c.servicio === CORREO ? c.correo : c.servicio === ODOO ? c.odoo : c.tokens) }))
   }
 
   // ---------- el correo de la persona ----------
@@ -199,14 +204,47 @@ export class CuentasServicios {
   /** Prueba una cuenta personal sin leer nada de ella. */
   async probar(id: string): Promise<void> {
     const c = this.cuenta(id)
+    if (c?.odoo) return this.probarOdoo(id)
     if (c?.tokens) return void (await this.vigente(id, true).catch(() => Promise.reject(new Problema(tr('servicios-gasto.cuentas.hay_que_entrar_de_nuevo')))))
     return this.probarCorreo(id)
+  }
+
+  // ---------- el Odoo de la persona ----------
+
+  get pedirOdoo(): typeof fetch {
+    return this.o.fetchFn ?? fetch
+  }
+  /** Prueba la clave y, solo si entra, guarda la cuenta. Con `de`, cambia la clave de una que ya estaba. */
+  async conectarOdoo(x: Record<string, unknown>): Promise<CuentaVisible> {
+    const vieja = x.de ? this.cuenta(String(x.de)) : undefined
+    if (x.de && !vieja?.odoo) throw new Error(tr('servicios-gasto.cuentas.no_encuentro_cuenta'))
+    const odoo = await probarOdoo(datosOdoo(x, vieja?.odoo), this.pedirOdoo)
+    const apodo = new URL(odoo.url).host + (odoo.base ? ` · ${odoo.base}` : '')
+    const todas = this.leer()
+    const igual = (c: Cuenta) => c.servicio === ODOO && (c.id === vieja?.id || c.apodo === apodo)
+    const antes = todas.find(igual)
+    const c: Cuenta = { id: antes?.id ?? `c${randomBytes(6).toString('hex')}`, servicio: ODOO, apodo, clave: antes?.clave ?? this.claveLibre(ODOO, apodo), url: '', redirect: '', creada: antes?.creada ?? new Date().toISOString(), odoo }
+    this.escribir([...todas.filter((y) => !igual(y)), c])
+    return this.lista().find((y) => y.id === c.id)!
+  }
+  private async probarOdoo(id: string): Promise<void> {
+    try {
+      await probarOdoo(this.cuenta(id)!.odoo!, this.pedirOdoo)
+      this.cambiar(id, (y) => (y.falta = false))
+    } catch (e) {
+      if (e instanceof FallaOdoo && e.clave) this.vencida(id)
+      throw e
+    }
+  }
+  /** El servicio ya no la acepta: la pantalla pide entrar de nuevo. */
+  vencida(id: string) {
+    this.cambiar(id, (y) => (y.falta = true))
   }
 
   // ---------- entrar ----------
 
   /** Abre el puerto de vuelta y devuelve la dirección del inicio de sesión oficial, para abrirla en el navegador. */
-  async conectar(servicio: string, apodoPedido: string, de?: string): Promise<{ espera: string; url: string }> {
+  async conectar(servicio: string, apodoPedido: string, de?: string, cliente?: unknown): Promise<{ espera: string; url: string }> {
     const s = (await this.servidores())[servicio]
     if (!s) throw new Error(tr('servicios-gasto.cuentas.servicio_no_conectable'))
     const vieja = de ? this.cuenta(de) : undefined
@@ -214,11 +252,13 @@ export class CuentasServicios {
     const apodo = (vieja?.apodo ?? apodoPedido).trim().replace(/\s+/g, ' ').slice(0, 30)
     if (!apodo) throw new Error(tr('servicios-gasto.cuentas.pon_apodo'))
     // el nombre entero de una herramienta tiene tope (64 letras), y las de Notion son largas
-    const clave = vieja?.clave ?? claveDe(apodo).slice(0, servicio === NOTION ? 12 : undefined)
+    const clave = vieja?.clave ?? claveDe(apodo).slice(0, servicio === NOTION || esCrm(servicio) ? 12 : undefined)
     if (!vieja && this.leer().some((c) => c.servicio === servicio && c.clave === clave)) throw new Error(tr('servicios-gasto.cuentas.ya_tienes_cuenta', { servicio: s.nombre }))
-    // cada entrada registra un cliente nuevo: el puerto de vuelta cambia cada vez
-    const e = await this.abrirVuelta({ servicio, apodo, ...(de ? { de } : {}) }, '/listo', s.url)
+    // un CRM ya tiene a Puzel registrado por la persona. En los demás, cada entrada registra un cliente nuevo: el puerto de vuelta cambia cada vez
+    const registro = esCrm(servicio) ? clienteCrm(servicio, cliente, vieja?.cliente) : undefined
+    const e = await this.abrirVuelta({ servicio, apodo, ...(de ? { de } : {}) }, '/listo', s.url, registro ? PUERTO_VUELTA : 0)
     const { borrador, estado } = e
+    if (registro) borrador.cliente = registro
     borrador.clave = clave
     e.canjear = async (code) => {
       const r = await auth(this.proveedor(borrador, { entrada: e }), { serverUrl: s.url, authorizationCode: code, ...(this.o.fetchFn ? { fetchFn: this.o.fetchFn } : {}) })
@@ -235,12 +275,14 @@ export class CuentasServicios {
     return { espera: estado, url: e.url }
   }
   /** Abre un puerto de este computador para una sola vuelta del navegador. */
-  private async abrirVuelta(x: { servicio: string; apodo: string; de?: string }, camino: string, url: string): Promise<Entrada> {
+  private async abrirVuelta(x: { servicio: string; apodo: string; de?: string }, camino: string, url: string, puerto = 0): Promise<Entrada> {
     const vieja = x.de ? this.cuenta(x.de) : undefined
     const estado = randomBytes(24).toString('base64url')
+    // en el puerto fijo cabe una sola: la que quedó a medias se cierra
+    if (puerto) for (const [k, y] of this.entradas) if (y.fin === 'esperando' && y.borrador.redirect === VUELTA_CRM) this.cerrarEntrada(k, 'fallo', tr('cuentas.crm.otra_entrada'))
     const srv = createServer()
-    await new Promise<void>((ok, no) => srv.once('error', no).listen(0, '127.0.0.1', ok))
-    const redirect = `http://127.0.0.1:${(srv.address() as AddressInfo).port}${camino === '/' ? '' : camino}`
+    await new Promise<void>((ok, no) => srv.once('error', (e: NodeJS.ErrnoException) => no(e.code === 'EADDRINUSE' ? new Error(tr('cuentas.crm.puerto_ocupado', { puerto })) : e)).listen(puerto, '127.0.0.1', ok))
+    const redirect = puerto ? VUELTA_CRM : `http://127.0.0.1:${(srv.address() as AddressInfo).port}${camino === '/' ? '' : camino}`
     const borrador: Cuenta = { id: vieja?.id ?? `c${randomBytes(6).toString('hex')}`, servicio: x.servicio, apodo: x.apodo, clave: vieja?.clave ?? claveDe(x.apodo), url, creada: vieja?.creada ?? new Date().toISOString(), redirect }
     const e: Entrada = { ...x, estado, verificador: '', borrador, url: '', srv, fin: 'esperando', problema: '', camino, canjear: async () => {}, reloj: setTimeout(() => this.cerrarEntrada(estado, 'fallo', tr('servicios-gasto.cuentas.paso_mucho_rato')), ESPERA_ENTRADA) }
     this.entradas.set(estado, e)
@@ -266,7 +308,7 @@ export class CuentasServicios {
   }
   private async vuelta(e: Entrada, ruta: string, res: import('node:http').ServerResponse) {
     const pagina = (s: number, titulo: string, texto: string) =>
-      void res.writeHead(s, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }).end(`<!doctype html><meta charset="utf-8"><title>Puzel</title><body style="font-family:system-ui;max-width:32rem;margin:4rem auto;line-height:1.5"><h1>${titulo}</h1><p>${texto}</p></body>`)
+      void res.writeHead(s, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', /* con el puerto fijo, la próxima entrada no debe caer en esta conexión */ connection: 'close' }).end(`<!doctype html><meta charset="utf-8"><title>Puzel</title><body style="font-family:system-ui;max-width:32rem;margin:4rem auto;line-height:1.5"><h1>${titulo}</h1><p>${texto}</p></body>`)
     const u = new URL(ruta, 'http://127.0.0.1')
     if (u.pathname !== e.camino) return pagina(404, tr('servicios-gasto.cuentas.no_existe'), '')
     if (u.searchParams.get('state') !== e.estado || e.fin !== 'esperando') return pagina(400, tr('servicios-gasto.cuentas.no_resulto'), tr('servicios-gasto.cuentas.entrada_no_esperada'))

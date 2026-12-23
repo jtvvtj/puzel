@@ -3,7 +3,8 @@
  * de revisar la llave:  if (/^\/servicios(\/|$)/.test(ruta)) return void rutasServicios(t.raiz, req, res, ruta)
  *
  *   GET  /servicios                     cuentas conectadas (sin pases) y qué servicios se conectan con un botón
- *   POST /servicios/conectar            {servicio, apodo, de?}  → {espera, url} (la página abre url en el navegador)
+ *   POST /servicios/odoo/conectar       {url, llave, base?, de?}: prueba y, si entra, guarda
+ *   POST /servicios/conectar            {servicio, apodo, de?, cliente?: {id, secreto?}}  → {espera, url} (la página abre url en el navegador)
  *   GET  /servicios/espera?id=          {fin: esperando | listo | fallo, problema}
  *   POST /servicios/desconectar         {cuenta}
  *   GET  /servicios/app?app=            la cuenta que usa esa app en cada servicio
@@ -18,6 +19,7 @@
  */
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { appsQueLeyeron } from './correo-leido'
+import { VUELTA_CRM } from './crm'
 import { puenteDe } from './puente-servicios'
 import { cuentasDe, PERSONALES } from './servicios-cuentas'
 import { t as tr } from './idioma'
@@ -49,7 +51,7 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
     if (GET && ruta === '/servicios') return json(200, { conectables: Object.keys(await c.servidores()).filter((s) => !PERSONALES.has(s)), cuentas: c.lista().filter((x) => !PERSONALES.has(x.servicio)) })
     if (POST && ruta === '/servicios/conectar') {
       const x = await leer(req)
-      return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined))
+      return json(200, await c.conectar(texto(x.servicio), texto(x.apodo), texto(x.de) || undefined, x.cliente))
     }
     if (GET && ruta === '/servicios/espera') return json(200, c.espera(q.get('id') ?? ''))
     if (POST && ruta === '/servicios/desconectar') {
@@ -66,13 +68,14 @@ export async function rutasServicios(raiz: string, req: IncomingMessage, res: Se
       c.elegir(app, texto(x.servicio), x.cuenta === null ? null : texto(x.cuenta))
       return json(200, { usadas: c.usadas(app), elegidas: c.elegidas(app) })
     }
-    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.personales(), leidas: appsQueLeyeron(raiz) })
+    if (GET && ruta === '/servicios/correo') return json(200, { cuentas: c.personales(), leidas: appsQueLeyeron(raiz), vuelta: VUELTA_CRM })
     if (POST && ruta === '/servicios/correo/quitar-marca') {
       const app = texto((await leer(req)).app)
       if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(app)) return json(400, { error: tr('servicios-gasto.cuentas.app_no_existe') })
       return (p.olvidarLectura(app), json(200, { leidas: appsQueLeyeron(raiz) }))
     }
     if (POST && ruta === '/servicios/correo/conectar') return (await c.conectarCorreo(await leer(req)), json(200, { cuentas: c.personales() }))
+    if (POST && ruta === '/servicios/odoo/conectar') return json(200, { cuenta: (await c.conectarOdoo(await leer(req))).id })
     if (POST && ruta === '/servicios/correo/probar') return (await c.probar(texto((await leer(req)).cuenta)), json(200, { bien: true }))
     if (GET && ruta === '/servicios/pendientes') return json(200, { pendientes: p.pendientes(), leidas: appsQueLeyeron(raiz).map((l) => l.app) })
     if (POST && ruta === '/servicios/permiso') {

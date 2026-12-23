@@ -145,6 +145,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo 
   const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
   if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
   if (/(?:^|_)notion_[a-z0-9]+__[\w-]+$/.test(nombre.toLowerCase())) return { que: 'notion', x: '' }
+  const crm = /(?:^|_)(hubspot|salesforce|odoo)_[a-z0-9]+__[\w-]+$/.exec(nombre.toLowerCase())?.[1]
+  if (crm) return { que: 'cuenta', x: { hubspot: 'HubSpot', salesforce: 'Salesforce', odoo: 'Odoo' }[crm]! }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
