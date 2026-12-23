@@ -104,6 +104,8 @@ export interface Pendiente {
   tipo?: 'leer' | 'enviar' | 'salida'
   /** el mensaje entero, tal como se va a enviar */
   mensaje?: Mensaje
+  /** ese mensaje no se envía: queda en los borradores */
+  borrador?: boolean
   /** destinatarios que se parecen a otra dirección conocida y no son la misma */
   ojo?: { es: string; parece: string }[]
   /** el sitio al que quiere salir */
@@ -259,6 +261,16 @@ export class PuenteServicios {
     const base = { app, servicio: CORREO, apodo: cuenta.apodo, herramienta: que, motivo: '', detalle: '', gratis: s.gratis }
     const nota = { servicio: CORREO, cuenta: cuenta.apodo, herramienta: que, campos: Object.keys(args).slice(0, 20).map((k) => k.slice(0, 40)) }
     let leyo = false
+    /** a quién va que la persona debería mirar dos veces: se parece a otro, o no estaba en el correo que se contesta */
+    const raros = (m: Mensaje) => {
+      const van = [...m.para, ...m.cc, ...m.cco]
+      return { ojo: parecidas(van, [...(this.vistas.get(`${app}/${cuenta.id}`) ?? []), cuenta.apodo]), nuevos: m.responde ? van.filter((d) => !m.responde!.de?.includes(d.toLowerCase())) : [] }
+    }
+    const manda = async (mensaje: Mensaje, ojo: Pendiente['ojo'], borrador?: true) => {
+      const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje, ...(borrador ? { borrador } : {}), ...(ojo?.length ? { ojo } : {}) })
+      this.anotar(app, { ...nota, frenada: borrador ? 'borrador' : 'enviar', permitida: !!x })
+      return !!x
+    }
     const r = await usarCorreo(que, args, {
       leer: async () => {
         this.soloPrograma()
@@ -270,11 +282,10 @@ export class PuenteServicios {
         if (si) await this.cuidar(app)
         return (leyo ||= si)
       },
-      enviar: async (mensaje) => {
-        const ojo = parecidas([...mensaje.para, ...mensaje.cc, ...mensaje.cco], [...(this.vistas.get(`${app}/${cuenta.id}`) ?? []), cuenta.apodo])
-        const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje, ...(ojo.length ? { ojo } : {}) })
-        this.anotar(app, { ...nota, frenada: 'enviar', permitida: !!x })
-        return !!x
+      enviar: (mensaje) => manda(mensaje, raros(mensaje).ojo),
+      borrador: async (mensaje) => {
+        const { ojo, nuevos } = raros(mensaje)
+        return mensaje.cco.length || ojo.length || nuevos.length ? manda(mensaje, ojo, true) : true
       },
       datos: () => (this.cuentas.usadas(app)[CORREO]?.id === cuenta.id ? (this.cuentas.cuenta(cuenta.id)?.correo ?? null) : null),
       dir: () => carpetaDe(this.cuentas.raiz, app),

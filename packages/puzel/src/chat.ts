@@ -14,6 +14,7 @@ import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe, conversacionDe } from './abiertas'
 import { safeTarget } from './add'
+import { esDireccion } from './correo'
 import { cambioTranquilo } from './delicados'
 import { encerrarAgente, sinEncerrar, type Cuidado, type Encerrado } from './encierro-agente'
 import { esLocal, iaLocalDe, type IaPreparada } from './ia-local'
@@ -124,14 +125,20 @@ export function relDe(dir: string, f: unknown): string {
   return !r || r.startsWith('..') || isAbsolute(r) ? '' : r.split(sep).join('/')
 }
 
+/** Para quién es un correo, también las copias ocultas: un borrador no siempre se pregunta, pero siempre se dice. */
+function paraQuien(e: Record<string, unknown>): string {
+  const lista = (k: string) => (Array.isArray(e[k]) ? e[k] : [e[k]]).filter(esDireccion).join(', ')
+  const oculta = lista('cco')
+  return [[lista('para'), lista('cc')].filter(Boolean).join(', '), oculta && tr('chat-pasos.copia_oculta', { x: oculta })].filter(Boolean).join(' · ') || tr('chat-pasos.nadie')
+}
 /** Qué hace una herramienta, en palabras: la clave (chat-pasos.hizo.<que> y chat-pasos.puedo.<que>) y sobre qué. */
 function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { que: string; x: string } {
   const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
   const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
   // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
   const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
-  const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(n)?.[1]
-  if (delCorreo) return { que: `correo_${delCorreo}`, x: '' }
+  const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
+  if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e) : '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }

@@ -41,6 +41,8 @@ export interface Permisos {
   leer: () => Promise<boolean>
   /** enviar este mensaje: se pregunta siempre */
   enviar: (m: Mensaje) => Promise<boolean>
+  /** dejar este borrador: se pregunta solo si algo en los destinatarios es raro */
+  borrador: (m: Mensaje) => Promise<boolean>
   /** ¿la app sigue teniendo acceso a esta cuenta? null si ya no */
   datos: () => DatosCorreo | null
   /** la carpeta de la app */
@@ -102,7 +104,11 @@ export async function usarCorreo(que: string, x: Record<string, unknown>, p: Per
     }
     if (que === 'borrador') {
       mensajeDe(c.direccion, x)
-      await dejarBorrador(cuenta(), mensajeDe(c.direccion, x, x.responde_a ? await hiloDe(cuenta(), x.responde_a, o) : undefined), o)
+      const m = mensajeDe(c.direccion, x, x.responde_a ? await hiloDe(cuenta(), x.responde_a, o) : undefined)
+      if (!(await p.borrador(m))) return mal(NO)
+      const ahora = cuenta()
+      if (ahora.direccion !== m.de) throw new NoSirve(YA_NO)
+      await dejarBorrador(ahora, m, o)
       return bien('Quedó en los borradores de la persona, sin enviar.')
     }
     return mal('Esa herramienta no existe. Pide la lista de nuevo.')

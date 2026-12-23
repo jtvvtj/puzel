@@ -25,7 +25,7 @@ Puzel prueba la clave y la guarda solo si funciona. Después elige **qué apps**
 |---|---|
 | Buscar y leer | Sí. Te pregunta una vez en cada conversación, y de nuevo si cambias de IA. |
 | Guardar un adjunto en tu app | Sí: documentos, imágenes, sonido, video y datos. Nunca programas ni encima de otro archivo. |
-| Dejar un borrador | Sí, sin enviarlo. |
+| Dejar un borrador | Sí, sin enviarlo, y el chat dice para quién es. Te pregunta si lleva copia oculta, si una dirección se parece a otra conocida o si no estaba en el correo que contesta. |
 | Enviar | Solo si lo permites, cada vez. Ves el mensaje entero, y se envía eso mismo. |
 | Borrar, mover o marcar como leído | No puede. |
 | Ver tu contraseña | No puede. |

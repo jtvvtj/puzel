@@ -82,6 +82,10 @@
   "correo.permiso.cc": "Copia",
   "correo.permiso.cco": "Copia oculta",
   "correo.permiso.de": "De",
+  "correo.permiso.borrador": "La IA lo escribió en tu app «{app}». Queda en tus borradores, sin enviarse. Te pregunto por quiénes lo recibirían.",
+  "correo.permiso.borrador_no": "No guardar",
+  "correo.permiso.borrador_si": "Guardar borrador",
+  "correo.permiso.borrador_titulo": "¿Dejo este borrador en tu correo?",
   "correo.permiso.enviar": "La IA lo escribió en tu app «{app}». Se envía exactamente lo que ves aquí.",
   "correo.permiso.enviar_no": "No enviar",
   "correo.permiso.enviar_si": "Enviar",
@@ -108,5 +112,6 @@
   "correo.permiso.texto": "Texto completo, {n} {n|letra|letras}",
   "correo.salir.ademas": "Para dejarla sin efecto del todo, borra también la contraseña de aplicación en el sitio de tu correo.",
   "correo.salir.explica": "Puzel borra la contraseña de este computador y ninguna app podrá usar este correo. No se borra ningún correo.",
+  "correo.sin_corte": "Puzel no pudo preparar el corte de internet que protege tus cuentas, así que no abrió esta app. Revisa que se pueda escribir en {carpeta} y que esa ruta no sea muy larga.",
   "correo.salir.titulo": "Desconectar {cuenta}"
 }
