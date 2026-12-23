@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agregar, avisoEquipo, borrador, completa, deOtroCupo, dichoCupo, enDias, enVela, hora, linea, MAX_VELA, paraMotor, queda, quitar, subir, teNecesita, topes, type Equipo, type IaEquipo, type ResumenEquipo, type Tarea } from './dos-ia'
+import { agregar, avisoEquipo, borrador, completa, deOtroCupo, dichoCupo, propuesta, enDias, enVela, hora, linea, MAX_VELA, paraMotor, queda, quitar, subir, teNecesita, topes, type Equipo, type IaEquipo, type ResumenEquipo, type Tarea } from './dos-ia'
 import { t } from './idioma'
 
 const AHORA = new Date(2026, 11, 23, 14, 0).getTime()
@@ -15,6 +15,10 @@ describe('elegir las dos', () => {
     expect(deOtroCupo(todas, todas[0]).map((x) => x.modelo)).toEqual(['opencode/x-free', 'opencode-go/y', 'gpt'])
     expect(deOtroCupo(todas, todas[2]).map((x) => x.modelo)).toEqual(['opus', 'haiku', 'opencode-go/y', 'gpt'])
     expect(deOtroCupo(todas, undefined)).toEqual([])
+    // de repuesto se propone otro programa; si no hay, la primera de otro cupo
+    expect(propuesta(deOtroCupo(todas, todas[2]), todas[2])?.modelo).toBe('opus')
+    const deOpencode = todas.filter((q) => q.agente === 'opencode')
+    expect(propuesta(deOtroCupo(deOpencode, deOpencode[0]), deOpencode[0])?.modelo).toBe('opencode-go/y')
     expect([topes(0.2), topes(1)]).toEqual([[0.2, 0.5, 1, 2, 5, 10, 20], [0.5, 1, 2, 5, 10, 20]])
   })
 })

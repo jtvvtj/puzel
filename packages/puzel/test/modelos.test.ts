@@ -48,6 +48,7 @@ test('de la lista solo quedan los gratis de OpenCode y los del plan Go, en orden
 })
 
 test('nombres en simple', () => {
+    expect(nombreBonito('opencode-go/claude-haiku-5-5')).toBe('Claude Haiku 5.5')
   expect(nombreBonito('opencode-go/deepseek-v4.1-flash')).toBe('DeepSeek V4.1 Flash')
   expect(nombreBonito('opencode/muse-ember-1.1-free')).toBe('Muse Ember 1.1')
   expect(nombreBonito('opencode-go/kimi-k3.1-pro')).toBe('Kimi K3.1 Pro')

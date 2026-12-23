@@ -34,3 +34,14 @@ tapa() {
   done
   if [[ ! -e $dns ]]; then mkdir -p "$(dirname "$dns")"; cp /media/dns "$dns"; fi
 }
+# Las partes de la app que se ven y no se pueden escribir (PUZEL_NO_TOCAR, una por renglón). Si algo está y no se puede
+# cerrar (un enlace, otra forma de escribir la ruta, un montaje que falla), no se parte.
+cierra_rutas() {
+  local r
+  if [[ -z ${PUZEL_NO_TOCAR:-} ]]; then return; fi
+  while IFS= read -r r; do
+    if [[ ! -e $app/$r && ! -L $app/$r ]]; then continue; fi
+    if [[ -L $app/$r || $(realpath -- "$app/$r") != "$(realpath -- "$app")/$r" ]] || ! mount --bind -- "$app/$r" "$app/$r" || ! mount -o remount,bind,ro -- "$app/$r"; then echo "no pude cerrar $r" >&2; exit 3; fi
+  done <<< "$PUZEL_NO_TOCAR"
+  unset PUZEL_NO_TOCAR
+}

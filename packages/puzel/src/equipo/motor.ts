@@ -59,6 +59,7 @@ type Quiere = { que: 'pausa' } | { que: 'pasar'; a: Papel; delicadasConB?: boole
 /** Lo que la persona pidió, una vez que la IA paró. */
 const eventoDe = (q: Quiere): Evento => (q.que === 'pasar' ? { tipo: 'pasar', a: q.a, ...(q.delicadasConB === undefined ? {} : { delicadasConB: q.delicadasConB }) } : q.que === 'detener' ? { tipo: 'detener' } : { tipo: 'parar', motivo: 'persona' })
 const MAX_NOTA = 4000
+const conEnlaces = (ls: string[]) => `Creaste enlaces simbólicos, y no se permiten: ${ls.join(', ')}. Se deshizo todo el intento.`
 /** Lo que se crea solo al compilar no es un cambio de la IA. Los de instrucciones los saca Puzel al lanzarla. */
 const DE_PASO = /(\.tsbuildinfo|^(CLAUDE|AGENTS)\.md)$/
 
@@ -480,42 +481,52 @@ porque: this.porque(c),
   private async medir(id: string, c: Cuaderno, f: FinTurno, cuidado: Cuidado | null, porque?: Final): Promise<Medido> {
     const tarea = c.tareas.find((t) => t.id === c.enCurso!.tarea)
     const suya = tarea ? { tarea: tarea.id } : {}
-    let enlaces: string[] = []
-    let sinSaber = ''
-    try {
-      enlaces = this.m.quitarEnlaces(id)
-    } catch (x) {
-      sinSaber = String(x instanceof Error ? x.message : x)
-    }
+    const enlaces: string[] = []
     let visto = { cambio: [] as string[], perdido: [] as string[], aparte: '' }
-    let comparo = false
-    try {
-      if (cuidado) {
-        visto = cuidado.revisar(!!porque)
-        comparo = true
+    let sinSaber = ''
+    let comparo = !!cuidado
+    const prueba = (f: () => void) => {
+      try {
+        f()
+        return true
+      } catch (x) {
+        sinSaber ||= String(x instanceof Error ? x.message : x)
+        return false
       }
-    } catch (x) {
-      sinSaber = String(x instanceof Error ? x.message : x)
     }
-    const { cambio, perdido, aparte } = visto
-    const r: Medido = sinSaber ? { intento: this.vacio(id, c, f) } : await this.medirGit(id, c, f, enlaces, cambio, porque)
+    // se mira al terminar la IA y otra vez después de compilar y probar, que corren código que ella escribió
+    const mirar = () => {
+      prueba(() => enlaces.push(...this.m.quitarEnlaces(id)))
+      if (cuidado && !prueba(() => (visto = cuidado.revisar(!!porque)))) comparo = false
+    }
+    mirar()
+    const r: Medido = sinSaber ? { intento: this.vacio(id, c, f) } : await this.medirGit(id, c, f, enlaces, () => (mirar(), visto.cambio), porque)
+    // también si medir falló a la mitad
+    mirar()
     const i = r.intento
-    if (sinSaber) Object.assign(i, { compila: false, nota: sinSaber.slice(0, MAX_NOTA) })
-    if (cambio.length || perdido.length) {
+    if (sinSaber) Object.assign(i, { compila: false, final: i.final === 'bien' ? 'falla' : i.final, nota: sinSaber.slice(0, MAX_NOTA) })
+    const { cambio, perdido, aparte } = visto
+    const faltaBase = !!tarea?.noTocar.length && !comparo
+    const toco = cambio.length + perdido.length > 0
+    if (toco || (enlaces.length && i.final !== 'toco_prohibido')) {
+      const cuales = [...new Set([...prohibidos(i.archivos, tarea?.noTocar ?? []), ...cambio, ...perdido])]
       Object.assign(i, {
-        final: 'toco_prohibido', compila: false, archivos: [...new Set([...i.archivos, ...cambio, ...perdido])].sort(),
-        nota: `Cambiaste archivos que no se podían tocar: ${[...new Set([...prohibidos(i.archivos, tarea?.noTocar ?? []), ...cambio, ...perdido])].join(', ')}. Se deshizo todo el intento${perdido.length ? `, menos esto, que Puzel no pudo reponer: ${perdido.join(', ')}` : ''}.`.slice(0, MAX_NOTA),
+        final: 'toco_prohibido', archivos: [...new Set([...i.archivos, ...cambio, ...perdido])].sort(),
+        nota: (toco ? `Cambiaste archivos que no se podían tocar: ${cuales.join(', ')}. Se deshizo todo el intento${perdido.length ? `, menos esto, que Puzel no pudo reponer: ${perdido.join(', ')}` : ''}.` : conEnlaces(enlaces)).slice(0, MAX_NOTA),
       })
-      delete r.tareas
-      delete r.veredicto
-      // pudo cambiarlo la persona mientras estaba apagado, o no volvió a como estaba: que lo mire
-      if (porque || perdido.length) r.parar = { motivo: 'datos_repuestos', ...suya, nota: [cambio.join(', '), perdido.length ? tr('equipo.datos.perdido', { archivos: perdido.join(', ') }) : '', aparte ? tr('equipo.datos.aparte', { carpeta: aparte }) : ''].filter(Boolean).join('\n') }
-    } else if (tarea?.noTocar.length && !comparo) {
-      // sin con qué comparar no se sabe si tocó datos o claves: no se da por bueno
+    }
+    if (toco || enlaces.length || faltaBase) {
+      // no se da por bueno: ni la tarea, ni lo que dijo al revisar o al planificar
       i.compila = false
       if (i.final === 'bien') i.final = 'falla'
+      delete r.tareas
       delete r.veredicto
-      r.parar = { motivo: 'sin_base', ...suya, nota: tarea.noTocar.join(', ') }
+    }
+    // pudo cambiarlo la persona mientras estaba apagado, no volvió a como estaba, o no se sabe: que lo mire
+    if (faltaBase || perdido.length || (toco && porque)) {
+      const copias = cuidado && (faltaBase || perdido.length) ? cuidado.dejarCopias() : ''
+      const dice = [faltaBase && !toco ? tarea.noTocar.join(', ') : cambio.join(', '), perdido.length ? tr('equipo.datos.perdido', { archivos: perdido.join(', ') }) : '', aparte ? tr('equipo.datos.aparte', { carpeta: aparte }) : '', copias ? tr('equipo.datos.copias', { carpeta: copias }) : '']
+      r.parar = { motivo: faltaBase ? 'sin_base' : 'datos_repuestos', ...suya, nota: dice.filter(Boolean).join('\n') }
     }
     return r
   }
@@ -525,7 +536,7 @@ porque: this.porque(c),
     return { que: e.que, quien: e.quien, ia: e.ia, empezo: e.empezo, termino: this.o.ahora(), antes: e.antes, despues: e.antes, archivos: [], compila: null, medida: null, costo: Math.max(0, app.costo - e.costoAntes), tokens: Math.max(0, app.tokens - e.tokensAntes), final: 'falla', nota: f.error.slice(0, MAX_NOTA) }
   }
   /** Lo que se ve en las versiones, y si compila y pasa las pruebas. Lo que la IA dijo solo sirve para el plan y para la revisión, y si calza. */
-  private async medirGit(id: string, c: Cuaderno, f: FinTurno, enlaces: string[], cambio: string[], porque?: Final): Promise<Medido> {
+  private async medirGit(id: string, c: Cuaderno, f: FinTurno, enlaces: string[], /** saca los enlaces, compara otra vez y dice lo que ha cambiado */ mirar: () => string[], porque?: Final): Promise<Medido> {
     const e = c.enCurso!
     const tarea = c.tareas.find((t) => t.id === e.tarea)
     const nombre = this.m.nombreIA(e.ia)
@@ -537,8 +548,8 @@ porque: this.porque(c),
       // tras un reinicio, el punto lo pudo mover Puzel mismo mientras nadie trabajaba
       const movio = !porque && this.m.reponerPunto(id, e.antes)
       i.despues = this.m.version(id, tr(corte ? 'equipo.version.a_medias' : 'equipo.version.hizo', { tarea: tarea?.titulo ?? tr('equipo.version.el_plan') }), nombre)
-      i.archivos = this.m.archivos(id, e.antes, i.despues).filter((a) => !DE_PASO.test(a))
-      i.archivos = [...new Set([...i.archivos, ...cambio])].sort()
+      const ver = (cambio: string[]) => (i.archivos = [...new Set([...this.m.archivos(id, e.antes, i.despues).filter((a) => !DE_PASO.test(a)), ...cambio])].sort())
+      ver(mirar())
       const leia = e.que === 'planificar' || e.que === 'revisar'
       if (leia) {
         // solo tenía que mirar (el encierro ya no la deja escribir; sin encierro, se deshace)
@@ -552,17 +563,33 @@ porque: this.porque(c),
         const veredicto = leerVeredicto(f.dijo)
         return veredicto ? { ...listo('bien', veredicto.porque), veredicto } : listo('respuesta_mala')
       }
-      const toco = prohibidos(i.archivos, tarea!.noTocar)
-      if (movio || toco.length || enlaces.length) {
+      const malo = () => {
+        const toco = prohibidos(i.archivos, tarea!.noTocar)
+        if (!toco.length && !enlaces.length) return null
         // también si solo dejó enlaces: el intento entero se deshace
         i.compila = false
-        return listo('toco_prohibido', enlaces.length ? `Creaste enlaces simbólicos, y no se permiten: ${enlaces.join(', ')}. Se deshizo todo el intento.` : movio ? 'Cambiaste el historial de Git de la app (.git). No lo toques.' : `Cambiaste archivos que no se podían tocar: ${toco.join(', ')}. Se deshizo todo el intento.`)
+        return listo('toco_prohibido', enlaces.length ? conEnlaces(enlaces) : `Cambiaste archivos que no se podían tocar: ${toco.join(', ')}. Se deshizo todo el intento.`)
       }
+      // lo que quedó después de correr su código: se guarda y se mira de nuevo
+      const otraVez = (texto: string) => {
+        const cambio = mirar()
+        i.despues = this.m.version(id, tr(texto, { tarea: tarea!.titulo }), nombre)
+        ver(cambio)
+        return malo()
+      }
+      if (movio) {
+        i.compila = false
+        return listo('toco_prohibido', 'Cambiaste el historial de Git de la app (.git). No lo toques.')
+      }
+      const ya = malo()
+      if (ya) return ya
       if (corte) {
         if (i.archivos.length) {
           const b = await this.m.compilar(id)
           i.compila = b.compila
           if (!i.nota) i.nota = b.error.slice(0, MAX_NOTA)
+          const mal = otraVez('equipo.version.a_medias')
+          if (mal) return mal
         }
         return listo(corte)
       }
@@ -572,7 +599,8 @@ porque: this.porque(c),
       const r = await this.m.comprobar(id, tarea!.titulo)
       Object.assign(i, { compila: r.compila, medida: r.compila ? r.medida : null })
       // al probar pudieron cambiar cosas que se arman solas: la versión de después las incluye
-      i.despues = this.m.version(id, tr('equipo.version.hizo', { tarea: tarea!.titulo }), nombre)
+      const mal = otraVez('equipo.version.hizo')
+      if (mal) return mal
       if (!r.compila) return listo('no_compila', r.error)
       // una app nueva crece por partes: cada una trae reglas y páginas que recién las siguientes completan
       if (!c.nueva && empeoro(c.buena, r.medida)) return listo('empeora', r.error || 'La app compila, pero quedó peor que antes en las reglas o en las páginas.')

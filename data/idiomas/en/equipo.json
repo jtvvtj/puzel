@@ -17,6 +17,7 @@
   "equipo.aviso.ya_hay": "This app already has a job with two AIs. Finish or stop it before starting another.",
   "equipo.chat.termine": "Done: the {n|task|tasks} for the two AIs ({n}) {n|is|are} finished, and Puzel checked each one.",
   "equipo.datos.aparte": "What was there is saved in {carpeta}",
+  "equipo.datos.copias": "Copies of how they were are in {carpeta}",
   "equipo.datos.perdido": "I could not put these back as they were: {archivos}",
   "equipo.espera.ninguna": "Neither of them can continue right now. Everything is saved.",
   "equipo.espera.ninguna_sin_hora": "Neither of them can continue right now, and the service didn't say when it will be back. Everything is saved: press “Continue” when you have usage available.",

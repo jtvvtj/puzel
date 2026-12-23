@@ -293,6 +293,11 @@ it('lo que Git no guarda: se sabe si cambió, y se repone. También después de 
   const r = retomarCuidado(d, en, V(1), no)!.revisar(true)
   expect([r.cambio, r.perdido, vuelta()]).toEqual([['.env', 'datos/fotos/1.png', 'datos/nuevo.db'], [], ['CLAVE=1', 'foto', false, 'b']])
   expect([readFileSync(join(r.aparte, '.env'), 'utf8'), readFileSync(join(r.aparte, 'datos/nuevo.db'), 'utf8')]).toEqual(['CLAVE=2', 'n'])
+  // y si se apaga otra vez, ya repuesto y sin anotar el resultado, no parece que no pasó nada
+  expect(retomarCuidado(d, en, V(1), no)!.revisar(true)).toEqual(r)
+  // las copias quedan a mano con sus nombres, también después de olvidar
+  const copias = c.dejarCopias()
+  expect([readFileSync(join(copias, '.env'), 'utf8'), readFileSync(join(copias, 'datos/fotos/1.png'), 'utf8'), statSync(join(copias, '.env')).mode & 0o777]).toEqual(['CLAVE=1', 'foto', 0o600])
   // la de otro turno, otra lista o dañada no sirve; sin nada que cuidar no hace falta
   expect([retomarCuidado(d, en, V(2), no), retomarCuidado(d, en, V(1), ['datos']), retomarCuidado(d, en, V(2), [])?.revisar()]).toEqual([null, null, nada])
   // una copia cambiada no se usa
@@ -300,6 +305,7 @@ it('lo que Git no guarda: se sabe si cambió, y se repone. También después de 
   pon('.env', 'CLAVE=3')
   expect(c.revisar().perdido).toEqual(['.env'])
   c.olvidar()
+  expect(readFileSync(join(copias, 'datos/app.db'), 'utf8')).toBe('pedidos')
   expect([retomarCuidado(d, en, V(1), no), readdirSync(en).every((x) => x.startsWith('apartado-'))]).toEqual([null, true])
   // de uno muy grande no se guarda copia: se dice que no se pudo reponer
   pon('datos/grande.db', 'x'.repeat(2_100_000))
@@ -347,4 +353,18 @@ it('si la principal vuelve en días, la persona puede dejar que la de repuesto t
   const c = con(sinA(trabajo([{ que: 'pagos' }]), T0 + 90 * H), { tipo: 'espera', hasta: T0 + 90 * H })
   expect(sigue(con(c, { tipo: 'pasar', a: 'b' }))).toMatchObject({ hacer: 'esperar' })
   expect(sigue(con(c, { tipo: 'pasar', a: 'b', delicadasConB: true }))).toMatchObject({ hacer: 'lanzar', quien: 'b', tarea: 1 })
+})
+it('mandó a corregir y dos veces no halló qué cambiar: la da por buena y sigue; lo delicado lo decide la persona', () => {
+  const hastaCorregir = (delicada: boolean) => {
+    // la hace la de repuesto; una delicada también, si la persona lo permitió
+    let c = turno(sinA(trabajo([{ delicada }, {}], { delicadasConB: true })), 'bien')
+    c = turno(c, 'bien', { veredicto: 'corrige' }, T0 + 2 * H)
+    c = turno(c, 'sin_cambios', {}, T0 + 2 * H)
+    expect(c.tareas[0]).toMatchObject({ estado: 'sin_revisar', corregir: 'porque sí' })
+    return turno(c, 'sin_cambios', {}, T0 + 2 * H)
+  }
+  const c = hastaCorregir(false)
+  expect(c.tareas[0]!.estado).toBe('aprobada')
+  expect(sigue(c, T0 + 2 * H)).toMatchObject({ hacer: 'lanzar', tarea: 2 })
+  expect(sigue(hastaCorregir(true), T0 + 2 * H)).toMatchObject({ hacer: 'parar', motivo: 'trabada' })
 })

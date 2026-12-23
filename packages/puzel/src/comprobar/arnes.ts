@@ -241,12 +241,16 @@ export function puedeEncerrar(): boolean {
   return encierra
 }
 
+/** Por carpeta de app: lo que se ve y no se puede escribir mientras dura una tarea de dos IA (equipo/cuidado.ts). */
+export const cerradas = new Map<string, string[]>()
 /** Comando para correr algo dentro de la carpeta de la app, encerrado si se puede. */
 export function comando(dir: string, args: string[], o: { red?: boolean } = {}): [string, string[]] {
   const nodo = dirname(dirname(process.execPath))
   if (!puedeEncerrar()) return [args[0]!, args.slice(1)]
   carpetaDeNode(nodo)
-  return ['unshare', ['-Urmpi', '--fork', '--kill-child', '--mount-proc', ...(o.red === false ? ['-n'] : []), join(RECURSOS, 'encierro.sh'), dir, nodo, '-', String(process.getuid!()), String(process.getgid!()), ...args]]
+  const no = cerradas.get(dir)
+  const antes = no?.length ? [`PUZEL_NO_TOCAR=${no.join('\n')}`, 'unshare'] : []
+  return [antes.length ? 'env' : 'unshare', [...antes, '-Urmpi', '--fork', '--kill-child', '--mount-proc', ...(o.red === false ? ['-n'] : []), join(RECURSOS, 'encierro.sh'), dir, nodo, '-', String(process.getuid!()), String(process.getgid!()), ...args]]
 }
 export const entornoLimpio = (mas: Record<string, string> = {}): Record<string, string> => ({
   PATH: `${join(dirname(dirname(process.execPath)), 'bin')}:/usr/local/bin:/usr/bin:/bin`,

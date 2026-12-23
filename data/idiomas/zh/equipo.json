@@ -17,6 +17,7 @@
   "equipo.aviso.ya_hay": "这个应用已有一项双 AI 协作的工作。请先完成或停止它，再开始新的。",
   "equipo.chat.termine": "完成：双 AI 协作的 {n} 项任务都已完成，并且 Puzel 逐一做了检查。",
   "equipo.datos.aparte": "原有内容已保存在 {carpeta}",
+  "equipo.datos.copias": "原来的副本保存在 {carpeta}",
   "equipo.datos.perdido": "无法恢复原状：{archivos}",
   "equipo.espera.ninguna": "两个 AI 现在都无法继续。一切都已保存。",
   "equipo.espera.ninguna_sin_hora": "两个 AI 现在都无法继续，服务也没有说明何时恢复。一切都已保存：有额度时请点击“继续”。",

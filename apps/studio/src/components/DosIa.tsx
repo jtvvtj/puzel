@@ -9,7 +9,7 @@ import { COBRO } from '@/components/QuienConstruye'
 import { Selector } from '@/components/Selector'
 import { hayEscritorio } from '@/escritorio/conexion'
 import { cn } from '@/lib/cn'
-import { deOtroCupo, topes, type Quien } from '@/lib/dos-ia'
+import { deOtroCupo, propuesta, topes, type Quien } from '@/lib/dos-ia'
 import { locale, useT } from '@/lib/idioma'
 import type { Opciones } from '@/lib/taller'
 
@@ -24,7 +24,7 @@ export function useDosIa(op: Pick<Opciones, 'constructores' | 'tope'> | null, a:
   const principal = quienes.find((q) => q.modelo === a)
   const otras = deOtroCupo(quienes, principal)
   // al cambiar la principal, la de repuesto puede quedar gastando del mismo cupo: se propone otra
-  const b = otras.find((q) => q.modelo === elegida) ?? otras[0]
+  const b = otras.find((q) => q.modelo === elegida) ?? propuesta(otras, principal)
   const ia = (q: Quien) => ({ agente: q.agente, modelo: q.modelo })
   const suTope = tope ?? op?.tope ?? 0.5
   return {

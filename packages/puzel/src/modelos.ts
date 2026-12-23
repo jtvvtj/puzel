@@ -27,6 +27,8 @@ const MARCAS: Record<string, string> = { deepseek: 'DeepSeek', glm: 'GLM', gpt: 
 /** «opencode-go/deepseek-v4.1-flash» → «DeepSeek V4.1 Flash» */
 export function nombreBonito(id: string): string {
   const m = (id.split('/').pop() ?? id).replace(/-free$/, '')
+    // «claude-haiku-5-5» es la 5.5
+    .replace(/-(\d{1,2})-(\d{1,2})(?=-|$)/, '-$1.$2')
   return m
     .split('-')
     .map((p) => {

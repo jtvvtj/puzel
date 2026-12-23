@@ -17,7 +17,7 @@ import { createServer, type IncomingMessage, type Server } from 'node:http'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { safeTarget } from './add'
-import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
+import { abrirPuente, ADMIN, App, cerradas, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
 import { codigoDe, enlacesDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
 import { AGENT_INSTRUCTIONS } from './agent'
@@ -50,7 +50,7 @@ import { fijasQueVolvieron } from './ciber/repetir'
 import { conMisReglas, NoSeGuarda, olvidarApp, RESERVADOS } from './mis-reglas/datos'
 import { archivosDeVersion, archivosEntre, asegurarRepo, borrarVersiones, guardarCopia, cambiados, cambio, deshacerSolo, diferenciaEntre, renglonesNuevos, reponerPunto, fotoDe, guardarVersion, versiones, volverA, type CambioConfigIA } from './versiones'
 import type { IA } from './equipo/cuaderno'
-import { carpetaCuidado, cuidar, retomarCuidado } from './equipo/cuidado'
+import { carpetaCuidado, cuidar, retomarCuidado, type Cuidado } from './equipo/cuidado'
 import type { FinTurno, Manos, MotorEquipo } from './equipo/motor'
 
 type Tipo = (typeof TIPOS)[number] | 'pagina' | 'otra'
@@ -1600,11 +1600,25 @@ export class Taller {
   }
   protected manos(): Manos {
     const errores = (salida: string) => limpioVarias(salida.split('\n').filter((l) => /error/i.test(l)).slice(0, 25).join('\n') || salida, 3000)
+    // compilar y probar corre código de la IA: hasta que se cierre el turno, tampoco puede escribir en lo que no debía tocar
+    const cierra = <C extends Cuidado | null>(d: string, c: C): C => {
+      if (c) cerradas.set(d, c.montar)
+      else cerradas.delete(d)
+      return c
+    }
+    const sinSalida = (d: string) => {
+      let build: unknown
+      try {
+        build = JSON.parse(readFileSync(join(d, 'package.json'), 'utf8')).scripts?.build
+      } catch {}
+      return build ? 'npm run build falló sin decir por qué: córrelo y mira.' : 'Falta un package.json con «npm run build»: así comprueba Puzel la app.'
+    }
     const compilar = async (id: string) => {
       const d = this.dir(id)
       const [c, a] = comando(d, ['npm', 'run', 'build', '--silent'], { red: false })
       const b = await correr(c, a, d)
-      return { compila: b.codigo === 0, error: b.codigo === 0 ? '' : errores(b.salida) }
+      // con --silent npm no dice nada si no hay qué correr: la otra IA tiene que saber qué falta
+      return { compila: b.codigo === 0, error: b.codigo === 0 ? '' : errores(b.salida) || sinSalida(d) }
     }
     return {
       raiz: this.raiz,
@@ -1626,6 +1640,7 @@ export class Taller {
       tomar: (id) => void this.enEquipo.add(id),
       soltar: (id, ajeno) => {
         this.enEquipo.delete(id)
+        cerradas.delete(join(this.raiz, id))
         if (ajeno) return
         const p = this.leer(id)
         this.guardar(id, { fase: !p.hecha ? 'detenida' : p.detalles.length || (p.reglas && p.reglas.cumple < p.reglas.total) ? 'con_pendientes' : 'lista', ahora: '', lento: false, error: '', aMedias: '', pausa: '' })
@@ -1638,9 +1653,10 @@ export class Taller {
       cuidar: async (id, v, noTocar) => {
         // al cerrarse, la app termina de escribir sus datos: eso no lo hizo la IA
         await this.cerrar(id)
-        return cuidar(this.dir(id), carpetaCuidado(this.raiz, id), v, noTocar.length ? archivosDeVersion(this.raiz, id, v) : new Set(), noTocar)
+        const d = this.dir(id)
+        return cierra(d, cuidar(d, carpetaCuidado(this.raiz, id), v, noTocar.length ? archivosDeVersion(this.raiz, id, v) : new Set(), noTocar))
       },
-      retomarCuidado: (id, v, noTocar) => retomarCuidado(this.dir(id), carpetaCuidado(this.raiz, id), v, noTocar),
+      retomarCuidado: (id, v, noTocar) => cierra(this.dir(id), retomarCuidado(this.dir(id), carpetaCuidado(this.raiz, id), v, noTocar)),
       lanzar: (id, ia, pedido, o) =>
         new Promise<FinTurno>((ok) => {
           const p = this.leer(id)
@@ -1681,7 +1697,7 @@ export class Taller {
         // la revisión misma falló: no hay medida, y la de antes no sirve
         if (armo.compila && p.error && p.error !== tr('taller.aviso.sin_pruebas')) throw new Error(p.error)
         const faltan = armo.compila ? this.ver(id).pendientes : []
-        const error = armo.compila ? limpioVarias([p.error, ...p.detalles.slice(0, 25).map((x) => `${x.donde}: ${x.que}`), ...faltan.slice(0, 25).map((x) => `Regla ${x.n}: ${x.regla}`)].filter(Boolean).join('\n'), 3000) : errores(armo.salida) || p.error
+        const error = armo.compila ? limpioVarias([p.error, ...p.detalles.slice(0, 25).map((x) => `${x.donde}: ${x.que}`), ...faltan.slice(0, 25).map((x) => `Regla ${x.n}: ${x.regla}`)].filter(Boolean).join('\n'), 3000) : errores(armo.salida) || sinSalida(this.dir(id))
         return { compila: armo.compila, error, medida: this.medidaDe(id) }
       },
       regresar: async (id, v, medida) => {

@@ -20,6 +20,8 @@ mkdir -p "$app" "$nodo" /tmp/casa
 mount --bind /media/app "$app"; mount --bind /media/nodo "$nodo"; mount -o remount,bind,ro "$nodo"
 if [[ -n $datos ]]; then mount --bind "$datos" "$datos"; mount -o remount,bind,ro "$app"; fi
 if [[ -n $puente ]]; then mkdir /tmp/puente; mount --bind /media/puente /tmp/puente; mount -o remount,bind,ro /tmp/puente; fi
+# mientras trabajan dos IA: compilar y probar corre código de la IA, y tampoco puede tocar lo que su tarea no debía
+cierra_rutas
 if [[ $cache != - ]]; then mkdir -p "$cache"; mount --bind /media/cache "$cache"; fi
 umount -l /media; mount -t tmpfs tmpfs /media
 cd "$app"

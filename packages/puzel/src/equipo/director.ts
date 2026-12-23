@@ -153,6 +153,13 @@ function terminaTarea(c: Cuaderno, t: Tarea, i: Intento, v?: Veredicto) {
     t.estado = i.quien === 'a' ? 'aprobada' : 'sin_revisar'
     return
   }
+  // la principal pidió corregir algo y, al mirarlo dos veces, no halló qué cambiar: lo que hay ya compilaba y vale. Lo delicado
+  // lo decide la persona
+  if (corrige && i.quien === 'a' && i.final === 'sin_cambios' && !t.delicada && !t.rota && fallos(t, 'a', 'corregir') >= MAX_FALLOS) {
+    delete t.corregir
+    t.estado = 'aprobada'
+    return
+  }
   t.estado = corrige ? 'sin_revisar' : t.devuelta && !t.empezada ? 'devuelta' : 'por_hacer'
   const malo = i.final === 'no_compila' || i.final === 'empeora'
   // no cambió nada: sigue como estaba (compila === false sin archivos: no se pudo ni medir)

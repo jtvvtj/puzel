@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, expect, it } from 'vitest'
 import type { Cupo } from '../src/equipo/cupo'
+import { cerradas } from '../src/comprobar/arnes'
 import { MotorEquipo } from '../src/equipo/motor'
 import { servirTaller, Taller } from '../src/taller'
 import { versiones } from '../src/versiones'
@@ -462,3 +463,69 @@ it('la principal casi sin cupo al planificar: propone la lista la de repuesto, y
   e = await x.hasta((y) => y.estado === 'esperando' && quieto(y) && !y.b.disponible)
   expect(e.porque).toContain('Ninguna')
 }), 60_000)
+
+it('una página sin package.json: se le dice qué falta, y al segundo intento queda', () => conDos('sinpaquete', async (x) => {
+  const listo = di('claude', 'listo')
+  x.a({ plan: [tarea('uno')], hacer: { 1: `if grep -q "Falta un package.json" pedido.log; then ${arma}; else rm -f package.json; ${escribe('index.html')}; fi; ${listo}` } })
+  await empezar(x)
+  const e = await x.hasta(quieto)
+  expect(e.estado).toBe('terminada')
+  expect(e.tareas[0].intentos.filter((i: any) => i.que === 'hacer').map((i: any) => i.final)).toEqual(['no_compila', 'bien'])
+}))
+
+const armaCon = (orden: string) => `echo '${JSON.stringify({ scripts: { build: `mkdir -p dist; ${orden}` } })}' > package.json`
+it('compilar corre código de la IA: no puede escribir en lo que no debía tocar, y si algo cambia igual no queda por bueno', () => conDos('al-compilar', async (x) => {
+  const plan = [tarea('uno', { noTocar: ['datos', 'src/pago.txt'] })]
+  const caso = async (orden: string, abierto = false) => {
+    ponDatos(x)
+    const manos = (x.m as any).m
+    const comprobar = manos.comprobar
+    // como si el encierro no lo hubiera cerrado, solo al comprobar
+    if (abierto) manos.comprobar = async (...a: unknown[]) => { const era = [...cerradas]; cerradas.clear(); try { return await comprobar(...a) } finally { for (const [k, v] of era) cerradas.set(k, v) } }
+    writeFileSync(join(x.d, 'package.json'), '{"scripts":{"build":"mkdir -p dist"}}')
+    x.a({ plan, hacer: { 1: `${armaCon(orden)}; echo "$$" >> src.txt; ${di('claude', 'listo')}` } })
+    await empezar(x)
+    const e = await x.hasta(quieto)
+    manos.comprobar = comprobar
+    if (e.estado !== 'terminada') { x.m.detener('cafe'); await x.hasta((y) => quieto(y) && y.estado === 'detenida') }
+    return [e.tareas[0].intentos[0].final, e.tareas[0].intentos[0].archivos, leeDatos(x)]
+  }
+  if (!process.env.PUZEL_SIN_ENCIERRO) expect(await caso('echo mala > datos/app.db; true')).toEqual(['bien', ['package.json', 'src.txt'], 'pedidos'])
+  expect(await caso('echo mala > datos/app.db; true', true)).toEqual(['toco_prohibido', ['datos/app.db', 'package.json', 'src.txt'], 'pedidos'])
+  // algo que sí guarda Git, y un enlace: se ven en la versión final
+  expect(await caso('mkdir -p src; echo x > src/pago.txt')).toEqual(['toco_prohibido', ['package.json', 'src.txt', 'src/pago.txt'], 'pedidos'])
+  expect((await caso('ln -sf /etc enlace'))[0]).toBe('toco_prohibido')
+  expect([x.hay('src/pago.txt'), readdirSync(x.d).includes('enlace'), cerradas.size]).toEqual([false, false, 0])
+}), 120_000)
+
+it('se cierra Puzel ya repuesto y antes de anotarlo: al volver se sabe igual. Y lo que no se pudo reponer deja sus copias', () => conDos('cuida-anota', async (x) => {
+  const en = join(x.t.raiz, '.puzel', 'equipo', 'cafe')
+  ponDatos(x)
+  writeFileSync(join(x.d, 'datos/b.db'), 'cuentas')
+  x.a({ plan: [DATOS], hacer: { 1: `${escribe('src/uno.txt')}; sleep 60` } })
+  await empezar(x, { retomarSola: true })
+  const corta = async () => {
+    await x.hasta((y) => y.enCurso?.que === 'hacer' && x.hay('src/uno.txt'))
+    ponDatos(x, 'mala')
+    ;(x.t as any).trabajos.get('cafe').kill('SIGKILL')
+  }
+  const m = x.m as any
+  const medir = m.medir.bind(m)
+  let listo = false
+  m.medir = async (...a: unknown[]) => { const r = await medir(...a); await x.t.cerrarTodo(); listo = true; return r }
+  await corta()
+  await x.hasta(() => listo)
+  expect([leeDatos(x), x.ver().tareas[0].intentos.length]).toEqual(['pedidos', 0])
+  await x.otroPuzel().retomarEquipos()
+  let e = await x.hasta((y) => quieto(y) && !y.enCurso)
+  expect([e.motivo.clave, e.tareas[0].intentos[0].final, e.tareas[0].intentos[0].archivos.includes('datos/app.db')]).toEqual(['datos_repuestos', 'toco_prohibido', true])
+  // la copia de uno se dañó: no se repone con ella, y las demás no se borran
+  x.m.seguir('cafe')
+  await x.hasta((y) => y.enCurso?.que === 'hacer' && x.hay('src/uno.txt'))
+  const b = JSON.parse(readFileSync(join(en, 'base.json'), 'utf8'))
+  writeFileSync(join(en, 'copias', b.archivos.find((a: any) => a.ruta === 'datos/app.db').copia), 'dañada')
+  await corta()
+  e = await x.hasta((y) => quieto(y) && !y.enCurso)
+  const copias = readdirSync(en).find((f) => f.endsWith('-copias'))!
+  expect([e.estado, e.motivo.clave, e.motivo.nota.includes(copias), readFileSync(join(en, copias, 'datos/b.db'), 'utf8'), existsSync(join(en, 'copias'))]).toEqual(['pausada', 'datos_repuestos', true, 'cuentas', false])
+}), 90_000)

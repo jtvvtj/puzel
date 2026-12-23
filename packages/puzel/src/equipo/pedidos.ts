@@ -121,7 +121,7 @@ Reglas:
 - "delicada": true si toca cuentas, pagos, permisos o datos guardados.
 - "necesita": los números de las tareas anteriores sin las que no se puede hacer. La primera es la 1.
 - No agregues nada que no se pidió.${c.nueva ? `
-- La primera tarea arma la base del proyecto y deja algo que ya compila. Después, una parte de la app por tarea.
+- La primera tarea arma la base del proyecto con package.json y deja algo que ya compila con \`npm run build\`, que es como Puzel comprueba cada tarea. Si el pedido no dice con qué hacerla: Vite, React, TypeScript y Tailwind CSS v4, también para una sola página. Después, una parte de la app por tarea.
 - Quien las haga tiene las herramientas de Puzel (puzel_plan, puzel_add, puzel_reglas). Si la app tiene servidor, la última tarea es comprobarla con puzel_reglas y corregir lo que falle.` : ''}
 ${error ? `\nTu respuesta anterior no sirvió: ${error}\n` : ''}
 Responde solo con este JSON:

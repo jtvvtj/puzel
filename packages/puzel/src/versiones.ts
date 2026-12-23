@@ -18,7 +18,7 @@ import { t as tr } from './idioma'
 /** quien: «Tú», «Chat», «IA en la terminal», «Afuera»… (vacío en las de antes). archivos: los que cambió esa versión. */
 export interface Version { id: string; cuando: string; texto: string; foto: boolean; quien?: string; archivos?: string[] }
 export const REF = 'refs/puzel/puntos'
-const NO = ['node_modules/', '.venv/', 'venv/', '__pycache__/', '.next/', '.turbo/', '/dist/', '/datos/', '/.puzel/tmp/', '/.puzel/vista/', '.env', '.env.*', '!.env.ejemplo', '!.env.example', '*.db', '*.db-*', '*.sqlite*', '/.git/', '*.log', '**/.git', '**/.git/**', '']
+const NO = ['node_modules/', '.venv/', 'venv/', '__pycache__/', '.next/', '.turbo/', '/dist/', '/datos/', '/.puzel/tmp/', '/.puzel/vista/', '.env', '.env.*', '!.env.ejemplo', '!.env.example', '*.db', '*.db-*', '*.sqlite*', '/.git/', '*.log', '*.tsbuildinfo', '**/.git', '**/.git/**', '']
 /** Lo de Puzel y de las IA que no es de la app: en el repositorio que crea Puzel no entra. */
 const DE_PUZEL = INTERNOS.map((x) => (x.includes('json') ? `/${x}` : `/${x}/`))
 const base = (raiz: string, id: string) => join(raiz, '.puzel', 'versiones', id)
@@ -279,7 +279,7 @@ export function archivosEntre(raiz: string, id: string, a: string, b: string): s
 }
 export function diferenciaEntre(raiz: string, id: string, a: string, b: string): string {
   if (!ID.test(a) || !ID.test(b)) throw new Error(tr('git-cambios.versiones.version_no_existe'))
-  return git(raiz, id, ['diff', '--no-ext-diff', '--no-textconv', '--no-renames', a, b, '--', '.', ...SIN_INTERNOS, ':(exclude,glob)**/package-lock.json'])
+  return git(raiz, id, ['diff', '--no-ext-diff', '--no-textconv', '--no-renames', a, b, '--', '.', ...SIN_INTERNOS, ':(exclude,glob)**/package-lock.json', ':(exclude,glob)**/*.tsbuildinfo'])
 }
 /** La IA puede escribir en el Git de la app. Si movió o borró los puntos de Puzel, vuelven a `v`. true: los había movido. */
 export function reponerPunto(raiz: string, id: string, v: string): boolean {

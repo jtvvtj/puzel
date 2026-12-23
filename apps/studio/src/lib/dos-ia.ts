@@ -49,6 +49,8 @@ export type Quien = Opciones['constructores'][number]
 const cupoDe = (q: Quien) => q.cupo ?? q.agente
 /** Las que sirven de repuesto: gastan de otro cupo. Dos del mismo se acabarían juntas. */
 export const deOtroCupo = (quienes: Quien[], a: Quien | undefined) => (a ? quienes.filter((q) => cupoDe(q) !== cupoDe(a)) : [])
+/** La que se propone de repuesto: mejor de otro programa, que no comparte ni cuenta ni fallas con la principal. */
+export const propuesta = (otras: Quien[], a: Quien | undefined) => otras.find((q) => q.agente !== a?.agente) ?? otras[0]
 /** Los topes que se ofrecen, con el de Ajustes entre ellos. */
 export const topes = (elDeSiempre: number) => [...new Set([0.5, 1, 2, 5, 10, 20, elDeSiempre])].sort((x, y) => x - y)
 

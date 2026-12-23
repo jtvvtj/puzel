@@ -17,6 +17,7 @@
   "equipo.aviso.ya_hay": "Esta app ya tiene un trabajo con dos IA. Termínalo o detenlo antes de empezar otro.",
   "equipo.chat.termine": "Listo: terminé {n|la tarea|las tareas} del trabajo con dos IA ({n}), y Puzel comprobó cada una.",
   "equipo.datos.aparte": "Lo que había quedó guardado en {carpeta}",
+  "equipo.datos.copias": "Las copias de cómo estaban quedaron en {carpeta}",
   "equipo.datos.perdido": "No pude dejar como estaban: {archivos}",
   "equipo.espera.ninguna": "Ninguna de las dos puede seguir ahora. Todo quedó guardado.",
   "equipo.espera.ninguna_sin_hora": "Ninguna de las dos puede seguir ahora, y el servicio no dijo a qué hora vuelve. Todo quedó guardado: aprieta «Seguir» cuando tengas cupo.",
