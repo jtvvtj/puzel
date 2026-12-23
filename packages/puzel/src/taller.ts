@@ -2060,7 +2060,7 @@ function sesionDe(a: AgentName): Promise<boolean | null> {
     const [c, args] = a === 'claude' ? ['claude', ['auth', 'status', '--json']] : a === 'opencode' ? ['opencode', ['auth', 'list']] : ['codex', ['login', 'status']]
     // desde una carpeta vacía: el programa no tiene por qué escribir en la de Puzel ni en otra
     const vacia = mkdtempSync(join(tmpdir(), 'puzel-sesion-'))
-    execFile(c, args, { timeout: 15_000, env: entornoAgente(), cwd: vacia }, (e, t) => {
+    execFile(c, args, { timeout: 15_000, env: entornoAgente(), cwd: vacia }, (e, t, alLado) => {
       rmSync(vacia, { recursive: true, force: true })
       if (a === 'claude') {
         try {
@@ -2070,7 +2070,8 @@ function sesionDe(a: AgentName): Promise<boolean | null> {
         }
       }
       if (a === 'opencode') return ok(/[1-9]\d* credentials?/.test(t.replace(/\x1b\[[0-9;]*m/g, '')) ? true : /0 credentials/.test(t) ? false : null)
-      ok(e ? false : /logged in/i.test(t))
+      // Codex lo dice por la salida de errores
+      ok(/\bnot logged in\b/i.test(`${t}${alLado}`) ? false : e ? false : /logged in/i.test(`${t}${alLado}`))
     })
   })
 }

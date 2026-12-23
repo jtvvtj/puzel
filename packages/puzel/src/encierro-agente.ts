@@ -12,6 +12,7 @@ import { carpetaDeNode, puedeEncerrar } from './comprobar/arnes'
 import type { AgentName } from './open'
 import { PUZEL_ROOT } from './paths'
 import { abrirSalida } from './salida-red'
+import { clavesCodex, configCodex, programaCodex } from './codex'
 import { t as tr } from './idioma'
 
 const RECURSOS = join(import.meta.dirname, '..', 'comprobar')
@@ -97,6 +98,8 @@ function programa(nombre: string, path = process.env.PATH ?? ''): string {
   throw new Error(tr('motor-barrido.encierro.sin_programa', { nombre }))
 }
 
+/** Primer argumento para Codex: un solo pedido, sin conversación (comprobar/codex-una-vez.mjs). */
+export const UNA_VEZ = 'una-vez'
 /** Carpetas prestadas en uso: si el Studio se cierra a mitad de camino, la clave no queda en el disco. */
 const casas = new Set<string>()
 process.on('exit', () => casas.forEach((c) => rmSync(c, { recursive: true, force: true })))
@@ -114,12 +117,15 @@ export interface Encerrado {
 }
 export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(noAisla())
-  const cred = credencial(agente, modelo)
-  const exe = programa(agente)
+  // la sesión de Codex no va en archivos ni variables: se le entrega por su entrada (codex.ts)
+  const codex = agente === 'codex' ? programaCodex() : null
+  if (agente === 'codex' && !codex) throw new Error(tr('motor-barrido.encierro.sin_programa', { nombre: 'codex' }))
+  const cred = codex ? { archivos: { '.codex/config.toml': configCodex(dir) }, env: { CODEX_HOME: '/tmp/casa/.codex' } } : credencial(agente, modelo)
+  const exe = codex?.exe ?? programa(agente)
   const nodo = carpetaDeNode(dirname(dirname(realpathSync(process.execPath))))
   const navegadores = process.env.PLAYWRIGHT_BROWSERS_PATH ?? join(homedir(), '.cache', 'ms-playwright')
   // de Puzel, solo lo que Puzel lee: ni el historial de git ni otras carpetas
-  const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(PUZEL_ROOT, f)), nodo, exe, navegadores].filter((f) => existsSync(f) && !f.startsWith('/usr'))
+  const prestado = [...['node_modules', 'packages', 'data', 'package.json', 'pnpm-workspace.yaml', 'tsconfig.base.json'].map((f) => join(PUZEL_ROOT, f)), nodo, codex?.carpeta ?? exe, navegadores].filter((f) => existsSync(f) && !f.startsWith('/usr'))
   const casa = mkdtempSync(join(tmpdir(), 'puzel-casa-'))
   casas.add(casa)
   // la caché de npm la comparten los demás asistentes: a uno con la red cerrada le serviría para dejarles algo
@@ -153,10 +159,10 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
   const pasa = Object.fromEntries(Object.entries(process.env).filter((x): x is [string, string] => x[1] !== undefined && /^(LANG|LC_\w+|TZ)$/.test(x[0])))
   return {
     cmd: 'unshare',
-    args: ['-Urmpin', '--fork', '--kill-child', '--mount-proc', join(RECURSOS, 'encierro-agente.sh'), dir, casa, cache, red.carpeta, String(process.getuid!()), String(process.getgid!()), ...prestado, '--', join(nodo, 'bin', 'node'), join(RECURSOS, 'salida.mjs'), exe, ...args],
+    args: ['-Urmpin', '--fork', '--kill-child', '--mount-proc', join(RECURSOS, 'encierro-agente.sh'), dir, casa, cache, red.carpeta, String(process.getuid!()), String(process.getgid!()), ...prestado, '--', join(nodo, 'bin', 'node'), join(RECURSOS, 'salida.mjs'), ...(codex && args[0] === UNA_VEZ ? [join(nodo, 'bin', 'node'), join(RECURSOS, 'codex-una-vez.mjs'), exe, ...args.slice(1)] : [exe, ...args])],
     env: {
       ...pasa,
-      PATH: `${join(nodo, 'bin')}:/usr/local/bin:/usr/bin:/bin`,
+      PATH: `${join(nodo, 'bin')}:${codex && codex.carpeta !== codex.exe ? `${join(codex.carpeta, 'codex-path')}:` : ''}/usr/local/bin:/usr/bin:/bin`,
       HOME: '/tmp/casa',
       PUZEL_CASA_REAL: homedir(),
       ...(o.conserva ? { PUZEL_CONSERVA: o.conserva.de, PUZEL_CONSERVA_EN: o.conserva.en } : {}),
@@ -169,7 +175,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       ...cred.env,
     },
     casa,
-    claves: secretosDe(cred),
+    claves: codex ? clavesCodex() : secretosDe(cred),
     limpiar,
   }
 }
@@ -178,5 +184,6 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
 export function sinEncerrar(agente: AgentName, args: string[], env: Record<string, string>): Encerrado {
   const u = ['--map-current-user', '-pf', '--kill-child', '--mount-proc']
   const propio = spawnSync('unshare', [...u, 'true'], { stdio: 'ignore' }).status === 0
-  return { cmd: propio ? 'unshare' : agente, args: propio ? [...u, agente, ...args] : args, env, limpiar: () => {} }
+  const [cmd, ...resto] = agente === 'codex' && args[0] === UNA_VEZ ? [process.execPath, join(RECURSOS, 'codex-una-vez.mjs'), programaCodex()?.exe ?? 'codex', ...args.slice(1)] : [agente, ...args]
+  return { cmd: propio ? 'unshare' : cmd!, args: propio ? [...u, cmd!, ...resto] : resto, env, ...(agente === 'codex' ? { claves: clavesCodex() } : {}), limpiar: () => {} }
 }
