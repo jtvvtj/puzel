@@ -338,8 +338,8 @@ export class LectorOpencode {
   private roles = new Map<string, string>()
   private partes = new Map<string, { tipo: string; emitido: number }>()
   private costos = new Map<string, number>()
-  /** en qué carpeta corre cada comando (si no lo dice, ''): el permiso no siempre lo trae */
-  private carpetas = new Map<string, string>()
+  /** cada comando con su carpeta ('' si no dice), por mensaje y llamada: OpenCode 1.18.35 no pone la carpeta en el permiso */
+  private comandos = new Map<string, { comando: string; carpeta: string }>()
   private ocupado = false
   private terminado = false
   constructor(private dir: string) {}
@@ -387,7 +387,7 @@ export class LectorOpencode {
         const s = x.state ?? {}
         const entrada = s.input && typeof s.input === 'object' ? s.input : {}
         const f = frases(frase, String(x.tool), entrada, this.dir, s.status === 'completed' ? String(s.output ?? '') : '')
-        if (x.tool === 'bash' && typeof s.input?.command === 'string') this.carpetas.set(id, String(s.input.workdir ?? ''))
+        if (x.tool === 'bash' && typeof s.input?.command === 'string') this.comandos.set(`${x.messageID} ${id}`, { comando: s.input.command, carpeta: String(s.input.workdir ?? '') })
         if (s.status === 'running') r.push({ ev: { tipo: 'paso', id, ...f, estado: 'andando' } })
         if (s.status === 'error') r.push({ ev: { tipo: 'paso', id, ...f, detalle: recorte(s.error, 2000), estado: 'fallo' } })
         if (s.status === 'completed') {
@@ -412,14 +412,16 @@ export class LectorOpencode {
       const m = p.metadata ?? {}
       const que = String(p.permission)
       const donde = (Array.isArray(p.patterns) ? p.patterns : []).join(' ')
-      const comando = String(m.command ?? donde)
-      const llamada = p.tool?.callID === undefined ? undefined : String(p.tool.callID)
-      const carpeta = m.workdir ?? m.cwd ?? (llamada === undefined ? '' : this.carpetas.get(llamada))
+      // la herramienta que pide este permiso, y no otra: mismo mensaje y misma llamada
+      const llamada = que === 'bash' && p.tool?.callID !== undefined ? this.comandos.get(`${p.tool.messageID} ${p.tool.callID}`) : undefined
+      const orden = typeof m.command === 'string' ? m.command : llamada?.comando
+      const comando = orden ?? donde
+      const carpeta = m.workdir ?? m.cwd ?? (p.tool?.callID === undefined ? '' : llamada?.carpeta)
       // «undefined»: hay una llamada, pero no se alcanzó a saber dónde corre
       const enOtra = carpeta === undefined || (!!carpeta && resolve(this.dir, String(carpeta)) !== resolve(this.dir))
-      const incierto = que === 'bash' ? typeof m.command !== 'string' || enOtra : que === 'edit' && typeof m.diff !== 'string'
-      const f = que === 'edit' ? tr('chat-pasos.puedo.cambiar', { x: relDe(this.dir, m.filepath) || donde }) : que === 'bash' ? tr('chat-pasos.puedo.correr', { x: corto(m.command ?? donde, 80) }) : que === 'webfetch' ? tr('chat-pasos.puedo.una_pagina') : tr('chat-pasos.puedo.usar', { x: que })
-      r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, ...(que === 'bash' ? conEntera(f, tr('chat-pasos.puedo.correr', { x: corto(comando, ENTERA) })) : {}), detalle: muestra(String(p.id), String(m.diff ?? m.command ?? donde)), rutas: /^(edit|read|write|list|glob|grep)$/.test(que) ? [...rutasDe(m), ...(Array.isArray(p.patterns) ? p.patterns.map(String) : [])].filter(Boolean) : [], ...(que === 'bash' ? { comando } : {}), ...(incierto ? { incierto: true as const } : {}) } })
+      const incierto = que === 'bash' ? orden === undefined || (!!llamada && llamada.comando !== orden) || enOtra : que === 'edit' && typeof m.diff !== 'string'
+      const f = que === 'edit' ? tr('chat-pasos.puedo.cambiar', { x: relDe(this.dir, m.filepath) || donde }) : que === 'bash' ? tr('chat-pasos.puedo.correr', { x: corto(comando, 80) }) : que === 'webfetch' ? tr('chat-pasos.puedo.una_pagina') : tr('chat-pasos.puedo.usar', { x: que })
+      r.push({ ev: { tipo: 'permiso', id: String(p.id), frase: f, ...(que === 'bash' ? conEntera(f, tr('chat-pasos.puedo.correr', { x: corto(comando, ENTERA) })) : {}), detalle: muestra(String(p.id), que === 'bash' ? `${comando}${enOtra && carpeta ? `\n\n${tr('chat-pasos.en_carpeta', { x: relDe(this.dir, carpeta) || String(carpeta) })}` : ''}` : String(m.diff ?? m.command ?? donde)), rutas: /^(edit|read|write|list|glob|grep)$/.test(que) ? [...rutasDe(m), ...(Array.isArray(p.patterns) ? p.patterns.map(String) : [])].filter(Boolean) : [], ...(que === 'bash' ? { comando } : {}), ...(incierto ? { incierto: true as const } : {}) } })
     }
     if (e.type === 'session.error') r.push({ error: corto(p.error?.data?.message ?? p.error?.name ?? tr('chat.error.ia_problema'), 300), ...(p.error?.data?.ref ? { ref: String(p.error.data.ref) } : {}) })
     if ((e.type === 'session.idle' || (e.type === 'session.status' && p.status?.type === 'idle')) && this.ocupado && !this.terminado) {

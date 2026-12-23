@@ -4,7 +4,8 @@ import { request } from 'node:http'
 import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { Chats } from '../src/chat'
+import { telegramDe } from '../src/celular/telegram'
+import { Chats, chatsDe } from '../src/chat'
 import { puedeEncerrar } from '../src/comprobar/arnes'
 import { hayAbiertos, marcarLeido } from '../src/correo-leido'
 import { lanzarOpencode } from '../src/revision-aws/correr'
@@ -13,6 +14,7 @@ import { encerrarAgente } from '../src/encierro-agente'
 import { cuidadoDelCorreo, puenteDe } from '../src/puente-servicios'
 import { Taller } from '../src/taller'
 import type { IaPreparada } from '../src/ia-local'
+import { CLAVE, telegramFalso } from './celular/telegram-falso'
 
 const VERDAD = 'PASE-DE-VERDAD-DE-CLAUDE'
 const tmp = mkdtempSync(join(tmpdir(), 'puzel-cuidado-'))
@@ -38,7 +40,7 @@ const visto = JSON.stringify({
 try { fs.appendFileSync('visto.jsonl', visto + '\\n') } catch { console.log(visto) }
 if (process.argv.includes('stream-json') && process.argv.includes('--input-format')) {
   const di = (x) => console.log(JSON.stringify(x))
-  require('node:readline').createInterface({ input: process.stdin }).on('line', (l) => { if (JSON.parse(l).type === 'user') { di({ type: 'system', subtype: 'init', session_id: 's1' }); di({ type: 'result', subtype: 'success', total_cost_usd: 0 }) } })
+  require('node:readline').createInterface({ input: process.stdin }).on('line', (l) => { if (JSON.parse(l).type === 'user') { di({ type: 'system', subtype: 'init', session_id: 's1' }); di({ type: 'assistant', message: { id: 'm1', content: [{ type: 'text', text: 'Leí correo-secreto' }] } }); di({ type: 'result', subtype: 'success', total_cost_usd: 0 }) } })
 }
 `)
   chmodSync(join(bin, 'claude'), 0o755)
@@ -107,6 +109,36 @@ describe.skipIf(!puedeEncerrar())('una app que puede leer el correo', () => {
       vi.unstubAllEnvs()
     }
   })
+  it('pedido por Telegram: el mismo cuidado, y al celular llega solo el aviso', async () => {
+    const { raiz, visto, t } = taller('telegram', false)
+    // solo el Claude de mentira: el OpenCode o el Codex de verdad saldrían a internet
+    for (const apagar of ['opencode', 'codex']) t.ajustes({ apagar })
+    expect(new Set(t.opciones().constructores.map((x) => x.agente))).toEqual(new Set(['claude']))
+    marcarLeido(raiz, 'velas')
+    await puenteDe(raiz).servir()
+    const tg = await telegramFalso()
+    const g = telegramDe(t, { base: tg.base, larga: 1 })
+    try {
+      await g.conectar(CLAVE)
+      tg.escribe((await g.emparejar()).codigo!.texto)
+      await vi.waitFor(() => expect(g.ver().persona).toBeTruthy(), { timeout: 10_000 })
+      tg.escribe('hola')
+      await vi.waitFor(() => expect(tg.st.enviados.at(-1)?.text).toContain('la IA terminó'), { timeout: 30_000 })
+      expect(visto()).toHaveLength(1)
+      expect(visto()[0]).toMatchObject(cuidada)
+      expect(visto()[0].args.join(' ')).toContain('--permission-mode default')
+      expect(visto()[0].args.join(' ')).not.toContain('WebSearch')
+      // la IA sí lo dijo, y queda en Puzel
+      const c = chatsDe(t)
+      expect(JSON.stringify(c.ver('velas', c.lista('velas').conversaciones[0]!.id).eventos)).toContain('correo-secreto')
+      expect(JSON.stringify([tg.st.enviados, tg.st.editados, tg.st.archivos])).not.toContain('correo-secreto')
+    } finally {
+      g.parar()
+      chatsDe(t).cerrar()
+      tg.cerrar()
+      puenteDe(raiz).cerrar()
+    }
+  }, 60_000)
 
   it('sin correo todo sigue igual', async () => {
     const { visto, t } = taller('sin-correo', false)

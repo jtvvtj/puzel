@@ -2,14 +2,34 @@
 
 Le escribes a tu propio bot de Telegram y Puzel trabaja en tu computador, que tiene que estar encendido y con Puzel abierto. Sirve para seguir una app mientras no estás en tu escritorio.
 
-## Conectarlo
+## Empezar en 5 minutos
 
-1. En Telegram, abre el chat de **@BotFather** (el oficial, con la marca de verificación) y envíale `/newbot`. Ponle un nombre y un usuario que termine en «bot». Que sea solo para Puzel.
-2. BotFather te da una clave. Cópiala.
-3. En Puzel, entra en **Conectar › Escríbele a Puzel desde tu celular**, aprieta «Conectar» y pega la clave.
-4. Puzel muestra un código. Desde tu celular, abre tu bot, aprieta «Iniciar» y envíale el código. Vence en 5 minutos y sirve una sola vez.
+Necesitas tu celular con Telegram, y tu computador encendido con Puzel abierto.
 
-Desde ahí el bot solo te hace caso a ti. No le responde a nadie más, ni en grupos.
+**Crea tu bot** (en Telegram; puede ser en el celular o en el computador)
+
+1. Busca **@BotFather** y abre el que tiene la marca de verificación. Es la cuenta oficial de Telegram para crear bots.
+2. Envíale `/newbot`.
+3. Te pide un nombre. Escribe el que quieras, por ejemplo `Mi Puzel`.
+4. Te pide un usuario. Tiene que terminar en `bot` y no estar tomado, por ejemplo `mipuzel_4821_bot`.
+5. Te responde con una clave larga: números, dos puntos y letras. Cópiala y no se la des a nadie.
+
+**Conéctalo** (en Puzel, en tu computador)
+
+6. Entra en **Conectar** y busca **Escríbele a Puzel desde tu celular**.
+7. Aprieta **Conectar**, pega la clave y aprieta **Conectar** otra vez.
+8. Puzel te muestra un código como `K7QM-X4RT`. Dura 5 minutos.
+9. En tu celular, abre tu bot (el usuario del paso 4), toca **Iniciar** y envíale ese código.
+10. El bot te contesta «Listo». Desde ahora te hace caso solo a ti.
+
+**Pruébalo** (en tu celular)
+
+11. Toca una app de la lista. Para la primera vez, elige una que no te importe.
+12. Escribe algo chico: `Cambia el título de la portada por Hola`.
+13. La IA te pide permiso y te muestra el cambio. Toca **Permitir esta vez**.
+14. Cuando diga «Listo», toca **Ver o deshacer cambios** y después **Deshacer 1**. Todo vuelve a como estaba.
+
+Esa prueba usa la IA de tu app, así que gasta un mensaje. Si no resulta, mira [Cuando algo no resulta](#cuando-algo-no-resulta).
 
 ## Qué puedes hacer
 
@@ -60,6 +80,9 @@ Si crees que alguien vio la clave del bot, cámbiala en @BotFather con `/revoke`
 
 ## Cuando algo no resulta
 
+- **El bot no contesta el código.** Venció, o hubo tres errores. En «Conectar», aprieta «Pedir otro código» y envía el nuevo.
+- **El bot no contesta nada.** Revisa que el computador esté encendido, con internet y con Puzel abierto. En «Conectar» tiene que decir «Encendido».
+- **No aparece «Permitir».** Ese pedido se contesta en Puzel, en tu computador. El mensaje dice por qué.
 - **«Dos IA están trabajando».** Mientras [dos IA](dos-ia.md) llevan una app, desde el celular solo puedes ver cómo va o pausarlas.
 - **«Otro programa está usando este bot».** Telegram le entrega los mensajes a un solo programa. Usa un bot solo para Puzel.
 - **El computador estaba apagado.** Lo que llegó hace más de 3 minutos no se hace solo: el bot te pregunta. Telegram guarda los mensajes 24 horas.

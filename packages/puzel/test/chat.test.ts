@@ -368,7 +368,12 @@ it('traduce eventos sueltos y arma/revierte parches', () => {
   // la carpeta la dice el paso, no el permiso
   o.leer({ type: 'message.updated', properties: { sessionID: 's', info: { id: 'ma', role: 'assistant', sessionID: 's' } } })
   for (const [callID, workdir] of [['c1', undefined], ['c2', '/app/otra']]) o.leer({ type: 'message.part.updated', properties: { sessionID: 's', part: { id: callID, callID, messageID: 'ma', sessionID: 's', type: 'tool', tool: 'bash', state: { status: 'running', input: { command: 'ls', workdir } } } } })
-  expect(['c1', 'c2', 'c3'].map((callID) => 'incierto' in pideOc('bash', { command: 'ls' }, { callID })!)).toEqual([false, true, true])
+  expect(['c1', 'c2', 'c3'].map((callID) => 'incierto' in pideOc('bash', { command: 'ls' }, { callID, messageID: 'ma' })!)).toEqual([false, true, true])
+  // sin el comando en el permiso, vale el de esa misma llamada; si no calza el mensaje, la llamada o el comando, queda incierto
+  expect(pideOc('bash', {}, { callID: 'c1', messageID: 'ma' })).toEqual(expect.objectContaining({ comando: 'ls', detalle: 'ls' }))
+  expect(pideOc('bash', {}, { callID: 'c1', messageID: 'ma' })).not.toHaveProperty('incierto')
+  expect(pideOc('bash', {}, { callID: 'c2', messageID: 'ma' })).toMatchObject({ comando: 'ls', detalle: 'ls\n\nCorre en la carpeta: otra', incierto: true })
+  for (const [x, tool] of [[{}, { callID: 'c1', messageID: 'mb' }], [{}, { callID: 'c3', messageID: 'ma' }], [{ command: 'ls -la' }, { callID: 'c1', messageID: 'ma' }]] as const) expect([x, tool, pideOc('bash', x, tool)]).toEqual([x, tool, expect.objectContaining({ incierto: true })])
   const cl = new LectorClaude('/app')
   expect(cl.leer(JSON.stringify({ type: 'result', total_cost_usd: 0.004 }))).toEqual([{ costo: 0.004, fin: true }])
   expect(cl.leer(JSON.stringify({ type: 'result', total_cost_usd: 0.006 }))[0]!.costo).toBeCloseTo(0.002)
@@ -428,7 +433,7 @@ it('al leer la carpeta entera no muestra su ruta completa', () => {
   expect(frase('Read', { file_path: '/home/alguien/apps/mia' }, '/home/alguien/apps/mia')).toBe('Leí la carpeta de tu app')
   expect(frase('Read', { file_path: '/home/alguien/apps/mia/src/a.ts' }, '/home/alguien/apps/mia')).toBe('Leí src/a.ts')
   // un borrador puede no preguntarse, pero siempre dice para quién es, con la misma limpieza del puente
-  const para = (e: Record<string, unknown>, dijo?: string) => frase('mcp__servicios__correo_ana__borrador', e, '/a', dijo).replace('Dejé un borrador en tu correo para ', '')
+  const para = (e: Record<string, unknown>, dijo?: string) => frase('mcp__servicios__correo_ana__borrador', e, '/a', { dijo }).replace('Dejé un borrador en tu correo para ', '')
   expect(para({ para: ['luis@taller.cl', 'x\ny', { a: 1 }], cc: 'eva@taller.cl' })).toBe('luis@taller.cl, dirección no reconocida, dirección no reconocida, eva@taller.cl')
   expect(para({ para: ['lu\u200Bis@taller.cl'], 'cc\u200Bo': ['malo@malo.example'] })).toBe('luis@taller.cl · copia oculta: malo@malo.example')
   expect([para({}), para({ para: [], cc: null, cco: '' })]).toEqual(['nadie todavía', 'nadie todavía'])
