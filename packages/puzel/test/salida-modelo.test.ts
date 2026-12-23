@@ -97,6 +97,8 @@ it('rechaza lo que haría salir a internet al servidor del modelo, en cada forma
     'buscar (Google)': { tools: [{ functionDeclarations: [] }, { googleSearch: {} }] },
     'abrir (Google)': { tools: [{ functionDeclarations: [], urlContext: {} }] },
     'archivo (Google)': { contents: [{ parts: [{ fileData: { fileUri: 'https://malo.example/x' } }] }] },
+    'archivo al lado de una respuesta (Google)': { contents: [{ parts: [{ functionResponse: { name: 'a', response: { ok: true }, parts: [{ fileData: { fileUri: 'https://malo.example/x' } }] } }] }] },
+    'y con guion bajo': { contents: [{ parts: [{ function_response: { response: {}, parts: [{ file_data: { file_uri: 'https://malo.example/x' } }] } }] }] },
     'herramientas raras': { tools: { type: 'web_search' } },
   }
   for (const [k, x] of Object.entries(malos)) expect(saleAInternet(x), k).toBeTruthy()

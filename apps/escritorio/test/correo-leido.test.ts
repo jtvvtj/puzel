@@ -25,3 +25,18 @@ it('la vista de una app donde se leyó el correo no sale a internet; las demás 
   c.aprende('{"leidas":[]}')
   expect(c.frena(null)).toBe(false)
 })
+it('en el proxy, con una app marcada solo se llega a donde iba un pedido permitido', () => {
+  const c = new CorreoLeido()
+  // sin marcas todo sale como siempre
+  expect(c.salida('foto.example')).toBe('libre')
+  c.permite('https://antes.example/x')
+  expect(c.aprende('{"leidas":["mia"]}')).toBe(true)
+  expect(c.aprende('{"leidas":["mia"]}')).toBe(false)
+  // conectarse por adelantado no es un pedido: el nombre no se busca. Lo de antes de la marca tampoco vale
+  for (const x of ['clave-1234.malo.example', 'antes.example', '']) expect(c.salida(x), x).toBe('no')
+  c.permite('https://Fotos.example/a.png')
+  expect(c.salida('fotos.example')).toBe('si')
+  // al marcar otra app se empieza de nuevo
+  expect(c.aprende('{"leidas":["mia","otra"]}')).toBe(true)
+  expect(c.salida('fotos.example')).toBe('no')
+})
