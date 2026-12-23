@@ -107,7 +107,7 @@ function useRecoger(alGuardar: () => void) {
       if (!trabajaba || antes.current.get(e.id)) continue
       const app = useMia.getState().apps?.find((a) => e.carpeta.endsWith(`/${a.id}`))
       if (!app?.hecha || andando(app.fase)) continue
-      const texto = /^(Claude Code|OpenCode|Terminal)$/.test(e.titulo) ? tr('pantalla-marco.recoger.cambio_terminal') : e.titulo
+      const texto = /^(Claude Code|OpenCode|Codex|Terminal)$/.test(e.titulo) ? tr('pantalla-marco.recoger.cambio_terminal') : e.titulo
       pedir<{ cambio: boolean }>(`/apps/${app.id}/recoger`, { texto }).then((r) => {
         if (!r.cambio) return
         alGuardar()
