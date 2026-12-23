@@ -469,3 +469,12 @@ describe('una piensa y la otra escribe', () => {
     expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'a' })
   })
 })
+
+it('con instrucciones largas, lo delicado sale del resumen: nombrar algo de paso no cuenta, pagar o cambiar permisos sí', () => {
+  const una = (x: object) => leerTareas([{ titulo: 'Frase al pie', que: 'En src/page.tsx, si no hay sesión se ve Portada. Agrega el <p>.', comoSeSabe: 'se ve', ...x }])![0]!
+  expect(una({}).delicada).toBe(true)
+  expect(una({ resumen: 'Tu página de inicio dirá «Hecho con cariño»' })).toMatchObject({ delicada: false, resumen: 'Tu página de inicio dirá «Hecho con cariño»' })
+  expect(una({ resumen: 'Se podrá entrar con una cuenta' }).delicada).toBe(true)
+  expect(una({ resumen: 'Un botón nuevo', que: 'El botón llama a /api/pagar y cambia los permisos.' }).delicada).toBe(true)
+  expect(una({ resumen: 'Un botón nuevo', delicada: true }).delicada).toBe(true)
+})

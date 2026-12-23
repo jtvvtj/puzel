@@ -41,6 +41,8 @@ const tarea = z.strictObject({
   id: z.number().int().positive(),
   titulo: z.string().min(1),
   que: z.string().min(1),
+  /** qué cambia, en una frase para la persona: cuando «que» son instrucciones largas para la otra IA */
+  resumen: z.string().optional(),
   noTocar: z.array(z.string()),
   comoSeSabe: z.string().min(1),
   /** cuentas, pagos, permisos o datos: espera a la principal */

@@ -42,7 +42,7 @@ export function CamposTarea({ b, alCambiar }: { b: Borrador; alCambiar: (b: Borr
 export function ListaPlan({ lista, alCambiar }: { lista: Borrador[]; alCambiar: (bs: Borrador[]) => void }) {
   const t = useT()
   const [abierta, abrir] = useState<number | null>(null)
-  const una = (b: Borrador) => alCambiar(lista.map((x) => (x.clave === b.clave ? b : x)))
+  const una = (b: Borrador) => alCambiar(lista.map((x) => (x.clave !== b.clave ? x : b.que === x.que ? b : { ...b, resumen: undefined })))
   return (
     <section className={SECCION}>
       <ol className="flex flex-col gap-2.5">
@@ -52,7 +52,7 @@ export function ListaPlan({ lista, alCambiar }: { lista: Borrador[]; alCambiar: 
               <span className="w-6 shrink-0 pt-0.5 text-muted-foreground tabular-nums">{i + 1}</span>
               <div className="min-w-0 flex-[1_1_170px]">
                 <div className="flex flex-wrap items-center gap-2"><strong className="break-words">{b.titulo || t('pantalla-equipo.tarea.nueva')}</strong>{b.delicada && <Etiqueta>{t('pantalla-equipo.tarea.delicada')}</Etiqueta>}</div>
-                {abierta !== b.clave && <p className="mt-0.5 text-sm break-words text-muted-foreground">{b.que}</p>}
+                {abierta !== b.clave && <p className="mt-0.5 line-clamp-4 text-sm break-words text-muted-foreground">{b.resumen ?? b.que}</p>}
                 {!!b.necesita.length && <p className="mt-0.5 text-sm text-muted-foreground">{t('pantalla-equipo.tarea.despues_de', { lista: b.necesita.map((n) => lista.findIndex((x) => x.clave === n) + 1).join(', ') })}</p>}
                 {!completa(b) && <p className="mt-0.5 text-sm text-aviso">{t('pantalla-equipo.tarea.falta')}</p>}
               </div>

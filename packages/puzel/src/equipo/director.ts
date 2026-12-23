@@ -375,7 +375,7 @@ export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
     case 'cambiar': {
       const t = una(e.tarea)
       // es otro encargo: lo que falló antes ya no cuenta
-      if (pendiente(t)) Object.assign(t, e.como, { perdonados: t.intentos.length, devoluciones: 0 })
+      if (pendiente(t)) Object.assign(t, e.como, { resumen: undefined, perdonados: t.intentos.length, devoluciones: 0 })
       break
     }
     case 'terminar':

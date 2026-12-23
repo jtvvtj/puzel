@@ -7,6 +7,8 @@ import type { Cuaderno, Tarea } from './cuaderno'
 /** Aunque la IA no la marque: cuentas, pagos, permisos y datos esperan a la principal. */
 const DELICADO = /\b(cuentas?|contrase[ñn]as?|sesi[oó]n(es)?|login|auth\w*|pagos?|pagar|cobr\w+|reembols\w+|tarjetas? de (cr[eé]dito|d[eé]bito)|permisos?|roles?|admin\w*|migraci[oó]n(es)?|bases? de datos|esquema|datos (de|personales)|borrar (datos|cuentas?)|claves?|secretos?|password|payments?|permissions?)\b/i
 export const esDelicada = (texto: string) => DELICADO.test(texto)
+/** En instrucciones largas, nombrar la «sesión» o un «esquema» de colores es de paso. Esto otro no. */
+const MUY_DELICADO = /\b(contrase[ñn]as?|auth\w*|pagos?|pagar|cobr(o|ar|os)|reembols\w+|tarjetas? de (cr[eé]dito|d[eé]bito)|permisos?|migraci[oó]n(es)?|bases? de datos|datos personales|borrar (datos|cuentas?)|secretos?|password|payments?|permissions?)\b/i
 
 export const MAX_TAREAS = 20
 /** Un argumento de un programa tiene un largo máximo, y leer de más gasta cupo. */
@@ -89,8 +91,9 @@ export function leerTareas(x: unknown, persona = false, existe: Existe = () => f
     // solo tareas de más arriba: así nunca se esperan en círculo
     if (!titulo || !que || !comoSeSabe || !noTocar || !Array.isArray(necesita) || !necesita.every((n) => Number.isInteger(n) && n >= 1 && n <= i)) return null
     // la IA puede marcarla delicada, pero no quitarle la marca que pone Puzel
-    const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || esDelicada(`${titulo} ${que}`)
-    ts.push({ id: i + 1, titulo, que, noTocar, comoSeSabe, delicada, necesita: [...new Set(necesita as number[])], estado: 'por_hacer', intentos: [], perdonados: 0, devoluciones: 0, empezada: false })
+    const resumen = texto(t.resumen, 400)
+    const delicada = persona && typeof t.delicada === 'boolean' ? t.delicada : t.delicada === true || (resumen ? esDelicada(`${titulo} ${resumen}`) || MUY_DELICADO.test(que) : esDelicada(`${titulo} ${que}`))
+    ts.push({ id: i + 1, titulo, que, ...(resumen ? { resumen } : {}), noTocar, comoSeSabe, delicada, necesita: [...new Set(necesita as number[])], estado: 'por_hacer', intentos: [], perdonados: 0, devoluciones: 0, empezada: false })
   }
   return ts
 }
@@ -122,12 +125,12 @@ Reglas:
 - "delicada": true si toca cuentas, pagos, permisos o datos guardados.
 - "necesita": los números de las tareas anteriores sin las que no se puede hacer. La primera es la 1.
 - No agregues nada que no se pidió.${c.forma === 'orquestacion' ? `
-- Las tareas las escribe otra IA que sabe menos que tú, y tú solo revisas al final. En "que" déjale las instrucciones completas: qué archivos crear o cambiar, qué nombres y textos usar, qué datos recibe y entrega cada parte, y qué hacer si algo falla o viene vacío.` : ''}${c.nueva ? `
+- Las tareas las escribe otra IA que sabe menos que tú, y tú solo revisas al final. En "que" déjale las instrucciones completas: qué archivos crear o cambiar, qué nombres y textos usar, qué datos recibe y entrega cada parte, y qué hacer si algo falla o viene vacío. No se las cuentes a la persona: para ella va "resumen", una frase simple con lo que va a notar distinto en su app.` : ''}${c.nueva ? `
 - La primera tarea arma la base del proyecto con package.json y deja algo que ya compila con \`npm run build\`, que es como Puzel comprueba cada tarea. Si el pedido no dice con qué hacerla: Vite, React, TypeScript y Tailwind CSS v4, también para una sola página. Después, una parte de la app por tarea.
 - Quien las haga tiene las herramientas de Puzel (puzel_plan, puzel_add, puzel_reglas). Si la app tiene servidor, la última tarea es comprobarla con puzel_reglas y corregir lo que falle.` : ''}
 ${error ? `\nTu respuesta anterior no sirvió: ${error}\n` : ''}
 Responde solo con este JSON:
-{"tareas":[{"titulo":"…","que":"…","noTocar":["…"],"comoSeSabe":"…","delicada":false,"necesita":[]}]}`
+{"tareas":[{"titulo":"…",${c.forma === 'orquestacion' ? '"resumen":"…",' : ''}"que":"…","noTocar":["…"],"comoSeSabe":"…","delicada":false,"necesita":[]}]}`
 
 /** Lo que la otra IA necesita saber del trabajo entero: el cuaderno, sin la conversación. */
 function resumen(c: Cuaderno, actual: Tarea): string {

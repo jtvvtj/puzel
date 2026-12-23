@@ -13,6 +13,7 @@ export interface Tarea {
   id: number
   titulo: string
   que: string
+  resumen?: string
   noTocar: string[]
   comoSeSabe: string
   delicada: boolean
@@ -117,8 +118,8 @@ export const reemplazo = (e: Pick<Equipo, 'forma' | 'estado' | 'a' | 'b'>): 'esc
   e.forma !== 'orquestacion' || e.estado !== 'trabajando' || e.a.disponible === e.b.disponible ? null : e.a.disponible ? 'escribe_a' : 'sin_revisar'
 
 // ---- la lista de tareas, antes de aprobarla. `clave` no cambia al mover: así no se pierde de qué depende cada una
-export interface Borrador { clave: number; titulo: string; que: string; noTocar: string[]; comoSeSabe: string; delicada: boolean; necesita: number[] }
-export const borrador = (ts: Tarea[]): Borrador[] => ts.map(({ id, titulo, que, noTocar, comoSeSabe, delicada, necesita }) => ({ clave: id, titulo, que, noTocar, comoSeSabe, delicada, necesita }))
+export interface Borrador { clave: number; titulo: string; que: string; /** «que» dicho en una frase; se va si la persona cambia las instrucciones */ resumen?: string; noTocar: string[]; comoSeSabe: string; delicada: boolean; necesita: number[] }
+export const borrador = (ts: Tarea[]): Borrador[] => ts.map(({ id, titulo, que, resumen, noTocar, comoSeSabe, delicada, necesita }) => ({ clave: id, titulo, que, ...(resumen ? { resumen } : {}), noTocar, comoSeSabe, delicada, necesita }))
 export const quitar = (bs: Borrador[], clave: number) => bs.filter((b) => b.clave !== clave).map((b) => ({ ...b, necesita: b.necesita.filter((n) => n !== clave) }))
 export const agregar = (bs: Borrador[]): Borrador[] => [...bs, { clave: Math.max(0, ...bs.map((b) => b.clave)) + 1, titulo: '', que: '', noTocar: [], comoSeSabe: '', delicada: false, necesita: [] }]
 /** Subirla un lugar. No, si necesita la de arriba. */
