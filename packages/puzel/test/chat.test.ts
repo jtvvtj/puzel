@@ -403,8 +403,13 @@ it('en una carpeta tuya («abierta») no borra ni obedece la configuración de I
 it('al leer la carpeta entera no muestra su ruta completa', () => {
   expect(frase('Read', { file_path: '/home/alguien/apps/mia' }, '/home/alguien/apps/mia')).toBe('Leí la carpeta de tu app')
   expect(frase('Read', { file_path: '/home/alguien/apps/mia/src/a.ts' }, '/home/alguien/apps/mia')).toBe('Leí src/a.ts')
-  // un borrador puede no preguntarse, pero siempre dice para quién es
-  expect(frase('mcp__servicios__correo_ana__borrador', { para: ['luis@taller.cl', 'x\ny'], cc: ['eva@taller.cl'], cco: ['malo@malo.example'] }, '/a')).toBe('Dejé un borrador en tu correo para luis@taller.cl, eva@taller.cl · copia oculta: malo@malo.example')
+  // un borrador puede no preguntarse, pero siempre dice para quién es, con la misma limpieza del puente
+  const para = (e: Record<string, unknown>, dijo?: string) => frase('mcp__servicios__correo_ana__borrador', e, '/a', dijo).replace('Dejé un borrador en tu correo para ', '')
+  expect(para({ para: ['luis@taller.cl', 'x\ny', { a: 1 }], cc: 'eva@taller.cl' })).toBe('luis@taller.cl, dirección no reconocida, dirección no reconocida, eva@taller.cl')
+  expect(para({ para: ['lu\u200Bis@taller.cl'], 'cc\u200Bo': ['malo@malo.example'] })).toBe('luis@taller.cl · copia oculta: malo@malo.example')
+  expect([para({}), para({ para: [], cc: null, cco: '' })]).toEqual(['nadie todavía', 'nadie todavía'])
+  // al terminar vale lo que el puente guardó, no lo que pidió la IA
+  expect(para({ para: ['otra@otra.cl'] }, 'Quedó en los borradores de la persona, sin enviar.\nPara: luis@taller.cl, eva@taller.cl\nCopia oculta: malo@malo.example')).toBe('luis@taller.cl, eva@taller.cl · copia oculta: malo@malo.example')
 })
 
 it('la miniatura de una imagen se guarda solo si es una imagen chica de verdad', async () => {

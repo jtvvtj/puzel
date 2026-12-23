@@ -63,6 +63,13 @@ function dia(x: unknown): string | undefined {
 }
 const tamano = (n: number) => (n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`)
 
+/** Dónde quedó y para quién, del mensaje ya revisado. El chat lo lee de aquí (`deBorrador`) y no de lo que pidió la IA. */
+const borradorPara = (m: Mensaje) => `Quedó en los borradores de la persona, sin enviar.\nPara: ${[...m.para, ...m.cc].join(', ')}${m.cco.length ? `\nCopia oculta: ${m.cco.join(', ')}` : ''}`
+export function deBorrador(dijo: string): { para: string[]; cco: string[] } | null {
+  const [, para, cco] = /^Quedó en los borradores de la persona, sin enviar\.\nPara: ([^\n]+)(?:\nCopia oculta: ([^\n]+))?$/.exec(dijo.trim()) ?? []
+  return para ? { para: para.split(', '), cco: cco?.split(', ') ?? [] } : null
+}
+
 /** Hace lo que pidió la IA. */
 export async function usarCorreo(que: string, x: Record<string, unknown>, p: Permisos, o: OpcionesCorreo = {}): Promise<CallToolResult> {
   // la cuenta se mira de nuevo después de cada pregunta: la persona pudo quitar el acceso mientras tanto
@@ -109,7 +116,7 @@ export async function usarCorreo(que: string, x: Record<string, unknown>, p: Per
       const ahora = cuenta()
       if (ahora.direccion !== m.de) throw new NoSirve(YA_NO)
       await dejarBorrador(ahora, m, o)
-      return bien('Quedó en los borradores de la persona, sin enviar.')
+      return bien(borradorPara(m))
     }
     return mal('Esa herramienta no existe. Pide la lista de nuevo.')
   } catch (e) {

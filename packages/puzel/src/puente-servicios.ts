@@ -24,7 +24,7 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from '@modelcontextprotocol/sdk/types.js'
 import { carpetaDe } from './abiertas'
-import { limpio, NoSirve, parecidas, type Mensaje } from './correo'
+import { NoSirve, parecidas, sinOcultas, type Mensaje } from './correo'
 import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
 import { HERRAMIENTAS_CORREO, REGLAS_CORREO, usarCorreo } from './correo-herramientas'
 import type { Cuidado } from './encierro-agente'
@@ -134,8 +134,6 @@ const MAX_VISTAS = 500
 const MAX_POR_VEZ = 50
 /** Lo más largo que se muestra (y por eso, lo más largo que se deja pasar) de un pedido a un servicio. */
 const MAX_DETALLE = 20_000
-const sinOcultas = (x: unknown): unknown =>
-  typeof x === 'string' ? limpio(x) : Array.isArray(x) ? x.map(sinOcultas) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [limpio(k), sinOcultas(v)])) : x
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
 
 interface Conectada { cuenta: CuentaVisible; nombre: string; cliente: Client | null; herramientas: Tool[] | null; error: string }

@@ -14,7 +14,8 @@ import { dirname, isAbsolute, join, relative, sep } from 'node:path'
 import { createInterface } from 'node:readline'
 import { abiertaDe, carpetaDe, conversacionDe } from './abiertas'
 import { safeTarget } from './add'
-import { esDireccion } from './correo'
+import { esDireccion, sinOcultas } from './correo'
+import { deBorrador } from './correo-herramientas'
 import { cambioTranquilo } from './delicados'
 import { encerrarAgente, sinEncerrar, type Cuidado, type Encerrado } from './encierro-agente'
 import { esLocal, iaLocalDe, type IaPreparada } from './ia-local'
@@ -125,20 +126,24 @@ export function relDe(dir: string, f: unknown): string {
   return !r || r.startsWith('..') || isAbsolute(r) ? '' : r.split(sep).join('/')
 }
 
-/** Para quién es un correo, también las copias ocultas: un borrador no siempre se pregunta, pero siempre se dice. */
-function paraQuien(e: Record<string, unknown>): string {
-  const lista = (k: string) => (Array.isArray(e[k]) ? e[k] : [e[k]]).filter(esDireccion).join(', ')
-  const oculta = lista('cco')
-  return [[lista('para'), lista('cc')].filter(Boolean).join(', '), oculta && tr('chat-pasos.copia_oculta', { x: oculta })].filter(Boolean).join(' · ') || tr('chat-pasos.nadie')
+/**
+ * Para quién es un borrador, también las copias ocultas: no siempre se pregunta, pero siempre se dice. Vale lo que el puente
+ * dice que guardó; mientras no termina, lo que pidió la IA con la misma limpieza que le hace el puente.
+ */
+function paraQuien(pedido: Record<string, unknown>, dijo: string): string {
+  const e = sinOcultas(pedido) as Record<string, unknown>
+  const lista = (k: string) => (Array.isArray(e[k]) ? e[k] : e[k] === undefined || e[k] === null || e[k] === '' ? [] : [e[k]]).map((x) => (esDireccion(x) ? x : tr('chat-pasos.no_reconocida')))
+  const { para, cco } = deBorrador(dijo) ?? { para: [...lista('para'), ...lista('cc')], cco: lista('cco') }
+  return [para.join(', '), cco.length ? tr('chat-pasos.copia_oculta', { x: cco.join(', ') }) : ''].filter(Boolean).join(' · ') || tr('chat-pasos.nadie')
 }
 /** Qué hace una herramienta, en palabras: la clave (chat-pasos.hizo.<que> y chat-pasos.puedo.<que>) y sobre qué. */
-function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { que: string; x: string } {
+function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo = ''): { que: string; x: string } {
   const n = nombre.toLowerCase().replace(/^mcp__\w+__/, '')
   const crudo = e.file_path ?? e.filePath ?? e.path ?? e.notebook_path
   // la carpeta entera no se muestra con su ruta completa (la de la persona): se dice «la carpeta de tu app»
   const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
   const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
-  if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e) : '' }
+  if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -153,8 +158,8 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string): { qu
   return { que: 'usar', x: nombre }
 }
 /** Una herramienta → frase para cualquiera: «Cambié page.tsx». */
-export function frase(nombre: string, e: Record<string, unknown>, dir: string): string {
-  const { que, x } = accionDe(nombre, e, dir)
+export function frase(nombre: string, e: Record<string, unknown>, dir: string, /** lo que contestó, si ya terminó */ dijo = ''): string {
+  const { que, x } = accionDe(nombre, e, dir, dijo)
   return tr(`chat-pasos.hizo.${que}`, { x })
 }
 /** La misma, como permiso: «¿Puedo cambiar page.tsx?» */
@@ -262,7 +267,7 @@ export class LectorClaude {
         const u = this.usos.get(id)
         if (!u) continue
         const salida = typeof b.content === 'string' ? b.content : Array.isArray(b.content) ? b.content.map((x: any) => x?.text ?? '').join('\n') : ''
-        r.push({ ev: { tipo: 'paso', id, frase: frase(u.nombre, u.entrada, this.dir), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
+        r.push({ ev: { tipo: 'paso', id, frase: frase(u.nombre, u.entrada, this.dir, salida), detalle: recorte(salida, 2000) || undefined, estado: b.is_error ? 'fallo' : 'listo' } })
         const t = e.tool_use_result
         if (!b.is_error && t && typeof t === 'object' && /^(Edit|Write|MultiEdit)$/.test(u.nombre)) {
           const archivo = String(t.filePath ?? u.entrada.file_path ?? '')
@@ -353,7 +358,7 @@ export class LectorOpencode {
         const id = String(x.callID ?? x.id)
         const s = x.state ?? {}
         const entrada = s.input && typeof s.input === 'object' ? s.input : {}
-        const f = frase(String(x.tool), entrada, this.dir)
+        const f = frase(String(x.tool), entrada, this.dir, s.status === 'completed' ? String(s.output ?? '') : '')
         if (s.status === 'running') r.push({ ev: { tipo: 'paso', id, frase: f, estado: 'andando' } })
         if (s.status === 'error') r.push({ ev: { tipo: 'paso', id, frase: f, detalle: recorte(s.error, 2000), estado: 'fallo' } })
         if (s.status === 'completed') {
