@@ -20,14 +20,16 @@ import { safeTarget } from './add'
 import { abrirPuente, ADMIN, App, comando, entornoLimpio, puedeEncerrar, Servicios } from './comprobar/arnes'
 import { codigoDe, sinEnlaces } from './comprobar/codigo'
 import { CIERRE, CONTRATOS, pedidoDe } from './contratos'
-import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, type Encerrado } from './encierro-agente'
+import { AGENT_INSTRUCTIONS } from './agent'
+import { entradaCodex, fallaCodex, modelosCodex } from './codex'
+import { encerrarAgente, noAisla, sePuedeAislar, sinEncerrar, UNA_VEZ, type Encerrado } from './encierro-agente'
 import { readEstado, updateEstado } from './estado'
 import { explicarFalla, sinSecretos, sumarRegistro } from './falla-asistente'
 import { fold } from './lexicon'
 import { CLAUDE, modelosOpencode, type Modelo } from './modelos'
-import { AGENT_LABEL, detectAgents, prepareProject, type AgentName } from './open'
+import { AGENT_LABEL, AGENTS, detectAgents, prepareProject, type AgentName } from './open'
 import { diagnosticar, enSimple, presupuestar, soloRasgos, type Diagnostico } from './diagnostico'
-import { anotarMedida, arreglos, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, preguntaTope, resumen, TOPE, type Gasto } from './gasto'
+import { anotarMedida, arreglos, avisoDurante, avisoInicial, cobroDe, esperado, GASTO_CERO, pagaPorUso, preguntaTope, QUE_ES_EL_COBRO, resumen, TOPE, type Gasto } from './gasto'
 import type { Preparada, TipoBase } from './partir'
 import { aceptarCambio, esqueleto, guardarInventario, leerInventario, loPerdido, type Falta } from './partir/inventario'
 import { ARCHIVO_TEXTOS, ARCHIVO_TRADUCIDOS, pedidoTextos, ponerTextos, sacarTextos } from './partir/textos'
@@ -73,15 +75,20 @@ export const ESTILOS = {
 } as const
 
 /**
- * Modelos que se ofrecen: gratis primero, después los del plan OpenCode Go y los de Claude (src/modelos.ts). La lista de
- * OpenCode sale del propio programa y se recuerda unos minutos; solo se acepta un modelo que esté en ella.
+ * Modelos que se ofrecen: gratis primero, después los del plan OpenCode Go, los de Claude (src/modelos.ts) y los de la
+ * cuenta de ChatGPT (codex.ts). La lista de OpenCode sale del propio programa y se recuerda unos minutos; solo se acepta un modelo que esté en ella.
  */
 const MODELOS: Partial<Record<AgentName, Modelo[]>> = {
   get opencode() {
     return modelosOpencode(() => entornoAgente())
   },
   claude: CLAUDE,
+  get codex() {
+    return modelosCodex()
+  },
 }
+/** En qué orden se ofrecen: Codex al final, para que nunca quede elegido solo si hay otra IA. */
+const ORDEN: AgentName[] = ['opencode', 'claude', 'codex']
 
 const listaPasos = (...claves: string[]): string[] => {
   const a: string[] = []
@@ -234,13 +241,18 @@ const terminarCambio = (texto: string) => `La app de esta carpeta ya existía y 
 export const limiteAgotado = (linea: string): boolean =>
   !/\bsmall=true\b/.test(linea) && /usage limit (has been )?(reached|exceeded)|(hit|reached) your (\w+[ -]){0,2}limit|insufficient (balance|credits?|quota)|out of credits|credit balance is too low|exceeded your current quota/i.test(linea)
 function avisoLimite(agente: AgentName, modelo: string): string {
+  if (agente === 'codex') return tr('taller.aviso_limite.codex')
   const nombre = MODELOS[agente]?.find((m) => m.id === modelo)?.titulo.split(/[,，]/)[0] ?? modelo
   const que = agente === 'claude' ? tr('taller.aviso_limite.claude') : modelo.endsWith('-free') ? tr('taller.aviso_limite.gratis', { nombre }) : tr('taller.aviso_limite.plan')
   return tr('taller.aviso_limite.final', { que, extra: modelo.endsWith('-free') ? tr('taller.aviso_limite.comparten') : '' })
 }
 
-/** Un evento del agente (OpenCode o Claude Code) → qué paso es y una frase que entiende cualquiera. */
-export function traducir(linea: string): { dice?: string; paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string; ref?: string } {
+/**
+ * Un evento del agente → qué paso es y una frase que entiende cualquiera. Los de Codex llegan como los de OpenCode
+ * (comprobar/codex-una-vez.mjs). `carpeta`: la de la app, para que su propia ruta no se confunda con lo que se escribe en
+ * ella. `agotado`: se acabó el uso, dicho por el programa con una clave y no con palabras.
+ */
+export function traducir(linea: string, carpeta = ''): { agotado?: true; dice?: string; paso?: number; ahora?: string; costo?: number; tokens?: number; reglas?: { cumple: number; total: number }; error?: string; ref?: string } {
   let ev: any
   try {
     ev = JSON.parse(linea)
@@ -248,6 +260,10 @@ export function traducir(linea: string): { dice?: string; paso?: number; ahora?:
     return {}
   }
   if (!ev || typeof ev !== 'object') return {}
+  if (ev.type === 'error' && ev.error?.data?.codexErrorInfo) {
+    const suya = fallaCodex(ev.error.data)
+    if (suya) return { error: suya, ...(suya === tr('chat.codex.sin_cupo') ? { agotado: true } : {}) }
+  }
   if (ev.type === 'error') return { error: limpio(ev.error?.data?.message ?? ev.error?.message ?? ev.error?.name, 300), ...(ev.error?.data?.ref ? { ref: String(ev.error.data.ref) } : {}) }
   if (ev.type === 'step_finish') {
     const t = ev.part?.tokens ?? {}
@@ -263,8 +279,12 @@ export function traducir(linea: string): { dice?: string; paso?: number; ahora?:
   }
   const r: ReturnType<typeof traducir> = {}
   for (const u of usos) {
-    const archivo = String(u.entrada.filePath ?? u.entrada.file_path ?? '')
-    const orden = String(u.entrada.command ?? '')
+    const ruta = String(u.entrada.filePath ?? u.entrada.file_path ?? '')
+    const archivo = carpeta && ruta.startsWith(`${carpeta}/`) ? ruta.slice(carpeta.length + 1) : ruta
+    // sin lo que se escribe con «cat > archivo <<EOF»: un package.json nombra «build» y no por eso se está compilando
+    const orden = String(u.entrada.command ?? '').replace(/<<-?[\s\\'"]*(\w+)[\s\S]*?(?:\n[ \t]*\1\b|$)/g, '')
+    const escrito = />\s*["']?([^\s"'<>|&;]+)/.exec(orden)?.[1] ?? ''
+    const destino = archivo || (carpeta && escrito.startsWith(`${carpeta}/`) ? escrito.slice(carpeta.length + 1) : escrito)
     const todas = /Cumple las (\d+) reglas/.exec(u.salida)
     const parte = /(\d+) de (\d+) reglas cumplen/.exec(u.salida)
     if (todas) r.reglas = { cumple: Number(todas[1]), total: Number(todas[1]) }
@@ -272,8 +292,8 @@ export function traducir(linea: string): { dice?: string; paso?: number; ahora?:
     if (/puzel_reglas$/.test(u.nombre)) Object.assign(r, { paso: 4, ahora: tr('taller.traducir.pagos') })
     else if (/puzel_(plan|add|base)$/.test(u.nombre)) Object.assign(r, { paso: 0, ahora: tr('taller.traducir.preparo_carpeta') })
     else if (/\bbuild\b|\btsc\b/.test(orden)) Object.assign(r, { paso: 3, ahora: tr('taller.traducir.calce') })
-    else if (/(^|\/)(servidor|server)\//.test(archivo)) Object.assign(r, { paso: 1, ahora: tr('taller.traducir.guardo_datos') })
-    else if (/\.(tsx|css|html)$/.test(archivo)) Object.assign(r, { paso: 2, ahora: tr('taller.traducir.dibujo_paginas') })
+    else if (/(^|\/)(servidor|server)\//.test(destino)) Object.assign(r, { paso: 1, ahora: tr('taller.traducir.guardo_datos') })
+    else if (/\.(tsx|css|html)$/.test(destino)) Object.assign(r, { paso: 2, ahora: tr('taller.traducir.dibujo_paginas') })
   }
   return r
 }
@@ -304,16 +324,24 @@ export class Taller {
     this.raiz = resolve(raiz)
     // la lista de modelos de OpenCode se pide al partir, para que esté lista cuando se abra «Crear» o el chat
     void MODELOS.opencode
+    if (this.ofrecidas().includes('codex')) void MODELOS.codex
+  }
+  /** Las IA que se pueden elegir: instaladas y no apagadas en Ajustes. */
+  private ofrecidas(): AgentName[] {
+    const { apagadas } = this.ajustes()
+    const hay = detectAgents()
+    return ORDEN.filter((a) => hay.includes(a) && !apagadas.includes(a))
+  }
+  private exige(a: AgentName) {
+    if (!this.ofrecidas().includes(a)) throw new Aviso(tr(detectAgents().includes(a) ? 'taller.aviso.apagada' : 'taller.aviso.no_instalado', { agente: AGENT_LABEL[a] }))
   }
 
   opciones() {
-    const apagadas = this.ajustes().apagadas
-    const agentes = detectAgents().filter((a) => MODELOS[a] && !apagadas.includes(a))
     return {
       tipos: Object.entries(QUE_HACER).map(([id, t]) => ({ id, titulo: t.titulo, ejemplo: t.ejemplo, funciones: FUNCIONES()[id]?.funciones.map(([n]) => n) ?? [], grandes: FUNCIONES()[id]?.apps.map(([n]) => n) ?? [] })),
       estilos: Object.entries(ESTILOS).map(([id, e]) => ({ id, titulo: e.titulo })),
       // primero lo gratis: es lo que queda elegido si la persona solo aprieta «Crear»
-      constructores: (['opencode', 'claude'] as const).filter((a) => agentes.includes(a)).flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, programa: AGENT_LABEL[a], modelo: m.id, titulo: m.titulo }))),
+      constructores: this.ofrecidas().flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, programa: AGENT_LABEL[a], modelo: m.id, titulo: m.titulo }))),
       pasos: PASOS,
       carpeta: this.raiz,
       // sin aislar no se lanza: la página lo dice antes de que la persona responda todo
@@ -391,7 +419,7 @@ export class Taller {
     const agente = x.agente as AgentName
     const modelo = String(x.modelo)
     if (!Object.hasOwn(MODELOS, agente) || !MODELOS[agente]!.some((m) => m.id === modelo)) throw new Aviso(tr('taller.validar.elige_quien'))
-    if (!detectAgents().includes(agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[agente] }))
+    this.exige(agente)
     this.leer(id)
     this.guardar(id, { agente, modelo })
   }
@@ -444,7 +472,7 @@ export class Taller {
       etapas: etapasDe(p),
       avance: andando ? avanceDe(p, this.historia(this.lista()), etapasDe(p).map((e) => e.paso)) : null,
       cobro: cobroDe(p.agente, p.modelo),
-      avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
+      avisoGasto: p.pausa === 'gasto' ? preguntaTope({ costo: p.costo, faltan, perdidas: p.detalles.length }) : andando && p.agente !== 'codex' ? avisoDurante({ costo: p.costo, esperado: p.esperado, faltan, haciendo: p.ahora ? `${p.ahora}.` : '' }) : p.costo > 0 ? resumen(p.gasto, !!p.base) : '',
       conserva: p.base ? this.queConserva(id) : null,
       ...(p.pausa === 'copia' && p.diagnostico ? this.presupuesto(p.diagnostico) : {}),
       charla: this.charla(id),
@@ -461,8 +489,9 @@ export class Taller {
   /** El diagnóstico de la copia en simple, y su presupuesto con cada modelo que se puede elegir. */
   private presupuesto(d: Diagnostico) {
     const hechos = arreglos(this.raiz)
-    const modelos = Object.values(MODELOS).flatMap((xs) => xs!.map((m) => m.id))
-    return { enSimple: enSimple(d), presupuestos: Object.fromEntries(modelos.map((m) => [m, presupuestar(d, m, hechos, cobroDe(m.includes('/') ? 'opencode' : 'claude', m) === 'gratis')])) }
+    const ias = ORDEN.filter((a) => a !== 'codex' || this.ofrecidas().includes(a))
+    // Codex informa lo que usó, no dinero: se dice de dónde se descuenta y cuánto tardaría
+    return { enSimple: enSimple(d), presupuestos: Object.fromEntries(ias.flatMap((a) => MODELOS[a]!.map((m) => [m.id, presupuestar(d, m.id, hechos, cobroDe(a, m.id) === 'gratis', a === 'codex' ? QUE_ES_EL_COBRO.cuenta : '')]))) }
   }
 
   // ---- lo que muestran las pantallas de «Mi app» y de «Puzel»
@@ -816,7 +845,8 @@ export class Taller {
   private sesion(a: AgentName): boolean | null {
     const x = this.sesiones.get(a) ?? { v: null, cuando: 0, pidiendo: false }
     this.sesiones.set(a, x)
-    if (!x.pidiendo && Date.now() - x.cuando > 60_000) {
+    // si todavía no entraba (o no se sabe), se vuelve a mirar pronto: quizás está entrando ahora
+    if (!x.pidiendo && Date.now() - x.cuando > (x.v ? 60_000 : 5000)) {
       x.pidiendo = true
       void sesionDe(a).then((v) => Object.assign(x, { v, cuando: Date.now(), pidiendo: false }), () => Object.assign(x, { pidiendo: false, cuando: Date.now() }))
     }
@@ -828,7 +858,7 @@ export class Taller {
     const inst = detectAgents()
     const d = loadInfraData()
     return {
-      asistentes: await Promise.all((['opencode', 'claude', 'codex'] as AgentName[]).map(async (a) => ({ id: a, nombre: AGENT_LABEL[a], instalado: inst.includes(a), sesion: inst.includes(a) ? this.sesion(a) : null, enPuzel: !this.ajustes().apagadas.includes(a) }))),
+      asistentes: await Promise.all(ORDEN.map(async (a) => ({ id: a, nombre: AGENT_LABEL[a], instalado: inst.includes(a), sesion: inst.includes(a) ? this.sesion(a) : null, enPuzel: !this.ajustes().apagadas.includes(a) }))),
       servicios: Object.entries(d.mcp).map(([id, m]) => ({ id, nombre: m.nombre.replace(/\s*\(.*\)$/, ''), url: m.fuente ?? m.url ?? '' })),
     }
   }
@@ -917,7 +947,7 @@ export class Taller {
     if (!/^[\w.-]{1,100}\/[\w.-]{1,100}$/.test(repo) || repo.includes('..')) throw new Aviso(tr('taller.aviso.elige_app_lista'))
     const n = validar({ ...datos, tipo: 'tienda' })
     if (!sePuedeAislar()) throw new Aviso(noAisla())
-    if (!detectAgents().includes(n.agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[n.agente] }))
+    this.exige(n.agente)
     const p = this.nueva(n, 'otra')
     this.guardar(p.id, { origen: { repo, pista: limpio(datos.pista, 200), idioma: datos.idioma === 'es' ? 'es' : 'suyo' } })
     this.copiarBase(p.id)
@@ -1076,7 +1106,7 @@ export class Taller {
     if (datos.base) return this.partir(datos)
     const n = validar(datos)
     if (!sePuedeAislar()) throw new Aviso(noAisla())
-    if (!detectAgents().includes(n.agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[n.agente] }))
+    this.exige(n.agente)
     const p = this.nueva(n, n.tipo)
     const pedido = armarPedido(n)
     updateEstado(join(this.raiz, p.id), (e) => void (e.pedidos = [pedido]))
@@ -1177,10 +1207,9 @@ export class Taller {
     if (!existsSync(this.ficha(a.id))) {
       olvidarApp(this.raiz, a.id)
       const gratis = MODELOS.opencode!.filter((m) => m.id.endsWith('-free'))
-      const hay = detectAgents()
-      const agente: AgentName = hay.includes('claude') && !hay.includes('opencode') ? 'claude' : 'opencode'
+      const agente = this.ofrecidas()[0] ?? 'opencode'
       this.escribir(a.id, {
-        id: a.id, agente, modelo: agente === 'claude' ? MODELOS.claude![0]!.id : gratis[0]!.id, nombre: a.nombre, tipo: 'otra', creado: a.creado,
+        id: a.id, agente, modelo: agente === 'opencode' ? gratis[0]!.id : MODELOS[agente]![0]!.id, nombre: a.nombre, tipo: 'otra', creado: a.creado,
         fase: 'lista', paso: 0, ahora: '', error: '', reglas: null, costo: 0, tokens: 0, cambios: [], hecha: true, aMedias: '', lento: false, abierta: true, gasto: { ...GASTO_CERO }, esperado: null, tope: this.ajustes().tope, detalles: [], vueltas: 0,
       } as Proyecto)
       // cómo estaba al abrirla, para poder volver; en una carpeta grande tarda, así que no se espera
@@ -1265,8 +1294,10 @@ export class Taller {
     if (g.modo !== 'arreglar') throw new Aviso(tr('taller.aviso.primero_avisa_arregla'))
     if (this.leer(id).abierta) throw new Aviso(tr('taller.aviso.carpeta_tuya_no_arreglo'))
     const p = this.leer(id)
-    const hay = detectAgents()
-    const disponibles = (['opencode', 'claude'] as const).filter((a) => hay.includes(a) && !this.ajustes().apagadas.includes(a)).flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, modelo: m.id })))
+    const todas = this.ofrecidas().flatMap((a) => MODELOS[a]!.map((m) => ({ agente: a, modelo: m.id })))
+    // aquí la IA la elige Puzel: Codex, solo si no hay otra distinta de la que hizo la app
+    const sinCodex = todas.filter((m) => m.agente !== 'codex')
+    const disponibles = sinCodex.some((m) => m.modelo !== p.modelo) ? sinCodex : todas
     const r = await L.arreglarLimpio({ agente: p.agente, modelo: p.modelo }, disponibles, {
       revisar,
       probarReglas: async () => (p.abierta ? [] : (await comprobar(this.dir(id))).resultados.map((y) => ({ n: y.regla, estado: y.estado }))),
@@ -1462,7 +1493,7 @@ export class Taller {
       quitar(this.raiz, id)
       olvidarApp(this.raiz, id)
       const guarda = join(this.raiz, '.puzel')
-      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+      for (const f of [join(guarda, 'versiones', id), this.archivoCharla(id), ...AGENTS.map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
       return this.lista()
     }
     if (this.prueba(id)) await this.dejarPrueba(id)
@@ -1473,7 +1504,7 @@ export class Taller {
     await rm(join(this.raiz, id), { recursive: true, force: true })
     // sus reglas propias se van con ella; las de su tipo y las de siempre quedan
     olvidarApp(this.raiz, id)
-    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...['claude', 'opencode'].map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
+    for (const f of [this.aparte(id), join(guarda, 'versiones', id), this.archivoCharla(id), ...AGENTS.map((a) => join(guarda, 'conversaciones', `${id}-${a}`)), this.ficha(id)]) await rm(f, { recursive: true, force: true })
     return this.lista()
   }
   /** Hace algo con la app quieta: mientras dura, nadie la cambia (Mis reglas la compila y la prueba). */
@@ -1490,8 +1521,8 @@ export class Taller {
   iaPara(id: string): { agente: AgentName; modelo: string } {
     const { agente, modelo, costo, tope } = this.leer(id)
     if (!sePuedeAislar()) throw new Aviso(noAisla())
-    if (!detectAgents().includes(agente) || this.ajustes().apagadas.includes(agente)) throw new Aviso(tr('taller.aviso.no_instalado', { agente: AGENT_LABEL[agente] }))
-    if (costo >= tope && cobroDe(agente, modelo) !== 'gratis') throw new Aviso(tr('mis-reglas.proponer.tope'))
+    this.exige(agente)
+    if (costo >= tope && pagaPorUso(agente, modelo)) throw new Aviso(tr('mis-reglas.proponer.tope'))
     return { agente, modelo }
   }
   /** Suma uso de la IA fuera de un cambio. false: se pasó del tope. */
@@ -1499,7 +1530,7 @@ export class Taller {
     try {
       const p = this.leer(id)
       const q = this.guardar(id, { costo: p.costo + usd, tokens: p.tokens + tokens, gasto: { ...p.gasto, reglas: p.gasto.reglas + usd } })
-      return q.costo < q.tope || cobroDe(q.agente, q.modelo) === 'gratis'
+      return q.costo < q.tope || !pagaPorUso(q.agente, q.modelo)
     } catch {
       return false // se borró la app
     }
@@ -1542,36 +1573,46 @@ export class Taller {
     if (this.leer(id).abierta) throw new Aviso(tr('taller.aviso.carpeta_tuya_pide_ia'))
     // todo lo que se le pide a la IA sobre una app pasa por aquí: crear, cambiar, continuar, arreglar, conectar, traducir y limpiar
     pedido = this.conReglas(id, pedido)
-    for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
-    prepareProject(d, agente, this.mcp)
+    for (const f of ['opencode.json', 'opencode.jsonc', '.opencode', '.mcp.json', '.claude', '.codex', 'CLAUDE.md', 'AGENTS.md']) rmSync(safeTarget(d, f), { recursive: true, force: true })
+    // a Codex sus instrucciones y las herramientas de Puzel le llegan con el pedido, sin dejar archivos en la app
+    if (agente !== 'codex') prepareProject(d, agente, this.mcp)
     this.guardar(id, { fase: 'trabajando', error: '', falla: '', lento: false, etapa, ...(etapa === 'textos' ? { paso: 1, ahora: tr('taller.ahora.traduzco_textos') } : etapa === 'conectar' ? { paso: 2, ahora: tr('taller.ahora.conecto_datos') } : {}) })
     let yaProbo = false
     let dijo = ''
     if (etapa === 'cambiar') sinEnlaces(d)
     const compilado = etapa === 'cambiar' ? marca(d) : ''
     const args =
-      agente === 'claude'
+      agente === 'codex'
+        ? [UNA_VEZ]
+        : agente === 'claude'
         ? ['-p', pedido, '--agent', 'puzel', '--model', modelo, '--output-format', 'stream-json', '--verbose', '--permission-mode', 'acceptEdits', '--mcp-config', join(d, '.mcp.json'), '--strict-mcp-config', '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__puzel']
         : ['run', pedido, '--format', 'json', '--model', modelo, '--auto', '--agent', 'puzel', '--dir', d, '--print-logs', '--log-level', 'ERROR']
     let e: Encerrado
+    let entrega = ''
+    const sigueEnPie = () => (JSON.parse(readFileSync(this.ficha(id), 'utf8')) as Proyecto).fase === 'trabajando'
     this.ocupados.add(id)
     try {
+      // primero la sesión: si falta no se arma nada, y si se renovó, el encierro ya conoce el pase nuevo para ocultarlo
+      if (agente === 'codex') entrega = `${JSON.stringify({ entrada: await entradaCodex(), modelo, pedido, instrucciones: AGENT_INSTRUCTIONS, mcp: mcpCodex(this.mcp) })}\n`
       e = process.env.PUZEL_SIN_ENCIERRO ? sinEncerrar(agente, args, entornoAgente()) : await encerrarAgente(d, agente, modelo, args)
     } catch (x) {
+      if (!sigueEnPie()) return
       return void this.guardar(id, { fase: 'fallo', ahora: '', error: x instanceof Error ? x.message : String(x) })
     } finally {
       this.ocupados.delete(id)
     }
     // la persona la detuvo mientras se preparaba el encierro
-    if ((JSON.parse(readFileSync(this.ficha(id), 'utf8')) as Proyecto).fase !== 'trabajando') return e.limpiar()
+    if (!sigueEnPie()) return e.limpiar()
     // con sus propios procesos: un «pkill node» del agente no cierra el Studio, y al detenerlo se cierra todo lo suyo
     const h = spawn(e.cmd, e.args, {
       cwd: d,
       detached: true,
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: [entrega ? 'pipe' : 'ignore', 'pipe', 'pipe'],
       env: { ...e.env, PWD: d, PUZEL_ROOT: d, OPENCODE_CONFIG_CONTENT: JSON.stringify({ permission: { external_directory: 'deny' } }) },
     })
     this.trabajos.set(id, h)
+    h.stdin?.on('error', () => {}) // se cerró antes de leer: lo cuenta su salida
+    h.stdin?.end(entrega)
     let cola = ''
     let error = ''
     // la referencia de ese error y lo que el asistente escribió en sus registros: ahí va la causa
@@ -1602,9 +1643,9 @@ export class Taller {
       }
     }
     h.stdout!.on('data', lineas((l) => {
-      const t = traducir(l)
+      const t = traducir(l, d)
       if (t.error) ref = t.ref ?? ''
-      if (t.error) error = limiteAgotado(t.error) ? avisoLimite(agente, modelo) : t.error
+      if (t.error) error = t.agotado || limiteAgotado(t.error) ? avisoLimite(agente, modelo) : t.error
       else if (t.tokens) error = ref = registro = '' // siguió trabajando después del tropiezo: ya no explica nada
       quieto = 0
       const p = this.leer(id)
@@ -1617,7 +1658,7 @@ export class Taller {
       const costo = p.costo + mas
       this.guardar(id, { lento: false, paso: Math.max(p.paso, paso ?? 0), ahora: etapa === 'textos' ? p.ahora : (t.ahora ?? p.ahora), reglas: t.reglas ?? p.reglas, costo, gasto: { ...p.gasto, [en]: p.gasto[en] + mas }, tokens: p.tokens + (t.tokens ?? 0) })
       // gratis no se paga: ahí el límite lo pone el propio servicio
-      if (mas && costo > p.tope && cobroDe(agente, modelo) !== 'gratis') {
+      if (mas && costo > p.tope && pagaPorUso(agente, modelo)) {
         this.guardar(id, { pausa: 'gasto' })
         cortar(' ')
       }
@@ -1959,9 +2000,16 @@ const SIN_SERVIDOR = (): [string, string, number?][] => [
 let funciones: Record<string, { apps: [string, string][]; funciones: [string, string][] }> | undefined
 const FUNCIONES = () => (funciones ??= JSON.parse(readFileSync(join(import.meta.dirname, '..', '..', '..', 'data', 'reglas', 'referencias.json'), 'utf8')) as NonNullable<typeof funciones>)
 
+/**
+ * El servidor MCP de Puzel para Codex. Codex le pasa a un MCP muy pocas variables: sin las de la red y las de npm no
+ * podría instalar ni abrir el navegador de pruebas. Con espera larga (probar una app tarda) y sin preguntar: nadie mira.
+ */
+export const mcpCodex = ([command, ...args]: string[]) =>
+  command ? { puzel: { command, args, startup_timeout_sec: 60, tool_timeout_sec: 600, default_tools_approval_mode: 'approve', env_vars: ['PUZEL_ROOT', 'PUZEL_CASA_REAL', 'PLAYWRIGHT_BROWSERS_PATH', 'npm_config_cache', 'npm_config_update_notifier', 'HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy', 'NO_PROXY', 'no_proxy', 'NODE_USE_ENV_PROXY'] } } : undefined
+
 /** Lo que el agente necesita para partir con la cuenta de la persona, y nada más: otras claves de su terminal no pasan. */
 export const entornoAgente = (env: NodeJS.ProcessEnv = process.env): Record<string, string> =>
-  Object.fromEntries(Object.entries(env).filter((x): x is [string, string] => x[1] !== undefined && /^(PATH|HOME|USER|LOGNAME|SHELL|LANG|LC_\w+|TZ|TERM|TMPDIR|XDG_\w+|NVM_DIR|npm_config_cache|https?_proxy|no_proxy|HTTPS?_PROXY|NO_PROXY|OPENCODE_\w+|ANTHROPIC_\w+|CLAUDE_CONFIG_DIR|CLAUDE_CODE_OAUTH_TOKEN)$/.test(x[0])))
+  Object.fromEntries(Object.entries(env).filter((x): x is [string, string] => x[1] !== undefined && /^(PATH|HOME|USER|LOGNAME|SHELL|LANG|LC_\w+|TZ|TERM|TMPDIR|XDG_\w+|NVM_DIR|npm_config_cache|https?_proxy|no_proxy|HTTPS?_PROXY|NO_PROXY|CODEX_HOME|OPENCODE_\w+|ANTHROPIC_\w+|CLAUDE_CONFIG_DIR|CLAUDE_CODE_OAUTH_TOKEN)$/.test(x[0])))
 
 /**
  * Huella de toda la carpeta de la app, también de lo que no entra en las versiones (lo compilado, los paquetes, las
@@ -2055,7 +2103,7 @@ async function cuerpo(req: IncomingMessage, tope = 50_000): Promise<Record<strin
   return j
 }
 /** ¿Entró a su cuenta? Se pregunta al propio programa; las claves no se leen ni se muestran. null: no se sabe. */
-function sesionDe(a: AgentName): Promise<boolean | null> {
+export function sesionDe(a: AgentName): Promise<boolean | null> {
   return new Promise((ok) => {
     const [c, args] = a === 'claude' ? ['claude', ['auth', 'status', '--json']] : a === 'opencode' ? ['opencode', ['auth', 'list']] : ['codex', ['login', 'status']]
     // desde una carpeta vacía: el programa no tiene por qué escribir en la de Puzel ni en otra
@@ -2070,8 +2118,9 @@ function sesionDe(a: AgentName): Promise<boolean | null> {
         }
       }
       if (a === 'opencode') return ok(/[1-9]\d* credentials?/.test(t.replace(/\x1b\[[0-9;]*m/g, '')) ? true : /0 credentials/.test(t) ? false : null)
-      // Codex lo dice por la salida de errores
-      ok(/\bnot logged in\b/i.test(`${t}${alLado}`) ? false : e ? false : /logged in/i.test(`${t}${alLado}`))
+      // Codex lo dice por la salida de errores; si falló por otra cosa, no se sabe
+      const dijo = `${t}${alLado}`
+      ok(/\bnot logged in\b/i.test(dijo) ? false : !e && /\blogged in\b/i.test(dijo) ? true : null)
     })
   })
 }

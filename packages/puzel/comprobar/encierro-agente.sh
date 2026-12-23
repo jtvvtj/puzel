@@ -19,12 +19,14 @@ tapa
 pon() { if [[ -d $1 ]]; then mkdir -p "$2"; else mkdir -p "$(dirname "$2")"; [[ -e $2 ]] || : > "$2"; fi; mount --bind "$1" "$2"; }
 for i in "${!prestado[@]}"; do pon "/media/$i" "${prestado[i]}"; mount -o remount,bind,ro "${prestado[i]}"; done
 pon /media/app "$app"
+# quien solo viene a mirar no puede escribir en ella, ni con un comando
+if [[ -n ${PUZEL_SOLO_LEER:-} ]]; then mount -o remount,bind,ro "$app"; fi
 # los hallazgos de Ciberseguridad los escribe Puzel: quien arregla la app no puede borrarlos ni cambiarlos
 if [[ -d $app/.puzel/ataques && ! -L $app/.puzel && ! -L $app/.puzel/ataques ]]; then mount --bind "$app/.puzel/ataques" "$app/.puzel/ataques"; mount -o remount,bind,ro "$app/.puzel/ataques"; fi
 pon /media/casa /tmp/casa; pon /media/cache /tmp/npm; pon /media/red /tmp/red; mount -o remount,bind,ro /tmp/red
 # las conversaciones de la terminal: la carpeta personal es nueva, así que el camino hasta aquí es de fiar
 if [[ -n ${PUZEL_CONSERVA:-} ]]; then pon /media/conserva "/tmp/casa/$PUZEL_CONSERVA_EN"; fi
-unset PUZEL_CONSERVA PUZEL_CONSERVA_EN
+unset PUZEL_CONSERVA PUZEL_CONSERVA_EN PUZEL_SOLO_LEER
 umount -l /media; mount -t tmpfs tmpfs /media
 cd "$app"
 # se sueltan los permisos del espacio de nombres: no puede desmontar lo anterior

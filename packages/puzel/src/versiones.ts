@@ -137,7 +137,7 @@ const ultimoPunto = (raiz: string, id: string) => {
  * atrás no los deshace: si una IA dejó ahí un gancho o un servidor nuevo, sigue ahí. Por eso cada punto anota su huella y
  * «Volver a este momento» dice qué cambió desde entonces, sin borrar nada solo.
  */
-const CONFIG_IA = ['.claude', '.opencode', '.mcp.json', 'opencode.json']
+const CONFIG_IA = ['.claude', '.codex', '.opencode', '.mcp.json', 'opencode.json']
 export interface CambioConfigIA { ruta: string; como: 'nuevo' | 'cambiado' | 'borrado' }
 export function huellasConfigIA(dir: string): Record<string, string> {
   const out: Record<string, string> = {}

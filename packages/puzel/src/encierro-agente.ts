@@ -115,7 +115,7 @@ export interface Encerrado {
   /** borra la carpeta personal prestada (con la clave) */
   limpiar: () => void
 }
-export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
+export async function encerrarAgente(dir: string, agente: AgentName, modelo: string, args: string[], o: { terminal?: boolean; /** la carpeta, sin poder escribir en ella */ soloLeer?: boolean; elegido?: string; archivos?: Record<string, string>; conserva?: { de: string; en: string }; enRed?: (carpeta: string) => Promise<() => void>; solo?: string[]; alCortar?: (servidor: string) => void } = {}): Promise<Encerrado> {
   if (!puedeEncerrar()) throw new Error(noAisla())
   // la sesión de Codex no va en archivos ni variables: se le entrega por su entrada (codex.ts)
   const codex = agente === 'codex' ? programaCodex() : null
@@ -165,6 +165,7 @@ export async function encerrarAgente(dir: string, agente: AgentName, modelo: str
       PATH: `${join(nodo, 'bin')}:${codex && codex.carpeta !== codex.exe ? `${join(codex.carpeta, 'codex-path')}:` : ''}/usr/local/bin:/usr/bin:/bin`,
       HOME: '/tmp/casa',
       PUZEL_CASA_REAL: homedir(),
+      ...(o.soloLeer ? { PUZEL_SOLO_LEER: '1' } : {}),
       ...(o.conserva ? { PUZEL_CONSERVA: o.conserva.de, PUZEL_CONSERVA_EN: o.conserva.en } : {}),
       ...(o.terminal ? { TERM: 'xterm-256color', COLORTERM: 'truecolor', TERM_PROGRAM: 'Puzel', LANG: process.env.LANG ?? 'C.UTF-8' } : { TERM: 'dumb' }),
       npm_config_cache: '/tmp/npm',
