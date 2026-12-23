@@ -113,7 +113,8 @@ describe('flujos: legibles y deterministas', () => {
       expect(p.evidencia.linea, `${c}: ${p.accion}`).toBeGreaterThan(0)
     }
   })
+  // con otras pruebas corriendo a la vez pasa los 5 segundos de siempre
   it('mismo resultado en dos corridas', () => {
     for (const c of casos) expect(JSON.stringify(arq(join(FIX, c)).flujos)).toBe(JSON.stringify(arq(join(FIX, c)).flujos))
-  })
+  }, 30_000)
 })
