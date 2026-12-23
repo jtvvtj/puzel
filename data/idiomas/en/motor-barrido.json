@@ -127,6 +127,7 @@
   "motor-barrido.modelo.cuenta": "{nombre}, with your Claude account",
   "motor-barrido.modelo.gratis": "{nombre}, free",
   "motor-barrido.modelo.plan": "{nombre}, with your OpenCode Go plan",
+  "motor-barrido.modelo.cuenta_chatgpt": "{nombre}, with your ChatGPT account",
   "motor-barrido.paquete.no_instala": "The built package couldn't be installed in a clean project.",
   "motor-barrido.paquete.no_instala_py": "The built package couldn't be installed in a clean environment (is there internet?).",
   "motor-barrido.paquete.no_instala_red": "The built package couldn't be installed in a clean project (is there internet?).",
