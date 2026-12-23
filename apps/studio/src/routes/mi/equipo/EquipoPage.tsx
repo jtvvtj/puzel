@@ -171,7 +171,7 @@ function PorAprobar({ e, mal, ocupado, hacer }: Partes & { e: Equipo }) {
             <CabezaSe titulo={t('pantalla-equipo.aprobar.como')} />
             <ul className="list-disc space-y-1.5 pl-5">
               <li>{t(`pantalla-equipo.aprobar.como_1.${e.forma}`, { a: e.a.nombre, b: e.b.nombre })}</li>
-              <li>{t(e.opciones.delicadasConB ? 'pantalla-equipo.aprobar.como_2_b' : 'pantalla-equipo.aprobar.como_2', { a: e.a.nombre, b: e.b.nombre })}</li>
+              <li>{t(e.opciones.delicadasConB ? `pantalla-equipo.aprobar.como_2_b.${e.forma}` : 'pantalla-equipo.aprobar.como_2', { a: e.a.nombre, b: e.b.nombre })}</li>
               <li>{t('pantalla-equipo.aprobar.como_3', { tope: dinero(e.opciones.tope, locale()) })}</li>
             </ul>
           </section>

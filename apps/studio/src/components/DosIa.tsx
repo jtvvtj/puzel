@@ -19,7 +19,9 @@ export function useDosIa(op: Pick<Opciones, 'constructores' | 'tope'> | null, a:
   const [elegida, ponerB] = useState('')
   const [forma, ponerForma] = useState<Forma>('rotacion')
   const [tope, ponerTope] = useState<number | null>(null)
-  const [esperaDelicado, ponerEspera] = useState(true)
+  const [espera, ponerEspera] = useState<boolean | null>(null)
+  // si se turnan, la otra trabaja sin que nadie mire hasta que vuelva la principal; si una piensa, lo revisa apenas termina
+  const esperaDelicado = espera ?? forma === 'rotacion'
   const [retomarSola, ponerRetomar] = useState(true)
   const quienes = op?.constructores ?? []
   const principal = quienes.find((q) => q.modelo === a)
@@ -91,7 +93,7 @@ export function CamposDosIa({ d }: { d: DosIaElegido }) {
         <Selector id={`${id}-tope`} tamano="grande" estilo="campo" className="w-full" valor={String(d.tope)} onCambio={(x) => d.ponerTope(Number(x))} opciones={topes(d.elDeSiempre).map((n) => ({ valor: String(n), texto: t('pantalla-equipo.elegir.usd', { n: plata.format(n) }) }))} buscador={false} />
         <p className="mt-1.5 text-sm text-muted-foreground">{t('pantalla-equipo.elegir.tope_d')}</p>
       </div>
-      <Marca id={`${id}-delicado`} si={d.esperaDelicado} alCambiar={d.ponerEspera} titulo={t(`pantalla-equipo.elegir.delicado.${d.forma}`)} detalle={t('pantalla-equipo.elegir.delicado_d')} />
+      <Marca id={`${id}-delicado`} si={d.esperaDelicado} alCambiar={d.ponerEspera} titulo={t(`pantalla-equipo.elegir.delicado.${d.forma}`)} detalle={t(`pantalla-equipo.elegir.delicado_d.${d.forma}`)} />
       <Marca id={`${id}-sola`} si={d.retomarSola} alCambiar={d.ponerRetomar} titulo={t('pantalla-equipo.elegir.sola')} detalle={t('pantalla-equipo.elegir.sola_d')} />
     </div>
   )

@@ -559,7 +559,7 @@ it('una piensa y la otra escribe: el error vuelve a la que escribe, revisan de a
   })
   const listo = di('opencode', 'listo')
   x.b({ hacer: { 1: `if grep -q "error TS2304" pedido.log; then ${arma}; else ${rompe}; fi; ${escribe('src/uno.txt')}; ${listo}`, 2: `${escribe('src/dos.txt')}; ${listo}` } })
-  await empezar(x, { forma: 'orquestacion' })
+  await empezar(x, { forma: 'orquestacion', delicadasConB: false })
   const e = await x.hasta(quieto)
   expect([e.estado, e.forma, estados(e)]).toEqual(['terminada', 'orquestacion', ['aprobada', 'aprobada', 'aprobada']])
   // el grupo no valió, y después cada una se revisó sola
@@ -612,4 +612,16 @@ it('una tarea corregida después de otras y devuelta: se saca solo lo suyo, lo d
   expect([e.estado, estados(e)]).toEqual(['terminada', ['aprobada', 'aprobada', 'aprobada']])
   expect(e.tareas[0].intentos.map((i: any) => `${i.quien} ${i.que}`)).toEqual(['b hacer', 'a revisar', 'b corregir', 'a revisar', 'b hacer', 'a revisar'])
   expect(['uno', 'corregido', 'dos', 'tres', 'rehecha'].map((n) => x.hay(`src/${n}.txt`))).toEqual([false, false, true, true, true])
+}), 60_000)
+
+it('una piensa y la otra escribe: lo delicado también lo escribe la otra, y se revisa solo, apenas termina', () => conDos('orquesta-delicada', async (x) => {
+  x.a({ plan: [tarea('uno', { delicada: true }), tarea('dos')] })
+  const hacer = (n: string) => `${escribe(`src/${n}.txt`)}; ${di('opencode', 'listo')}`
+  x.b({ hacer: { 1: hacer('uno'), 2: hacer('dos') } })
+  await empezar(x, { forma: 'orquestacion' })
+  const e = await x.hasta(quieto)
+  expect([e.estado, e.opciones.delicadasConB, estados(e)]).toEqual(['terminada', true, ['aprobada', 'aprobada']])
+  expect(e.tareas.map((t: any) => t.intentos.map((i: any) => `${i.quien} ${i.que} ${i.grupo?.length ?? 1}`))).toEqual([['b hacer 1', 'a revisar 1'], ['b hacer 1', 'a revisar 1']])
+  // la delicada se revisó antes de que partiera la siguiente
+  expect(e.tareas[0].intentos[1].empezo).toBeLessThanOrEqual(e.tareas[1].intentos[0].empezo)
 }), 60_000)

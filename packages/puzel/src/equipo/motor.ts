@@ -123,7 +123,7 @@ export class MotorEquipo {
     if (this.m.mismoCupo(a, b)) throw new NoSePuede(tr('equipo.aviso.misma_cuenta'))
     const tope = x.tope === undefined ? this.m.topeNormal() : Number(x.tope)
     if (!(tope >= 0.2 && tope <= 100)) throw new NoSePuede(tr('equipo.aviso.tope'))
-    return { forma: forma as Cuaderno['forma'], a, b, opciones: { tope, delicadasConB: x.delicadasConB === true, retomarSola: x.retomarSola === true } }
+    return { forma: forma as Cuaderno['forma'], a, b, opciones: { tope, delicadasConB: typeof x.delicadasConB === 'boolean' ? x.delicadasConB : forma === 'orquestacion', retomarSola: x.retomarSola === true } }
   }
   /** `seguir: true`: en vez de un pedido nuevo, lo que quedó a medias. */
   async empezar(id: string, x: Record<string, unknown>) {

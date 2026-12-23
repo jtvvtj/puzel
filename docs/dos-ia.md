@@ -23,7 +23,7 @@ En la página ves quién trabaja, qué hizo cada una, qué falta revisar, cuánt
 2. La otra hace una tarea a la vez. Puzel compila la app y la prueba, sin gastar el cupo de nadie.
 3. Si algo falla, vuelve a la que escribe con el error exacto. Si tampoco le sale la segunda vez, la hace la principal.
 4. La principal revisa hasta cuatro tareas juntas, para gastar menos. Lo que manda a corregir lo corrige primero la otra.
-5. Lo delicado lo hace la principal. Si dejas que lo haga la otra, se revisa siempre, de a una.
+5. Lo delicado también lo escribe la otra, y la principal lo revisa siempre, de a una, apenas termina. Si prefieres que lo escriba la principal, márcalo al elegirlas; en una app con cuentas y pagos eso es casi todo el trabajo, y se ahorra poco.
 
 Si a la principal se le acaba el cupo, la otra sigue con lo planificado y queda sin revisar hasta que vuelva. Si se le acaba a la que escribe, mientras tanto escribe la principal, y la página lo dice.
 
