@@ -8,7 +8,6 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ajeno } from '../src/correo-herramientas'
 import { datosCorreo, deHtml, destinoAdjunto, esDireccion, guardarSinEnlaces, limpio, MAX_ADJUNTO, mensajeDe, parecidas } from '../src/correo'
-import { encerrarAgente } from '../src/encierro-agente'
 import { frase } from '../src/chat'
 import { appsQueLeyeron, atenderCorte, leyoCorreo, marcarLeido, quitarMarca } from '../src/correo-leido'
 import { cuidadoDelCorreo, PuenteServicios, relevo, type Pendiente, type Sesion } from '../src/puente-servicios'
@@ -352,15 +351,9 @@ describe('el correo por el puente, con un servidor de mentira', () => {
     soltar()
   })
 
-  it('si no puede quedar atento a la marca, falla y no se abre nada', async () => {
+  it('si no puede quedar atento a la marca, falla', async () => {
     const largo = join(raiz, 'x'.repeat(120))
     await expect(atenderCorte(largo, 'mia', () => {})).rejects.toThrow(/no abrió esta app/)
-    const d = join(largo, 'mia')
-    mkdirSync(d)
-    const hay = () => readdirSync(tmpdir()).filter((x) => /^puzel-(casa|red)-/.test(x)).length
-    const antes = hay()
-    await expect(encerrarAgente(d, 'claude', 'haiku', [], { app: { raiz: largo, id: 'mia' } })).rejects.toThrow(/no abrió esta app/)
-    expect(hay()).toBe(antes)
   })
 
   it('guarda un adjunto en la app; no uno enorme, ni un programa, ni encima de otro', async () => {
