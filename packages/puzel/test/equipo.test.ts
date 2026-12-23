@@ -1,0 +1,310 @@
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterAll, expect, it } from 'vitest'
+import type { Cupo } from '../src/equipo/cupo'
+import { MotorEquipo } from '../src/equipo/motor'
+import { servirTaller, Taller } from '../src/taller'
+import { versiones } from '../src/versiones'
+
+// dos IA de mentira: «claude» es la principal y «opencode» la de repuesto. Nada de esto gasta ni sale a internet
+const base = { nombre: 'Café', descripcion: 'Vendo café', estilo: 'alegre', funciones: [], agente: 'opencode', modelo: 'opencode/muse-ember-1.1-free', tipo: 'pagina' }
+const DOS = { a: { agente: 'claude', modelo: 'opus' }, b: { agente: 'opencode', modelo: base.modelo } }
+const tmp = mkdtempSync(join(tmpdir(), 'puzel-equipo-'))
+const antes = { PATH: process.env.PATH, CLAVE: process.env.ANTHROPIC_API_KEY }
+process.env.ANTHROPIC_API_KEY = 'clave-de-mentira'
+afterAll(() => {
+  process.env.PATH = antes.PATH
+  if (antes.CLAVE === undefined) delete process.env.ANTHROPIC_API_KEY
+  else process.env.ANTHROPIC_API_KEY = antes.CLAVE
+})
+
+const sh = (x: unknown) => `echo '${JSON.stringify(x).replaceAll("'", "'\\''")}'`
+type Quien = 'claude' | 'opencode'
+const di = (q: Quien, texto: string) => (q === 'claude' ? sh({ type: 'result', result: texto, total_cost_usd: 0.01 }) : `${sh({ type: 'text', part: { text: texto } })}; ${sh({ type: 'step_finish', part: { cost: 0, tokens: { input: 5 } } })}`)
+const corte = (q: Quien) => (q === 'claude' ? `${sh({ type: 'result', is_error: true, result: "You've hit your limit · resets 2:20pm", total_cost_usd: 0.01 })}; exit 1` : `echo 'level=ERROR small=false error.error="AI_APICallError: Free usage limit reached."' >&2; sleep 60`)
+const escribe = (f: string, que = 'hecho') => `mkdir -p "$(dirname ${f})"; echo '${que}' >> ${f}`
+const rompe = `echo '{"scripts":{"build":"echo \\"error TS2304: no existe\\" && exit 1"}}' > package.json`
+const arma = `echo '{"scripts":{"build":"mkdir -p dist"}}' > package.json`
+
+interface Guion { plan?: object[]; hacer?: Record<number, string>; revisar?: string; corregir?: string }
+/** Escribe el programa: qué hace según lo que se le pide. Lo que recibió queda en un .log de la app (no entra en las versiones). */
+function programa(bin: string, q: Quien, g: Guion) {
+  const casos = [
+    [`*"Divide este pedido"*`, di(q, JSON.stringify({ tareas: g.plan ?? [] }))],
+    [`*"Revisa el trabajo de otra IA"*`, g.revisar ?? di(q, '{"veredicto":"aprueba","porque":""}')],
+    [`*"Corrige solo eso"*`, g.corregir ?? 'exit 3'],
+    ...Object.entries(g.hacer ?? {}).map(([n, c]) => [`*"Haz SOLO la tarea ${n},"*`, c]),
+  ]
+  const f = join(bin, q)
+  writeFileSync(f, `#!/bin/sh\nP="$2"\nprintf '%s' "$P" > pedido.log 2>/dev/null\ncase "$P" in\n${casos.map(([p, c]) => `${p}) ${c} ;;`).join('\n')}\n*) ${arma}; ${di(q, 'listo')} ;;\nesac\n`)
+  chmodSync(f, 0o755)
+}
+const tarea = (titulo: string, x = {}) => ({ titulo, que: `Haz ${titulo}`, noTocar: [], comoSeSabe: 'se ve', delicada: false, necesita: [], ...x })
+
+interface Caso {
+  t: Taller
+  d: string
+  m: MotorEquipo
+  a: (g: Guion) => void
+  b: (g: Guion) => void
+  cupo: Partial<Record<Quien, Cupo>>
+  reloj: { t: number }
+  ver: () => any
+  hasta: (f: (e: any) => boolean) => Promise<any>
+  pedido: () => string
+  hay: (f: string) => boolean
+  otroPuzel: () => Taller
+}
+async function conDos(nombre: string, f: (x: Caso) => Promise<void>) {
+  const raiz = join(tmp, nombre)
+  const bin = join(raiz, 'bin')
+  mkdirSync(bin, { recursive: true })
+  programa(bin, 'opencode', {})
+  programa(bin, 'claude', {})
+  process.env.PATH = `${bin}:${antes.PATH}`
+  const cupo: Caso['cupo'] = {}
+  const reloj = { t: Date.now() }
+  const abiertos: Taller[] = []
+  const x = {} as Caso
+  const abrir = () => {
+    const t = new Taller(join(raiz, 'apps'), ['node', 'x', 'mcp'])
+    abiertos.push(t)
+    t.equipo = x.m = new MotorEquipo((t as any).manos(), async (q) => cupo[q as Quien] ?? { seguro: false }, { ahora: () => reloj.t, cada: 50, cupo: 100 })
+    return (x.t = t)
+  }
+  abrir()
+  const d = join(raiz, 'apps', 'cafe')
+  const espera = async (que: () => any) => {
+    for (const fin = Date.now() + 40_000; Date.now() < fin; ) {
+      const r = que()
+      if (r) return r
+      await new Promise((ok) => setTimeout(ok, 40))
+    }
+    throw new Error(`no llegó: ${JSON.stringify(x.m.ver('cafe'), null, 1).slice(0, 6000)}`)
+  }
+  Object.assign(x, {
+    d, cupo, reloj, otroPuzel: abrir,
+    a: (g: Guion) => programa(bin, 'claude', g),
+    b: (g: Guion) => programa(bin, 'opencode', g),
+    ver: () => (x.m.ver('cafe') as any).equipo,
+    hasta: (que: (e: any) => boolean) => espera(() => { const e = x.ver(); return e && que(e) ? e : null }),
+    pedido: () => readFileSync(join(d, 'pedido.log'), 'utf8'),
+    hay: (r: string) => existsSync(join(d, r)),
+  })
+  try {
+    x.t.crear(base)
+    await espera(() => x.t.ver('cafe').fase === 'lista')
+    await f(x)
+  } finally {
+    for (const t of abiertos) await t.cerrarTodo()
+  }
+}
+const quieto = (e: any) => !e.andando
+/** Empieza, planifica la principal y se aprueba la lista. */
+async function empezar(x: Caso, opciones = {}) {
+  await x.m.empezar('cafe', { ...DOS, pedido: 'Mejora la página', ...opciones })
+  const e = await x.hasta((y) => quieto(y))
+  expect(e.estado).toBe('por_aprobar')
+  x.m.aprobar('cafe', {})
+}
+const estados = (e: any) => e.tareas.map((t: any) => t.estado)
+
+it('corte a media tarea que compila: la otra termina lo empezado, la delicada espera, y la principal revisa al volver', () => conDos('corte', async (x) => {
+  const plan = [tarea('uno'), tarea('dos'), tarea('tres', { delicada: true })]
+  x.a({ plan, hacer: { 1: `${escribe('src/uno.txt', 'mitad')}; ${corte('claude')}` } })
+  x.b({ hacer: { 1: `${escribe('src/uno.txt', 'fin')}; ${di('opencode', 'listo')}`, 2: `${escribe('src/dos.txt')}; ${di('opencode', 'listo')}` } })
+  await empezar(x)
+  let e = await x.hasta(quieto)
+  expect([e.estado, e.espera]).toEqual(['esperando', null])
+  expect(estados(e)).toEqual(['sin_revisar', 'sin_revisar', 'por_hacer'])
+  // siguió lo de la otra, no lo hizo de nuevo
+  expect(readFileSync(join(x.d, 'src/uno.txt'), 'utf8')).toBe('mitad\nfin\n')
+  expect(e.tareas[0].intentos).toMatchObject([
+    { quien: 'a', final: 'sin_cupo', compila: true, archivos: ['src/uno.txt'], costo: 0.01 },
+    { quien: 'b', final: 'bien', compila: true, archivos: ['src/uno.txt'] },
+  ])
+  // recibió el cuaderno y los últimos cambios
+  expect(x.pedido()).toMatch(/2\. dos — ESTA[\s\S]*Lo último que cambió:[\s\S]*src\/uno\.txt/)
+  expect(versiones(x.t.raiz, 'cafe').some((v) => v.quien?.startsWith('OpenCode') && v.texto === 'Tarea: dos')).toBe(true)
+  // sin nadie trabajando la app se puede usar
+  expect(x.t.ver('cafe').fase).toBe('lista')
+  x.a({ hacer: { 3: `${escribe('src/tres.txt')}; ${di('claude', 'listo')}` } })
+  x.m.seguir('cafe')
+  e = await x.hasta(quieto)
+  expect([e.estado, estados(e)]).toEqual(['terminada', ['aprobada', 'aprobada', 'aprobada']])
+  expect(e.tareas.map((t: any) => t.intentos.at(-1).que)).toEqual(['revisar', 'revisar', 'hacer'])
+  expect(x.t.ver('cafe').charla.at(-1)!.texto).toContain('dos IA')
+}), 60_000)
+
+it('corte que no compila: lo a medias queda aparte y se parte de la última versión buena', () => conDos('corte-roto', async (x) => {
+  x.a({ plan: [tarea('uno')], hacer: { 1: `${escribe('src/a.txt')}; ${rompe}; ${corte('claude')}` } })
+  x.b({ hacer: { 1: `test ! -e src/a.txt && ${escribe('src/b.txt')}; ${di('opencode', 'listo')}` } })
+  await empezar(x)
+  const e = await x.hasta(quieto)
+  expect(estados(e)).toEqual(['sin_revisar'])
+  expect(e.tareas[0].intentos[0]).toMatchObject({ final: 'sin_cupo', compila: false })
+  expect([x.hay('src/a.txt'), x.hay('src/b.txt')]).toEqual([false, true])
+  // sigue guardado
+  expect(versiones(x.t.raiz, 'cafe').some((v) => v.id === e.tareas[0].intentos[0].despues)).toBe(true)
+}), 60_000)
+
+it('corte al revisar: la otra sigue, y la revisión se hace después', () => conDos('corte-revision', async (x) => {
+  x.a({ plan: [tarea('uno'), tarea('dos')], revisar: corte('claude') })
+  x.b({ hacer: { 1: escribe('src/uno.txt'), 2: escribe('src/dos.txt') } })
+  await x.m.empezar('cafe', { ...DOS, pedido: 'algo' })
+  await x.hasta(quieto)
+  x.m.pasar('cafe', { a: 'b' })
+  x.m.aprobar('cafe', {})
+  let e = await x.hasta(quieto)
+  expect([e.estado, estados(e)]).toEqual(['esperando', ['sin_revisar', 'sin_revisar']])
+  expect(e.tareas[0].intentos.at(-1)).toMatchObject({ que: 'revisar', final: 'sin_cupo' })
+  x.a({})
+  x.m.seguir('cafe')
+  e = await x.hasta(quieto)
+  expect([e.estado, estados(e)]).toEqual(['terminada', ['aprobada', 'aprobada']])
+}), 60_000)
+
+it('las dos sin cupo: se detiene con la hora y retoma sola', () => conDos('sin-cupo', async (x) => {
+  const H = 3_600_000
+  x.a({ plan: [tarea('uno')], hacer: { 1: escribe('src/uno.txt') } })
+  await x.m.empezar('cafe', { ...DOS, pedido: 'algo', retomarSola: true })
+  await x.hasta(quieto)
+  x.cupo.claude = { usado: 100, vuelve: x.reloj.t + 5 * H, ventana: 300, seguro: true }
+  x.cupo.opencode = { usado: 100, vuelve: x.reloj.t + 6 * H, seguro: true }
+  x.m.aprobar('cafe', {})
+  let e = await x.hasta((y) => y.estado === 'esperando' && quieto(y))
+  expect(e.espera).toBe(x.reloj.t + 5 * H + 60_000)
+  // todavía no
+  await new Promise((ok) => setTimeout(ok, 200))
+  expect(x.ver().estado).toBe('esperando')
+  x.cupo.claude = { usado: 0, seguro: true }
+  x.reloj.t += 5 * H + 60_000
+  e = await x.hasta((y) => y.estado === 'terminada')
+  expect(e.tareas[0].intentos).toMatchObject([{ quien: 'a', final: 'bien' }])
+}), 60_000)
+
+it('se apaga a la mitad: al volver mide lo que quedó, y sigue solo si la persona lo dejó dicho', () => conDos('reinicio', async (x) => {
+  x.a({ plan: [tarea('uno')], hacer: { 1: `${escribe('src/uno.txt', 'mitad')}; sleep 60` } })
+  await empezar(x)
+  await x.hasta(() => x.hay('src/uno.txt'))
+  await x.t.cerrarTodo()
+  const t2 = x.otroPuzel()
+  expect(x.ver()).toMatchObject({ estado: 'trabajando', andando: false, enCurso: { tarea: 1 } })
+  await t2.retomarEquipos()
+  let e = await x.hasta((y) => quieto(y) && !y.enCurso)
+  expect([e.estado, e.motivo.clave, e.tareas[0].empezada]).toEqual(['pausada', 'reinicio', true])
+  expect(e.tareas[0].intentos).toMatchObject([{ final: 'reinicio', compila: true, archivos: ['src/uno.txt'] }])
+  // termina sin tener que cambiar nada más: lo que había compila y es un cambio de verdad
+  x.a({ hacer: { 1: di('claude', 'ya estaba') } })
+  x.m.seguir('cafe')
+  e = await x.hasta(quieto)
+  expect([e.estado, x.pedido().includes('quedó empezada')]).toEqual(['terminada', true])
+}), 60_000)
+
+it('«listo» sin cambios no cuenta, y tocar lo prohibido se deshace', () => conDos('mentiras', async (x) => {
+  x.a({ plan: [tarea('uno'), tarea('dos', { noTocar: ['servicio'] })] })
+  x.b({ hacer: { 1: di('opencode', 'Listo, quedó perfecto'), 2: `${escribe('servicio/pago.txt')}; ${escribe('src/dos.txt')}; ln -s /etc enlace; ${di('opencode', 'listo')}` } })
+  await x.m.empezar('cafe', { ...DOS, pedido: 'algo' })
+  await x.hasta(quieto)
+  x.cupo.claude = { usado: 95, vuelve: x.reloj.t + 1e7, seguro: true }
+  x.m.aprobar('cafe', {})
+  const e = await x.hasta(quieto)
+  expect([e.estado, estados(e)]).toEqual(['esperando', ['por_hacer', 'por_hacer']])
+  expect(e.tareas[0].intentos.map((i: any) => [i.quien, i.final])).toEqual([['b', 'sin_cambios'], ['b', 'sin_cambios']])
+  expect(e.tareas[1].intentos.map((i: any) => i.final)).toEqual(['toco_prohibido', 'toco_prohibido'])
+  expect(e.tareas[1].intentos[0].archivos).toEqual(['servicio/pago.txt', 'src/dos.txt'])
+  expect([x.hay('servicio'), x.hay('src/dos.txt'), readdirSync(x.d).includes('enlace')]).toEqual([false, false, false])
+}), 60_000)
+
+it('la IA no puede cambiar las versiones de Puzel: si mueve el punto en el Git, se repone', () => conDos('git', async (x) => {
+  x.a({ plan: [tarea('uno')], hacer: { 1: `${escribe('src/uno.txt')}; rm -f .git/refs/puzel/puntos .git/packed-refs; ${di('claude', 'listo')}` } })
+  await empezar(x)
+  const e = await x.hasta(quieto)
+  expect([e.estado, e.motivo.clave]).toEqual(['pausada', 'trabada'])
+  expect(e.tareas[0].intentos[0]).toMatchObject({ final: 'toco_prohibido' })
+  expect(versiones(x.t.raiz, 'cafe').length).toBeGreaterThan(2)
+  expect(x.hay('src/uno.txt')).toBe(false)
+}), 60_000)
+
+it('la revisión devuelve una tarea: se quita solo esa, y la principal la hace de nuevo', () => conDos('devuelve', async (x) => {
+  const no = di('claude', '{"veredicto":"devuelve","porque":"No es lo que se pidió"}')
+  x.a({ plan: [tarea('uno'), tarea('dos')], revisar: `case "$P" in *"Tarea 1:"*) ${no} ;; *) ${di('claude', '{"veredicto":"aprueba","porque":""}')} ;; esac`, hacer: { 1: `${escribe('src/mejor.txt')}; ${di('claude', 'listo')}` } })
+  x.b({ hacer: { 1: escribe('src/uno.txt'), 2: escribe('src/dos.txt') } })
+  await x.m.empezar('cafe', { ...DOS, pedido: 'algo' })
+  await x.hasta(quieto)
+  x.m.pasar('cafe', { a: 'b' })
+  x.m.aprobar('cafe', {})
+  const e = await x.hasta(quieto)
+  expect([e.estado, estados(e)]).toEqual(['terminada', ['aprobada', 'aprobada']])
+  expect(e.tareas[0].intentos.map((i: any) => [i.que, i.quien])).toEqual([['hacer', 'b'], ['revisar', 'a'], ['hacer', 'a']])
+  expect([x.hay('src/uno.txt'), x.hay('src/dos.txt'), x.hay('src/mejor.txt')]).toEqual([false, true, true])
+}), 60_000)
+
+it('tope de gasto: se detiene y pregunta; pausar corta y deja la app andando', () => conDos('tope', async (x) => {
+  const caro = sh({ type: 'result', result: 'listo', total_cost_usd: 0.3 })
+  x.a({ plan: [tarea('uno'), tarea('dos')], hacer: { 1: `${escribe('src/uno.txt')}; ${caro}`, 2: `${escribe('src/dos.txt')}; ${rompe}; sleep 60` } })
+  await empezar(x, { tope: 0.2 })
+  let e = await x.hasta(quieto)
+  expect([e.estado, e.motivo.clave, e.turnos]).toEqual(['pausada', 'gasto', 2])
+  expect(e.costo).toBeCloseTo(0.31)
+  x.m.seguir('cafe')
+  await x.hasta(() => x.hay('src/dos.txt'))
+  // mientras trabajan nadie más la cambia
+  expect(() => x.t.cambiar('cafe', 'otra cosa')).toThrow()
+  expect(() => x.m.seguir('cafe')).toThrow()
+  x.m.pausar('cafe')
+  e = await x.hasta(quieto)
+  expect([e.estado, e.motivo.clave, x.hay('src/dos.txt')]).toEqual(['pausada', 'persona', false])
+  // pausada, la persona puede pedir otra cosa con una sola IA, como siempre
+  x.b({})
+  x.t.cambiar('cafe', 'letra más grande')
+  expect(x.ver().estado).toBe('pausada')
+}), 60_000)
+
+it('se acaba el plan a media tarea y el servicio sigue, cobrando aparte: se corta y sigue la otra', () => conDos('cobra', async (x) => {
+  const aviso = sh({ type: 'rate_limit_event', rate_limit_info: { status: 'allowed', isUsingOverage: true, unifiedWindows: { five_hour: { utilization: 1, resetsAt: Math.round(x.reloj.t / 1000) + 7200 } } } })
+  x.a({ plan: [tarea('uno'), tarea('dos')], hacer: { 1: `${escribe('src/uno.txt', 'mitad')}; ${aviso}; sleep 60` } })
+  // la de repuesto también tiene un plan: a media tarea su servicio dice que se acabó, y el programa se queda esperando callado
+  x.b({ hacer: { 1: escribe('src/uno.txt', 'fin'), 2: `${escribe('src/dos.txt')}; sleep 60` } })
+  await empezar(x)
+  await x.hasta((y) => y.enCurso?.quien === 'b' && y.enCurso.tarea === 2 && x.hay('src/dos.txt'))
+  x.cupo.opencode = { usado: 100, vuelve: x.reloj.t + 3_600_000, seguro: true }
+  const e = await x.hasta(quieto)
+  expect([e.estado, e.cupo.a.usado, e.espera]).toEqual(['esperando', undefined, x.reloj.t + 3_660_000])
+  expect(e.tareas.map((t: any) => t.intentos.map((i: any) => [i.quien, i.final]))).toEqual([[['a', 'sin_cupo'], ['b', 'bien']], [['b', 'sin_cupo']]])
+}), 60_000)
+
+it('las rutas piden la llave, validan, y borrar la app borra su cuaderno', () => conDos('rutas', async (x) => {
+  const { url, llave, server } = await servirTaller(x.t)
+  const pedir = async (ruta: string, body?: object, k = llave) => {
+    const r = await fetch(`${url}/apps/cafe${ruta}`, { method: body ? 'POST' : 'GET', headers: { 'x-puzel-llave': k }, body: body && JSON.stringify(body) })
+    return [r.status, (await r.json()) as any] as const
+  }
+  try {
+    x.a({ plan: [tarea('uno'), tarea('dos')], hacer: { 1: `${escribe('src/uno.txt')}; sleep 60` } })
+    x.b({ hacer: { 1: escribe('src/uno.txt'), 2: escribe('src/dos.txt') } })
+    expect((await pedir('/equipo', undefined, 'mala'))[0]).toBe(401)
+    expect((await pedir('/equipo/empezar', { ...DOS, pedido: 'x' }, 'mala'))[0]).toBe(401)
+    expect(await pedir('/equipo')).toEqual([200, { equipo: null }])
+    for (const malo of [{ ...DOS }, { ...DOS, pedido: 'x', a: DOS.b }, { ...DOS, pedido: 'x', b: { agente: 'opencode', modelo: 'otro/caro' } }, { ...DOS, pedido: 'x', tope: 1e9 }, { ...DOS, pedido: 'x', forma: 'orquestacion' }]) expect((await pedir('/equipo/empezar', malo))[0]).toBe(400)
+    expect((await pedir('/equipo'))[1]).toEqual({ equipo: null })
+    expect((await pedir('/equipo/seguir', {}))[0]).toBe(400)
+    expect((await pedir('/equipo/empezar', { ...DOS, pedido: 'x' }))[0]).toBe(200)
+    await x.hasta(quieto)
+    expect((await pedir('/equipo/empezar', { ...DOS, pedido: 'x' }))[0]).toBe(400)
+    expect((await pedir('/equipo/aprobar', { tareas: [{ titulo: 'x' }] }))[0]).toBe(400)
+    expect((await pedir('/equipo/aprobar', {}))[1].equipo.estado).toBe('trabajando')
+    await x.hasta(() => x.hay('src/uno.txt'))
+    // a la otra ahora mismo
+    expect((await pedir('/equipo/pasar', {}))[1].equipo.parando).toBe('pasar')
+    const e = await x.hasta((y) => y.tareas[1].estado !== 'por_hacer')
+    expect(e.tareas[0].intentos.slice(0, 2).map((i: any) => [i.quien, i.final])).toEqual([['a', 'pausa'], ['b', 'bien']])
+    await pedir('/equipo/detener', {}).catch(() => {})
+    await x.hasta(quieto)
+    expect((await pedir('/borrar', { confirmo: 'Café' }))[0]).toBe(200)
+    expect(readdirSync(join(x.t.raiz, '.puzel', 'equipo'))).toEqual([])
+  } finally {
+    server.close()
+  }
+}), 60_000)

@@ -1,0 +1,253 @@
+import { spawn } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, expect, it, vi } from 'vitest'
+import { loLlevaOtro, soltarCandado, tomarCandado } from '../src/equipo/candado'
+import { archivoDe, CuadernoDanado, guardarCuaderno, leerCuaderno, nuevoCuaderno, type Cuaderno, type Final, type Intento } from '../src/equipo/cuaderno'
+import { deGo, delAvisoClaude, delCodex, delUsoClaude, leerCupo } from '../src/equipo/cupo'
+import { aplicar, decidir, type Evento } from '../src/equipo/director'
+import { esDelicada, leerPlan, leerTareas, leerVeredicto, prohibidos } from '../src/equipo/pedidos'
+
+afterEach(() => (vi.unstubAllEnvs(), vi.unstubAllGlobals()))
+const V = (n: number) => n.toString(16).padStart(40, '0')
+const H = 3_600_000
+/** se vuelve un minuto después de la hora que dio el servicio */
+const M = 60_000
+const T0 = 1_800_000_000_000
+let v = 1
+/** Un trabajo ya aprobado, con esas tareas. */
+function trabajo(tareas: object[], opciones = {}): Cuaderno {
+  const c = nuevoCuaderno({ app: 'cafe', pedido: 'algo', a: { agente: 'claude', modelo: 'opus' }, b: { agente: 'opencode', modelo: 'x' }, opciones: { tope: 1, delicadasConB: false, retomarSola: false, ...opciones }, buena: { reglas: { cumple: 9, total: 10 }, detalles: 0 }, ahora: T0 })
+  const ts = leerTareas(tareas.map((t) => ({ titulo: 'Título', que: 'algo', comoSeSabe: 'se ve', ...t })))!
+  return aplicar({ ...c, estado: 'por_aprobar', tareas: ts }, { tipo: 'aprobado' }, T0)
+}
+const con = (c: Cuaderno, ...es: Evento[]) => es.reduce((x, e) => aplicar(x, e, T0), c)
+/** Hace lo que dice el director y lo termina así. */
+function turno(c: Cuaderno, final: Final, x: Partial<Intento> & { veredicto?: 'aprueba' | 'corrige' | 'devuelve' } = {}, ahora = T0): Cuaderno {
+  const o = decidir(c, ahora)
+  if (o.hacer !== 'lanzar') throw new Error(`no lanza: ${JSON.stringify(o)}`)
+  const antes = V(v++)
+  c = aplicar(c, { tipo: 'lanzado', que: o.que, quien: o.quien, tarea: o.tarea, antes, costo: 0, tokens: 0 }, ahora)
+  expect(decidir(c, ahora)).toEqual({ hacer: 'nada' }) // nunca dos a la vez
+  const { veredicto, ...i } = x
+  const cambio = !['sin_cambios', 'respuesta_mala'].includes(final) && o.que !== 'revisar'
+  const intento: Intento = { que: o.que, quien: o.quien, ia: c[o.quien], empezo: ahora, termino: ahora, antes, despues: V(v++), archivos: cambio ? ['src/a.ts'] : [], compila: cambio ? final !== 'no_compila' : null, medida: null, costo: 0, tokens: 0, final, nota: 'nota', ...i }
+  return aplicar(c, { tipo: 'fin', intento, ...(veredicto ? { veredicto: { veredicto, porque: 'porque sí' } } : {}) }, ahora)
+}
+const sinA = (c: Cuaderno, vuelve = T0 + H) => con(c, { tipo: 'cupo', quien: 'a', cupo: { usado: 100, vuelve, ventana: 300, seguro: true } })
+const sigue = (c: Cuaderno, ahora = T0) => decidir(c, ahora)
+
+it('la principal hace todo mientras tenga cupo, y al 90 % entrega', () => {
+  let c = trabajo([{}, {}])
+  c = turno(c, 'bien')
+  expect(c.tareas[0]!.estado).toBe('aprobada')
+  expect(sigue(c)).toMatchObject({ que: 'hacer', quien: 'a', tarea: 2 })
+  expect(sigue(con(c, { tipo: 'cupo', quien: 'a', cupo: { usado: 89, seguro: true } }))).toMatchObject({ quien: 'a' })
+  c = con(c, { tipo: 'cupo', quien: 'a', cupo: { usado: 90, vuelve: T0 + H, seguro: true } })
+  expect(sigue(c)).toMatchObject({ quien: 'b', tarea: 2 })
+  // y cuando vuelve, sigue ella
+  expect(sigue(c, T0 + H + M)).toMatchObject({ quien: 'a' })
+})
+it('un servicio que no dice cuánto queda no cambia nada', () => {
+  const c = trabajo([{}])
+  expect(con(c, { tipo: 'cupo', quien: 'a', cupo: { seguro: false } }).cupo.a).toBeNull()
+})
+it('lo cortado sigue si compila; si no, se parte de la última versión buena, sea quien sea', () => {
+  const bien = turno(trabajo([{}]), 'sin_cupo', { compila: true })
+  expect(bien.tareas[0]).toMatchObject({ empezada: true, estado: 'por_hacer' })
+  expect(sigue(bien)).toMatchObject({ hacer: 'lanzar', quien: 'b', tarea: 1 })
+  const mal = turno(trabajo([{}]), 'sin_cupo', { compila: false })
+  const o = sigue(mal)
+  expect(o).toEqual({ hacer: 'regresar', tarea: 1, version: mal.tareas[0]!.intentos[0]!.antes })
+  expect(sigue(con(mal, { tipo: 'regresado', tarea: 1 }))).toMatchObject({ quien: 'b' })
+  // aunque se pause o se detenga, la app no queda rota
+  expect(sigue(con(mal, { tipo: 'parar', motivo: 'persona' }))).toMatchObject({ hacer: 'regresar' })
+  expect(sigue(con(mal, { tipo: 'detener' }))).toMatchObject({ hacer: 'regresar' })
+})
+it('lo que no compila lo arregla la misma IA; al cambiar de IA o rendirse, se vuelve a lo bueno', () => {
+  let c = turno(sinA(trabajo([{}, {}])), 'no_compila')
+  const bueno = c.tareas[0]!.rota!.volver
+  expect(sigue(c)).toMatchObject({ hacer: 'lanzar', quien: 'b', tarea: 1 })
+  // si A volvió, no parte de lo roto
+  expect(sigue(c, T0 + H + M)).toMatchObject({ hacer: 'regresar', version: bueno })
+  c = turno(c, 'no_compila')
+  expect(c.tareas[0]!.rota!.volver).toBe(bueno)
+  expect(sigue(c)).toMatchObject({ hacer: 'regresar', version: bueno })
+  // dos fallas: esa queda para A, y B sigue con la otra
+  c = con(c, { tipo: 'regresado', tarea: 1 })
+  expect(sigue(c)).toMatchObject({ quien: 'b', tarea: 2 })
+})
+it('las delicadas y lo que depende de ellas esperan a la principal, salvo que la persona diga otra cosa', () => {
+  const ts = [{ que: 'Cambia los permisos de administración' }, { necesita: [1] }, {}]
+  let c = sinA(trabajo(ts))
+  expect(c.tareas[0]!.delicada).toBe(true)
+  expect(sigue(c)).toMatchObject({ quien: 'b', tarea: 3 })
+  c = turno(c, 'bien')
+  expect(c.tareas[2]!.estado).toBe('sin_revisar')
+  expect(sigue(c)).toEqual({ hacer: 'esperar', hasta: T0 + H + M })
+  // al volver: primero revisa lo de la otra
+  expect(sigue(c, T0 + H + M)).toMatchObject({ que: 'revisar', quien: 'a', tarea: 3 })
+  expect(sigue(sinA(trabajo(ts, { delicadasConB: true })))).toMatchObject({ quien: 'b', tarea: 1 })
+})
+it('la revisión aprueba, manda a corregir o devuelve; y si no se puede sacar, se corrige encima', () => {
+  const hecha = () => {
+    const c = turno(sinA(trabajo([{}, {}])), 'bien')
+    return con(c, { tipo: 'pasar', a: 'a' })
+  }
+  expect(turno(hecha(), 'bien', { veredicto: 'aprueba' }).tareas[0]!.estado).toBe('aprobada')
+  let c = turno(hecha(), 'bien', { veredicto: 'corrige' })
+  expect(sigue(c)).toMatchObject({ que: 'corregir', quien: 'a', tarea: 1 })
+  c = turno(c, 'bien')
+  expect(c.tareas[0]).toMatchObject({ estado: 'aprobada' })
+  c = turno(hecha(), 'bien', { veredicto: 'devuelve' })
+  expect(sigue(c)).toEqual({ hacer: 'deshacer', tarea: 1 })
+  expect(sigue(con(c, { tipo: 'deshecho', tarea: 1, bien: true }))).toMatchObject({ que: 'hacer', quien: 'a', tarea: 1 })
+  expect(sigue(con(c, { tipo: 'deshecho', tarea: 1, bien: false }))).toMatchObject({ que: 'corregir', tarea: 1 })
+  // sin veredicto que calce no hay aprobación
+  expect(turno(hecha(), 'respuesta_mala').tareas[0]!.estado).toBe('sin_revisar')
+})
+it('no hay ciclos sin fin: dos fallas, tope de gasto y tope de lanzamientos', () => {
+  let c = turno(turno(trabajo([{}]), 'sin_cambios'), 'sin_cambios')
+  expect(sigue(c)).toMatchObject({ hacer: 'parar', motivo: 'trabada', tarea: 1 })
+  c = con(c, { tipo: 'parar', motivo: 'trabada', tarea: 1 }, { tipo: 'seguir' })
+  expect(sigue(c)).toMatchObject({ hacer: 'lanzar' })
+  c = turno(trabajo([{}, {}]), 'bien', { costo: 1.2 })
+  expect(sigue(c)).toMatchObject({ hacer: 'parar', motivo: 'gasto' })
+  // solo la persona sube el tope
+  const parada = con(c, { tipo: 'parar', motivo: 'gasto' })
+  expect(sigue(con(parada, { tipo: 'seguir', sola: true }))).toMatchObject({ hacer: 'parar', motivo: 'gasto' })
+  expect(con(parada, { tipo: 'seguir' }).hastaCosto).toBeCloseTo(2.2)
+  // un servicio que corta siempre y siempre dice que ya volvió
+  let n = 0
+  for (c = trabajo([{}]); sigue(c, T0 + n * H).hacer === 'lanzar' && n < 100; n++) c = turno(sinA(c, T0 + n * H - M), 'sin_cupo', { compila: true }, T0 + n * H)
+  expect(n).toBeLessThan(15)
+})
+it('las dos sin cupo: espera a la primera que pueda hacer algo; sin hora, espera a la persona', () => {
+  let c = sinA(trabajo([{}]), T0 + 5 * H)
+  c = con(c, { tipo: 'cupo', quien: 'b', cupo: { usado: 100, vuelve: T0 + 2 * H, seguro: true } })
+  expect(sigue(c)).toEqual({ hacer: 'esperar', hasta: T0 + 2 * H + M })
+  c = turno(turno(trabajo([{}]), 'sin_cupo', { compila: true }), 'sin_cupo', { compila: true })
+  expect(sigue(c)).toEqual({ hacer: 'esperar', hasta: null })
+  c = con(c, { tipo: 'espera', hasta: null })
+  // sola no puede inventar que volvió; la persona sí
+  expect(sigue(con(c, { tipo: 'seguir', sola: true }))).toMatchObject({ hacer: 'esperar' })
+  expect(sigue(con(c, { tipo: 'seguir' }))).toMatchObject({ hacer: 'lanzar', quien: 'a' })
+})
+it('recién cortada, que el servicio diga que queda cupo no basta', () => {
+  const c = turno(trabajo([{}]), 'sin_cupo', { compila: true })
+  const dice = { tipo: 'cupo', quien: 'a', cupo: { usado: 40, seguro: true } } as const
+  expect(sigue(con(c, dice))).toMatchObject({ quien: 'b' })
+  expect(decidir(aplicar(c, dice, T0 + H), T0 + H)).toMatchObject({ quien: 'a' })
+})
+it('«pasar a la otra» manda, hasta que la otra no tenga qué hacer', () => {
+  let c = con(trabajo([{}, { que: 'pagos' }]), { tipo: 'pasar', a: 'b' })
+  expect(sigue(c)).toMatchObject({ quien: 'b', tarea: 1 })
+  c = turno(c, 'bien')
+  expect(sigue(c)).toMatchObject({ que: 'revisar', quien: 'a' })
+})
+
+it('lee el plan y el veredicto solo si calzan', () => {
+  const t = { titulo: 'Botón', que: 'Pon un botón', noTocar: ['./servidor/'], comoSeSabe: 'se ve', delicada: false, necesita: [] }
+  expect(leerPlan('Aquí va:\n```json\n' + JSON.stringify({ tareas: [t] }) + '\n```')![0]).toMatchObject({ id: 1, noTocar: ['servidor'], delicada: false })
+  for (const mala of [{ ...t, comoSeSabe: '' }, { ...t, noTocar: ['../otra'] }, { ...t, noTocar: ['**'] }, { ...t, necesita: [1] }, { ...t, noTocar: 'x' }]) expect(leerPlan(JSON.stringify({ tareas: [mala] }))).toBeNull()
+  expect(leerPlan('listo')).toBeNull()
+  expect(leerPlan('{"tareas":[]}')).toBeNull()
+  // la IA no puede quitarle lo delicado; la persona sí
+  const pago = { ...t, que: 'Cambia los pagos con reembolso' }
+  expect(leerTareas([pago])![0]!.delicada).toBe(true)
+  expect(leerTareas([pago], true)![0]!.delicada).toBe(false)
+  expect([esDelicada('Pon tarjetas de producto'), esDelicada('Pide la contraseña')]).toEqual([false, true])
+  expect(leerVeredicto('{"veredicto":"aprueba"}')).toEqual({ veredicto: 'aprueba', porque: '' })
+  expect(leerVeredicto('{"veredicto":"devuelve"}')).toBeNull()
+  expect(leerVeredicto('{"veredicto":"perfecto","porque":"x"}')).toBeNull()
+  expect(prohibidos(['servidor/a.ts', 'servidores.ts', 'src/x/pago.css', 'src/pago.css'], ['servidor', 'src/*.css'])).toEqual(['servidor/a.ts', 'src/pago.css'])
+})
+it('el cupo de Codex: manda el más lleno, y entre llenos el que vuelve después', () => {
+  const w = (usedPercent: number, resetsAt: number, windowDurationMins: number) => ({ usedPercent, resetsAt, windowDurationMins })
+  expect(delCodex({ rateLimits: { primary: w(95, 100, 300), secondary: w(20, 900, 10080) } })).toEqual({ usado: 95, vuelve: 100_000, ventana: 300, seguro: true })
+  expect(delCodex({ rateLimits: { primary: w(100, 100, 300), secondary: w(100, 900, 10080) } })).toMatchObject({ vuelve: 900_000, ventana: 10080 })
+  // lo que diga de si se puede usar manda sobre el porcentaje
+  expect(delCodex({ rateLimits: { primary: w(80, 100, 43200) }, ordinaryUsageAllowed: false })).toMatchObject({ usado: 100, ventana: 43200 })
+  for (const x of [null, {}, { rateLimits: { primary: null } }, { rateLimits: { primary: { usedPercent: 'x' } } }]) expect(delCodex(x)).toEqual({ seguro: false })
+})
+it('el cupo de Claude: lo que contesta /usage y lo que avisa mientras trabaja', () => {
+  const limite = (kind: string, percent: number, resets_at: string, scope: unknown = null) => ({ kind, percent, resets_at, scope })
+  const uso = (...limits: object[]) => ['{"type":"system"}', 'no es json', JSON.stringify({ type: 'result', result: 'Uso', usage_report: { rate_limits: { limits } } })].join('\n')
+  const [hoy, lunes] = ['2026-12-23T10:00:00+00:00', '2026-12-30T01:00:00+00:00']
+  expect(delUsoClaude(uso(limite('session', 32, hoy), limite('weekly_all', 7, lunes)))).toEqual({ usado: 32, vuelve: Date.parse(hoy), ventana: 300, seguro: true })
+  // el de un modelo cuenta solo para ese
+  const conFable = uso(limite('session', 32, hoy), limite('weekly_scoped', 100, lunes, { model: 'Fable' }))
+  expect([delUsoClaude(conFable, 'opus').usado, delUsoClaude(conFable, 'fable').usado]).toEqual([32, 100])
+  for (const x of ['', '{}', uso()]) expect(delUsoClaude(x)).toEqual({ seguro: false })
+  const aviso = (x: object) => delAvisoClaude(JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { status: 'allowed', resetsAt: 1798020000, rateLimitType: 'five_hour', isUsingOverage: false, unifiedWindows: { five_hour: { utilization: 0.2, resetsAt: 1798020000, status: 'allowed' }, seven_day: { utilization: 0.05, resetsAt: 1798592400, status: 'allowed' } }, ...x } }))
+  expect(aviso({})).toEqual({ cupo: { usado: 20, vuelve: 1798020000_000, ventana: 300, seguro: true }, cobra: false })
+  expect(aviso({ status: 'rejected' })).toMatchObject({ cupo: { usado: 100 } })
+  expect(aviso({ isUsingOverage: true })!.cobra).toBe(true)
+  // sin lo que no está documentado, sigue sirviendo o no se sabe
+  expect(aviso({ unifiedWindows: undefined })!.cupo).toEqual({ seguro: false })
+  expect(delAvisoClaude('{"type":"text","texto":"rate_limit_event"}')).toBeNull()
+})
+it('el cupo de OpenCode Go: la clave va solo a su servicio y nunca aparece en lo que falla', async () => {
+  const j = { usage: { rolling: { status: 'ok', percent: 0, resetsAt: '2026-12-23T10:00:00Z' }, weekly: { status: 'ok', percent: 40, resetsAt: '2026-12-28T00:00:00Z' }, monthly: { status: 'ok', percent: 12, resetsAt: '2027-01-10T00:00:00Z' } } }
+  expect(deGo(j)).toEqual({ usado: 40, vuelve: Date.parse('2026-12-28T00:00:00Z'), ventana: 10080, seguro: true })
+  // con 0 % la hora no significa nada
+  expect(deGo({ usage: { rolling: j.usage.rolling } })).toEqual({ usado: 0, ventana: 300, seguro: true })
+  expect(deGo({ error: {} })).toEqual({ seguro: false })
+  const casa = mkdtempSync(join(tmpdir(), 'puzel-go-'))
+  mkdirSync(join(casa, 'opencode'))
+  writeFileSync(join(casa, 'opencode', 'auth.json'), JSON.stringify({ 'opencode-go': { type: 'api', key: 'CLAVE-DE-MENTIRA' } }))
+  vi.stubEnv('XDG_DATA_HOME', casa)
+  const pedidos: [string, any][] = []
+  let contesta: () => Response = () => Response.json(j)
+  vi.stubGlobal('fetch', async (u: string, o: any) => (pedidos.push([u, o]), contesta()))
+  expect(await leerCupo('opencode', 'opencode-go/hy4-flash')).toMatchObject({ usado: 40, seguro: true })
+  expect(pedidos).toMatchObject([['https://opencode.ai/inference/go/v1/usage', { redirect: 'error', headers: { authorization: 'Bearer CLAVE-DE-MENTIRA' } }]])
+  // los gratis no lo dicen, y ni se pregunta
+  expect(await leerCupo('opencode', 'opencode/x-free')).toEqual({ seguro: false })
+  expect(pedidos).toHaveLength(1)
+  for (const mala of [() => new Response('no', { status: 401 }), () => new Response('<html>'), () => { throw new Error('Bearer CLAVE-DE-MENTIRA') }]) {
+    contesta = mala
+    expect(await leerCupo('opencode', 'opencode-go/hy4-flash')).toEqual({ seguro: false })
+  }
+})
+it('el cuaderno se guarda entero, aguanta un archivo dañado y nunca lo pisa', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'puzel-cuaderno-'))
+  expect(leerCuaderno(raiz, 'cafe')).toBeNull()
+  const c = turno(trabajo([{}]), 'bien')
+  guardarCuaderno(raiz, c)
+  expect(leerCuaderno(raiz, 'cafe')).toEqual(c)
+  const f = archivoDe(raiz, 'cafe')
+  writeFileSync(f, readFileSync(f, 'utf8').slice(0, 300))
+  expect(leerCuaderno(raiz, 'cafe')).toEqual(c)
+  guardarCuaderno(raiz, c)
+  const quedan = readdirSync(join(raiz, '.puzel', 'equipo'))
+  expect([quedan.length, quedan.some((x) => x.includes('.danado-')), quedan.some((x) => x.endsWith('.tmp'))]).toEqual([3, true, false])
+  // uno de otra app, o con un estado inventado, no vale
+  for (const x of [{ ...c, app: 'otra' }, { ...c, estado: 'lista' }]) for (const g of [f, f.replace('.json', '.copia.json')]) writeFileSync(g, JSON.stringify(x))
+  expect(() => leerCuaderno(raiz, 'cafe')).toThrow(CuadernoDanado)
+})
+it('un solo Puzel lleva cada app, y si murió se cierra la IA que dejó', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'puzel-candado-'))
+  mkdirSync(join(raiz, '.puzel', 'equipo'), { recursive: true })
+  const f = join(raiz, '.puzel', 'equipo', 'cafe.candado')
+  expect(await tomarCandado(raiz, 'cafe')).toBe(true)
+  expect(await tomarCandado(raiz, 'cafe')).toBe(false)
+  soltarCandado(raiz, 'cafe')
+  expect(existsSync(f)).toBe(false)
+  const inicio = (pid: number) => readFileSync(`/proc/${pid}/stat`, 'utf8').replace(/^.*\) /, '').split(' ')[19]!
+  const h = spawn('sleep', ['60'], { detached: true, stdio: 'ignore' })
+  const fin = new Promise((ok) => h.once('exit', (_c, s) => ok(s)))
+  try {
+    // lo tiene otro proceso vivo
+    writeFileSync(f, JSON.stringify({ motor: { pid: h.pid, inicio: inicio(h.pid!) } }))
+    expect([await tomarCandado(raiz, 'cafe'), loLlevaOtro(raiz, 'cafe')]).toEqual([false, true])
+    // el motor murió (su número lo usa otro) y su IA sigue trabajando
+    writeFileSync(f, JSON.stringify({ motor: { pid: process.pid, inicio: '1' }, agente: { pid: h.pid, inicio: inicio(h.pid!) } }))
+    expect(await tomarCandado(raiz, 'cafe')).toBe(true)
+    expect(await fin).toBe('SIGKILL')
+  } finally {
+    h.kill('SIGKILL')
+  }
+  soltarCandado(raiz, 'cafe')
+})

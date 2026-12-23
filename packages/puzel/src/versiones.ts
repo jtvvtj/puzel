@@ -240,14 +240,15 @@ function sinInternos(raiz: string, id: string, arbol: string): string {
 /**
  * «Deshacer solo este cambio»: quita lo que hizo esa versión y deja lo que vino después, de quien sea. Si algo de después
  * tocó los mismos renglones, no se toca nada y se dice en qué archivos. No toca las ramas ni el índice de la persona.
+ * `desde`: quita todo lo que pasó entre esa versión y `v`, y no solo lo de `v` (una tarea de equipo/ con varios intentos).
  */
-export function deshacerSolo(raiz: string, id: string, v: string): { ok: true; version: Version } | { ok: false; choques: string[] } {
+export function deshacerSolo(raiz: string, id: string, v: string, desde = `${v}^`): { ok: true; version: Version } | { ok: false; choques: string[] } {
   const todas = versiones(raiz, id)
   const de = todas.find((x) => x.id === v)
-  if (!ID.test(v) || !de) throw new Error(tr('git-cambios.versiones.version_no_existe'))
+  if (!ID.test(v) || !de || (desde !== `${v}^` && !ID.test(desde))) throw new Error(tr('git-cambios.versiones.version_no_existe'))
   if (todas.at(-1)?.id === v) throw new Error(tr('git-cambios.versiones.es_la_primera'))
   const ahora = guardarVersion(raiz, id, 'Antes de deshacer un cambio')
-  const r = git(raiz, id, ['merge-tree', '--write-tree', '--name-only', '--no-messages', `--merge-base=${v}`, ahora.id, `${v}^`], undefined, true)
+  const r = git(raiz, id, ['merge-tree', '--write-tree', '--name-only', '--no-messages', `--merge-base=${v}`, ahora.id, desde], undefined, true)
   if (r.startsWith('\u0000FALLO\u0000')) {
     const ls = r.slice('\u0000FALLO\u0000'.length).split('\n')
     if (!ID.test(ls[0] ?? '')) throw new Error(tr('git-cambios.versiones.no_deshacer'))
@@ -264,6 +265,22 @@ export const cambio = (raiz: string, id: string, v: string): boolean => {
   sinEnlaces(carpetaDe(raiz, id))
   anadir(raiz, id)
   return git(raiz, id, ['diff', '--no-ext-diff', '--cached', '--name-only', v, '--', '.', ...SIN_INTERNOS]) !== ''
+}
+
+/** Lo que cambió entre dos versiones guardadas: los archivos, y los renglones. */
+export function archivosEntre(raiz: string, id: string, a: string, b: string): string[] {
+  if (!ID.test(a) || !ID.test(b)) throw new Error(tr('git-cambios.versiones.version_no_existe'))
+  return git(raiz, id, ['diff', '--no-ext-diff', '--no-renames', '--name-only', '-z', a, b]).split('\0').filter((x) => x && !esInterno(x))
+}
+export function diferenciaEntre(raiz: string, id: string, a: string, b: string): string {
+  if (!ID.test(a) || !ID.test(b)) throw new Error(tr('git-cambios.versiones.version_no_existe'))
+  return git(raiz, id, ['diff', '--no-ext-diff', '--no-textconv', '--no-renames', a, b, '--', '.', ...SIN_INTERNOS, ':(exclude,glob)**/package-lock.json'])
+}
+/** La IA puede escribir en el Git de la app. Si movió o borró los puntos de Puzel, vuelven a `v`. true: los había movido. */
+export function reponerPunto(raiz: string, id: string, v: string): boolean {
+  if (!ID.test(v) || ultimoPunto(raiz, id) === v) return false
+  git(raiz, id, ['update-ref', '-m', 'Puzel', REF, v])
+  return true
 }
 
 /** Qué archivos cambiaron desde la versión anterior a la de ahora, y qué renglones son nuevos en uno. */

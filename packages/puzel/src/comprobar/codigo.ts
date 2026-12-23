@@ -18,15 +18,16 @@ export function codigoDe(dir: string): { archivo: string; texto: string }[] {
   ver(dir, '')
   return out
 }
+/** Los enlaces de la app, de a uno y sin entrar en ellos. */
+export function* enlacesDe(dir: string, rel = ''): Generator<string> {
+  for (const e of readdirSync(join(dir, rel), { withFileTypes: true })) {
+    const r = rel ? `${rel}/${e.name}` : e.name
+    if (e.isSymbolicLink()) yield r
+    else if (e.isDirectory() && !(e.name === 'node_modules' || e.name === '.venv' || e.name === 'venv' || e.name === '.next' || r === '.git' || r === '.puzel/tmp')) yield* enlacesDe(dir, r)
+  }
+}
 /** Puzel lee la app desde afuera del encierro: un enlace dejado en ella le mostraría archivos de la persona. */
 export function sinEnlaces(dir: string) {
-  const ver = (d: string, rel: string) => {
-    for (const e of readdirSync(d, { withFileTypes: true })) {
-      const r = rel ? `${rel}/${e.name}` : e.name
-      if (e.isSymbolicLink()) throw new Error(tr('motor-barrido.codigo.enlace', { ruta: r }))
-      if (e.isDirectory() && !(e.name === 'node_modules' || e.name === '.venv' || e.name === 'venv' || e.name === '.next' || r === '.git' || r === '.puzel/tmp')) ver(join(d, e.name), r)
-    }
-  }
-  ver(dir, '')
+  for (const ruta of enlacesDe(dir)) throw new Error(tr('motor-barrido.codigo.enlace', { ruta }))
 }
 export const huella = (dir: string) => createHash('sha256').update(codigoDe(dir).map((c) => c.archivo + c.texto).join('\0')).digest('hex').slice(0, 16)

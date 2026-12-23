@@ -1,0 +1,278 @@
+/**
+ * El director: con el cuaderno y la hora dice qué sigue (`decidir`), y con lo que pasó dice cómo queda el cuaderno
+ * (`aplicar`). Son dos funciones puras: no leen archivos, no lanzan nada y no le creen a ninguna IA. Lo que hay que hacer
+ * lo ejecuta motor.ts, una cosa a la vez.
+ */
+import type { Cuaderno, Final, Intento, Medida, Motivo, Papel, Que, Tarea } from './cuaderno'
+import type { Cupo } from './cupo'
+import type { Veredicto } from './pedidos'
+
+/** Con este uso la IA termina su tarea y entrega: no empieza otra. */
+export const CASI = 90
+/** Veces que la misma IA puede fallar en la misma tarea antes de preguntar. */
+export const MAX_FALLOS = 2
+/** Veces que se devuelve una tarea a la de repuesto; después solo la hace la principal. */
+const MAX_DEVOLUCIONES = 2
+/** Lanzamientos por tarea, contando cortes y revisiones: el freno de último recurso contra un ciclo sin fin. */
+const TURNOS_POR_TAREA = 6
+/** Tras un corte, cuánto se desconfía de un servicio que dice que todavía queda cupo. */
+const TRAS_CORTE = 30 * 60_000
+/** Se vuelve un poco después de la hora que dio el servicio, para no ir y venir. */
+const MARGEN = 60_000
+
+export type Orden =
+  | { hacer: 'lanzar'; que: Que; quien: Papel; tarea?: number }
+  /** volver a la última versión buena antes de seguir con otra cosa */
+  | { hacer: 'regresar'; tarea: number; version: string }
+  /** quitar de la app una tarea que la revisión devolvió */
+  | { hacer: 'deshacer'; tarea: number }
+  | { hacer: 'esperar'; hasta: number | null }
+  | { hacer: 'parar'; motivo: Motivo; tarea?: number; nota?: string }
+  | { hacer: 'terminar' }
+  | { hacer: 'nada' }
+
+export type Evento =
+  | { tipo: 'cupo'; quien: Papel; cupo: Cupo }
+  | { tipo: 'lanzado'; que: Que; quien: Papel; tarea?: number; antes: string; costo: number; tokens: number }
+  | { tipo: 'fin'; intento: Intento; /** solo al planificar */ tareas?: Tarea[]; /** solo al revisar */ veredicto?: Veredicto }
+  | { tipo: 'regresado'; tarea: number }
+  | { tipo: 'deshecho'; tarea: number; bien: boolean }
+  | { tipo: 'aprobado'; tareas?: Tarea[] }
+  | { tipo: 'espera'; hasta: number | null }
+  | { tipo: 'parar'; motivo: Motivo; tarea?: number; nota?: string }
+  /** `sola`: pasó la hora o se prendió el computador; no es la persona diciendo que sí a gastar más */
+  | { tipo: 'seguir'; sola?: boolean }
+  | { tipo: 'pasar'; a: Papel }
+  | { tipo: 'marcar'; tarea: number; como: 'aprobada' | 'por_hacer'; delicada?: boolean }
+  | { tipo: 'terminar' }
+  | { tipo: 'detener' }
+
+const FALLOS: Final[] = ['sin_cambios', 'no_compila', 'empeora', 'toco_prohibido', 'respuesta_mala', 'falla']
+const cuenta = (xs: Intento[], quien: Papel) => xs.filter((i) => i.quien === quien && FALLOS.includes(i.final)).length
+/** Las fallas de una IA en una tarea desde que la persona dijo que siguiera. Revisar y hacer se cuentan aparte. */
+const fallos = (t: Tarea, quien: Papel, que: Que) => cuenta(t.intentos.slice(t.perdonados).filter((i) => i.que === que), quien)
+
+export function disponible(c: Cuaderno, quien: Papel, ahora: number): boolean {
+  const q = c.cupo[quien]
+  if (!q || (q.vuelve !== undefined && q.vuelve + MARGEN <= ahora)) return true
+  return !q.agotado && (q.usado ?? 0) < CASI
+}
+
+const pendiente = (t: Tarea) => t.estado === 'por_hacer' || t.estado === 'devuelta'
+const hecha = (t: Tarea) => t.estado === 'sin_revisar' || t.estado === 'aprobada'
+const puedeEmpezar = (c: Cuaderno, t: Tarea) => pendiente(t) && t.necesita.every((n) => c.tareas.some((x) => x.id === n && hecha(x)))
+/** La que quedó a medias va primero: así sus cambios no se mezclan con los de otra. */
+const enOrden = (c: Cuaderno) => [...c.tareas.filter((t) => t.empezada), ...c.tareas.filter((t) => !t.empezada)]
+/** Lo que puede hacer la de repuesto: lo que no es delicado, no depende de algo que falta y no le salió mal ya dos veces. */
+const paraB = (c: Cuaderno) => enOrden(c).find((t) => puedeEmpezar(c, t) && (!t.delicada || c.opciones.delicadasConB) && fallos(t, 'b', 'hacer') < MAX_FALLOS && t.devoluciones < MAX_DEVOLUCIONES)
+
+/** Lo que haría la principal ahora: primero lo que hizo la de repuesto, después lo que sigue. */
+function conA(c: Cuaderno): Orden {
+  const lanzar = (t: Tarea, que: Que): Orden => (fallos(t, 'a', que) >= MAX_FALLOS ? { hacer: 'parar', motivo: 'trabada', tarea: t.id } : { hacer: 'lanzar', que, quien: 'a', tarea: t.id })
+  const corrige = c.tareas.find((t) => t.estado === 'sin_revisar' && t.corregir)
+  if (corrige) return lanzar(corrige, 'corregir')
+  const revisa = c.tareas.find((t) => t.estado === 'sin_revisar')
+  if (revisa) return lanzar(revisa, 'revisar')
+  const sigue = enOrden(c).find((t) => puedeEmpezar(c, t))
+  if (sigue) return lanzar(sigue, 'hacer')
+  return { hacer: 'terminar' }
+}
+
+function siguiente(c: Cuaderno, ahora: number): Orden {
+  if (c.costo >= c.hastaCosto) return { hacer: 'parar', motivo: 'gasto' }
+  if (c.turnos >= c.hastaTurnos) return { hacer: 'parar', motivo: 'turnos' }
+  const [hayA, hayB] = [disponible(c, 'a', ahora), disponible(c, 'b', ahora)]
+  if (c.estado === 'planificando') {
+    const quien: Papel | null = c.forzada && hayB ? 'b' : hayA ? 'a' : null
+    if (!quien) return { hacer: 'esperar', hasta: c.cupo.a?.vuelve ? c.cupo.a.vuelve + MARGEN : null }
+    return cuenta(c.plan.slice(c.planPerdonados), quien) >= MAX_FALLOS ? { hacer: 'parar', motivo: 'plan' } : { hacer: 'lanzar', que: 'planificar', quien }
+  }
+  if (c.tareas.every((t) => t.estado === 'aprobada')) return { hacer: 'terminar' }
+  const deB = paraB(c)
+  if (hayA && !(c.forzada && hayB && deB)) return conA(c)
+  if (hayB && deB) return { hacer: 'lanzar', que: 'hacer', quien: 'b', tarea: deB.id }
+  // la de repuesto solo cuenta para la hora si al volver tendría algo que hacer
+  const horas = [c.cupo.a?.vuelve, ...(deB ? [c.cupo.b?.vuelve] : [])].flatMap((x) => (x !== undefined && x + MARGEN > ahora ? [x + MARGEN] : []))
+  return { hacer: 'esperar', hasta: horas.length ? Math.min(...horas) : null }
+}
+
+/** Qué sigue. Con algo en curso, nunca nada: jamás dos IA a la vez en la misma carpeta. */
+export function decidir(c: Cuaderno, ahora: number): Orden {
+  if (c.enCurso) return { hacer: 'nada' }
+  const andando = c.estado === 'planificando' || c.estado === 'trabajando'
+  const s: Orden = andando ? siguiente(c, ahora) : { hacer: 'nada' }
+  // lo que quedó malo se saca siempre, también al pausar; salvo que la misma IA vaya a arreglarlo ahora
+  const rota = c.tareas.find((t) => t.rota)
+  if (rota) {
+    const ultimo = rota.intentos.at(-1)
+    const laMisma = s.hacer === 'lanzar' && s.tarea === rota.id && ultimo?.quien === s.quien && ultimo.que === s.que
+    if (rota.rota!.siempre || !laMisma) return { hacer: 'regresar', tarea: rota.id, version: rota.rota!.volver }
+  }
+  const quitar = andando && c.tareas.find((t) => t.deshacer)
+  return quitar ? { hacer: 'deshacer', tarea: quitar.id } : s
+}
+
+/** ¿Quedó peor que la última vez que estuvo bien? */
+export const empeoro = (antes: Medida, ahora: Medida): boolean =>
+  ahora.detalles > antes.detalles || (!!antes.reglas && (!ahora.reglas || (ahora.reglas.total === antes.reglas.total ? ahora.reglas.cumple < antes.reglas.cumple : ahora.reglas.total - ahora.reglas.cumple > antes.reglas.total - antes.reglas.cumple)))
+
+function terminaTarea(c: Cuaderno, t: Tarea, i: Intento, v?: Veredicto) {
+  t.intentos.push(i)
+  if (i.que === 'revisar') {
+    t.estado = 'sin_revisar'
+    if (i.final !== 'bien' || !v) return
+    // la revisión opina; aprobar además pide que Puzel haya medido bien lo que se revisa
+    if (v.veredicto === 'aprueba' && t.intentos.some((x) => x.que !== 'revisar' && x.final === 'bien')) t.estado = 'aprobada'
+    else if (v.veredicto === 'devuelve') Object.assign(t, { deshacer: true, devuelta: v.porque })
+    else t.corregir = v.porque || i.nota
+    return
+  }
+  const corrige = i.que === 'corregir'
+  if (i.final === 'bien') {
+    t.hasta = i.despues
+    if (i.medida) c.buena = i.medida
+    t.empezada = false
+    delete t.rota
+    delete t.corregir
+    t.estado = i.quien === 'a' ? 'aprobada' : 'sin_revisar'
+    return
+  }
+  t.estado = corrige ? 'sin_revisar' : t.devuelta && !t.empezada ? 'devuelta' : 'por_hacer'
+  const malo = i.final === 'no_compila' || i.final === 'empeora'
+  // no cambió nada: sigue como estaba (compila === false sin archivos: no se pudo ni medir)
+  if (!i.archivos.length && !malo && i.compila !== false) return
+  // primera versión mala de la cadena: hasta ahí se vuelve, aunque después haya más intentos encima. Si este no cambió
+  // nada y aun así está malo, lo malo venía de lo que quedó a medias
+  const volver = t.rota?.volver ?? (malo && !i.archivos.length ? t.desde : undefined) ?? i.antes
+  if (malo) t.rota = { volver, siempre: false }
+  else if (i.final === 'toco_prohibido' || !i.compila || t.rota) t.rota = { volver, siempre: true }
+  else {
+    // se cortó, pero compila: se sigue desde ahí
+    if (corrige) t.hasta = i.despues
+    else t.empezada = true
+  }
+}
+
+/** Cómo queda el cuaderno después de algo. Devuelve uno nuevo. */
+export function aplicar(antes: Cuaderno, e: Evento, ahora: number): Cuaderno {
+  const c = structuredClone(antes)
+  c.cambiado = ahora
+  const una = (id: number) => {
+    const t = c.tareas.find((x) => x.id === id)
+    if (!t) throw new Error(`tarea ${id}`)
+    return t
+  }
+  switch (e.tipo) {
+    case 'cupo': {
+      if (!e.cupo.seguro) break
+      const q = c.cupo[e.quien]
+      const lleno = (e.cupo.usado ?? 0) >= CASI
+      // se cortó hace poco: que diga que queda no basta, o se lanzaría y cortaría en círculo
+      if (q?.corte !== undefined && !lleno && ahora - q.corte < TRAS_CORTE) break
+      const { usado, vuelve, ventana } = e.cupo
+      c.cupo[e.quien] = { ...(usado !== undefined ? { usado } : {}), ...(vuelve !== undefined ? { vuelve } : {}), ...(ventana !== undefined ? { ventana } : {}), agotado: (usado ?? 0) >= 100, ...(lleno && q?.corte !== undefined ? { corte: q.corte } : {}) }
+      break
+    }
+    case 'lanzado': {
+      if (c.enCurso) throw new Error('ya hay una IA trabajando')
+      c.enCurso = { que: e.que, quien: e.quien, ia: c[e.quien], ...(e.tarea ? { tarea: e.tarea } : {}), empezo: ahora, antes: e.antes, costoAntes: e.costo, tokensAntes: e.tokens }
+      c.turnos++
+      // la de repuesto ya no tenía qué hacer: desde aquí manda de nuevo la principal
+      if (e.quien === 'a') c.forzada = false
+      if (e.tarea && e.que === 'hacer') {
+        const t = una(e.tarea)
+        t.estado = 'en_curso'
+        // si no queda nada de un intento anterior, la tarea parte de aquí: al deshacerla no se lleva lo de otras
+        if (!t.desde || (!t.empezada && !t.rota)) t.desde = e.antes
+      }
+      break
+    }
+    case 'fin': {
+      const { intento: i } = e
+      const tarea = c.enCurso?.tarea
+      c.enCurso = null
+      c.costo += i.costo
+      c.tokens += i.tokens
+      if (i.final === 'sin_cupo') {
+        const q = c.cupo[i.quien]
+        // una hora que ya pasó no dice cuándo vuelve
+        c.cupo[i.quien] = { agotado: true, corte: ahora, ...(q?.vuelve && q.vuelve > ahora ? { vuelve: q.vuelve, ...(q.ventana ? { ventana: q.ventana } : {}) } : {}) }
+      }
+      if (i.que === 'planificar') {
+        c.plan.push(i)
+        if (i.final === 'bien' && e.tareas) Object.assign(c, { tareas: e.tareas, estado: 'por_aprobar' })
+      } else if (tarea) terminaTarea(c, una(tarea), i, e.veredicto)
+      break
+    }
+    case 'regresado': {
+      const t = una(e.tarea)
+      if (t.rota?.volver === t.desde) t.empezada = false
+      delete t.rota
+      break
+    }
+    case 'deshecho': {
+      const t = una(e.tarea)
+      delete t.deshacer
+      // si lo de después se apoya en ella no se puede sacar sola: se corrige encima
+      if (!e.bien) t.corregir = t.devuelta ?? ''
+      else {
+        Object.assign(t, { estado: 'devuelta', empezada: false, devoluciones: t.devoluciones + 1 })
+        delete t.desde
+        delete t.hasta
+      }
+      break
+    }
+    case 'aprobado':
+      if (c.estado !== 'por_aprobar') break
+      if (e.tareas) c.tareas = e.tareas
+      c.estado = 'trabajando'
+      c.hastaTurnos = c.turnos + 4 + c.tareas.length * TURNOS_POR_TAREA
+      break
+    case 'espera':
+      Object.assign(c, { estado: 'esperando', espera: e.hasta })
+      break
+    case 'parar':
+      Object.assign(c, { estado: c.estado === 'por_aprobar' ? 'por_aprobar' : 'pausada', espera: null, motivo: { clave: e.motivo, ...(e.tarea ? { tarea: e.tarea } : {}), ...(e.nota ? { nota: e.nota } : {}) } })
+      break
+    case 'seguir': {
+      if (c.estado !== 'pausada' && c.estado !== 'esperando') break
+      const era = c.motivo?.clave
+      Object.assign(c, { estado: c.tareas.length ? 'trabajando' : 'planificando', motivo: null, espera: null })
+      if (e.sola) break
+      // la persona dijo que siga: otro tanto de gasto y de intentos, y se prueba de nuevo la que no se sabe cuándo vuelve
+      if (era === 'gasto') c.hastaCosto = c.costo + c.opciones.tope
+      if (era === 'turnos') c.hastaTurnos = c.turnos + 4 + c.tareas.filter((t) => t.estado !== 'aprobada').length * TURNOS_POR_TAREA
+      if (era === 'trabada' || era === 'plan') {
+        c.planPerdonados = c.plan.length
+        for (const t of c.tareas) t.perdonados = t.intentos.length
+      }
+      for (const p of ['a', 'b'] as const) if (c.cupo[p] && c.cupo[p].vuelve === undefined) c.cupo[p] = null
+      break
+    }
+    case 'pasar':
+      c.forzada = e.a === 'b'
+      // la persona sabe algo que Puzel no: se le cree y se prueba
+      c.cupo[e.a] = null
+      if (c.estado === 'esperando' || c.estado === 'pausada') Object.assign(c, { estado: c.tareas.length ? 'trabajando' : 'planificando', motivo: null, espera: null })
+      break
+    case 'marcar': {
+      const t = una(e.tarea)
+      if (e.delicada !== undefined) t.delicada = e.delicada
+      if (e.como === 'aprobada') {
+        Object.assign(t, { estado: 'aprobada', porPersona: true, empezada: false })
+        for (const k of ['corregir', 'deshacer', 'rota'] as const) delete t[k]
+      } else if (hecha(t)) {
+        // hacerla de nuevo: parte de lo que hay
+        Object.assign(t, { estado: 'por_hacer', perdonados: t.intentos.length })
+        for (const k of ['corregir', 'deshacer', 'porPersona'] as const) delete t[k]
+      }
+      break
+    }
+    case 'terminar':
+      Object.assign(c, { estado: 'terminada', motivo: null, espera: null })
+      break
+    case 'detener':
+      Object.assign(c, { estado: 'detenida', motivo: null, espera: null })
+  }
+  return c
+}

@@ -157,7 +157,7 @@ export class ClienteCodex {
   private manda(x: object) {
     if (!this.cerrado && this.h.stdin!.writable) this.h.stdin!.write(`${JSON.stringify(x)}\n`)
   }
-  pide(method: string, params: object = {}, tope = 60_000): Promise<any> {
+  pide(method: string, params: object | null = {}, tope = 60_000): Promise<any> {
     if (this.cerrado) return Promise.reject(new Error(tr('chat.codex.se_cerro')))
     return new Promise((ok, no) => {
       const id = ++this.n
@@ -195,6 +195,9 @@ async function afuera<T>(f: (c: ClienteCodex) => Promise<T>, env: NodeJS.Process
     rmSync(vacia, { recursive: true, force: true })
   }
 }
+
+/** Cuánto cupo le queda a la cuenta. Preguntar no gasta. Este pedido no lleva datos: con `{}` podría rechazarlo. */
+export const cupoCodex = (): Promise<unknown> => afuera((c) => c.pide('account/rateLimits/read', null, 20_000))
 
 // ---------- modelos ----------
 
