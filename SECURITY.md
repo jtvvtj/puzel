@@ -41,6 +41,7 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
 
 - El asistente puede leer la clave del servicio que elegiste y lo que le escribas: los necesita para trabajar. Como tiene internet, un asistente malicioso podría enviarlos a otro lado.
 - Puzel deja fuera los modelos de internet que Ollama y Jan muestran en su lista, pero no puede saber si otro programa tuyo reenvía los pedidos, ni si LM Studio usa un modelo de otro equipo tuyo (LM Link).
+- Puzel cuida los repositorios de Git de tu app, pero no revisa los que aparezcan nuevos dentro de `node_modules` al compilar. No corras Git dentro de esos paquetes.
 - El encierro usa los espacios de nombres de Linux. Una falla del propio sistema operativo podría saltárselo: mantenlo al día.
 - Abrir tu asistente con `puzel` o usar el servidor MCP **no** lo aísla: corre con los permisos que tú le des.
 - Que Ciberseguridad no encuentre nada no significa que no haya fallas.

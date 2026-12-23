@@ -17,7 +17,7 @@
 
 Puzel is a free desktop program that builds apps the way you do a jigsaw. It fits together pieces that already work, such as accounts, payments, emails and pages, and the AI you choose writes only what is missing. Then it tests the result and tells you, in plain words, what still needs fixing.
 
-It runs on your computer. There is no Puzel account and no server of ours in between. You bring the AI: [OpenCode](https://opencode.ai), which has free models, [Claude Code](https://claude.com/product/claude-code) or [Codex](https://openai.com/codex/).
+It runs on your computer. There is no Puzel account and no server of ours in between. You bring the AI: [OpenCode](https://opencode.ai), which has free models, [Claude Code](https://claude.com/product/claude-code) or [Codex](https://openai.com/codex/). If you already run a model on your own computer, you can use that too.
 
 <p align="center">
   <img src="assets/capturas/en/hechas.webp" alt="Puzel's Ready-made apps screen in the dark theme, with the same screen in the light theme behind it" width="100%">
@@ -191,6 +191,8 @@ Your apps are ordinary folders, so any developer can carry on without Puzel.
 | Part | What it's for |
 |---|---|
 | **Chat** | Ask questions or request changes. You decide whether the AI asks before each change or command, and see what the conversation has cost |
+| **Two AI tools** | For long jobs. They can take turns, so one continues when the other runs out of usage, or one can plan and review while the other writes. You approve the task list first ([guide](docs/dos-ia.md)) |
+| **AI on your computer** | Use a model from Ollama, LM Studio, llama.cpp, LocalAI, vLLM or Jan. We tested it with simulated servers, not yet with real models ([guide](docs/ia-local.md)) |
 | **Terminal** | Claude Code, OpenCode, Codex, Linux or PowerShell, in tabs, inside the same window. Here, Codex can see your whole computer |
 | **Versions** | Saved before every change. Going back doesn't delete orders or accounts |
 | **Try a change** | Puzel makes it in a copy. You compare before and after, then decide |
