@@ -26,7 +26,7 @@ import { t as tr } from './idioma'
 import type { AgentName } from './open'
 import { leyoCorreo } from './correo-leido'
 import type { Servicios } from './puente-servicios'
-import { CORREO, cuentasDe } from './servicios-cuentas'
+import { cuentasDe } from './servicios-cuentas'
 import type { Taller } from './taller'
 import { elFinal, explicarFalla, sinSecretos } from './falla-asistente'
 import { Aviso, entornoAgente, limiteAgotado } from './taller'
@@ -144,6 +144,7 @@ function accionDe(nombre: string, e: Record<string, unknown>, dir: string, dijo 
   const esLaCarpeta = typeof crudo === 'string' && (crudo === '.' || (isAbsolute(crudo) && relative(dir, crudo) === ''))
   const delCorreo = /(?:^|_)correo_[a-z0-9]+__(buscar|leer|guardar_adjunto|borrador|enviar)$/.exec(nombre.toLowerCase())?.[1]
   if (delCorreo) return { que: `correo_${delCorreo}`, x: delCorreo === 'borrador' ? paraQuien(e, dijo) : '' }
+  if (/(?:^|_)notion_[a-z0-9]+__[\w-]+$/.test(nombre.toLowerCase())) return { que: 'notion', x: '' }
   const archivo = esLaCarpeta ? tr('chat-pasos.la_carpeta') : relDe(dir, crudo) || corto(crudo ?? '', 60)
   if (n === 'read') return { que: 'leer', x: archivo || tr('chat-pasos.un_archivo') }
   if (n === 'grep') return { que: 'buscar', x: corto(e.pattern, 50) }
@@ -868,7 +869,7 @@ export class Chats {
     const v = this.vivos.get(app)
     const reglas = this.reglasDe(app)
     // también cuando la app ya lo leyó y se le quitó el acceso: se abre con cuidado (puente-servicios.ts)
-    const correo = cuentasDe(this.t.raiz).usadas(app)[CORREO]?.id || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
+    const correo = cuentasDe(this.t.raiz).personalesDe(app).map((x) => x.id).join() || (leyoCorreo(this.t.raiz, app) ? 'leido' : '')
     const paquetes = esLocal(c.modelo) && iaLocalDe(this.t.raiz).conPaquetes
     if (v && v.conv === c.id && v.agente === c.agente && v.modelo === c.modelo && v.permisos === c.permisos && v.reglas === reglas && v.paquetes === paquetes && v.correo === correo) return v
     if (v) this.cerrarVivo(app)

@@ -47,6 +47,8 @@ Solo se corrige la última versión. Si la falla es de una pieza o de una app he
   - Si cambias de IA o de modelo en una conversación que pudo leer tu correo, la nueva parte de cero y el chat te lo dice. «Crear», «Seguir» y Dos IA nunca reciben tu correo ni esa conversación.
   - Sacar una carpeta tuya de la lista no quita la marca, porque sus archivos siguen ahí: vuelve si la abres de nuevo.
 
+**Tu Notion** sigue las mismas reglas que el correo: cada app parte sin acceso, leer pide permiso, lo leído marca la app y todo cambio pregunta con el pedido entero a la vista. La IA usa las herramientas del propio Notion. Para escribir vale solo una lista corta ([notion.ts](packages/puzel/src/notion.ts)): lo que Puzel no conoce se rechaza, igual que borrar, reemplazar una página entera, quitar columnas o mover páginas. Un cambio que apruebes sí puede cambiar textos. Al pedido se le quitan las letras que no se ven, así que lo que apruebas es lo que se manda. La sesión queda en el mismo archivo que la del correo, y al desconectar se anula en Notion.
+
 **Las piezas** se copian con su origen y su licencia; Puzel nunca escribe fuera de tu proyecto ni a través de enlaces.
 
 ## Qué no cubre

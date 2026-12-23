@@ -9,8 +9,8 @@
  *   al servidor oficial con el pase de esa cuenta, que se renueva solo cuando vence.
  * - Frenos: lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel, aunque la IA esté en
  *   «no preguntes nada». Todo queda anotado por app (sin pases ni valores).
- * - El correo de la persona (correo-herramientas.ts) tiene permisos propios: leer, una vez por conversación; enviar,
- *   siempre. Desde que la IA leyó un correo, toda la app queda marcada (correo-leido.ts): sus asistentes llegan solo a su
+ * - Las cuentas personales (correo y Notion) tienen permisos propios: leer, una vez por conversación; enviar, crear o
+ *   cambiar algo, siempre (correo-herramientas.ts). Desde que la IA leyó algo de ellas, toda la app queda marcada (correo-leido.ts): sus asistentes llegan solo a su
  *   modelo, por un filtro (salida-modelo.ts), y a los sitios que la persona permita. Un correo con órdenes escondidas no
  *   puede sacar datos por una dirección web.
  */
@@ -24,13 +24,14 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult, type Tool } from '@modelcontextprotocol/sdk/types.js'
 import { carpetaDe } from './abiertas'
-import { NoSirve, parecidas, sinOcultas, type Mensaje } from './correo'
+import { NoSirve, parecidas, porImap, sinOcultas, type Mensaje } from './correo'
 import { cortarSalidas, leyoCorreo, marcarLeido, quitarMarca } from './correo-leido'
-import { HERRAMIENTAS_CORREO, REGLAS_CORREO, usarCorreo } from './correo-herramientas'
+import { ajeno, HERRAMIENTAS_CORREO, mal, NO, REGLAS_AJENO, usarCorreo, YA_NO, type Permisos, type Tema } from './correo-herramientas'
 import type { Cuidado } from './encierro-agente'
+import { corto, permitidaNotion, rechazoNotion, soloLeeNotion } from './notion'
 import type { AgentName } from './open'
 import { nombreServidor } from './salida-red'
-import { carpetaSegura, CORREO, cuentasDe, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
+import { carpetaSegura, CORREO, cuentasDe, NOTION, PERSONALES, escribirSeguro, limpiarError, type CuentasServicios, type CuentaVisible } from './servicios-cuentas'
 import { t as tr } from './idioma'
 
 /** Lo que hace el programa de adentro del encierro: une su entrada y salida con el socket del relevo. */
@@ -100,8 +101,10 @@ export interface Pendiente {
   /** qué pidió la IA, en corto, para que la persona decida */
   detalle: string
   cuando: string
-  /** los del correo: leerlo, enviar un mensaje o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
+  /** los de las cuentas personales: leer, enviar un mensaje o, después de leer, salir a un sitio. Sin esto, un servicio cualquiera */
   tipo?: 'leer' | 'enviar' | 'salida'
+  /** qué se quiere leer */
+  tema?: Tema
   /** el mensaje entero, tal como se va a enviar */
   mensaje?: Mensaje
   /** ese mensaje no se envía: queda en los borradores */
@@ -134,6 +137,7 @@ const MAX_VISTAS = 500
 const MAX_POR_VEZ = 50
 /** Lo más largo que se muestra (y por eso, lo más largo que se deja pasar) de un pedido a un servicio. */
 const MAX_DETALLE = 20_000
+const MAX_NOTION = 60_000
 interface Espera { p: Pendiente; decidir: (si: boolean) => void }
 
 interface Conectada { cuenta: CuentaVisible; nombre: string; cliente: Client | null; herramientas: Tool[] | null; error: string }
@@ -231,7 +235,7 @@ export class PuenteServicios {
   olvidarLectura(app: string) {
     quitarMarca(this.cuentas.raiz, app)
     for (const m of [this.leen, this.sitios, this.negados]) for (const k of m.keys()) if (k.startsWith(`${app}/`)) m.delete(k)
-    this.anotar(app, { servicio: CORREO, que: 'quitar la marca de correo leído' })
+    this.anotar(app, { servicio: CORREO, que: 'quitar la marca de leído' })
   }
   /** ¿Puede salir a este sitio? Antes de leer un correo, como siempre; después, solo si la persona lo permite. */
   async salir(app: string, conv: string, sitio: string): Promise<'libre' | 'si' | 'no'> {
@@ -255,47 +259,97 @@ export class PuenteServicios {
     for (const x of v) if (v.size > MAX_VISTAS) v.delete(x)
     this.vistas.set(de, v)
   }
-  private async conCorreo(app: string, s: Sesion, cuenta: CuentaVisible, que: string, args: Record<string, unknown>): Promise<CallToolResult> {
-    const base = { app, servicio: CORREO, apodo: cuenta.apodo, herramienta: que, motivo: '', detalle: '', gratis: s.gratis }
-    const nota = { servicio: CORREO, cuenta: cuenta.apodo, herramienta: que, campos: Object.keys(args).slice(0, 20).map((k) => k.slice(0, 40)) }
+  /**
+   * Hace algo con una cuenta personal. Antes de entregar lo primero que se lee, la app queda marcada; y de nuevo al final,
+   * porque la persona pudo quitar la marca justo mientras se leía.
+   */
+  private async conPersonal(app: string, s: Sesion, cuenta: CuentaVisible, que: string, args: Record<string, unknown>, hacer: (permisosDe: (tema: Tema) => Permisos) => Promise<CallToolResult>): Promise<CallToolResult> {
+    const base = { app, servicio: cuenta.servicio, apodo: cuenta.apodo, herramienta: que, motivo: '', detalle: '', gratis: s.gratis }
+    const nota = { servicio: cuenta.servicio, cuenta: cuenta.apodo, herramienta: que, campos: Object.keys(args).slice(0, 20).map((k) => k.slice(0, 40)) }
     let leyo = false
-    /** a quién va que la persona debería mirar dos veces: se parece a otro, o no estaba en el correo que se contesta */
-    const raros = (m: Mensaje) => {
-      const van = [...m.para, ...m.cc, ...m.cco]
-      return { ojo: parecidas(van, [...(this.vistas.get(`${app}/${cuenta.id}`) ?? []), cuenta.apodo]), nuevos: m.responde ? van.filter((d) => !m.responde!.de?.includes(d.toLowerCase())) : [] }
-    }
-    const manda = async (mensaje: Mensaje, ojo: Pendiente['ojo'], borrador?: true) => {
-      const x = await this.pedirPermiso({ ...base, tipo: 'enviar', mensaje, ...(borrador ? { borrador } : {}), ...(ojo?.length ? { ojo } : {}) })
-      this.anotar(app, { ...nota, frenada: borrador ? 'borrador' : 'enviar', permitida: !!x })
+    /** las que se parecen a otra conocida */
+    const dudosas = (l: string[]) => parecidas(l, [...(this.vistas.get(`${app}/${cuenta.id}`) ?? []), cuenta.apodo])
+    const siempre = async (frenada: string, p: Partial<Pendiente>, para: string[]) => {
+      const ojo = dudosas(para)
+      const x = await this.pedirPermiso({ ...base, ...p, ...(ojo.length ? { ojo } : {}) })
+      this.anotar(app, { ...nota, frenada, permitida: !!x })
       return !!x
     }
-    const r = await usarCorreo(que, args, {
+    const r = await hacer((tema) => ({
       leer: async () => {
         this.soloPrograma()
-        const si = await this.unaVez(this.leen, `${app}/${s.conv}/${cuenta.id}/${s.gratis}/${s.ia ?? ''}`, async () => {
-          const x = await this.pedirPermiso({ ...base, tipo: 'leer' })
+        const si = await this.unaVez(this.leen, `${app}/${s.conv}/${cuenta.id}/${tema}/${s.gratis}/${s.ia ?? ''}`, async () => {
+          const x = await this.pedirPermiso({ ...base, tipo: 'leer', tema })
           this.anotar(app, { ...nota, frenada: 'leer', permitida: !!x })
           return x
         }, false)
         if (si) await this.cuidar(app)
-        return (leyo ||= si)
+        return (leyo ||= si) && si
       },
-      enviar: (mensaje) => manda(mensaje, raros(mensaje).ojo),
+      enviar: (mensaje) => siempre('enviar', { tipo: 'enviar', mensaje }, [...mensaje.para, ...mensaje.cc, ...mensaje.cco]),
       borrador: async (mensaje) => {
-        const { ojo, nuevos } = raros(mensaje)
-        return mensaje.cco.length || ojo.length || nuevos.length ? manda(mensaje, ojo, true) : true
+        const van = [...mensaje.para, ...mensaje.cc, ...mensaje.cco]
+        const nuevos = mensaje.responde ? van.filter((d) => !mensaje.responde!.de?.includes(d.toLowerCase())) : []
+        return mensaje.cco.length || dudosas(van).length || nuevos.length ? siempre('borrador', { tipo: 'enviar', mensaje, borrador: true }, van) : true
       },
-      datos: () => (this.cuentas.usadas(app)[CORREO]?.id === cuenta.id ? (this.cuentas.cuenta(cuenta.id)?.correo ?? null) : null),
+      sigue: () => this.cuentas.usadas(app)[cuenta.servicio]?.id === cuenta.id,
       dir: () => carpetaDe(this.cuentas.raiz, app),
       vio: (d) => this.conocer(`${app}/${cuenta.id}`, d),
-    }, this.cuentas.opcionesCorreo)
-    // la persona pudo quitar la marca justo mientras se leía. También si falló: pudo alcanzar a leer algo
+    }))
+    // también si falló: pudo alcanzar a leer algo
     if (leyo) {
-      const mal = await this.cuidar(app).then(() => '', (e: Error) => e.message)
-      if (mal) return { isError: true, content: [{ type: 'text', text: mal }] }
+      const problema = await this.cuidar(app).then(() => '', (e: Error) => e.message)
+      if (problema) return mal(problema)
     }
     this.anotar(app, { ...nota, ok: !r.isError })
     return r
+  }
+
+  /** El correo de la persona, como herramientas. null: no es de esas. */
+  private propia(app: string, s: Sesion, c: CuentaVisible) {
+    const usar = (hacer: (que: string, args: Record<string, unknown>, permisosDe: (tema: Tema) => Permisos) => Promise<CallToolResult>) => (que: string, args: Record<string, unknown>) => this.conPersonal(app, s, c, que, args, (p) => hacer(que, args, p))
+    const base = { pre: prefijo(c), apodo: c.apodo }
+    if (c.servicio === CORREO)
+      return { ...base, herramientas: () => HERRAMIENTAS_CORREO, usar: usar((que, args, p) => usarCorreo(que, args, p('correo'), () => {
+        const d = this.cuentas.cuenta(c.id)?.correo
+        return d ? porImap(d, this.cuentas.opcionesCorreo) : null
+      })) }
+    return null
+  }
+
+  /**
+   * Notion, por su MCP. Todo lo que contesta va marcado como ajeno. Lo que solo lee va con el permiso de la
+   * conversación; lo demás se muestra entero y se pregunta cada vez. Qué se puede y qué no: notion.ts.
+   */
+  private conNotion(app: string, s: Sesion, x: Conectada, t: Tool, args: Record<string, unknown>): Promise<CallToolResult> {
+    return this.conPersonal(app, s, x.cuenta, t.name, args, async (permisosDe) => {
+      const p = permisosDe('notion')
+      // ya viene sin letras que no se ven: lo revisado, lo mostrado y lo enviado son este mismo
+      const pedido = JSON.stringify(args)
+      const rechazo = rechazoNotion(t, args)
+      if (rechazo) return mal(rechazo)
+      if (!p.sigue()) return mal(YA_NO)
+      try {
+        // también al escribir: lo que contesta trae cosas de sus páginas
+        if (!(await p.leer())) return mal(NO)
+        if (!soloLeeNotion(t)) {
+          if (pedido.length > MAX_DETALLE) return mal('Ese pedido es muy largo para que la persona lo revise. Hazlo más corto.')
+          const si = await this.pedirPermiso({ app, servicio: x.nombre, apodo: x.cuenta.apodo, herramienta: t.annotations?.title ?? t.name, motivo: tr('motor-barrido.permiso.cambia'), detalle: JSON.stringify(args, null, 2), leyo: true })
+          this.anotar(app, { servicio: NOTION, cuenta: x.cuenta.apodo, herramienta: t.name, frenada: 'escribir', permitida: !!si })
+          if (!si) return mal(NO)
+        }
+        if (!p.sigue()) return mal(YA_NO)
+        await this.cuentas.vigente(x.cuenta.id)
+        const r = (await x.cliente!.callTool({ name: t.name, arguments: args })) as CallToolResult
+        // un error lo redacta el servicio, y puede traer cualquier cosa: solo se dice que no resultó
+        if (r.isError) return mal('Notion no aceptó ese pedido. Revisa que lo que enviaste calce con lo que pide la herramienta.')
+        const dice = (Array.isArray(r.content) ? r.content : []).flatMap((c) => (c.type === 'text' ? [c.text] : [])).join('\n')
+        return { content: [{ type: 'text', text: `${ajeno(dice.slice(0, MAX_NOTION) || '(sin texto)', 'NOTION')}${dice.length > MAX_NOTION ? '\nEra muy largo y se cortó.' : ''}` }] }
+      } catch (e) {
+        if (e instanceof NoSirve) return mal(e.message)
+        return mal(/entrar de nuevo|401|unauthor/i.test(String(e)) || this.cuentas.cuenta(x.cuenta.id)?.falta ? `La cuenta «${x.cuenta.apodo}» de Notion necesita que entres de nuevo en Puzel (Conectar).` : 'Notion respondió con un problema.')
+      }
+    })
   }
 
   // ---------- registro ----------
@@ -326,15 +380,16 @@ export class PuenteServicios {
   async servidorPara(app: string, sesion: Sesion = { conv: randomBytes(6).toString('hex'), gratis: 'quizas', vigilada: false }): Promise<Server> {
     const servidores = await this.cuentas.servidores()
     const todas = this.cuentas.usadas(app)
-    const suCorreo = sesion.vigilada && todas[CORREO] && !todas[CORREO].falta ? todas[CORREO] : null
-    const preCorreo = suCorreo ? prefijo(suCorreo) : ''
-    const usadas = Object.values(todas).filter((c): c is CuentaVisible => !!c && !!servidores[c.servicio])
+    // las personales, solo si la salida a internet de este asistente pasa por Puzel
+    const propias = sesion.vigilada ? this.cuentas.personalesDe(app).flatMap((c) => this.propia(app, sesion, c) ?? []) : []
+    const usadas = Object.values(todas).filter((c): c is CuentaVisible => !!c && !!servidores[c.servicio] && (!PERSONALES.has(c.servicio) || (sesion.vigilada && !c.falta)))
+    const personales = propias.length > 0 || usadas.some((c) => PERSONALES.has(c.servicio))
     const con = new Map<string, Conectada>(usadas.map((c) => [prefijo(c), { cuenta: c, nombre: servidores[c.servicio]!.nombre, cliente: null, herramientas: null, error: '' }]))
     const srv = new Server(
       { name: 'servicios', version: '1.0.0' },
       {
         capabilities: { tools: {} },
-        instructions: `Servicios que la persona conectó en Puzel: ${usadas.map((c) => `${servidores[c.servicio]!.nombre} (cuenta «${c.apodo}»)`).join(', ') || (suCorreo ? 'su correo' : 'ninguno')}. Cada herramienta lleva el servicio y la cuenta en el nombre. Lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel; si dice que no, pregúntale qué prefiere.${suCorreo ? ` ${REGLAS_CORREO}` : ''}`,
+        instructions: `Servicios que la persona conectó en Puzel: ${usadas.map((c) => `${servidores[c.servicio]!.nombre} (cuenta «${c.apodo}»)`).join(', ') || (personales ? 'sus cuentas personales' : 'ninguno')}. Cada herramienta lleva el servicio y la cuenta en el nombre. Lo que borra, cuesta plata o publica espera que la persona lo permita en Puzel; si dice que no, pregúntale qué prefiere.${personales ? ` ${REGLAS_AJENO}` : ''}`,
       },
     )
     // los pases de estas cuentas no deben aparecer nunca en lo que recibe la IA
@@ -372,23 +427,27 @@ export class PuenteServicios {
     srv.setRequestHandler(ListToolsRequestSchema, async () => {
       const tools: Tool[] = []
       for (const [pre, x] of con) {
-        for (const t of await abrir(x)) tools.push({ ...t, name: `${pre}${t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
+        const notion = x.cuenta.servicio === NOTION
+        for (const t of await abrir(x)) if (!notion || permitidaNotion(t)) tools.push({ ...t, name: `${pre}${notion ? corto(t.name) : t.name}`, description: `[${x.nombre}, cuenta «${x.cuenta.apodo}»] ${t.description ?? ''}`.trim() })
       }
-      if (suCorreo) for (const t of HERRAMIENTAS_CORREO) tools.push({ ...t, name: `${preCorreo}${t.name}`, description: `[Correo de la persona, ${suCorreo.apodo}] ${t.description}` })
+      for (const c of propias) for (const t of c.herramientas()) tools.push({ ...t, name: `${c.pre}${t.name}`, description: `[Cuenta personal ${c.apodo}] ${t.description}` })
       return { tools }
     })
     srv.setRequestHandler(CallToolRequestSchema, async (req): Promise<CallToolResult> => {
       const nombre = req.params.name
       // sin letras que no se ven, ni en los nombres: con este mismo pedido se decide si se pregunta, y es lo que se muestra y se envía
       const args = sinOcultas(req.params.arguments ?? {}) as Record<string, unknown>
-      if (suCorreo && nombre.startsWith(preCorreo)) return this.conCorreo(app, sesion, suCorreo, nombre.slice(preCorreo.length), args)
+      const suya = propias.find((c) => nombre.startsWith(c.pre))
+      if (suya) return suya.usar(nombre.slice(suya.pre.length), args)
       const pre = [...con.keys()].find((p) => nombre.startsWith(p))
       const x = pre ? con.get(pre)! : undefined
       const malo = (t: string): CallToolResult => ({ isError: true, content: [{ type: 'text', text: t }] })
       if (!x || !pre) return malo('Esa herramienta no existe. Pide la lista de nuevo.')
       const herramienta = nombre.slice(pre.length)
-      const t = (await abrir(x)).find((h) => h.name === herramienta)
+      const notion = x.cuenta.servicio === NOTION
+      const t = (await abrir(x)).find((h) => (notion ? corto(h.name) : h.name) === herramienta)
       if (!t) return malo(x.error || 'Esa herramienta no existe. Pide la lista de nuevo.')
+      if (notion) return JSON.parse(ocultar(JSON.stringify(await this.conNotion(app, sesion, x, t, args)))) as CallToolResult
       const base = { servicio: x.cuenta.servicio, cuenta: x.cuenta.apodo, herramienta, campos: Object.keys(args).slice(0, 20) }
       // después de leer un correo, también lo que solo lee puede llevar datos afuera (una dirección, una búsqueda)
       const leyo = this.leyoCorreo(app)
@@ -503,7 +562,7 @@ const DEL_MODELO: Record<AgentName, string[]> = { claude: ['api.anthropic.com'],
  * apaga lo que el programa manda por su cuenta: compartir conversaciones y estadísticas.
  */
 export function cuidadoDelCorreo(raiz: string, app: string, conv: string, agente: AgentName): Cuidado | null {
-  if (!cuentasDe(raiz).usadas(app)[CORREO] && !leyoCorreo(raiz, app)) return null
+  if (!cuentasDe(raiz).personalesDe(app).length && !leyoCorreo(raiz, app)) return null
   const carpeta = join(raiz, '.puzel', 'servicios')
   return {
     pase: `puzel-${randomBytes(24).toString('hex')}`,
@@ -544,14 +603,16 @@ export async function relevo(raiz: string, app: string, carpetaRed: string, sesi
 export interface Servicios {
   mcp: { command: string; args: string[] }
   enRed: (carpeta: string) => Promise<() => void>
-  /** las herramientas del correo: ya preguntan en el puente, así que el programa no pregunta además por su cuenta */
+  /** las herramientas de las cuentas personales: ya preguntan en el puente, así que el programa no pregunta además por su cuenta */
   directas: string[]
 }
 export async function paraEncierro(raiz: string, app: string, sesion?: Sesion): Promise<Servicios | null> {
   const c = cuentasDe(raiz)
   const servidores = await c.servidores()
   const usadas = c.usadas(app)
-  const correo = sesion?.vigilada && usadas[CORREO] && !usadas[CORREO].falta ? usadas[CORREO] : null
-  if (!correo && !Object.values(usadas).some((x) => x && !x.falta && servidores[x.servicio])) return null
-  return { mcp: { command: 'node', args: [UNIR, SOCKET_ADENTRO] }, enRed: (carpeta) => relevo(raiz, app, carpeta, sesion), directas: correo ? HERRAMIENTAS_CORREO.map((t) => `${prefijo(correo)}${t.name}`) : [] }
+  const personales = sesion?.vigilada ? c.personalesDe(app) : []
+  if (!personales.length && !Object.values(usadas).some((x) => x && !x.falta && servidores[x.servicio] && !PERSONALES.has(x.servicio))) return null
+  // las de Notion no se saben hasta conectarse: ahí el programa pregunta además por su cuenta
+  const directas = personales.flatMap((x) => (x.servicio === CORREO ? HERRAMIENTAS_CORREO : []).map((t) => `${prefijo(x)}${t.name}`))
+  return { mcp: { command: 'node', args: [UNIR, SOCKET_ADENTRO] }, enRed: (carpeta) => relevo(raiz, app, carpeta, sesion), directas }
 }
