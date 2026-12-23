@@ -378,6 +378,9 @@ it('traduce eventos sueltos y arma/revierte parches', () => {
   expect(cl.leer(JSON.stringify({ type: 'result', total_cost_usd: 0.004 }))).toEqual([{ costo: 0.004, fin: true }])
   expect(cl.leer(JSON.stringify({ type: 'result', total_cost_usd: 0.006 }))[0]!.costo).toBeCloseTo(0.002)
   expect(hunks('--- a\n+++ b\n@@ -1,2 +1,2 @@\n a\n-b\n+c\n')).toEqual({ diff: '@@ -1,2 +1,2 @@\n a\n-b\n+c', mas: 1, menos: 1 })
+  // un renglón enorme se acorta para mostrarlo, y se cuenta igual
+  const enorme = hunks(`@@ -0,0 +1,1 @@\n+${'x'.repeat(200_000)}`)
+  expect([enorme.diff.length, enorme.diff.at(-1), enorme.mas]).toEqual([60_001, '…', 1])
   expect(revertir('a\nc\nd\n', '@@ -1,2 +1,3 @@\n a\n-b\n+c\n+d\n')).toBe('a\nb\n')
   expect(revertir('otra cosa\n', '@@ -1,1 +1,1 @@\n-b\n+c\n')).toBeNull()
 })

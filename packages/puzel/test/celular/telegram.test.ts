@@ -1,12 +1,13 @@
 /** Escribirle a Puzel desde el celular, con un Telegram y una IA de mentira. Cada protección tiene la prueba que falla si se quita. */
-import { chmodSync, existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { chmodSync, existsSync, linkSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { appReservada } from '../../src/celular/reservada'
-import { archivoLimpio, esEnv, limpiador, reservado, valoresEnv } from '../../src/celular/limpio'
+import { archivoLimpio, esEnv, leerDeUnaVez, limpiador, MARGEN, reservado, valoresEnv } from '../../src/celular/limpio'
 import { partir } from '../../src/celular/mesa'
 import { rutasCelular } from '../../src/celular/rutas'
 import { Telegram, telegramDe } from '../../src/celular/telegram'
@@ -434,6 +435,52 @@ describe('lo que sale hacia Telegram', () => {
     expect(l.texto('usa perro ga… y sigue')).toBe('usa [oculto]… y sigue')
     expect(l.texto('un perro… y sigue')).toBe('un [oculto]… y sigue')
     expect(l.texto('nada que ver…')).toBe('nada que ver…')
+  })
+  it('un texto enorme se tapa rápido, y el corte no deja a la vista media clave', () => {
+    const d = unaApp(join(tmp, `r${++k}`))
+    const larga = 'zq'.repeat(2500)
+    writeFileSync(join(d, '.env'), `LARGA=${larga}\nBASE="perro gato luna sol mar"\n`)
+    const l = limpiador(d)
+    const empezo = Date.now()
+    expect(l.texto('a'.repeat(3_000_000)).length).toBeLessThanOrEqual(39_000)
+    expect(l.texto('a…'.repeat(1_000_000)).length).toBeLessThanOrEqual(39_000)
+    expect(l.texto(`${larga.slice(0, -1)}…`.repeat(20))).not.toContain('zq')
+    expect(l.codigo('+a = 1\n'.repeat(400_000))!.length).toBeLessThanOrEqual(39_000)
+    expect(Date.now() - empezo).toBeLessThan(10_000)
+    // la clave cae en cada lugar alrededor de los dos cortes. Tapar las largas acorta el texto y deja el borde a la vista
+    const borde = 39_000 + MARGEN + larga.length
+    for (const [hasta, antes] of [[borde, `${larga} `.repeat(4)], [39_000, '']] as const)
+      for (let p = hasta - 26; p <= hasta + 2; p++) {
+        const x = `${antes}${'a '.repeat(hasta)}`.slice(0, p - 1) + ' perro gato luna sol mar y sigue'.padEnd(hasta, ' b')
+        const r = l.texto(x)
+        expect([p, /perro|gato|zq/.test(r), r.length > 25_000]).toEqual([p, false, true])
+      }
+    // cortada antes de «…», aunque el comienzo se repita
+    expect(l.texto('perro perro gat… y perro… y nada…')).toBe('perro [oculto]… y [oculto]… y nada…')
+  }, 20_000)
+  it('un archivo se abre una sola vez: si lo cambian por un enlace o una tubería, no se lee ni deja esperando', () => {
+    const d = realpathSync(unaApp(join(tmp, `r${++k}`)))
+    writeFileSync(join(d, '.env'), 'X=1')
+    symlinkSync('.env', join(d, 'enlace.txt'))
+    symlinkSync('src', join(d, 'carpeta'))
+    linkSync(join(d, '.env'), join(d, 'doble.txt'))
+    execFileSync('mkfifo', [join(d, 'tubo.txt'), join(d, '.env.tubo')])
+    const lee = (r: string, tope = 100, seguir = false) => {
+      const a = leerDeUnaVez(join(d, r), tope, seguir)
+      return typeof a === 'string' ? a : [a.datos.toString(), a.nombres]
+    }
+    // como si los cambiaran justo después de mirar la ruta
+    expect(() => lee('enlace.txt')).toThrow()
+    expect(lee('carpeta/page.tsx')).toBe('otro')
+    expect(lee('tubo.txt')).toBe('otro')
+    expect(lee('src')).toBe('carpeta')
+    expect(lee('src/page.tsx', 5)).toBe('muy_grande')
+    expect(lee('src/page.tsx', 6)).toEqual(['viejo\n', 1])
+    expect(lee('doble.txt')).toEqual(['X=1', 2])
+    expect(lee('enlace.txt', 100, true)).toEqual(['X=1', 2])
+    expect(['tubo.txt', 'doble.txt'].map((r) => archivoLimpio(d, r))).toEqual(['no_esta', 'reservado'])
+    // un .env que es una tubería tampoco deja esperando: queda a ciegas
+    expect(valoresEnv(d).ciego).toBe(true)
   })
   it('un solo criterio dice qué es un .env: ni se manda, ni se nombra en un permiso, y sus valores se tapan', () => {
     const d = unaApp(join(tmp, `r${++k}`))

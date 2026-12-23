@@ -1,5 +1,5 @@
 /** Qué puede salir hacia el celular: nada que parezca una clave, y los archivos delicados no salen. */
-import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync, type Dirent } from 'node:fs'
+import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readdirSync, readlinkSync, readSync, realpathSync, statSync, type Dirent, type Stats } from 'node:fs'
 import { isAbsolute, join, normalize, relative, sep } from 'node:path'
 import { safeTarget } from '../add'
 import { delicado } from '../delicados'
@@ -13,6 +13,9 @@ const CARPETA = '‹app›'
 const INVISIBLES = /[\p{Cf}\p{Co}\p{Cs}\p{Zl}\p{Zp}\u115f\u1160\u3164\uffa0]|(?![\n\t])\p{Cc}/gu
 const COMUN = /^(?:development|production|localhost|https?:\/\/(?:localhost|127\.0\.0\.1)\S*)$/i
 const TOPE_TEXTO = 39_000
+/** Lo que se mira de más después de lo que se manda: el nombre de una clave puede venir más abajo que su valor. */
+export const MARGEN = 8000
+const TOPE_ENV = 1_000_000
 
 /** Los que traen el nombre de las claves, sin sus valores. */
 const DE_EJEMPLO = /(^|[._-])(ejemplo|example|sample|template)([._-]|$)/i
@@ -31,6 +34,35 @@ export const TOPE_CARPETAS = 20_000
 const PARTES = /\r?\n|(?:\\r)?\\n/
 const junto = (x: string) => x.replace(/\s+/g, ' ').trim()
 
+/** Lo abierto es de verdad `f`: ni enlaces en el camino, ni otro archivo puesto en su lugar. */
+function esEsaRuta(fd: number, f: string, s: Stats): boolean {
+  if (process.platform === 'linux') return readlinkSync(`/proc/self/fd/${fd}`) === f
+  const hoy = lstatSync(f)
+  return realpathSync(f) === f && hoy.dev === s.dev && hoy.ino === s.ino
+}
+/**
+ * Abre una sola vez y mira y lee de ahí mismo: entre mirar y leer, la app pudo cambiar el archivo por otro. Con NONBLOCK una
+ * tubería no deja a Puzel esperando. Nunca lee más de `tope`, aunque el archivo crezca. `seguir`: acepta enlaces.
+ */
+export function leerDeUnaVez(f: string, tope: number, seguir = false): { datos: Buffer; nombres: number } | 'carpeta' | 'otro' | 'muy_grande' {
+  const fd = openSync(f, constants.O_RDONLY | constants.O_NONBLOCK | (seguir ? 0 : constants.O_NOFOLLOW))
+  try {
+    const s = fstatSync(fd)
+    if (s.isDirectory()) return 'carpeta'
+    if (!s.isFile() || (!seguir && !esEsaRuta(fd, f, s))) return 'otro'
+    if (s.size > tope) return 'muy_grande'
+    const b = Buffer.allocUnsafe(tope + 1)
+    let n = 0
+    for (let k = -1; k !== 0; n += k) {
+      if (n === b.length) return 'muy_grande'
+      k = readSync(fd, b, n, b.length - n, null)
+    }
+    return { datos: b.subarray(0, n), nombres: s.nlink }
+  } finally {
+    closeSync(fd)
+  }
+}
+
 /**
  * Los valores de los .env de la app: si la IA los repite, se tapan tal cual aunque no parezcan una clave. Una carpeta o un
  * archivo que falla no corta el recorrido. `ciego`: algo no se pudo mirar, así que no se sabe qué tapar.
@@ -40,11 +72,11 @@ export function valoresEnv(dir: string, r = new Set<string>(), tope = TOPE_CARPE
   const leerEnv = (f: string) => {
     try {
       // sigue el enlace a propósito: lo que se lee aquí solo sirve para tapar
-      const s = statSync(f)
-      if (s.isDirectory()) return
-      if (!s.isFile() || s.size > 1_000_000) return void (ciego = true)
+      const a = leerDeUnaVez(f, TOPE_ENV, true)
+      if (a === 'carpeta') return
+      if (typeof a === 'string') return void (ciego = true)
       const anotar = (v: string) => v.length >= 8 && !COMUN.test(v) && r.add(v).add(junto(v))
-      const texto = readFileSync(f, 'utf8')
+      const texto = a.datos.toString('utf8')
       // alrededor del «=» solo espacios del mismo renglón: con \s, un `VACIA=` se comería la clave de abajo
       const comillas = /^[^\S\r\n]*(?:export[^\S\r\n]+)?[\w.-]+[^\S\r\n]*[=:][^\S\r\n]*(?:"((?:[^"\\]|\\[\s\S])*)"|'([^']*)')/gm
       // entre comillas puede ocupar varios renglones
@@ -109,11 +141,45 @@ export function valoresEnv(dir: string, r = new Set<string>(), tope = TOPE_CARPE
 
 /** Un texto acortado puede terminar a la mitad de una clave: si lo que hay antes de «…» es el comienzo de una, se tapa. */
 function taparCortado(s: string, claves: string[]): string {
-  return s.replace(/([^…]*)…/g, (todo, antes: string) => {
-    for (const c of claves)
-      for (let n = Math.min(c.length - 1, antes.length); n >= 3; n--) if (antes.endsWith(c.slice(0, n))) return `${antes.slice(0, -n)}[oculto]…`
-    return todo
-  })
+  const largo = Math.max(0, ...claves.map((c) => c.length))
+  let r = ''
+  let desde = 0
+  for (let i = s.indexOf('…'); i >= 0; i = s.indexOf('…', desde)) {
+    const n = comienzoAlFinal(s.slice(Math.max(desde, i - largo), i), claves)
+    r += n >= 3 ? `${s.slice(desde, i - n)}[oculto]…` : s.slice(desde, i + 1)
+    desde = i + 1
+  }
+  return r + s.slice(desde)
+}
+/** Cuántas letras del final de `cola` son el comienzo de alguna clave (la más larga que calce). Una pasada por clave. */
+function comienzoAlFinal(cola: string, claves: string[]): number {
+  let mejor = 0
+  for (const c of claves) {
+    // más que la cola no puede calzar, y la clave entera ya se tapó antes
+    const p = c.slice(0, Math.min(c.length - 1, cola.length))
+    if (p.length <= mejor) continue
+    // por cada letra de `p`, desde dónde seguir si la que viene no calza (Knuth, Morris y Pratt)
+    const vuelve = new Uint32Array(p.length)
+    for (let i = 1, k = 0; i < p.length; i++) {
+      while (k && p[k] !== p[i]) k = vuelve[k - 1]!
+      if (p[k] === p[i]) k++
+      vuelve[i] = k
+    }
+    let k = 0
+    for (let i = 0; i < cola.length; i++) {
+      while (k && (k === p.length || p[k] !== cola[i])) k = vuelve[k - 1]!
+      if (p[k] === cola[i]) k++
+    }
+    mejor = Math.max(mejor, k)
+  }
+  return mejor
+}
+/** Corta sin dejar a medias la última palabra: podría ser el comienzo de una clave que ya no se reconoce. */
+const cortarEn = (s: string, n: number) => (s.length <= n ? s : sinUltima(s.slice(0, n)))
+function sinUltima(x: string): string {
+  let i = x.length
+  while (i > 0 && x.length - i < 2000 && !/\s/.test(x[i - 1]!)) i--
+  return x.slice(0, i)
 }
 
 /** El limpiador de una app. Lee los .env al crearse; `vistos` junta los de antes, por si la IA los borra o los cambia. */
@@ -131,19 +197,30 @@ export function limpiador(dir: string, vistos = new Set<string>()) {
   const limpia = (s: string) => corta(s).replaceAll('\r', '\n').replace(INVISIBLES, '')
   // también como queda después de limpiar: puede traer la ruta de la app adentro
   const claves = [...new Set([...env.claves].flatMap((c) => [c, limpia(c)]))].sort((a, b) => b.length - a.length)
-  // se tapa antes de acortar: al revés, un corte a media clave la dejaría a la vista
-  const tapa = (s: string) => {
-    let x = limpia(s)
-    for (const c of claves) x = x.replaceAll(c, '[oculto]')
-    return sinSecretos(taparCortado(x, claves).slice(0, TOPE_TEXTO))
+  const largo = Math.max(0, ...claves.map((c) => c.length))
+  const sinConocidas = (s: string) => claves.reduce((x, c) => x.replaceAll(c, '[oculto]'), s)
+  /**
+   * Limpio y con tope, antes de lo que cuesta. En el borde se bota la clave que el corte dejó a medias y, ya tapadas las
+   * enteras, la última palabra: antes de taparlas, una clave con espacios quedaría sin su final y a la vista.
+   */
+  const acotado = (s: string) => {
+    const tope = TOPE_TEXTO + MARGEN + largo
+    if (s.length <= tope) return limpia(s)
+    const x = limpia(s.slice(0, tope))
+    const n = comienzoAlFinal(x.slice(Math.max(0, x.length - largo)), claves)
+    // si lo que termina ahí es una clave entera, no se le quita un pedazo
+    const entera = claves.some((c) => c.length > n && x.endsWith(c))
+    return sinUltima(sinConocidas(entera ? x : x.slice(0, x.length - n)))
   }
+  // se tapa con margen y después se corta a lo que se manda: al revés, un corte a media clave la dejaría a la vista
+  const tapa = (x: string) => sinSecretos(cortarEn(taparCortado(sinConocidas(x), claves), TOPE_TEXTO))
   return {
     /** no se pudieron mirar todos los .env: no sale nada que haya escrito la IA ni de la app */
     ciego: env.ciego,
     /** Para lo que dice la IA. */
-    texto: (s: string) => (env.ciego ? '[…]' : tapa(s)),
+    texto: (s: string) => (env.ciego ? '[…]' : tapa(acotado(s))),
     /** Para código y archivos: además tapa los valores que tienen nombre de clave. */
-    codigo: (s: string) => (env.ciego ? null : tapa(sinClaves(limpia(s)))),
+    codigo: (s: string) => (env.ciego ? null : tapa(sinClaves(acotado(s)))),
     /** Para lo que se aprueba: tal cual, o null si habría que esconder o cambiar algo. Lo que no se ve entero no se aprueba. */
     exacto(s: string): string | null {
       if (env.ciego || !s.trim() || s.includes(CARPETA)) return null
@@ -197,21 +274,24 @@ export type NoSale = 'no_esta' | 'reservado' | 'no_es_texto' | 'muy_grande' | 'c
 /** Un archivo que la persona pidió, ya limpio. La ruta se comprueba después de resolverla, y no sigue enlaces. */
 export function archivoLimpio(dir: string, ruta: string, vistos?: Set<string>): { rel: string; texto: string } | NoSale {
   let f: string
+  let rel: string
+  let a: ReturnType<typeof leerDeUnaVez>
   try {
     f = safeTarget(dir, ruta)
     if (!lstatSync(f).isFile()) return 'no_esta'
+    rel = relative(realpathSync(dir), f).split(sep).join('/')
+    if (reservado(rel)) return 'reservado'
+    a = leerDeUnaVez(f, TOPE_TEXTO)
   } catch {
     return 'no_esta'
   }
-  const rel = relative(realpathSync(dir), f).split(sep).join('/')
-  if (reservado(rel)) return 'reservado'
+  if (a === 'muy_grande') return a
+  if (typeof a === 'string') return 'no_esta'
   // un segundo nombre del mismo archivo (enlace duro) podría ser un .env con otro nombre
-  if (lstatSync(f).nlink > 1) return 'reservado'
-  if (lstatSync(f).size > TOPE_TEXTO) return 'muy_grande'
-  const b = readFileSync(f)
-  if (b.includes(0)) return 'no_es_texto'
+  if (a.nombres > 1) return 'reservado'
+  if (a.datos.includes(0)) return 'no_es_texto'
   try {
-    const texto = limpiador(dir, vistos).codigo(new TextDecoder('utf-8', { fatal: true }).decode(b))
+    const texto = limpiador(dir, vistos).codigo(new TextDecoder('utf-8', { fatal: true }).decode(a.datos))
     return texto === null ? 'ciego' : { rel, texto }
   } catch {
     return 'no_es_texto'

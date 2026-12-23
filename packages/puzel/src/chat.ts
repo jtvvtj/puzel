@@ -190,12 +190,15 @@ export function frases(f: typeof frase, nombre: string, e: Record<string, unknow
   const corta = f(nombre, e, dir, { dijo })
   return { frase: corta, ...conEntera(corta, f(nombre, e, dir, { dijo, entera: true })) }
 }
+/** Letras de un cambio que se guardan para mostrar: un solo renglón puede medir varios megas. */
+const MAX_DIFF = 60_000
 /** Hunks de un parche unificado (sin cabeceras) y cuántos renglones suma y quita. */
 export function hunks(patch: string): { diff: string; mas: number; menos: number } {
   const ls = patch.split('\n')
   const i = ls.findIndex((l) => l.startsWith('@@'))
   const cuerpo = i < 0 ? [] : ls.slice(i).filter((l) => l !== '')
-  return { diff: cuerpo.slice(0, 400).join('\n'), mas: cuerpo.filter((l) => l.startsWith('+')).length, menos: cuerpo.filter((l) => l.startsWith('-')).length }
+  const diff = cuerpo.slice(0, 400).join('\n')
+  return { diff: diff.length > MAX_DIFF ? `${diff.slice(0, MAX_DIFF)}…` : diff, mas: cuerpo.filter((l) => l.startsWith('+')).length, menos: cuerpo.filter((l) => l.startsWith('-')).length }
 }
 /** Desde el archivo de ahora y su parche, cómo era antes. null si no calza. */
 export function revertir(despues: string, patch: string): string | null {
